@@ -416,6 +416,61 @@ body {
   animation: fadeInUp 0.5s ease-out forwards;
 }
 
+/* ─── OS Concept Explainer & SVG Stream Animations ─── */
+@keyframes vidyaDashFlow {
+  from {
+    stroke-dashoffset: 28;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes vidyaNodeHalo {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.22;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes vidyaSliceSlide {
+  0% {
+    transform: translateX(-8px);
+    opacity: 0.45;
+  }
+
+  50% {
+    transform: translateX(6px);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(-8px);
+    opacity: 0.45;
+  }
+}
+
+.animate-dash-flow {
+  animation: vidyaDashFlow 1.2s linear infinite;
+}
+
+.animate-node-halo {
+  animation: vidyaNodeHalo 2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-slice-slide {
+  animation: vidyaSliceSlide 2.1s ease-in-out infinite;
+}
+
 /* Prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
 
@@ -437,7 +492,10 @@ body {
   .animate-orbit-ccw-medium,
   .animate-orbit-cw-fast,
   .animate-gentle-float,
-  .animate-energy-ring {
+  .animate-energy-ring,
+  .animate-dash-flow,
+  .animate-node-halo,
+  .animate-slice-slide {
     animation: none !important;
   }
 }

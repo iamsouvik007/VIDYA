@@ -43,7 +43,7 @@ export default function SectionHeader({
       <motion.div
         initial={initialProps}
         whileInView={animateProps}
-        viewport={{ once: true, amount: 0.3 }}
+        viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className={`flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-12 mb-12 sm:mb-14 ${className}`}
       >
@@ -87,7 +87,7 @@ export default function SectionHeader({
     <motion.div
       initial={initialProps}
       whileInView={animateProps}
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className={`flex flex-col ${isCentered ? 'items-center text-center mx-auto max-w-3xl' : 'items-start text-left max-w-2xl'
         } mb-12 sm:mb-14 ${className}`}
@@ -115,9 +115,8 @@ export default function SectionHeader({
       {subtitle && (
         <p
           style={subtitleStyle}
-          className={`mt-4 ${subtitleClassName} leading-relaxed ${
-            isCentered ? 'max-w-2xl' : 'max-w-xl'
-          }`}
+          className={`mt-4 ${subtitleClassName} leading-relaxed ${isCentered ? 'max-w-2xl' : 'max-w-xl'
+            }`}
         >
           {subtitle}
         </p>

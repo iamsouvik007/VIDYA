@@ -132,7 +132,7 @@ export default function FinalCTA({ onOpenAuth }: FinalCTAProps) {
       <motion.div
         initial={reducedMotion ? false : { opacity: 0, y: 20 }}
         whileInView={reducedMotion ? {} : { opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
+        viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10"
       >

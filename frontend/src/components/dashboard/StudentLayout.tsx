@@ -251,10 +251,12 @@ export default function StudentLayout({
           <div className="p-4 border-t border-[rgba(150,190,185,0.12)] space-y-3">
             <div className="p-3 rounded-xl bg-[#101819] border border-[rgba(150,190,185,0.13)] text-[11px] font-mono space-y-1">
               <div className="text-[#20C9B7] font-semibold flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#20C9B7]" />
-                Curriculum v1.0
+                <BookOpen size={12} className="shrink-0" />
+                <span>CS-301 Active</span>
               </div>
-              <p className="text-[#748483] leading-tight">Operating Systems ready for exploration.</p>
+              <p className="text-[#748483] leading-tight">
+                Operating Systems workspace &amp; notes unlocked. Other modules Coming Soon.
+              </p>
             </div>
           </div>
         </aside>

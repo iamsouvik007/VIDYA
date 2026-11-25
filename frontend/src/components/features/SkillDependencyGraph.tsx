@@ -215,9 +215,7 @@ export default function SkillDependencyGraph() {
           <div className="w-full h-2 rounded-full bg-white/[0.06] overflow-hidden">
             <motion.div
               initial={reducedMotion ? { width: `${activeNode.progressPct}%` } : { width: 0 }}
-              whileInView={{ width: `${activeNode.progressPct}%` }}
               animate={{ width: `${activeNode.progressPct}%` }}
-              viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               className="h-full rounded-full bg-gradient-to-r from-[#34D399] via-[#38BDF8] to-[#7DD3FC]"
             />
