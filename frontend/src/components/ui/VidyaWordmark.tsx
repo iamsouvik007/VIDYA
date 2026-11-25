@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+import React from 'react';
 
 interface VidyaWordmarkProps {
   height?: number;
@@ -9,12 +9,13 @@ interface VidyaWordmarkProps {
 }
 
 /**
- * Refined Geometric VIDYA Brand Wordmark
- * - Space-Grotesk-inspired geometric letterforms with bold ~750 stroke weight and optical kerning
- * - Sophisticated two-tone brand treatment:
- *   "VID" in crisp primary white (#F5F7F7)
- *   "YA"  in refined Midnight Teal gradient (#36E0CC -> #20C9B7)
- * - Clean, complete geometric A with integrated crossbar
+ * Clean, Flat Geometric VIDYA Brand Wordmark
+ * - Space-Grotesk-inspired geometric proportions with bold ~780 stroke weight
+ * - Slightly wider horizontal rhythm, compact vertical height, refined optical kerning
+ * - Pure flat two-tone colour identity:
+ *   "VID" -> Crisp white (#F5F7F7)
+ *   "YA"  -> Signature Midnight Teal (#20C9B7)
+ * - No bevels, 3D shadows, embossing, or excessive glow
  */
 export default function VidyaWordmark({
   height = 22,
@@ -23,17 +24,14 @@ export default function VidyaWordmark({
   fill = '#F5F7F7',
   accentColor = '#20C9B7',
 }: VidyaWordmarkProps) {
-  const uid = useId().replace(/:/g, '');
-  const whiteGradId = `vidya-wordmark-white-${uid}`;
-  const tealGradId = `vidya-wordmark-teal-${uid}`;
-  const aspectRatio = 180 / 44;
+  const aspectRatio = 186 / 40;
   const computedWidth = Math.round(height * aspectRatio);
 
   return (
     <svg
       width={fluidHeight ? undefined : computedWidth}
       height={fluidHeight ? undefined : height}
-      viewBox="0 0 180 44"
+      viewBox="0 0 186 40"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       style={fluidHeight ? { height: fluidHeight, width: 'auto' } : undefined}
@@ -41,47 +39,32 @@ export default function VidyaWordmark({
       aria-label="VIDYA"
       role="img"
     >
-      <defs>
-        {/* Crisp Primary White ("VID") */}
-        <linearGradient id={whiteGradId} x1="0" y1="6" x2="0" y2="38" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFFFFF" />
-          <stop offset="100%" stopColor="#E6EEEE" />
-        </linearGradient>
-
-        {/* Refined Midnight Teal Gradient ("YA") */}
-        <linearGradient id={tealGradId} x1="103" y1="6" x2="177" y2="38" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#36E0CC" />
-          <stop offset="55%" stopColor="#20C9B7" />
-          <stop offset="100%" stopColor="#12AD9D" />
-        </linearGradient>
-      </defs>
-
-      {/* "VID" — Crisp White Geometric Letterforms */}
-      <g fill={fill === '#F5F7F7' || fill === '#FFFFFF' ? `url(#${whiteGradId})` : fill}>
+      {/* "VID" — Solid Crisp White Geometric Letterforms */}
+      <g fill={fill}>
         {/* V */}
-        <path d="M 2 6 H 9.4 L 19 29.5 L 28.6 6 H 36 L 22.8 38 H 15.2 Z" />
+        <path d="M 2 5 H 9.8 L 20 27.6 L 30.2 5 H 38 L 24 35 H 16 Z" />
 
         {/* I */}
-        <path d="M 45 6 H 52 V 38 H 45 Z" />
+        <path d="M 46 5 H 53.4 V 35 H 46 Z" />
 
         {/* D */}
         <path
           fillRule="evenodd"
           clipRule="evenodd"
-          d="M 62 6 H 77.5 C 88.5 6, 95 12.2, 95 22 C 95 31.8, 88.5 38, 77.5 38 H 62 Z M 69 12.4 V 31.6 H 77 C 84.2 31.6, 87.8 27.6, 87.8 22 C 87.8 16.4, 84.2 12.4, 77 12.4 Z"
+          d="M 63 5 H 79.5 C 90.8 5, 97 11.4, 97 20 C 97 28.6, 90.8 35, 79.5 35 H 63 Z M 70.4 11.2 V 28.8 H 79 C 86.2 28.8, 89.6 25.4, 89.6 20 C 89.6 14.6, 86.2 11.2, 79 11.2 Z"
         />
       </g>
 
-      {/* "YA" — Subtle Midnight Teal Gradient with Integrated Geometric A */}
-      <g fill={accentColor === '#20C9B7' ? `url(#${tealGradId})` : accentColor}>
+      {/* "YA" — Solid Midnight Teal Geometric Letterforms */}
+      <g fill={accentColor}>
         {/* Y */}
-        <path d="M 103 6 H 110.6 L 120 20.5 L 129.4 6 H 137 L 123.6 25.5 V 38 H 116.4 V 25.5 Z" />
+        <path d="M 104 5 H 112.2 L 122 18.8 L 131.8 5 H 140 L 125.7 23.4 V 35 H 118.3 V 23.4 Z" />
 
-        {/* A — Clean geometric A with integrated crossbar & balanced triangular counter */}
+        {/* A */}
         <path
           fillRule="evenodd"
           clipRule="evenodd"
-          d="M 155.8 6 H 163.2 L 177 38 H 169.4 L 166.2 30.2 H 152.8 L 149.6 38 H 142 Z M 159.5 14 L 155.2 24.5 H 163.8 Z"
+          d="M 159.8 5 H 168.2 L 183 35 H 174.8 L 171.2 27.6 H 156.8 L 153.2 35 H 145 Z M 164 12.2 L 159.2 22.2 H 168.8 Z"
         />
       </g>
     </svg>

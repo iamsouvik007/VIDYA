@@ -25,10 +25,10 @@ const SNIPPETS: Record<TabKey, EditorSnippet> = {
         num: 1,
         content: (
           <>
-            <span className="text-[#38BDF8]">get</span>(key:{' '}
-            <span className="text-[#80E8DA]">K</span>):{' '}
-            <span className="text-[#80E8DA]">V</span> |{' '}
-            <span className="text-[#A78BFA]">null</span> {'{'}
+            <span className="text-[#7DD3FC]">get</span>(key:{' '}
+            <span className="text-[#5EEAD4]">K</span>):{' '}
+            <span className="text-[#5EEAD4]">V</span> |{' '}
+            <span className="text-[#C4B5FD]">null</span> {'{'}
           </>
         ),
       },
@@ -36,9 +36,9 @@ const SNIPPETS: Record<TabKey, EditorSnippet> = {
         num: 2,
         content: (
           <span className="pl-3">
-            <span className="text-[#38BDF8]">const</span> node ={' '}
+            <span className="text-[#7DD3FC]">const</span> node ={' '}
             <span className="text-[#F5F7F7]">this</span>.map.
-            <span className="text-[#38BDF8]">get</span>(key);
+            <span className="text-[#7DD3FC]">get</span>(key);
           </span>
         ),
       },
@@ -46,9 +46,9 @@ const SNIPPETS: Record<TabKey, EditorSnippet> = {
         num: 3,
         content: (
           <span className="pl-3">
-            <span className="text-[#38BDF8]">if</span> (!node){' '}
-            <span className="text-[#38BDF8]">return</span>{' '}
-            <span className="text-[#A78BFA]">null</span>;
+            <span className="text-[#7DD3FC]">if</span> (!node){' '}
+            <span className="text-[#7DD3FC]">return</span>{' '}
+            <span className="text-[#C4B5FD]">null</span>;
           </span>
         ),
       },
@@ -57,13 +57,13 @@ const SNIPPETS: Record<TabKey, EditorSnippet> = {
         content: (
           <span className="pl-3">
             <span className="text-[#F5F7F7]">this</span>.
-            <span className="text-[#38BDF8]">promoteToHead</span>(node);
+            <span className="text-[#7DD3FC]">promoteToHead</span>(node);
           </span>
         ),
       },
     ],
     typedLine: '  return node.value;',
-    outputHeader: '✓ 4 / 4 Assertions Passed',
+    outputHeader: '4 / 4 Assertions Passed',
     outputDetail: 'Runtime: 11ms · O(1) Lookup',
     metric: 'Beats 98.4%',
   },
@@ -74,7 +74,7 @@ const SNIPPETS: Record<TabKey, EditorSnippet> = {
         num: 1,
         content: (
           <>
-            <span className="text-[#38BDF8]">EXPLAIN ANALYZE SELECT</span> u.id,
+            <span className="text-[#7DD3FC]">EXPLAIN ANALYZE SELECT</span> u.id,
           </>
         ),
       },
@@ -82,8 +82,8 @@ const SNIPPETS: Record<TabKey, EditorSnippet> = {
         num: 2,
         content: (
           <span className="pl-3">
-            <span className="text-[#80E8DA]">COUNT</span>(s.id){' '}
-            <span className="text-[#38BDF8]">AS</span> solved
+            <span className="text-[#5EEAD4]">COUNT</span>(s.id){' '}
+            <span className="text-[#7DD3FC]">AS</span> solved
           </span>
         ),
       },
@@ -91,8 +91,8 @@ const SNIPPETS: Record<TabKey, EditorSnippet> = {
         num: 3,
         content: (
           <span className="pl-3">
-            <span className="text-[#38BDF8]">FROM</span> users u{' '}
-            <span className="text-[#38BDF8]">JOIN</span> submissions s
+            <span className="text-[#7DD3FC]">FROM</span> users u{' '}
+            <span className="text-[#7DD3FC]">JOIN</span> submissions s
           </span>
         ),
       },
@@ -100,13 +100,13 @@ const SNIPPETS: Record<TabKey, EditorSnippet> = {
         num: 4,
         content: (
           <span className="pl-3">
-            <span className="text-[#38BDF8]">ON</span> u.id = s.user_id
+            <span className="text-[#7DD3FC]">ON</span> u.id = s.user_id
           </span>
         ),
       },
     ],
     typedLine: '  WHERE s.passed = true GROUP BY u.id;',
-    outputHeader: '✓ Index Only Scan (idx_sub_user)',
+    outputHeader: 'Index Only Scan (idx_sub_user)',
     outputDetail: 'Execution: 4.2ms · Cost 18.4',
     metric: '0 Seq Scans',
   },
@@ -153,15 +153,33 @@ export default function CodeEditorPreview() {
   };
 
   return (
-    <div ref={ref} className="flex flex-col justify-between h-full gap-6">
-      <div className="rounded-2xl bg-[#080D0E]/95 border border-[rgba(150,190,185,0.14)] overflow-hidden">
-        {/* IDE Top Chrome */}
-        <div className="flex items-center justify-between px-3.5 py-2.5 bg-[#0D1415] border-b border-[rgba(150,190,185,0.11)]">
+    <div ref={ref} className="flex flex-col justify-between h-full gap-5">
+      {/* Top Production Card Header with Bold Feature Copy */}
+      <div className="flex items-start justify-between gap-2.5">
+        <div className="flex items-start gap-3 min-w-0">
+          <div className="w-10 h-10 rounded-xl bg-[#38BDF8]/12 border border-[#7DD3FC]/28 text-[#7DD3FC] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] flex items-center justify-center shrink-0">
+            <Code2 size={17} />
+          </div>
+          <div className="min-w-0">
+            <h3 className="text-[18px] sm:text-[20px] font-display font-bold text-[#F5F7F7] tracking-[-0.025em] leading-tight">
+              Coding & SQL Practice
+            </h3>
+            <p className="mt-1 text-[13px] font-bold text-[#CBD8D7] leading-snug">
+              In-browser code and SQL sandboxes with live benchmarks.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Recessed Sandbox Instrument Canvas */}
+      <div className="rounded-2xl bg-[#070B0C]/90 border border-white/[0.075] shadow-[inset_0_2px_12px_rgba(0,0,0,0.45)] overflow-hidden flex-1 flex flex-col justify-between">
+        {/* Minimal Monochrome IDE Top Chrome */}
+        <div className="flex items-center justify-between px-3.5 py-2.5 bg-white/[0.025] border-b border-white/[0.06]">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="hidden sm:flex items-center gap-1.5" aria-hidden="true">
-              <span className="w-2 h-2 rounded-full bg-[#FB7185]/70" />
-              <span className="w-2 h-2 rounded-full bg-[#F4A261]/70" />
-              <span className="w-2 h-2 rounded-full bg-[#34D399]/70" />
+              <span className="w-2 h-2 rounded-full bg-white/18" />
+              <span className="w-2 h-2 rounded-full bg-white/18" />
+              <span className="w-2 h-2 rounded-full bg-white/18" />
             </div>
 
             <div className="flex items-center gap-1" role="tablist" aria-label="Editor file tabs">
@@ -178,10 +196,10 @@ export default function CodeEditorPreview() {
                       setActiveTab(key);
                       setRunState('passed');
                     }}
-                    className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-md text-[11px] font-mono font-medium transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#142021] text-[#38BDF8] border border-[rgba(56,189,248,0.28)]'
-                        : 'text-[#748483] hover:text-[#F5F7F7] border border-transparent'
+                        ? 'bg-[#38BDF8]/12 text-[#7DD3FC] border border-[#7DD3FC]/28'
+                        : 'text-[#839594] hover:text-[#F5F7F7] border border-transparent'
                     }`}
                   >
                     {item.filename}
@@ -194,7 +212,7 @@ export default function CodeEditorPreview() {
           <button
             type="button"
             onClick={handleRun}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-gradient-to-r from-[#0D9488] to-[#20C9B7] hover:brightness-105 text-[11px] font-mono font-semibold text-[#080D0E] transition-all cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-gradient-to-r from-[#0284C7] to-[#38BDF8] hover:brightness-105 text-[11px] font-mono font-bold text-[#051015] shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] transition-all cursor-pointer shrink-0"
             aria-label={`Run ${snippet.filename}`}
           >
             <Play size={10} className="fill-current" />
@@ -203,20 +221,20 @@ export default function CodeEditorPreview() {
         </div>
 
         {/* Code Body */}
-        <div className="p-4 font-mono text-xs leading-[1.65] text-[#A3B1B0] space-y-0.5 bg-[#080D0E] overflow-x-auto">
+        <div className="p-4 font-mono text-xs leading-[1.7] text-[#A3B1B0] space-y-0.5 bg-[#050809] overflow-x-auto flex-1">
           {snippet.lines.map((line) => (
             <div key={line.num} className="flex items-center gap-3 whitespace-nowrap">
-              <span className="text-[#515F5E] select-none w-3 text-right">{line.num}</span>
+              <span className="text-[#4B5B5B] select-none w-3 text-right tabular-nums">{line.num}</span>
               <span className="text-[#F5F7F7]">{line.content}</span>
             </div>
           ))}
           <div className="flex items-center gap-3 whitespace-nowrap">
-            <span className="text-[#515F5E] select-none w-3 text-right">5</span>
-            <span className="text-[#36E0CC]">
+            <span className="text-[#4B5B5B] select-none w-3 text-right tabular-nums">5</span>
+            <span className="text-[#5EEAD4]">
               {snippet.typedLine.slice(0, typedChars)}
               {!reducedMotion && (
                 <span
-                  className="inline-block w-1.5 h-3.5 ml-0.5 align-middle bg-[#38BDF8] animate-cursor-blink"
+                  className="inline-block w-1.5 h-3.5 ml-0.5 align-middle bg-[#7DD3FC] animate-cursor-blink"
                   aria-hidden="true"
                 />
               )}
@@ -224,47 +242,34 @@ export default function CodeEditorPreview() {
           </div>
           {activeTab === 'ts' && (
             <div className="flex items-center gap-3 whitespace-nowrap">
-              <span className="text-[#515F5E] select-none w-3 text-right">6</span>
+              <span className="text-[#4B5B5B] select-none w-3 text-right tabular-nums">6</span>
               <span className="text-[#F5F7F7]">{'}'}</span>
             </div>
           )}
         </div>
 
-        {/* Terminal Output */}
-        <div className="px-4 py-3 bg-[#0D1415] border-t border-[rgba(150,190,185,0.11)] font-mono text-[11px]">
+        {/* Benchmark Terminal Output */}
+        <div className="px-4 py-3 bg-white/[0.02] border-t border-white/[0.06] font-mono text-[11px]">
           {runState === 'running' ? (
-            <div className="flex items-center gap-2 text-[#38BDF8]">
+            <div className="flex items-center gap-2 text-[#7DD3FC]">
               <Terminal size={12} />
               <span>Executing sandbox test cases...</span>
             </div>
           ) : (
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-[#34D399] font-semibold">
+              <div className="flex items-center gap-1.5 text-[#6EE7B7] font-semibold">
                 <CheckCircle2 size={13} />
                 <span>{snippet.outputHeader}</span>
               </div>
-              <span className="text-[#A3B1B0]">{snippet.metric}</span>
+              <span className="px-2 py-0.5 rounded-full bg-white/[0.05] text-[#DCE6E5] font-semibold tabular-nums">
+                {snippet.metric}
+              </span>
             </div>
           )}
           {runState !== 'running' && (
-            <div className="text-[#748483] mt-0.5">{snippet.outputDetail}</div>
+            <div className="text-[#839594] mt-1 tabular-nums">{snippet.outputDetail}</div>
           )}
         </div>
-      </div>
-
-      {/* Card Identity */}
-      <div className="space-y-1.5">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-[#142021] border border-[rgba(56,189,248,0.28)] text-[#38BDF8] flex items-center justify-center">
-            <Code2 size={15} />
-          </div>
-          <h3 className="text-[18px] sm:text-[19px] font-display font-bold text-[#F5F7F7]">
-            Coding & SQL Practice
-          </h3>
-        </div>
-        <p className="text-[13px] text-[#A3B1B0] leading-relaxed">
-          Interactive code and SQL sandboxes with AST checks, query plans, and execution telemetry.
-        </p>
       </div>
     </div>
   );

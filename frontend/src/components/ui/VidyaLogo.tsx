@@ -61,7 +61,7 @@ export default function VidyaLogo({
       <VidyaSymbol size={size} />
       {showWordmark && (
         <VidyaWordmark
-          height={wordmarkHeight || Math.max(18, Math.round(size * 0.68))}
+          height={wordmarkHeight || Math.max(17, Math.round(size * 0.62))}
           className={`transition-opacity group-hover:opacity-95 ${wordmarkClassName}`}
         />
       )}

@@ -20,9 +20,9 @@ const SCENARIOS: InterviewScenario[] = [
     label: 'System Design',
     prompt: 'Design a distributed token-bucket rate limiter handling 50k req/sec.',
     step: 'Q 03 / 05',
-    speaker: 'AI Architect · Probing Redis Lua atomicity',
+    speaker: 'AI Architect · Listening',
     score: '94 / 100',
-    readiness: 'Strong Hire Signal',
+    readiness: 'Strong Signal',
     metrics: [
       { label: 'Architecture', value: 96 },
       { label: 'Trade-offs', value: 92 },
@@ -34,7 +34,7 @@ const SCENARIOS: InterviewScenario[] = [
     label: 'DSA Live',
     prompt: 'Analyze time-space trade-offs in lock-free ring buffer queues.',
     step: 'Q 02 / 04',
-    speaker: 'Candidate · Explaining CAS memory barriers',
+    speaker: 'Candidate · Speaking',
     score: '91 / 100',
     readiness: 'Loop Ready',
     metrics: [
@@ -48,9 +48,9 @@ const SCENARIOS: InterviewScenario[] = [
     label: 'SQL Tuning',
     prompt: 'Diagnose why a composite B-Tree index missed a range predicate.',
     step: 'Q 04 / 04',
-    speaker: 'AI Interviewer · Evaluating cardinality estimate',
+    speaker: 'AI Interviewer · Scoring',
     score: '93 / 100',
-    readiness: 'Strong Hire Signal',
+    readiness: 'Strong Signal',
     metrics: [
       { label: 'Query Plan', value: 95 },
       { label: 'Indexing', value: 92 },
@@ -59,8 +59,28 @@ const SCENARIOS: InterviewScenario[] = [
   },
 ];
 
+/* Harmonic Analogous Emerald -> Teal -> Sky Color-Science Gradient Bars */
 const WAVEFORM_BARS = [
-  14, 26, 20, 34, 28, 16, 36, 40, 24, 18, 32, 14, 28, 20, 30, 16, 24, 34, 20, 14,
+  { h: 16, c: '#34D399' },
+  { h: 28, c: '#6EE7B7' },
+  { h: 22, c: '#20C9B7' },
+  { h: 38, c: '#34D399' },
+  { h: 30, c: '#5EEAD4' },
+  { h: 18, c: '#7DD3FC' },
+  { h: 40, c: '#6EE7B7' },
+  { h: 42, c: '#34D399' },
+  { h: 26, c: '#20C9B7' },
+  { h: 20, c: '#5EEAD4' },
+  { h: 34, c: '#34D399' },
+  { h: 16, c: '#6EE7B7' },
+  { h: 30, c: '#7DD3FC' },
+  { h: 22, c: '#20C9B7' },
+  { h: 34, c: '#6EE7B7' },
+  { h: 18, c: '#5EEAD4' },
+  { h: 28, c: '#34D399' },
+  { h: 36, c: '#6EE7B7' },
+  { h: 22, c: '#20C9B7' },
+  { h: 16, c: '#34D399' },
 ];
 
 export default function InterviewPreview() {
@@ -72,20 +92,21 @@ export default function InterviewPreview() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-      {/* Left Narrative & Controls (4 cols) */}
-      <div className="lg:col-span-4 space-y-4">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-[#142021] border border-[rgba(52,211,153,0.3)] text-[#34D399] flex items-center justify-center">
-            <Mic size={16} />
+      {/* Left Narrative & Controls (5 cols) */}
+      <div className="lg:col-span-5 space-y-5">
+        <div className="flex items-start gap-3.5">
+          <div className="w-10 h-10 rounded-xl bg-[#34D399]/12 border border-[#6EE7B7]/28 text-[#6EE7B7] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] flex items-center justify-center shrink-0">
+            <Mic size={18} />
           </div>
-          <h3 className="text-[18px] sm:text-[20px] font-display font-bold text-[#F5F7F7]">
-            Interview & Career Preparation
-          </h3>
+          <div>
+            <h3 className="text-[20px] sm:text-[22px] font-display font-bold text-[#F5F7F7] tracking-[-0.025em] leading-tight">
+              Interview & Career Preparation
+            </h3>
+            <p className="mt-1.5 text-[13.5px] sm:text-[14px] font-bold text-[#CBD8D7] leading-snug">
+              Live voice mock interviews with instant technical rubric scoring.
+            </p>
+          </div>
         </div>
-
-        <p className="text-[13px] sm:text-sm text-[#A3B1B0] leading-relaxed">
-          Voice-enabled mock technical interviews with live follow-up probing, rubric grading, and readiness benchmarks.
-        </p>
 
         <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Interview mock scenarios">
           {SCENARIOS.map((item, idx) => (
@@ -95,10 +116,10 @@ export default function InterviewPreview() {
               role="tab"
               aria-selected={idx === scenarioIdx}
               onClick={() => setScenarioIdx(idx)}
-              className={`px-3 py-1.5 rounded-lg text-[11px] font-mono border transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-full text-[11px] font-mono font-semibold border transition-all cursor-pointer ${
                 idx === scenarioIdx
-                  ? 'bg-[#142021] text-[#36E0CC] border-[rgba(32,201,183,0.36)]'
-                  : 'bg-[#080D0E] text-[#748483] border-[rgba(150,190,185,0.11)] hover:text-[#F5F7F7]'
+                  ? 'bg-[#34D399]/16 text-[#6EE7B7] border-[#6EE7B7]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
+                  : 'bg-white/[0.03] text-[#839594] border-white/[0.08] hover:text-[#F5F7F7]'
               }`}
             >
               {item.label}
@@ -106,11 +127,11 @@ export default function InterviewPreview() {
           ))}
         </div>
 
-        <div className="pt-2 flex items-center justify-between text-xs font-mono border-t border-[rgba(150,190,185,0.11)]">
-          <span className="text-[#748483]">Interview Studio</span>
+        <div className="pt-3 flex items-center justify-between text-xs font-mono border-t border-white/[0.08]">
+          <span className="font-semibold text-[#839594]">Interview Studio</span>
           <Link
             to="/dashboard"
-            className="inline-flex items-center gap-1 text-[#20C9B7] hover:text-[#36E0CC] transition-colors"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.1] hover:border-[#6EE7B7]/40 text-[#6EE7B7] font-semibold transition-all"
           >
             <span>Open Track</span>
             <ArrowUpRight size={13} />
@@ -118,23 +139,23 @@ export default function InterviewPreview() {
         </div>
       </div>
 
-      {/* Right Dominant Product Preview (8 cols) */}
-      <div className="lg:col-span-8 rounded-2xl bg-[#080D0E]/95 border border-[rgba(150,190,185,0.14)] p-4 sm:p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[rgba(150,190,185,0.11)]">
+      {/* Right Dominant Recessed Voice Studio Preview (7 cols) */}
+      <div className="lg:col-span-7 rounded-2xl bg-[#070B0C]/88 border border-white/[0.075] shadow-[inset_0_2px_12px_rgba(0,0,0,0.45)] p-4 sm:p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.07]">
           <div className="flex items-center gap-2.5 text-xs font-mono">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#142021] text-[#20C9B7] border border-[rgba(32,201,183,0.3)]">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#34D399]/14 text-[#6EE7B7] border border-[#6EE7B7]/30 font-semibold">
               <Volume2 size={12} />
-              <span>{isPlaying ? 'LIVE SESSION' : 'PAUSED'}</span>
+              <span>{isPlaying ? 'LIVE' : 'PAUSED'}</span>
             </span>
-            <span className="text-[#A3B1B0] truncate">{scenario.speaker}</span>
+            <span className="font-medium text-[#F5F7F7] truncate">{scenario.speaker}</span>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono text-[#748483]">{scenario.step}</span>
+            <span className="text-xs font-mono text-[#839594] tabular-nums">{scenario.step}</span>
             <button
               type="button"
               onClick={() => setIsPlaying((prev) => !prev)}
-              className="p-1.5 rounded-lg bg-[#142021] border border-[rgba(32,201,183,0.24)] text-[#20C9B7] hover:text-[#36E0CC] transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg bg-white/[0.04] border border-white/[0.1] text-[#6EE7B7] hover:border-[#6EE7B7]/35 transition-colors cursor-pointer"
               aria-label={isPlaying ? 'Pause waveform simulation' : 'Resume waveform simulation'}
             >
               {isPlaying ? <Pause size={13} /> : <Play size={13} />}
@@ -142,20 +163,21 @@ export default function InterviewPreview() {
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-[#0D1415] border border-[rgba(150,190,185,0.11)] text-[13px] sm:text-sm font-medium text-[#F5F7F7]">
-          <span className="font-mono text-[#20C9B7] mr-2">Prompt:</span>
+        <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] text-sm font-semibold text-[#F5F7F7]">
+          <span className="font-mono font-bold text-[#6EE7B7] mr-2">Prompt:</span>
           {scenario.prompt}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-          <div className="sm:col-span-6 p-4 rounded-xl bg-[#0D1415] border border-[rgba(150,190,185,0.11)] flex items-center justify-between gap-4">
-            <div className="flex items-center gap-1.5 h-10" aria-hidden="true">
-              {WAVEFORM_BARS.map((height, idx) => (
+          <div className="sm:col-span-6 p-4 rounded-xl bg-[#0A1012] border border-white/[0.06] flex items-center justify-between gap-4">
+            <div className="flex items-center gap-1.5 h-11" aria-hidden="true">
+              {WAVEFORM_BARS.map((bar, idx) => (
                 <span
                   key={idx}
-                  className="w-1 rounded-full bg-gradient-to-t from-[#0D9488] via-[#20C9B7] to-[#36E0CC] origin-center"
+                  className="w-1 rounded-full origin-center"
                   style={{
-                    height: `${height}px`,
+                    height: `${bar.h}px`,
+                    backgroundColor: bar.c,
                     animation:
                       isPlaying && !reducedMotion
                         ? `waveformOscillate ${0.9 + (idx % 5) * 0.16}s ease-in-out infinite`
@@ -168,8 +190,8 @@ export default function InterviewPreview() {
             </div>
 
             <div className="text-right font-mono shrink-0">
-              <div className="text-base font-bold text-[#F5F7F7]">{scenario.score}</div>
-              <div className="text-[11px] text-[#34D399] font-semibold">
+              <div className="text-base font-bold text-[#F5F7F7] tabular-nums">{scenario.score}</div>
+              <div className="text-[11px] text-[#6EE7B7] font-semibold">
                 {scenario.readiness}
               </div>
             </div>
@@ -179,13 +201,13 @@ export default function InterviewPreview() {
             {scenario.metrics.map((metric) => (
               <div
                 key={metric.label}
-                className="p-3 rounded-xl bg-[#142021] border border-[rgba(150,190,185,0.11)] space-y-1.5 font-mono"
+                className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.065] space-y-1.5 font-mono"
               >
-                <div className="text-[11px] text-[#A3B1B0] truncate">{metric.label}</div>
-                <div className="text-sm font-bold text-[#F5F7F7]">{metric.value}%</div>
-                <div className="w-full h-1.5 rounded-full bg-[#080D0E] overflow-hidden">
+                <div className="text-[11px] text-[#A3B1B0] font-medium truncate">{metric.label}</div>
+                <div className="text-sm font-bold text-[#F5F7F7] tabular-nums">{metric.value}%</div>
+                <div className="w-full h-1.5 rounded-full bg-white/[0.08] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#34D399] transition-all duration-500"
+                    className="h-full rounded-full bg-gradient-to-r from-[#059669] to-[#6EE7B7] transition-all duration-500"
                     style={{ width: `${metric.value}%` }}
                   />
                 </div>

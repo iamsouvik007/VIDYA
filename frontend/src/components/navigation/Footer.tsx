@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Activity, Layers, BookOpen, Compass, ShieldCheck } from 'lucide-react';
 import VidyaLogo from '../ui/VidyaLogo';
 import { GithubIcon, TwitterIcon, LinkedinIcon } from '../ui/Icons';
 
@@ -23,19 +24,20 @@ export default function Footer() {
             <VidyaLogo size={28} showWordmark={true} />
             <p className="text-sm font-semibold text-[#F5F7F7]">The Knowledge Galaxy.</p>
             <p className="text-xs text-[#A3B1B0] max-w-sm leading-relaxed">
-              VIDYA is an AI-powered learning and career preparation ecosystem built around a continuous cycle: Discover → Learn → Practice → Evaluate → Improve → Grow.
+              VIDYA is an AI-powered learning and career preparation ecosystem built around a continuous cycle of discovery, structured learning, hands-on practice, adaptive assessment, and mastery.
             </p>
 
             <div className="pt-2 flex items-center gap-2 text-[11px] font-mono text-[#20C9B7]">
-              <span className="w-2 h-2 rounded-full bg-[#34D399]" />
+              <Activity size={13} className="text-[#34D399] shrink-0" />
               <span>All Learning Systems Operational</span>
             </div>
           </div>
 
           {/* Column 2: Product */}
           <div className="col-span-1 md:col-span-2 space-y-3">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#F5F7F7] font-semibold">
-              Product
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#F5F7F7] font-semibold">
+              <Layers size={12} className="text-[#20C9B7]" />
+              <span>Product</span>
             </span>
             <ul className="space-y-2.5">
               <li>
@@ -63,8 +65,9 @@ export default function Footer() {
 
           {/* Column 3: Subjects */}
           <div className="col-span-1 md:col-span-2 space-y-3">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#F5F7F7] font-semibold">
-              Subjects
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#F5F7F7] font-semibold">
+              <BookOpen size={12} className="text-[#38BDF8]" />
+              <span>Subjects</span>
             </span>
             <ul className="space-y-2.5">
               <li>
@@ -97,8 +100,9 @@ export default function Footer() {
 
           {/* Column 4: Resources */}
           <div className="col-span-1 md:col-span-2 space-y-3">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#F5F7F7] font-semibold">
-              Resources
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#F5F7F7] font-semibold">
+              <Compass size={12} className="text-[#A78BFA]" />
+              <span>Resources</span>
             </span>
             <ul className="space-y-2.5">
               <li>
@@ -122,8 +126,9 @@ export default function Footer() {
 
           {/* Column 5: Legal & Trust */}
           <div className="col-span-1 md:col-span-2 space-y-3">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#F5F7F7] font-semibold">
-              Legal & Trust
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#F5F7F7] font-semibold">
+              <ShieldCheck size={12} className="text-[#34D399]" />
+              <span>Legal & Trust</span>
             </span>
             <ul className="space-y-2.5">
               <li>

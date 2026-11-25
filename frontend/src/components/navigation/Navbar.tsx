@@ -16,13 +16,12 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 15);
+      setScrolled(window.scrollY > 24);
 
       if (location.pathname === '/') {
         const featuresEl = document.getElementById('features');
         const howItWorksEl = document.getElementById('how-it-works');
-
-        const scrollPos = window.scrollY + 160;
+        const scrollPos = window.scrollY + 180;
 
         if (howItWorksEl && scrollPos >= howItWorksEl.offsetTop) {
           setActiveSection('how-it-works');
@@ -53,6 +52,16 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
     }
   }, [location.hash]);
 
+  useEffect(() => {
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, [mobileMenuOpen]);
+
   const handleHomeClick = (e: React.MouseEvent) => {
     e.preventDefault();
     setMobileMenuOpen(false);
@@ -81,52 +90,76 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
     }
   };
 
+  const navLinkClass = (isActive: boolean) =>
+    `px-3 lg:px-3.5 py-1.5 rounded-full text-[13px] font-medium border transition-all duration-200 ${
+      isActive
+        ? 'text-[#5EEAD4] bg-[#20C9B7]/[0.14] border-[#20C9B7]/35 shadow-[0_2px_10px_rgba(32,201,183,0.14)]'
+        : 'text-[#D4DFDE] border-transparent hover:text-white hover:bg-white/[0.06]'
+    }`;
+
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#080D0E]/90 backdrop-blur-md border-b border-[rgba(150,190,185,0.14)] py-3 shadow-[0_8px_30px_rgba(0,0,0,0.72)]'
-          : 'bg-[#080D0E]/45 backdrop-blur-sm border-b border-[rgba(150,190,185,0.08)] py-4'
-      }`}
-    >
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="hidden md:grid grid-cols-[1fr_auto_1fr] items-center">
-          {/* Left: Brand Logo */}
+    <header className="fixed top-0 inset-x-0 z-40 pt-3 sm:pt-4 px-3 sm:px-6 pointer-events-none">
+      {/* Dynamic Crystal-Clear Transparent Glass Floating Pill Navbar */}
+      <div
+        className={`relative mx-auto pointer-events-auto rounded-full overflow-hidden border transition-[max-width,padding,border-color,box-shadow,background] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          scrolled
+            ? 'max-w-[94%] sm:max-w-[960px] px-4 sm:px-5 py-2 border-[rgba(150,190,185,0.22)] shadow-[inset_0_1px_0_rgba(255,255,255,0.20),inset_0_-1px_0_rgba(54,224,204,0.14),0_16px_42px_rgba(0,0,0,0.42)]'
+            : 'max-w-[1260px] px-4 sm:px-6 py-2.5 border-[rgba(150,190,185,0.14)] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),inset_0_-1px_0_rgba(32,201,183,0.08),0_8px_28px_rgba(0,0,0,0.24)]'
+        }`}
+        style={{
+          background: scrolled
+            ? 'rgba(8, 13, 14, 0.22)'
+            : 'rgba(8, 13, 14, 0.02)',
+          backdropFilter: scrolled
+            ? 'blur(5px) saturate(125%)'
+            : 'none',
+          WebkitBackdropFilter: scrolled
+            ? 'blur(5px) saturate(125%)'
+            : 'none',
+        }}
+      >
+        {/* Crisp Razor-Thin Specular Optical Rim */}
+        <div
+          className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#80E8DA]/35 to-transparent pointer-events-none"
+          aria-hidden="true"
+        />
+
+        {/* Subtle Bottom Optical Edge Reflection */}
+        <div
+          className="absolute inset-x-14 bottom-0 h-px bg-gradient-to-r from-transparent via-[#20C9B7]/22 to-transparent pointer-events-none"
+          aria-hidden="true"
+        />
+
+        {/* Desktop 3-Column Alignment */}
+        <div className="relative z-10 hidden md:grid md:grid-cols-[auto_1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-3">
+          {/* Left: Brand */}
           <div className="justify-self-start flex items-center">
             <Link
               to="/"
               onClick={handleHomeClick}
-              className="flex items-center gap-2 group focus-visible:ring-2 focus-visible:ring-[#20C9B7] rounded-lg p-1 -m-1"
+              className="flex items-center group focus-visible:ring-2 focus-visible:ring-[#20C9B7] rounded-full p-1 -m-1"
               aria-label="VIDYA Home"
             >
-              <VidyaLogo size={28} showWordmark={true} />
+              <VidyaLogo size={25} showWordmark={true} wordmarkHeight={16} />
             </Link>
           </div>
 
-          {/* Center: 4 Navigation Items */}
+          {/* Center: Crystal-Clear Pill Navigation */}
           <nav
-            className="justify-self-center flex items-center gap-1 lg:gap-1.5 px-2.5 py-1 rounded-full bg-[#0D1415]/85 border border-[rgba(150,190,185,0.15)]"
+            className="justify-self-center flex items-center gap-0.5 lg:gap-1 px-1.5 py-0.5 rounded-full bg-transparent border border-[rgba(150,190,185,0.14)]"
             aria-label="Main Navigation"
           >
             <a
               href="#home"
               onClick={handleHomeClick}
-              className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all ${
-                location.pathname === '/' && activeSection === 'home'
-                  ? 'text-[#F5F7F7] bg-[#142021] border border-[rgba(32,201,183,0.28)] shadow-xs'
-                  : 'text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#142021]/60 border border-transparent'
-              }`}
+              className={navLinkClass(location.pathname === '/' && activeSection === 'home')}
             >
               Home
             </a>
 
             <Link
               to="/dashboard"
-              className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all ${
-                location.pathname === '/dashboard'
-                  ? 'text-[#36E0CC] bg-[#142021] border border-[rgba(32,201,183,0.28)] shadow-xs'
-                  : 'text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#142021]/60 border border-transparent'
-              }`}
+              className={navLinkClass(location.pathname === '/dashboard')}
             >
               Dashboard
             </Link>
@@ -134,11 +167,7 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
             <a
               href="#features"
               onClick={(e) => handleSectionClick('features', e)}
-              className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all ${
-                location.pathname === '/' && activeSection === 'features'
-                  ? 'text-[#36E0CC] bg-[#142021] border border-[rgba(32,201,183,0.28)] shadow-xs'
-                  : 'text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#142021]/60 border border-transparent'
-              }`}
+              className={navLinkClass(location.pathname === '/' && activeSection === 'features')}
             >
               Features
             </a>
@@ -146,22 +175,18 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
             <a
               href="#how-it-works"
               onClick={(e) => handleSectionClick('how-it-works', e)}
-              className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all ${
-                location.pathname === '/' && activeSection === 'how-it-works'
-                  ? 'text-[#36E0CC] bg-[#142021] border border-[rgba(32,201,183,0.28)] shadow-xs'
-                  : 'text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#142021]/60 border border-transparent'
-              }`}
+              className={navLinkClass(location.pathname === '/' && activeSection === 'how-it-works')}
             >
               How It Works
             </a>
           </nav>
 
-          {/* Right: Login + Teal Primary CTA */}
-          <div className="justify-self-end flex items-center gap-2.5">
+          {/* Right: Account Actions */}
+          <div className="justify-self-end flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => onOpenAuth?.('login')}
-              className="px-4 py-1.5 rounded-full text-[13px] font-medium text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#142021] transition-colors border border-transparent hover:border-[rgba(150,190,185,0.16)] cursor-pointer"
+              className="px-3.5 py-1.5 rounded-full text-[13px] font-medium text-[#C5D3D2] hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
             >
               Login
             </button>
@@ -169,7 +194,7 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
             <button
               type="button"
               onClick={() => onOpenAuth?.('signup')}
-              className="px-4 py-2 rounded-full text-[13px] font-semibold bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] hover:brightness-105 text-[#080D0E] shadow-[0_0_22px_rgba(32,201,183,0.26)] hover:shadow-[0_0_28px_rgba(32,201,183,0.38)] transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center gap-1.5 group cursor-pointer"
+              className="px-4 py-1.5 rounded-full text-[13px] font-semibold bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] text-[#080D0E] shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_2px_16px_rgba(32,201,183,0.3)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_4px_24px_rgba(32,201,183,0.46)] hover:brightness-105 transition-all active:scale-[0.98] inline-flex items-center gap-1.5 group cursor-pointer"
             >
               <span>Get Started</span>
               <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
@@ -178,106 +203,113 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
         </div>
 
         {/* Mobile Header */}
-        <div className="flex md:hidden items-center justify-between">
-          <Link to="/" onClick={handleHomeClick} className="flex items-center gap-2">
-            <VidyaLogo size={26} showWordmark={true} />
+        <div className="relative z-10 flex md:hidden items-center justify-between">
+          <Link to="/" onClick={handleHomeClick} className="flex items-center">
+            <VidyaLogo size={24} showWordmark={true} wordmarkHeight={15} />
           </Link>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => onOpenAuth?.('signup')}
-              className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-[#0D9488] to-[#20C9B7] text-[#080D0E] cursor-pointer"
+              className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-[#0D9488] to-[#20C9B7] text-[#080D0E] shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] cursor-pointer"
             >
               Get Started
             </button>
 
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#142021] border border-[rgba(150,190,185,0.16)]"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="p-2 rounded-full text-[#C5D3D2] hover:text-white hover:bg-white/[0.08] border border-white/[0.16] cursor-pointer"
               aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
               aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
             >
-              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              {mobileMenuOpen ? <X size={17} /> : <Menu size={17} />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Crystal-Clear Dropdown Sheet */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-[rgba(150,190,185,0.14)] bg-[#080D0E]/98 backdrop-blur-xl px-6 py-6 space-y-4 animate-fadeIn">
-          <nav className="flex flex-col space-y-2.5">
+        <div
+          id="mobile-nav-drawer"
+          className={`md:hidden mt-2.5 mx-auto pointer-events-auto rounded-3xl border border-[rgba(150,190,185,0.2)] p-4 space-y-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_20px_50px_rgba(0,0,0,0.65)] animate-fadeIn transition-[max-width] duration-300 ${
+            scrolled ? 'max-w-[94%]' : 'max-w-full'
+          }`}
+          style={{
+            background: 'rgba(8, 13, 14, 0.78)',
+            backdropFilter: 'blur(8px) saturate(125%)',
+            WebkitBackdropFilter: 'blur(8px) saturate(125%)',
+          }}
+        >
+          <nav className="flex flex-col space-y-1" aria-label="Mobile Navigation">
             <a
               href="#home"
               onClick={handleHomeClick}
-              className={`px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                location.pathname === '/' && activeSection === 'home'
-                  ? 'text-[#36E0CC] bg-[#142021] border border-[rgba(32,201,183,0.28)]'
-                  : 'text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#0D1415]'
-              }`}
+              className={`px-4 py-2.5 rounded-full text-sm font-medium transition-colors ${location.pathname === '/' && activeSection === 'home'
+                ? 'text-[#36E0CC] bg-[#20C9B7]/14'
+                : 'text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-white/[0.05]'
+                }`}
             >
               Home
             </a>
             <Link
               to="/dashboard"
               onClick={() => setMobileMenuOpen(false)}
-              className={`px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                location.pathname === '/dashboard'
-                  ? 'text-[#36E0CC] bg-[#142021] border border-[rgba(32,201,183,0.28)]'
-                  : 'text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#0D1415]'
-              }`}
+              className={`px-4 py-2.5 rounded-full text-sm font-medium transition-colors ${location.pathname === '/dashboard'
+                ? 'text-[#36E0CC] bg-[#20C9B7]/14'
+                : 'text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-white/[0.05]'
+                }`}
             >
               Dashboard
             </Link>
             <a
               href="#features"
               onClick={(e) => handleSectionClick('features', e)}
-              className={`px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                location.pathname === '/' && activeSection === 'features'
-                  ? 'text-[#36E0CC] bg-[#142021] border border-[rgba(32,201,183,0.28)]'
-                  : 'text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#0D1415]'
-              }`}
+              className={`px-4 py-2.5 rounded-full text-sm font-medium transition-colors ${location.pathname === '/' && activeSection === 'features'
+                ? 'text-[#36E0CC] bg-[#20C9B7]/14'
+                : 'text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-white/[0.05]'
+                }`}
             >
               Features
             </a>
             <a
               href="#how-it-works"
               onClick={(e) => handleSectionClick('how-it-works', e)}
-              className={`px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                location.pathname === '/' && activeSection === 'how-it-works'
-                  ? 'text-[#36E0CC] bg-[#142021] border border-[rgba(32,201,183,0.28)]'
-                  : 'text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#0D1415]'
-              }`}
+              className={`px-4 py-2.5 rounded-full text-sm font-medium transition-colors ${location.pathname === '/' && activeSection === 'how-it-works'
+                ? 'text-[#36E0CC] bg-[#20C9B7]/14'
+                : 'text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-white/[0.05]'
+                }`}
             >
               How It Works
             </a>
-
-            <div className="pt-3 border-t border-[rgba(150,190,185,0.13)] flex flex-col gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenAuth?.('login');
-                }}
-                className="w-full py-2.5 px-4 rounded-xl text-center text-sm font-medium text-[#F5F7F7] bg-[#0D1415] border border-[rgba(150,190,185,0.16)]"
-              >
-                Login
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenAuth?.('signup');
-                }}
-                className="w-full py-2.5 px-4 rounded-xl text-center text-sm font-semibold bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] text-[#080D0E] shadow-[0_0_20px_rgba(32,201,183,0.25)] flex items-center justify-center gap-2"
-              >
-                <span>Get Started</span>
-                <ArrowRight size={14} />
-              </button>
-            </div>
           </nav>
+
+          <div className="pt-3 border-t border-[rgba(180,225,220,0.12)] grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenAuth?.('login');
+              }}
+              className="py-2.5 px-4 rounded-full text-center text-sm font-medium text-[#F5F7F7] bg-white/[0.05] border border-[rgba(180,225,220,0.16)] cursor-pointer"
+            >
+              Login
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenAuth?.('signup');
+              }}
+              className="py-2.5 px-4 rounded-full text-center text-sm font-semibold bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] text-[#080D0E] flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <span>Get Started</span>
+              <ArrowRight size={14} />
+            </button>
+          </div>
         </div>
       )}
     </header>

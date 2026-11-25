@@ -9,8 +9,8 @@ import InterviewPreview from './InterviewPreview';
 
 export default function FeatureBentoGrid() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
-      {/* Row 1: Dominant AI Companion (7 cols) + Skill Dependency Graph (5 cols) */}
+    <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+      {/* Row 1: Dominant AI Companion (7 cols · Quantum Teal) + Skill Dependency Graph (5 cols · Sky Azure) */}
       <FeatureCard accent="teal" className="md:col-span-12 lg:col-span-7" delay={0}>
         <AITutorPreview />
       </FeatureCard>
@@ -19,8 +19,8 @@ export default function FeatureBentoGrid() {
         <SkillDependencyGraph />
       </FeatureCard>
 
-      {/* Row 2: Structured CS (4 cols) + Coding & SQL (4 cols) + Adaptive Assessments (4 cols) */}
-      <FeatureCard accent="teal" className="md:col-span-6 lg:col-span-4" delay={0.12}>
+      {/* Row 2: Structured CS (4 cols · Emerald) + Coding & SQL (4 cols · Cyan/Teal) + Adaptive Assessments (4 cols · Violet) */}
+      <FeatureCard accent="green" className="md:col-span-6 lg:col-span-4" delay={0.12}>
         <LearningCoursePreview />
       </FeatureCard>
 
@@ -32,7 +32,7 @@ export default function FeatureBentoGrid() {
         <AssessmentPreview />
       </FeatureCard>
 
-      {/* Row 3: Wide Horizontal Interview & Career Preparation (12 cols) */}
+      {/* Row 3: Wide Horizontal Interview & Career Preparation (12 cols · Mint Emerald + Teal) */}
       <FeatureCard accent="green" className="md:col-span-12" delay={0.28}>
         <InterviewPreview />
       </FeatureCard>

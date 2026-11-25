@@ -14,60 +14,12 @@ export interface CompetencyItem {
 }
 
 const SKILLS: CompetencyItem[] = [
-  {
-    id: 'dsa',
-    name: 'Data Structures & Algorithms',
-    level: 95,
-    status: 'Mastered',
-    trend: 'up',
-    delta: '+4%',
-    focusNote: 'Trees, Graphs & DP optimal · Next: Segment Trees',
-  },
-  {
-    id: 'os',
-    name: 'Operating Systems',
-    level: 92,
-    status: 'Mastered',
-    trend: 'up',
-    delta: '+6%',
-    focusNote: 'Strongest: CPU Scheduling · Reinforce: Page Tables',
-  },
-  {
-    id: 'cn',
-    name: 'Computer Networks',
-    level: 90,
-    status: 'Advanced',
-    trend: 'stable',
-    delta: '+3%',
-    focusNote: 'TCP Congestion Control verified · Next: QUIC / HTTP3',
-  },
-  {
-    id: 'dbms',
-    name: 'Database Management Systems',
-    level: 88,
-    status: 'Proficient',
-    trend: 'up',
-    delta: '+5%',
-    focusNote: 'ACID & B+Tree Indexing strong · Next: MVCC Isolation',
-  },
-  {
-    id: 'sys',
-    name: 'System Design',
-    level: 91,
-    status: 'Advanced',
-    trend: 'up',
-    delta: '+7%',
-    focusNote: 'Caching & Rate Limiting 96% · Next: Geo-Replication',
-  },
-  {
-    id: 'dist',
-    name: 'Distributed Systems',
-    level: 82,
-    status: 'In Progress',
-    trend: 'up',
-    delta: '+9%',
-    focusNote: 'Raft Leader Election active · Next: Vector Clocks',
-  },
+  { id: 'dsa', name: 'Data Structures & Algorithms', level: 95, status: 'Mastered', trend: 'up', delta: '+4%', focusNote: 'Trees & DP verified · Next: Segment Trees' },
+  { id: 'os', name: 'Operating Systems', level: 92, status: 'Mastered', trend: 'up', delta: '+6%', focusNote: 'Strength: Scheduling · Focus: Page Tables' },
+  { id: 'cn', name: 'Computer Networks', level: 90, status: 'Advanced', trend: 'stable', delta: '+3%', focusNote: 'TCP Congestion verified · Next: QUIC' },
+  { id: 'dbms', name: 'Database Management Systems', level: 88, status: 'Proficient', trend: 'up', delta: '+5%', focusNote: 'B+Tree Indexing strong · Next: MVCC' },
+  { id: 'sys', name: 'System Design', level: 91, status: 'Advanced', trend: 'up', delta: '+7%', focusNote: 'Rate Limiting 96% · Next: Replication' },
+  { id: 'dist', name: 'Distributed Systems', level: 82, status: 'In Progress', trend: 'up', delta: '+9%', focusNote: 'Raft Election active · Next: Vector Clocks' },
 ];
 
 interface SkillCompetencyMatrixProps {
@@ -80,20 +32,15 @@ export default function SkillCompetencyMatrix({ inView }: SkillCompetencyMatrixP
   const activeSkill = SKILLS.find((s) => s.id === selectedId) ?? SKILLS[1];
 
   return (
-    <div className="rounded-2xl bg-[#080D0E]/92 border border-[rgba(150,190,185,0.14)] p-5 sm:p-6 space-y-5">
+    <div className="rounded-2xl glass-l1 p-5 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[rgba(150,190,185,0.11)]">
-        <div>
-          <h3 className="text-xs font-mono font-semibold uppercase tracking-[0.14em] text-[#F5F7F7]">
-            Skill Competency Matrix
-          </h3>
-          <p className="text-xs text-[#748483] mt-0.5">
-            Select a domain to inspect verified sub-topic progress
-          </p>
-        </div>
-        <span className="text-xs font-mono text-[#20C9B7]">Calibrated by Assessments</span>
+        <h3 className="text-xs font-mono font-semibold uppercase tracking-[0.14em] text-[#F5F7F7]">
+          Skill Competency Matrix
+        </h3>
+        <span className="text-xs font-mono text-[#20C9B7]">Verified Mastery</span>
       </div>
 
-      <div className="space-y-2.5" role="listbox" aria-label="Skill competency domains">
+      <div className="space-y-1.5" role="listbox" aria-label="Skill competency domains">
         {SKILLS.map((skill, idx) => {
           const isSelected = skill.id === selectedId;
           const statusColor =
@@ -118,10 +65,8 @@ export default function SkillCompetencyMatrix({ inView }: SkillCompetencyMatrixP
               aria-selected={isSelected}
               onClick={() => setSelectedId(skill.id)}
               onMouseEnter={() => setSelectedId(skill.id)}
-              className={`w-full text-left p-3 rounded-xl border transition-colors cursor-pointer ${
-                isSelected
-                  ? 'bg-[#142021] border-[rgba(32,201,183,0.34)]'
-                  : 'bg-transparent border-transparent hover:bg-[#0D1415]'
+              className={`w-full text-left px-3 py-2.5 rounded-xl transition-colors cursor-pointer ${
+                isSelected ? 'bg-[#142021]/90' : 'bg-transparent hover:bg-white/[0.03]'
               }`}
             >
               <div className="flex items-center justify-between gap-3 text-[13px] font-mono mb-2">
@@ -157,7 +102,7 @@ export default function SkillCompetencyMatrix({ inView }: SkillCompetencyMatrixP
         })}
       </div>
 
-      <div className="px-3.5 py-3 rounded-xl bg-[#0D1415] border border-[rgba(150,190,185,0.13)] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+      <div className="px-3.5 py-2.5 rounded-xl bg-[#080D0E]/70 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
         <span className="text-[#20C9B7] font-semibold">{activeSkill.name}</span>
         <span className="text-[#A3B1B0]">{activeSkill.focusNote}</span>
       </div>

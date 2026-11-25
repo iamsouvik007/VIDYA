@@ -12,6 +12,8 @@ import {
   Zap,
   Target,
   Compass,
+  XCircle,
+  AlertCircle,
 } from 'lucide-react';
 import StudentLayout, { DASHBOARD_MODULES } from '../components/dashboard/StudentLayout';
 import ActivityHeatmap from '../components/dashboard/ActivityHeatmap';
@@ -288,15 +290,15 @@ export default function DashboardPage() {
 
             <ul className="space-y-3 text-xs text-[#A3B1B0] leading-relaxed">
               <li className="flex items-start gap-2">
-                <span className="text-[#34D399] font-bold mt-0.5">✓</span>
+                <CheckCircle2 size={14} className="text-[#34D399] shrink-0 mt-0.5" />
                 <span>Complete the Daily Challenge, a Quiz, OR a Mock Test to earn +1 Streak.</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#FB7185] font-bold mt-0.5">✗</span>
+                <XCircle size={14} className="text-[#FB7185] shrink-0 mt-0.5" />
                 <span>Simply reading lesson notes or opening the page does NOT increment your streak.</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#F4A261] font-bold mt-0.5">!</span>
+                <AlertCircle size={14} className="text-[#F4A261] shrink-0 mt-0.5" />
                 <span>You must submit before midnight local time, or your active streak resets to 0.</span>
               </li>
             </ul>

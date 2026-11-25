@@ -16,9 +16,9 @@ const TIERS: DifficultyTier[] = [
   {
     id: 'easy',
     label: 'Foundations',
-    bloom: 'Bloom L2 · Recall',
+    bloom: 'Bloom L2',
     score: 96,
-    recommendation: 'Ready to advance to Analytical problems',
+    recommendation: 'Advance to Applied scenarios',
     topics: [
       { name: 'Process States', accuracy: 98 },
       { name: 'TCP Handshake', accuracy: 94 },
@@ -27,9 +27,9 @@ const TIERS: DifficultyTier[] = [
   {
     id: 'medium',
     label: 'Applied',
-    bloom: 'Bloom L4 · Analysis',
+    bloom: 'Bloom L4',
     score: 88,
-    recommendation: 'Multi-Level Page Tables',
+    recommendation: 'Reinforce Multi-Level Page Tables',
     topics: [
       { name: 'CPU Scheduling', accuracy: 95 },
       { name: 'Page Tables', accuracy: 66, flag: true },
@@ -38,9 +38,9 @@ const TIERS: DifficultyTier[] = [
   {
     id: 'hard',
     label: 'Advanced',
-    bloom: 'Bloom L6 · Synthesis',
+    bloom: 'Bloom L6',
     score: 84,
-    recommendation: 'TLB Shootdown Latencies',
+    recommendation: 'Drill TLB Shootdown Latencies',
     topics: [
       { name: 'Lock-Free Queues', accuracy: 89 },
       { name: 'TLB Shootdowns', accuracy: 62, flag: true },
@@ -60,17 +60,36 @@ export default function AssessmentPreview() {
   const dashOffset = circumference * (1 - tier.score / 100);
 
   return (
-    <div ref={ref} className="flex flex-col justify-between h-full gap-6">
-      <div className="rounded-2xl bg-[#080D0E]/92 border border-[rgba(150,190,185,0.14)] p-4 sm:p-5 space-y-3.5">
-        <div className="flex items-center justify-between pb-2.5 border-b border-[rgba(150,190,185,0.11)]">
-          <span className="text-xs font-mono font-semibold text-[#A78BFA]">
-            ADAPTIVE ENGINE
-          </span>
-          <span className="text-[11px] font-mono text-[#748483]">{tier.bloom}</span>
+    <div ref={ref} className="flex flex-col justify-between h-full gap-5">
+      {/* Top Production Card Header with Bold Feature Copy */}
+      <div className="flex items-start justify-between gap-2.5">
+        <div className="flex items-start gap-3 min-w-0">
+          <div className="w-10 h-10 rounded-xl bg-[#A78BFA]/12 border border-[#C4B5FD]/28 text-[#C4B5FD] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] flex items-center justify-center shrink-0">
+            <Target size={17} />
+          </div>
+          <div className="min-w-0">
+            <h3 className="text-[18px] sm:text-[20px] font-display font-bold text-[#F5F7F7] tracking-[-0.025em] leading-tight">
+              Adaptive Assessments
+            </h3>
+            <p className="mt-1 text-[13px] font-bold text-[#CBD8D7] leading-snug">
+              Dynamic difficulty engine targeting hidden concept gaps.
+            </p>
+          </div>
         </div>
 
+        <span className="hidden sm:inline-flex px-2.5 py-1 rounded-full bg-[#A78BFA]/10 border border-[#C4B5FD]/25 text-[11px] font-mono font-semibold text-[#C4B5FD] shrink-0">
+          {tier.bloom}
+        </span>
+      </div>
+
+      {/* Recessed Product Instrument Canvas */}
+      <div className="rounded-2xl bg-[#070B0C]/88 border border-white/[0.075] shadow-[inset_0_2px_12px_rgba(0,0,0,0.45)] p-4 sm:p-5 space-y-3.5 flex-1 flex flex-col justify-between">
         {/* Difficulty Progression Stepper */}
-        <div className="grid grid-cols-3 gap-1.5" role="tablist" aria-label="Assessment difficulty tiers">
+        <div
+          className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-black/35 border border-white/[0.06]"
+          role="tablist"
+          aria-label="Assessment difficulty tiers"
+        >
           {TIERS.map((item, idx) => {
             const active = idx === tierIdx;
             return (
@@ -80,10 +99,10 @@ export default function AssessmentPreview() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setTierIdx(idx)}
-                className={`py-1.5 px-2 rounded-lg text-[11px] font-mono transition-all cursor-pointer border ${
+                className={`py-1.5 px-2 rounded-lg text-[11px] font-mono font-semibold transition-all cursor-pointer border ${
                   active
-                    ? 'bg-[#142021] text-[#F5F7F7] border-[rgba(167,139,250,0.45)]'
-                    : 'bg-[#0D1415] text-[#748483] border-[rgba(150,190,185,0.09)] hover:text-[#A3B1B0]'
+                    ? 'bg-[#A78BFA]/16 text-[#F5F7F7] border-[#C4B5FD]/35'
+                    : 'text-[#839594] border-transparent hover:text-[#CBD8D7]'
                 }`}
               >
                 {item.label}
@@ -92,8 +111,8 @@ export default function AssessmentPreview() {
           })}
         </div>
 
-        {/* Circular Score Ring + Topic Breakdown */}
-        <div className="flex items-center gap-4 p-3.5 rounded-xl bg-[#0D1415] border border-[rgba(150,190,185,0.11)]">
+        {/* Circular Score Ring + Topic Strengths */}
+        <div className="flex items-center gap-4 p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.06]">
           <div className="relative w-16 h-16 shrink-0 flex items-center justify-center">
             <svg className="w-16 h-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
               <circle
@@ -101,7 +120,7 @@ export default function AssessmentPreview() {
                 cy="32"
                 r={radius}
                 fill="none"
-                stroke="rgba(150,190,185,0.14)"
+                stroke="rgba(167,139,250,0.16)"
                 strokeWidth="5"
               />
               <motion.circle
@@ -109,7 +128,7 @@ export default function AssessmentPreview() {
                 cy="32"
                 r={radius}
                 fill="none"
-                stroke="#A78BFA"
+                stroke="#C4B5FD"
                 strokeWidth="5"
                 strokeLinecap="round"
                 strokeDasharray={circumference}
@@ -120,8 +139,8 @@ export default function AssessmentPreview() {
                 transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
               />
             </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-sm font-display font-bold text-[#F5F7F7]">
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="text-sm font-display font-bold text-[#F5F7F7] tabular-nums">
                 {tier.score}%
               </span>
             </div>
@@ -131,18 +150,18 @@ export default function AssessmentPreview() {
             {tier.topics.map((topic) => (
               <div key={topic.name} className="space-y-1">
                 <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-[#F5F7F7] truncate flex items-center gap-1.5">
+                  <span className="text-[#F5F7F7] font-medium truncate flex items-center gap-1.5">
                     {topic.flag && <AlertTriangle size={11} className="text-[#FB7185] shrink-0" />}
                     <span className="truncate">{topic.name}</span>
                   </span>
-                  <span className={topic.flag ? 'text-[#FB7185]' : 'text-[#34D399]'}>
+                  <span className={`font-semibold tabular-nums ${topic.flag ? 'text-[#FB7185]' : 'text-[#6EE7B7]'}`}>
                     {topic.accuracy}%
                   </span>
                 </div>
-                <div className="w-full h-1.5 rounded-full bg-[#142021] overflow-hidden">
+                <div className="w-full h-1.5 rounded-full bg-white/[0.07] overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${
-                      topic.flag ? 'bg-[#FB7185]' : 'bg-[#20C9B7]'
+                      topic.flag ? 'bg-[#FB7185]' : 'bg-gradient-to-r from-[#8B5CF6] to-[#C4B5FD]'
                     }`}
                     style={{ width: `${topic.accuracy}%` }}
                   />
@@ -152,26 +171,11 @@ export default function AssessmentPreview() {
           </div>
         </div>
 
-        {/* Amber Recommendation Banner */}
-        <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#142021] border border-[rgba(244,162,97,0.28)] text-[11px] font-mono">
-          <span className="text-[#F4A261] font-semibold">Recommended</span>
-          <span className="text-[#F5F7F7] truncate ml-2">{tier.recommendation}</span>
+        {/* Harmonic Violet Recommendation Footer */}
+        <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#A78BFA]/[0.08] border border-[#C4B5FD]/22 text-[11px] font-mono">
+          <span className="text-[#C4B5FD] font-bold shrink-0">AI Focus</span>
+          <span className="text-[#F5F7F7] font-medium truncate ml-2">{tier.recommendation}</span>
         </div>
-      </div>
-
-      {/* Card Identity */}
-      <div className="space-y-1.5">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-[#142021] border border-[rgba(167,139,250,0.3)] text-[#A78BFA] flex items-center justify-center">
-            <Target size={15} />
-          </div>
-          <h3 className="text-[18px] sm:text-[19px] font-display font-bold text-[#F5F7F7]">
-            Adaptive Assessments
-          </h3>
-        </div>
-        <p className="text-[13px] text-[#A3B1B0] leading-relaxed">
-          Diagnostic evaluations scale dynamically to surface weak spots before interviews.
-        </p>
       </div>
     </div>
   );

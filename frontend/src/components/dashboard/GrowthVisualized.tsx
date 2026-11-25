@@ -20,8 +20,8 @@ export default function GrowthVisualized() {
         aria-hidden="true"
       />
 
-      {/* Analytics dashboard width: 1120px (1000-1150px target) */}
-      <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      {/* Analytics dashboard width: 1160px (1050-1180px target) */}
+      <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
           <SectionHeader
             align="left"
@@ -29,7 +29,7 @@ export default function GrowthVisualized() {
             eyebrowIcon={<BarChart2 size={12} />}
             title="See your progress."
             accentTitle="Build your future."
-            subtitle="Gain immediate visibility into your conceptual retention, skill velocity, and precise areas needing targeted reinforcement."
+            subtitle="Conceptual retention, skill velocity, and targeted reinforcement in one view."
             className="mb-0 sm:mb-0"
           />
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { TrendingUp, GitBranch } from 'lucide-react';
+import { TrendingUp, GitBranch, Sparkles } from 'lucide-react';
 
 export default function FloatingPillars() {
   return (
@@ -10,7 +10,7 @@ export default function FloatingPillars() {
       {/* AI LEARNING ACTIVE (Violet AI Accent) */}
       <div className="absolute top-[16%] right-[6%] xl:right-[8%] animate-pulse-glow">
         <div className="px-3.5 py-1.5 rounded-full bg-[#0D1415]/88 backdrop-blur-md border border-[rgba(167,139,250,0.28)] shadow-[0_8px_24px_rgba(0,0,0,0.6)] flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#A78BFA] animate-pulse" />
+          <Sparkles size={11} className="text-[#A78BFA] shrink-0" />
           <span className="text-[10px] font-mono tracking-wider uppercase text-[#F5F7F7] font-semibold">
             AI LEARNING ACTIVE
           </span>

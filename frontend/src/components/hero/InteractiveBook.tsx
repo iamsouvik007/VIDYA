@@ -1,5 +1,14 @@
 import React, { useState } from 'react';
-import { Play, Pause, RotateCcw } from 'lucide-react';
+import {
+  Play,
+  Pause,
+  RotateCcw,
+  CheckCircle2,
+  ArrowRight,
+  ChevronRight,
+  Cpu,
+  Zap,
+} from 'lucide-react';
 
 interface InteractiveBookProps {
   className?: string;
@@ -84,7 +93,7 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
           >
             <div className="pt-3 sm:pt-4 px-4 sm:px-6 flex items-center justify-between text-[8px] sm:text-[9px] font-mono tracking-widest text-[#5C5570] uppercase font-semibold">
               <span className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0D9488]" />
+                <Cpu size={10} className="text-[#0D9488]" />
                 Vidya // OS Core
               </span>
               <span>Vol. 01</span>
@@ -110,11 +119,11 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
                 <span className="px-1.5 py-0.5 rounded bg-[#0D9488]/15 text-[#0F766E] font-bold border border-[#0D9488]/30">
                   PCB States
                 </span>
-                <span className="text-[#0D9488] font-bold">→</span>
+                <ArrowRight size={9} className="text-[#0D9488] shrink-0" />
                 <span className="px-1.5 py-0.5 rounded bg-[#0D9488]/15 text-[#0F766E] font-bold border border-[#0D9488]/30">
                   Context Switch
                 </span>
-                <span className="text-[#0D9488] font-bold">→</span>
+                <ArrowRight size={9} className="text-[#0D9488] shrink-0" />
                 <span className="px-1.5 py-0.5 rounded bg-[#0D9488]/15 text-[#0F766E] font-bold border border-[#0D9488]/30">
                   O(1) Dispatcher
                 </span>
@@ -152,7 +161,7 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
                 &ldquo;The expert in anything was once a beginner.&rdquo;
               </p>
               <p className="font-handwriting text-xs sm:text-sm font-semibold text-[#38484B] mt-1.5 leading-relaxed">
-                The VIDYA Loop: Discover → Learn → Practice → Evaluate → Improve → Grow.
+                The VIDYA Loop: Discover, Learn, Practice, Evaluate, Improve & Grow.
               </p>
 
               <div className="mt-2.5 space-y-1.5">
@@ -217,7 +226,9 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
                   <span className="px-1.5 py-0.5 rounded bg-[#0D9488]/15 text-[#0F766E] font-bold border border-[#0D9488]/30">
                     Event Loop
                   </span>
-                  <span className="text-[#5C5570]">• Non-blocking I/O</span>
+                  <span className="inline-flex items-center gap-1 text-[#5C5570]">
+                    <Zap size={9} className="text-[#0D9488]" /> Non-blocking I/O
+                  </span>
                 </div>
               </div>
 
@@ -260,10 +271,12 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
 
                 <div className="mt-2 space-y-1 text-[9.5px] font-mono text-[#243538]">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[#0D9488] font-bold">✓</span> First-Principles Decomposition
+                    <CheckCircle2 size={10} className="text-[#0D9488] shrink-0" />
+                    <span>First-Principles Decomposition</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[#0D9488] font-bold">✓</span> CAP Theorem Trade-Offs
+                    <CheckCircle2 size={10} className="text-[#0D9488] shrink-0" />
+                    <span>CAP Theorem Trade-Offs</span>
                   </div>
                 </div>
               </div>
@@ -299,7 +312,10 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
             >
               <div className="pt-3 sm:pt-4 px-4 sm:px-6 flex items-center justify-between text-[8px] sm:text-[9px] font-mono tracking-widest text-[#5C5570] uppercase font-semibold">
                 <span className="text-[#0D9488] font-bold">DSA & Complexity</span>
-                <span className="text-[#0D9488] font-bold">Pg. 02 »</span>
+                <span className="inline-flex items-center gap-0.5 text-[#0D9488] font-bold">
+                  <span>Pg. 02</span>
+                  <ChevronRight size={9} />
+                </span>
               </div>
 
               <div className="pt-2 sm:pt-3.5 px-6 sm:px-8 space-y-3 sm:space-y-4">
@@ -329,7 +345,7 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
                   <span className="px-1.5 py-0.5 rounded bg-[#0D9488]/15 text-[#0F766E] font-bold border border-[#0D9488]/30">
                     O(1) Access
                   </span>
-                  <span className="text-[#0D9488] font-bold">→</span>
+                  <ArrowRight size={9} className="text-[#0D9488] shrink-0" />
                   <span className="px-1.5 py-0.5 rounded bg-[#0D9488]/15 text-[#0F766E] font-bold border border-[#0D9488]/30">
                     Tree Traversal
                   </span>
@@ -375,10 +391,12 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
 
                 <div className="mt-2 space-y-1 text-[9.5px] font-mono text-[#243538]">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[#0D9488] font-bold">✓</span> ACID Isolation Levels
+                    <CheckCircle2 size={10} className="text-[#0D9488] shrink-0" />
+                    <span>ACID Isolation Levels</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[#0D9488] font-bold">✓</span> Indexed Clustered Scans
+                    <CheckCircle2 size={10} className="text-[#0D9488] shrink-0" />
+                    <span>Indexed Clustered Scans</span>
                   </div>
                 </div>
               </div>

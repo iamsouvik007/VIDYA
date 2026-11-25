@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Compass, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Compass, CheckCircle2, Cpu, Mic } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { VidyaSymbol } from '../ui/VidyaLogo';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -118,7 +118,7 @@ export default function FinalCTA({ onOpenAuth }: FinalCTAProps) {
                   textAnchor="middle"
                   fill="#748483"
                   fontSize="10"
-                  fontFamily="Geist Mono, monospace"
+                  fontFamily="JetBrains Mono, monospace"
                 >
                   {node.label}
                 </text>
@@ -134,12 +134,12 @@ export default function FinalCTA({ onOpenAuth }: FinalCTAProps) {
         whileInView={reducedMotion ? {} : { opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10"
+        className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10"
       >
-        {/* Central Floating VIDYA Brand Mark */}
+        {/* Floating Level-3 Glass VIDYA Brand Mark */}
         <div className="flex justify-center mb-8">
           <div
-            className={`relative w-16 h-16 rounded-2xl bg-[#0D1415]/95 border border-[rgba(32,201,183,0.34)] flex items-center justify-center shadow-[0_12px_36px_rgba(0,0,0,0.65)] ${
+            className={`relative w-16 h-16 rounded-2xl glass-l3 flex items-center justify-center ${
               reducedMotion ? '' : 'animate-gentle-float'
             }`}
           >
@@ -194,16 +194,22 @@ export default function FinalCTA({ onOpenAuth }: FinalCTAProps) {
         </div>
 
         <div className="mt-12 pt-7 border-t border-[rgba(150,190,185,0.12)] flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-[#A3B1B0] font-mono">
-          <div className="flex items-center gap-2">
-            <CheckCircle2 size={14} className="text-[#20C9B7]" />
-            <span>Discover → Learn → Practice → Grow</span>
+          <div className="flex items-center gap-1.5">
+            <CheckCircle2 size={14} className="text-[#20C9B7] shrink-0" />
+            <span>Discover</span>
+            <ArrowRight size={11} className="text-[#20C9B7]" aria-hidden="true" />
+            <span>Learn</span>
+            <ArrowRight size={11} className="text-[#20C9B7]" aria-hidden="true" />
+            <span>Practice</span>
+            <ArrowRight size={11} className="text-[#20C9B7]" aria-hidden="true" />
+            <span>Grow</span>
           </div>
           <div className="flex items-center gap-2">
-            <CheckCircle2 size={14} className="text-[#38BDF8]" />
+            <Cpu size={14} className="text-[#38BDF8] shrink-0" />
             <span>First-Principles CS Curriculum</span>
           </div>
           <div className="flex items-center gap-2">
-            <CheckCircle2 size={14} className="text-[#A78BFA]" />
+            <Mic size={14} className="text-[#A78BFA] shrink-0" />
             <span>AI Skill & Interview Readiness</span>
           </div>
         </div>

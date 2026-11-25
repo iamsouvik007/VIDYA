@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronRight, Sparkles, Repeat, Cpu, Mic } from 'lucide-react';
 import HeroBackground from './HeroBackground';
 import GlowingHorizonArc from './GlowingHorizonArc';
 import FloatingPillars from './FloatingPillars';
@@ -38,20 +38,15 @@ export default function HeroSection({ onOpenAuth }: HeroSectionProps) {
           <div className="lg:col-span-7 flex flex-col items-start text-left">
             {/* Eyebrow Pill */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D1415]/90 backdrop-blur-md border border-[rgba(150,190,185,0.16)] mb-5 shadow-[0_4px_16px_rgba(0,0,0,0.45)]">
-              <span className="w-2 h-2 rounded-full bg-[#20C9B7] animate-pulse" />
+              <Sparkles size={13} className="text-[#20C9B7] shrink-0" />
               <span className="text-[11px] font-mono tracking-wider uppercase text-[#A3B1B0] font-semibold">
                 AI-POWERED LEARNING & CAREER COMPANION
               </span>
             </div>
 
-            {/* Large Prominent Two-Tone VIDYA Wordmark (scales fluidly with clamp) */}
+            {/* Large Bold Flat Geometric VIDYA Wordmark */}
             <div className="relative inline-block mb-3 select-none">
-              <div
-                className="absolute -inset-6 bg-gradient-to-r from-[#20C9B7]/20 via-transparent to-transparent blur-3xl -z-10 pointer-events-none"
-                aria-hidden="true"
-              />
-
-              <VidyaWordmark fluidHeight="clamp(3.85rem, 6.8vw, 6.75rem)" />
+              <VidyaWordmark fluidHeight="clamp(3.6rem, 6.2vw, 6.1rem)" />
             </div>
 
             {/* The Knowledge Galaxy Tagline */}
@@ -96,17 +91,23 @@ export default function HeroSection({ onOpenAuth }: HeroSectionProps) {
             </div>
 
             {/* Learning Philosophy Highlights */}
-            <div className="mt-9 pt-5 border-t border-[rgba(150,190,185,0.13)] flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-[#A3B1B0]">
-              <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#20C9B7]" />
-                <span>Learn → Practice → Evaluate → Grow</span>
+            <div className="mt-9 pt-5 border-t border-[rgba(150,190,185,0.13)] flex flex-wrap items-center gap-y-2.5 gap-x-6 text-xs text-[#A3B1B0]">
+              <div className="inline-flex items-center gap-1.5">
+                <Repeat size={13} className="text-[#20C9B7] shrink-0" />
+                <span>Learn</span>
+                <ArrowRight size={11} className="text-[#20C9B7]" aria-hidden="true" />
+                <span>Practice</span>
+                <ArrowRight size={11} className="text-[#20C9B7]" aria-hidden="true" />
+                <span>Evaluate</span>
+                <ArrowRight size={11} className="text-[#20C9B7]" aria-hidden="true" />
+                <span>Grow</span>
               </div>
-              <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
+              <div className="inline-flex items-center gap-1.5">
+                <Cpu size={13} className="text-[#38BDF8] shrink-0" />
                 <span>First-Principles Computer Science</span>
               </div>
-              <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#A78BFA]" />
+              <div className="inline-flex items-center gap-1.5">
+                <Mic size={13} className="text-[#A78BFA] shrink-0" />
                 <span>AI Mock Interview Studio</span>
               </div>
             </div>
