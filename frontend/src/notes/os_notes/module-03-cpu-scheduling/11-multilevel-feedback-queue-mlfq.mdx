@@ -1,0 +1,171 @@
+# Multilevel Feedback Queue (MLFQ) Scheduling
+
+## Introduction
+
+**Multilevel Feedback Queue (MLFQ)** is an adaptive CPU scheduling approach that uses multiple priority queues and allows processes to move between them based on observed behavior.
+
+It extends Multilevel Queue (MLQ) Scheduling. In basic MLQ, a process stays in its assigned queue. MLFQ adds **feedback**: a process's behavior during execution influences its future queue and priority.
+
+## Why MLFQ Is Needed
+
+A fixed classification can become inaccurate. A process initially assumed to be a batch job may behave interactively, or a process that initially uses little CPU may later become CPU-heavy.
+
+MLFQ can adjust the scheduling priority as the process runs. Its goal is to balance responsiveness for short or interactive work with progress for CPU-heavy work.
+
+## Core Idea
+
+A common teaching model uses several queues ordered by priority:
+
+- New jobs enter the highest-priority queue.
+- Short or interactive jobs may finish while still near the top.
+- A job that repeatedly uses its full time allotment may be moved to a lower-priority queue.
+- A job that frequently blocks for I/O may retain a higher priority, depending on the policy.
+- Periodic priority boosts can move waiting jobs upward to reduce starvation.
+
+Higher-priority queues are considered before lower-priority queues. A queue may use Round Robin or another policy, often with larger time quanta at lower levels.
+
+## Common MLFQ Rules
+
+A typical classroom policy may use rules such as:
+
+1. If a higher-priority queue has runnable work, it runs before lower-priority queues.
+2. Jobs at the same priority share CPU using Round Robin.
+3. New jobs begin in the top queue.
+4. A job that consumes its full time allotment is demoted.
+5. A periodic boost can promote jobs to prevent starvation.
+
+The exact rules vary between textbooks and operating systems. Queue count, quantum sizes, demotion behavior, and boost intervals are policy choices rather than universal constants.
+
+## Why Feedback Helps
+
+An interactive job often uses a short CPU burst and then waits for input or I/O. A CPU-heavy job tends to use its entire time allotment. MLFQ uses these observed patterns as clues:
+
+- Short or frequently blocking jobs can receive quick service at higher priority.
+- CPU-heavy jobs gradually move to lower-priority queues.
+- Priority boosts give long-waiting jobs another opportunity to run.
+
+## Worked Example
+
+Use the following process data:
+
+| Process | Arrival Time (AT) | Burst Time (BT) |
+|---|---:|---:|
+| P1 | 0 | 9 |
+| P2 | 1 | 4 |
+| P3 | 1 | 5 |
+| P4 | 2 | 4 |
+| P5 | 3 | 2 |
+
+### Queue Setup
+
+For this exercise:
+
+| Queue | Priority | Policy |
+|---|---|---|
+| Q0 | Highest | Round Robin, quantum = 2 |
+| Q1 | Middle | Round Robin, quantum = 4 |
+| Q2 | Lowest | FCFS |
+
+Additional rules:
+
+- All new jobs enter Q0.
+- A process that uses its full quantum is demoted to the next queue.
+- Higher-priority queues preempt lower-priority queues.
+- No priority boost is used in this short example.
+- Context-switching cost is ignored.
+
+### Build the Gantt Chart
+
+**Q0 execution:**
+
+- P1 runs from 0–2, uses its full quantum, and moves to Q1 with 7 units remaining.
+- P2 runs from 2–4, uses its full quantum, and moves to Q1 with 2 units remaining.
+- P3 runs from 4–6, uses its full quantum, and moves to Q1 with 3 units remaining.
+- P4 runs from 6–8, uses its full quantum, and moves to Q1 with 2 units remaining.
+- P5 runs from 8–10 and finishes.
+
+**Q1 execution:**
+
+- P1 runs from 10–14, uses its full quantum, and moves to Q2 with 3 units remaining.
+- P2 runs from 14–16 and finishes with 2 units of its remaining burst.
+- P3 runs from 16–19 and finishes.
+- P4 runs from 19–21 and finishes.
+
+**Q2 execution:**
+
+- P1 runs from 21–24 and finishes its remaining 3 units.
+
+Text timeline: `0 | P1 | 2 | P2 | 4 | P3 | 6 | P4 | 8 | P5 | 10 | P1 | 14 | P2 | 16 | P3 | 19 | P4 | 21 | P1 | 24`
+
+## Calculate the Metrics
+
+\[
+TAT = CT - AT,\quad WT = TAT - BT,\quad RT = First\ Start - AT
+\]
+
+| Process | First start | CT | TAT | WT | RT |
+|---|---:|---:|---:|---:|---:|
+| P1 | 0 | 24 | 24 | 15 | 0 |
+| P2 | 2 | 16 | 15 | 11 | 1 |
+| P3 | 4 | 19 | 18 | 13 | 3 |
+| P4 | 6 | 21 | 19 | 15 | 4 |
+| P5 | 8 | 10 | 7 | 5 | 5 |
+
+- Average TAT = (24 + 15 + 18 + 19 + 7) / 5 = **16.6**
+- Average WT = (15 + 11 + 13 + 15 + 5) / 5 = **11.8**
+- Average RT = (0 + 1 + 3 + 4 + 5) / 5 = **2.6**
+
+## Main Observation
+
+MLFQ adapts to the CPU usage observed in this example. P1 consumes its full Q0 and Q1 allotments, so it moves down to Q2. P2, P3, and P4 finish in Q1, while P5 finishes in Q0.
+
+This example intentionally omits periodic priority boosts. It demonstrates queue movement and demotion, not every feature of a production MLFQ policy.
+
+## Strengths of MLFQ
+
+- **Adapts to observed behavior:** jobs can move between queues according to how they use CPU time.
+- **Good interactive response:** new and short-running jobs can receive service quickly.
+- **Does not require exact future burst time:** decisions can use observed behavior rather than perfect burst-time knowledge.
+- **Can approximate short-job preference:** short tasks often finish in higher-priority queues.
+- **Can reduce starvation:** periodic boosts can promote jobs that have waited too long.
+
+## Weaknesses of MLFQ
+
+- **Many parameters:** queue levels, time quanta, allotments, and boost intervals require tuning.
+- **Complexity:** the policy is more difficult to understand and implement than FCFS or basic Round Robin.
+- **Starvation without boosts:** low-priority work can wait indefinitely under strict priority.
+- **Possible policy gaming:** a process may try to behave in ways that avoid demotion unless the policy carefully accounts for its total CPU allotment.
+
+## Important Clarifications
+
+- With only CPU bursts and no I/O behavior, a simplified MLFQ example can look like layered Round Robin with demotion.
+- MLFQ is a scheduling model, not a claim that every modern operating system uses the exact same queue arrangement.
+- Modern Linux's normal task scheduler is not simply the textbook MLFQ algorithm. MLFQ remains useful for learning adaptive priority and feedback-based scheduling.
+
+## MLFQ vs. MLQ
+
+| MLQ | MLFQ |
+|---|---|
+| Fixed queue assignment in the basic model | Processes can move between queues |
+| Classification is set in advance | Priority responds to observed behavior |
+| Simpler but rigid | More adaptive but more complex |
+| Lower queues may starve under strict priority | Boosting can reduce starvation |
+
+## Interview Perspective
+
+A strong explanation should focus on the feedback mechanism:
+
+- New jobs often start at high priority.
+- Jobs that use their full time allotment may move down.
+- Interactive or frequently blocking jobs can retain higher priority, depending on the policy.
+- Periodic boosts can move long-waiting jobs up and reduce starvation.
+
+Mention that the exact implementation varies; do not present one set of queue rules or quantum values as universal.
+
+## Summary
+
+MLFQ uses multiple priority queues and allows processes to move between them based on observed behavior. It improves on fixed-queue MLQ by adapting priority as work runs.
+
+The example uses Q0 quantum 2, Q1 quantum 4, and Q2 FCFS. Jobs that consume a full allotment move down, while higher-priority queues preempt lower-priority queues. The example gives average turnaround time **16.6**, average waiting time **11.8**, and average response time **2.6**.
+
+MLFQ aims to balance responsiveness, CPU efficiency, and fairness, but its rules and parameters must be designed carefully.

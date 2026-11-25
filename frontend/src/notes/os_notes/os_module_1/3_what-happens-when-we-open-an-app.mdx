@@ -1,0 +1,287 @@
+# What Happens When We Open an App?
+
+## Introduction
+
+From the user's point of view, opening an application seems like one simple action: click an icon, double-click a file, tap an app, or type a command. A moment later, the application appears on the screen.
+
+Behind that simple action, the operating system performs a sequence of tasks. It locates the program, creates a process, prepares its memory and initial resources, and makes it eligible to receive CPU time. Once the scheduler selects it, the CPU begins executing its instructions.
+
+The important idea is that **opening an app is a journey from a program stored on disk to a process that can execute**. The exact implementation differs between Windows, Linux, macOS, Android and iOS, but the main concepts are similar.
+
+![Overview of the application launch process](https://static.takeuforward.org/content/1785937729_aZfHAFtq.webp)
+
+*The launch process connects program loading, process creation, memory preparation and CPU scheduling.*
+
+## Why Should We Understand Application Launch?
+
+Application launch brings several operating-system concepts together. When an app starts, the OS has to work with:
+
+- **Processes:** the running instances of programs.
+- **Memory:** the address space and memory needed by the program.
+- **Files:** the executable and other files the application needs.
+- **Libraries:** reusable code that the program depends on.
+- **System calls:** controlled requests made to the kernel.
+- **Scheduling:** deciding when a runnable thread gets CPU time.
+
+Understanding this sequence makes later topics such as process management, virtual memory, threads, system calls and CPU scheduling easier to connect.
+
+## Program vs Process
+
+The terms *program* and *process* are related, but they do not mean the same thing.
+
+### Program: Code Stored on Storage
+
+A **program** is a set of instructions and related information stored as a file on a storage device. It is passive: it exists on disk or another storage medium, but it is not executing merely because the file exists.
+
+For example, an installed browser has executable files and supporting resources stored on the computer. On Windows, an executable might have an `.exe` extension. Linux and macOS use different executable formats and conventions.
+
+### Process: A Running Instance
+
+A **process** is an instance of a program that the operating system is managing for execution. The process has more than the program's instructions. It also has an execution context and resources, such as:
+
+- A process identifier (PID).
+- A virtual address space and memory mappings.
+- One or more threads of execution.
+- Open files and other resource references.
+- User identity, permissions and security credentials.
+- State and scheduling-related information.
+
+A process is therefore not simply another name for a program. The program describes what can run; a process represents a managed instance of it while it runs.
+
+![Program compared with a running process](https://static.takeuforward.org/content/1785937648_Kg0vs3zx.webp)
+
+*The same program can be used to create multiple process instances.*
+
+> **Remember:** A program is passive code stored on storage. A process is an active, operating-system-managed instance of that program.
+
+## What Happens When You Open an App?
+
+The following is a conceptual sequence. Different operating systems may combine, reorder or implement some of these tasks differently, but this model explains the main responsibilities.
+
+![High-level sequence when an application is launched](https://static.takeuforward.org/content/1785142860_Ft9haOMS.webp)
+
+### Step 1 — You Request the Application
+
+The process begins with an action that expresses your intention to start an application. For example, you might:
+
+- Click an application icon in the desktop environment.
+- Double-click an executable or document associated with an application.
+- Tap an app icon on a phone.
+- Enter a command in a terminal.
+
+The way you start the app can differ, but the goal is the same: ask the system to launch a particular program.
+
+### Step 2 — The Launcher or Shell Passes on the Request
+
+When you click an icon, the desktop launcher handles the interaction. When you type a command, the shell interprets the command. On a mobile device, the operating system's application-launching services handle the request.
+
+The launcher or shell does not normally take over all the work of running the application. It asks the operating system to start the requested program using the platform's process-launching mechanism.
+
+### Step 3 — The Operating System Locates and Checks the Program
+
+The operating system and its program-loading facilities locate the executable on storage. They need to establish that the file can be accessed and is in a format the system knows how to load.
+
+The system may also need to identify supporting libraries, runtime components or other resources required by the application. If the executable cannot be found, cannot be accessed, or is not valid for that environment, the launch may fail.
+
+### Step 4 — A Process Is Created
+
+The operating system creates a process to represent the new running instance. It assigns the process an identity, such as a PID, and creates the kernel-managed information needed to track and control it.
+
+Depending on the operating system, this involves setting up process metadata, security information, resource tracking and one or more initial threads. At this point, the process has been created, but that does **not** mean its instructions are already executing on a CPU core.
+
+### Step 5 — The Process's Memory Is Prepared
+
+The program needs an address space in which its code and data can be used. The operating system establishes the process's virtual memory layout and maps the executable and required resources into that address space.
+
+A typical process memory layout may include:
+
+- **Code (text) area:** instructions that the CPU executes.
+- **Data area:** global and static data used by the program.
+- **Heap:** memory that the program can request dynamically while it runs.
+- **Stack:** memory used for function calls, local variables and execution bookkeeping.
+- **Shared libraries and other mappings:** code or data supplied by libraries and mapped files.
+- **Page tables:** structures used by the hardware memory-management unit to translate virtual addresses to physical memory locations.
+
+The exact layout depends on the operating system, executable format, architecture and application.
+
+#### Is the Entire Application Copied into RAM Immediately?
+
+Usually, no. The operating system can map executable sections into the process's virtual address space without immediately reading every page into physical RAM. With demand paging, a page is brought into memory when it is first needed. Other pages may be loaded later, and some memory may be shared between processes when appropriate.
+
+This approach avoids loading unused parts of a large application unnecessarily. It also allows the OS to manage physical memory across many processes.
+
+### Step 6 — The Initial Environment and Resources Are Set Up
+
+The process needs an environment in which to begin. The operating system or its runtime-startup mechanism prepares items such as:
+
+- **Command-line arguments:** values passed to the program when it is launched.
+- **Environment variables:** named settings made available to the process.
+- **Standard input:** the default input stream.
+- **Standard output:** the default output stream.
+- **Standard error:** the default error-output stream.
+- **Open file descriptors or handles:** references to files, pipes or other resources that are already open for the process.
+- **Identity and permissions:** the security context under which the process runs.
+
+Graphical applications may have a different initial input/output setup from terminal programs. The details vary by platform, but the purpose is the same: give the process the resources and settings it needs to start correctly.
+
+### Step 7 — The Process Becomes Runnable and Waits for CPU Time
+
+After the required setup, the process has runnable work. The scheduler determines when that work gets CPU time.
+
+A process may be ready to execute but still have to wait because another task is currently using the available CPU resources. The scheduler selects a runnable **thread** to execute. In a multi-threaded process, the scheduler generally schedules individual threads rather than treating the whole process as one indivisible unit.
+
+When a thread is selected, the CPU begins executing the program's instructions. Execution starts through the program's defined entry point and its runtime startup code. In many familiar programs, that startup code eventually calls a function such as `main`; the CPU does not necessarily jump directly to `main` as the first instruction.
+
+### Step 8 — The Application Runs and Requests OS Services
+
+Once execution begins, the application performs its work. It may need operating-system services throughout its lifetime, for example to:
+
+- Read or save files.
+- Allocate or map memory.
+- Send and receive network data.
+- Receive keyboard, mouse, touch or other input.
+- Display windows and graphics.
+- Use audio devices or a GPU.
+
+Applications request protected services through operating-system interfaces, including system calls where appropriate. The OS and its drivers coordinate access to the underlying resources.
+
+## What Does the Operating System Track for a Process?
+
+A process is a managed execution environment. The OS maintains information that allows it to identify the process, manage its memory, schedule its threads and control its access to resources.
+
+![Conceptual internal structure of a process](https://static.takeuforward.org/content/1785937985_wFZME-er.webp)
+
+*The diagram represents common process-related information; exact structures differ between operating systems.*
+
+### Process ID (PID)
+
+The process ID identifies a particular process instance. It lets the operating system and system tools refer to that instance.
+
+### Process and Thread State
+
+State information describes what the process or its threads are doing—for example, whether a thread is running, ready to run or waiting for an event. The distinction between process state and thread state matters because a process can contain multiple threads that are in different states.
+
+### Virtual Address Space
+
+The process's virtual address space is the set of virtual addresses it can use. It gives the process an organised memory view that is isolated from the virtual address spaces of other processes.
+
+### Page Tables
+
+Page tables are used to translate virtual addresses into physical memory addresses. They also hold access-control information used to enforce memory protection. The memory-management hardware works with these structures as part of address translation.
+
+### Stack
+
+The stack supports function calls and returns. It commonly holds call-related information and local variables, although exact storage choices depend on the compiler and runtime.
+
+### Heap
+
+The heap is an area used for dynamic memory allocation. A program can request memory while it is running and release it when it is no longer needed.
+
+### Code and Data Mappings
+
+The process's address space includes mappings for executable instructions and data, including global or static data. Some mappings may refer to files on storage.
+
+### Shared Libraries
+
+Applications often use shared libraries that provide reusable functions. Depending on the platform and linking method, these libraries can be mapped into a process's address space and used by one or more processes.
+
+### File Descriptors or Handles
+
+Processes use descriptors or handles to refer to resources such as open files, sockets and pipes. The naming and exact implementation differ between operating systems.
+
+### Identity, Permissions and Scheduling Information
+
+The operating system also tracks security credentials and access rights. Scheduling-related information—such as priority and scheduling policy—is used when deciding which runnable thread should receive CPU time.
+
+The exact internal structures and their names are operating-system-specific. The key point is that the OS maintains information needed to manage a process safely throughout its lifetime.
+
+## Opening an App Does Not Mean It Is Running Right Now
+
+A common misunderstanding is that an application must be executing on the CPU simply because it has opened. In reality, a process can exist while its threads are waiting for CPU time or for another event.
+
+![Different states a process may enter](https://static.takeuforward.org/content/1785938386_bI8DELMg.webp)
+
+*This illustrates the difference between being ready to execute and actively executing.*
+
+Here are common situations:
+
+- **Running:** a thread belonging to the process is currently executing on a CPU core.
+- **Ready:** a thread can execute but is waiting to be selected by the scheduler.
+- **Waiting or blocked:** a thread cannot continue until an event occurs, such as completion of an I/O operation.
+- **Sleeping:** a thread has voluntarily or otherwise entered a timed wait and can become runnable when the wait ends.
+
+For example, an application may be waiting for a file read to finish or for data to arrive over the network. While it waits, the scheduler can give CPU time to other runnable work.
+
+> **Key distinction:** A process can be alive without currently using the CPU. “Open,” “ready” and “running” describe different conditions.
+
+## Frequently Asked Interview Questions
+
+### 1. What is the difference between a program and a process?
+
+A program is a passive set of instructions stored on a storage device. A process is an instance of a program that the operating system manages for execution, together with its memory, threads, identity and resources.
+
+### 2. What happens when we run a command in a terminal?
+
+The shell interprets the command and requests that the operating system start the selected program. The OS creates a process, prepares its address space and initial resources, and makes its thread or threads eligible for scheduling. A selected thread then receives CPU time and begins executing.
+
+### 3. Does one application always correspond to one process?
+
+No. An application can use multiple processes. For example, a browser may separate work across processes for different tabs or services. The design depends on the application and operating system.
+
+### 4. Is the complete program loaded into RAM as soon as it opens?
+
+Not necessarily. The OS can map executable sections into the process's virtual address space and use demand paging to bring pages into physical memory when they are needed. Some pages may never need to be loaded during that run.
+
+### 5. Does a newly created process immediately execute on the CPU?
+
+No. Creation and execution are different stages. The process must be prepared, and its runnable thread must be selected by the scheduler before it executes on a CPU core.
+
+### 6. Does the CPU always start directly at `main()`?
+
+Not necessarily. Execution begins at the executable's entry point. Runtime startup code may perform initialization before calling the program's `main()` function, where that function is part of the program's entry convention.
+
+## Summary
+
+Opening an application is a sequence of operating-system-managed activities, not a single internal action. A user or command-line request reaches the OS, which locates the program, creates a process, prepares its virtual memory and initial resources, and makes its runnable work eligible for CPU scheduling.
+
+Remember these points:
+
+- A **program** is passive code stored on storage; a **process** is a managed instance of that program.
+- The OS creates the process and prepares its memory and initial environment.
+- The entire executable is not necessarily loaded into physical RAM immediately; demand paging can load pages when they are needed.
+- The scheduler selects runnable threads for CPU execution.
+- A process can exist while its threads are ready or waiting rather than running.
+- After launch, the application continues to request OS services for files, memory, devices, networking and other work.
+
+The overall journey is:
+
+```text
+User requests an app
+        ↓
+Launcher or shell passes on the request
+        ↓
+OS locates and checks the program
+        ↓
+OS creates a process
+        ↓
+Memory and initial resources are prepared
+        ↓
+Thread becomes runnable
+        ↓
+Scheduler selects a thread
+        ↓
+CPU executes the program
+        ↓
+Application requests OS services as needed
+```
+
+## Check Your Understanding
+
+Try answering these questions without looking back at the lesson:
+
+1. What makes a program different from a process?
+2. Why can a process exist without currently executing on the CPU?
+3. What is the purpose of a process's virtual address space?
+4. Why does the OS not need to load every executable page into RAM immediately?
+5. What is the scheduler responsible for selecting?
+6. Why might an application need system calls after it has started?

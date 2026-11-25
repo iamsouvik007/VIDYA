@@ -1,0 +1,92 @@
+{
+  "id": "module-03-cpu-scheduling-algorithms",
+  "title": "CPU Scheduling Algorithms in Operating System",
+  "description": "Understand scheduling queues, schedulers, context switching, scheduling metrics, and major CPU scheduling algorithms.",
+  "subject": "Operating Systems",
+  "order": 3,
+  "lessons": [
+    {
+      "id": "scheduling-queues-and-schedulers",
+      "title": "Scheduling Queues and Schedulers",
+      "file": "01-scheduling-queues-and-schedulers.mdx",
+      "order": 1
+    },
+    {
+      "id": "context-switching-in-os",
+      "title": "Context Switching in OS",
+      "file": "02-context-switching-in-os.mdx",
+      "order": 2
+    },
+    {
+      "id": "cpu-scheduling-basics",
+      "title": "CPU Scheduling Basics",
+      "file": "03-cpu-scheduling-basics.mdx",
+      "order": 3
+    },
+    {
+      "id": "fcfs-scheduling",
+      "title": "First Come First Served (FCFS) Scheduling",
+      "file": "04-first-come-first-served-fcfs.mdx",
+      "order": 4
+    },
+    {
+      "id": "sjf-scheduling",
+      "title": "Shortest Job First (SJF) Scheduling",
+      "file": "05-shortest-job-first-sjf.mdx",
+      "order": 5
+    },
+    {
+      "id": "srtf-scheduling",
+      "title": "Shortest Remaining Time First (SRTF) Scheduling",
+      "file": "06-shortest-remaining-time-first-srtf.mdx",
+      "order": 6
+    },
+    {
+      "id": "hrrn-scheduling",
+      "title": "Highest Response Ratio Next (HRRN) Scheduling",
+      "file": "07-highest-response-ratio-next-hrrn.mdx",
+      "order": 7
+    },
+    {
+      "id": "round-robin-scheduling",
+      "title": "Round Robin (RR) Scheduling",
+      "file": "08-round-robin-rr.mdx",
+      "order": 8
+    },
+    {
+      "id": "priority-scheduling",
+      "title": "Priority Scheduling",
+      "file": "09-priority-scheduling.mdx",
+      "order": 9
+    },
+    {
+      "id": "mlq-scheduling",
+      "title": "Multilevel Queue (MLQ) Scheduling",
+      "file": "10-multilevel-queue-mlq-scheduling.mdx",
+      "order": 10
+    },
+    {
+      "id": "mlfq-scheduling",
+      "title": "Multilevel Feedback Queue (MLFQ) Scheduling",
+      "file": "11-multilevel-feedback-queue-mlfq.mdx",
+      "order": 11
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "cpu-scheduling-basics-quiz",
+      "title": "Quiz – CPU Scheduling Basics",
+      "status": "not-included-no-question-source-provided"
+    },
+    {
+      "id": "basic-cpu-scheduling-algorithms-quiz",
+      "title": "Quiz – Basic CPU Scheduling Algorithms",
+      "status": "not-included-no-question-source-provided"
+    },
+    {
+      "id": "advanced-cpu-scheduling-algorithms-quiz",
+      "title": "Quiz – Advanced CPU Scheduling Algorithms",
+      "status": "not-included-no-question-source-provided"
+    }
+  ]
+}

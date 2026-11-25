@@ -1,0 +1,275 @@
+# Operating System and Protection
+
+## Introduction
+
+An operating system does more than manage CPU time, memory, files and devices. It also protects the resources that applications and users depend on.
+
+A computer may run many applications belonging to different users or performing different tasks. Those applications should not be free to read private data, overwrite another application's memory, control hardware directly or consume every available resource. A bug in one application should not easily bring down the whole system, and a malicious application should not automatically gain access to everything.
+
+The OS creates boundaries and checks requests before allowing access. Its protection mechanisms are designed to protect three major things:
+
+- **Applications:** one process should not freely damage another process.
+- **Users:** a program should not automatically gain access to files and resources that belong to other users.
+- **The operating system:** normal applications should not be able to overwrite critical kernel data or take unrestricted control of the machine.
+
+![Why operating systems need protection boundaries](https://static.takeuforward.org/content/1785942297_Ru7O_QMG.webp)
+
+## Why Is OS Protection Necessary?
+
+Imagine a computer where every application could directly access all memory, files and devices. A programming mistake or malicious action could have serious consequences:
+
+- An application could overwrite data belonging to another application.
+- A program could read private files without permission.
+- An application could interfere with a device that another program is using.
+- One process could consume excessive CPU or memory and affect the rest of the system.
+- A faulty program could damage critical system state and cause a larger failure.
+
+Protection reduces these risks by restricting what each application can do and by making privileged operations pass through controlled operating-system mechanisms.
+
+## Layer 1 — User Mode and Kernel Mode
+
+A fundamental protection mechanism is the separation between **user mode** and **kernel mode**. These are processor privilege levels that determine which operations code is allowed to perform.
+
+### User Mode
+
+Normal applications execute in user mode. Their privileges are restricted so that they cannot directly perform sensitive operations reserved for the operating system.
+
+For example, a normal application cannot freely change page-table structures or take unrestricted control of hardware. It must request services through the interfaces provided by the operating system.
+
+### Kernel Mode
+
+The operating-system kernel executes with elevated privileges in kernel mode. This allows it to perform critical tasks such as managing memory, scheduling execution, handling system calls and communicating with devices through drivers.
+
+Because kernel code has powerful access, a fault in the kernel can affect the entire system. This is one reason why normal application code should not run with kernel privileges.
+
+| User mode | Kernel mode |
+|---|---|
+| Used by normal application code. | Used by the privileged OS kernel. |
+| Has restricted privileges. | Has access to privileged processor operations. |
+| Requests protected services. | Validates and performs permitted services. |
+
+### System Calls: The Controlled Gate
+
+When an application needs a service that requires kernel privileges, it makes a **system call**. A system call is a controlled entry point through which a program requests a service from the kernel.
+
+The general flow is:
+
+1. The application makes a system call with the required operation and arguments.
+2. The processor transfers control to the kernel through the system-call mechanism.
+3. The kernel checks the request, its parameters and the caller's permissions.
+4. If the request is valid and allowed, the kernel performs the operation.
+5. The result or an error is returned to the application.
+
+![User-mode application requesting a kernel service through a system call](https://static.takeuforward.org/content/1785147171_pRWd3KGk.webp)
+
+System calls do not mean that every request is automatically approved. The kernel still validates what the application is asking to do. The important idea is that **applications request privileged services; the kernel controls whether and how those services are performed**.
+
+## Layer 2 — Process Isolation with Virtual Memory
+
+The next protection layer is **process isolation**. Each process normally receives its own virtual address space, which gives it a separate view of memory.
+
+Two processes can use the same virtual address value without referring to the same physical memory. For example:
+
+- Process A may use virtual address `0x1000`, which maps to physical memory region X.
+- Process B may also use virtual address `0x1000`, but it can map to a different physical memory region Y.
+
+The address translation is managed using page tables and hardware memory-management support. The processor checks whether a memory access is permitted. This prevents an ordinary process from freely reading or writing memory that belongs to another process.
+
+![Separate virtual address spaces for different processes](https://static.takeuforward.org/content/1785147516_D__ZahZR.webp)
+
+### What If a Process Accesses Forbidden Memory?
+
+If a process attempts an invalid or disallowed memory access, the processor raises a memory fault. The operating system handles that fault. On Unix-like systems, an invalid access commonly results in the process receiving a `SIGSEGV` signal, often reported as a **segmentation fault**. The process may be terminated.
+
+This is an important protection boundary: a process's invalid memory access should not simply become permission to overwrite another process's memory.
+
+> **Remember:** Virtual memory gives each process its own address-space view. Hardware and the OS enforce which memory that process may access.
+
+## Layer 3 — User Identity and File Permissions
+
+Process isolation protects memory, but applications also need controlled access to files. The operating system uses user identity, group membership, file ownership and permissions to decide whether an operation should be allowed.
+
+When a process requests access to a file, the OS can consider:
+
+- Which user is running the process.
+- Which groups the user belongs to.
+- Who owns the file.
+- Whether the requested operation is read, write or execute.
+- The permissions associated with the file and its containing directories.
+
+For example, a file can exist on disk but still be inaccessible to the current user. The operating system can reject the request and return a permission error.
+
+### Linux Example — Permission Denied
+
+Suppose a normal user tries to display the contents of `/etc/shadow`, a protected system file:
+
+```bash
+cat /etc/shadow
+```
+
+A user without the required permission may see an error such as:
+
+```text
+cat: /etc/shadow: Permission denied
+```
+
+The file exists; the operation is denied because the caller does not have the required access.
+
+![File ownership and permission checks](https://static.takeuforward.org/content/1785147886_dv9RMjmD.webp)
+
+A permission error is not necessarily a failure of the operating system. It can be evidence that the protection rules are working as intended.
+
+## Layer 4 — Controlled Device Access
+
+Devices such as cameras, microphones, disks, printers, GPUs and network cards can affect the system beyond a single application. For that reason, applications generally use operating-system interfaces rather than taking unrestricted direct control of devices.
+
+The OS coordinates device access through mechanisms such as:
+
+- **Device drivers:** software that allows the operating system to communicate with particular hardware.
+- **Permission checks:** rules that determine whether a user or application may use a device.
+- **System calls and OS APIs:** controlled interfaces through which applications request operations.
+- **Controlled I/O paths:** mechanisms that coordinate data transfer between applications, the kernel and hardware.
+
+### Device Access Flow
+
+A simplified device request follows this sequence:
+
+1. The application requests an operation, such as capturing audio or reading data.
+2. The operating system validates the request and checks applicable permissions.
+3. The OS routes the request through the appropriate driver and I/O mechanisms.
+4. The device performs the operation.
+5. The result is made available to the application through the operating system.
+
+![Applications accessing devices through operating-system-controlled paths](https://static.takeuforward.org/content/1785147909_M21xj0UC.webp)
+
+The application can work with a supported device interface without needing to implement every hardware-specific detail itself.
+
+## Layer 5 — Resource Limits and Isolation
+
+Protection also means preventing a process from abusing shared resources. A faulty or malicious application should not be able to consume all available CPU time, memory or other resources without restriction.
+
+Depending on the operating system and configuration, resource controls can limit or account for:
+
+- CPU usage.
+- Memory consumption.
+- The number of processes.
+- Open files and other file descriptors.
+- Disk usage or I/O activity.
+- Resources available to a container or group of processes.
+
+These controls help preserve system stability and make resource allocation more predictable.
+
+### Linux: cgroups and Namespaces
+
+Linux provides two important building blocks for container isolation.
+
+**Control groups (cgroups)** organise processes into groups and allow resource usage to be monitored and, where configured, limited. For example, a cgroup can restrict how much CPU time or memory a group of processes may use.
+
+**Namespaces** isolate a process's view of selected system resources. Depending on which namespaces are configured, processes can have separate views of process IDs, mount points, network interfaces, user IDs or hostnames.
+
+### How Does a Container Fit In?
+
+A typical Linux container does not run its own separate kernel. Its processes use the host's Linux kernel while namespaces and other isolation mechanisms provide a restricted view of the system. Cgroups can control how much of certain resources the container's processes consume.
+
+![Resource limits and container isolation](https://static.takeuforward.org/content/1785148083_AoOwzcBA.webp)
+
+This is different from a virtual machine, which typically runs a separate guest operating system and kernel. The key point for this lesson is that containers use operating-system-level isolation while sharing the host kernel.
+
+## Real-World Examples of OS Protection
+
+### 1. One Browser Tab Crashes
+
+A browser may isolate tabs or other components in separate processes. If one tab process crashes, the operating system can terminate that process while other processes and the rest of the system continue running.
+
+The exact level of isolation depends on the browser's architecture, but process boundaries help limit the impact of a failure.
+
+### 2. A Backend Service Cannot Read `/etc/shadow`
+
+A backend process running without the required privileges may try to read `/etc/shadow` and receive a permission-denied error. The OS checks the process's identity and the file's permissions instead of allowing access merely because the file exists.
+
+```bash
+cat /etc/shadow
+```
+
+```text
+cat: /etc/shadow: Permission denied
+```
+
+### 3. A Container Sees a Limited Process List
+
+A process running inside a container may see only the processes visible within its configured PID namespace. It has a restricted view, even though it shares the host kernel with other containers and host processes.
+
+### 4. A Segmentation Fault
+
+If a process tries to access memory in a way that is not permitted, the processor raises a fault and the operating system handles it. The process may be stopped rather than being allowed to corrupt unrelated memory.
+
+![Examples of protection boundaries in a real system](https://static.takeuforward.org/content/1785942568_cV4vRb52.webp)
+
+These examples show that protection is not one isolated feature. It is a collection of boundaries enforced across memory, files, devices and system resources.
+
+## Common Misunderstandings About OS Protection
+
+### Misunderstanding 1 — Processes Cannot Communicate with Each Other
+
+Processes are isolated from direct access to each other's memory by default, but they can still communicate using **inter-process communication (IPC)** mechanisms. Examples include pipes, sockets, shared memory with suitable setup, and message queues.
+
+Isolation prevents uncontrolled access; it does not mean all communication is forbidden.
+
+### Misunderstanding 2 — Threads Are Isolated Like Processes
+
+Threads within the same process normally share the process's address space and many other resources. This makes communication between threads convenient, but it also means that one thread can corrupt shared data if the program does not coordinate access correctly.
+
+Threads therefore need synchronization mechanisms, such as locks, when accessing shared mutable data.
+
+### Misunderstanding 3 — Containers Are the Same as Virtual Machines
+
+A typical container shares the host kernel and uses isolation features such as namespaces and cgroups. A virtual machine normally runs a separate guest operating system with its own kernel. They provide isolation in different ways.
+
+### Misunderstanding 4 — Root Means There Is No Protection
+
+The root user has extensive privileges on a traditional Linux system, but modern Linux systems can still restrict processes using capabilities, namespaces, security modules and sandboxing. High privilege does not make every protection mechanism disappear.
+
+## Frequently Asked Interview Questions
+
+### How Does the OS Stop One Process from Accessing Another Process's Memory?
+
+Each process normally has its own virtual address space. The OS sets up the relevant memory mappings and page tables, while the processor enforces access permissions during address translation. A process that attempts a forbidden access triggers a fault rather than receiving unrestricted access to another process's memory.
+
+### Why Do Applications Need System Calls?
+
+Applications normally run in user mode with limited privileges. A system call provides a controlled way to request a service that must be performed by the kernel, such as file access, process creation or device I/O. The kernel validates the request before carrying it out.
+
+### Are Threads Isolated from One Another?
+
+Threads in the same process normally share the process's address space. They are therefore not isolated from each other in the same way as separate processes. Shared data must be protected with suitable synchronization.
+
+### How Does the OS Protect One Application from Another?
+
+The OS combines several mechanisms:
+
+- User mode restricts what normal applications can do.
+- Kernel mode allows the kernel to perform privileged operations.
+- System calls provide controlled access to kernel services.
+- Virtual memory and page-table permissions isolate process memory.
+- File permissions and user identities control access to data.
+- Drivers and controlled I/O paths mediate device access.
+- Resource controls limit how much of the system a process or group can consume.
+
+### What Is the Difference Between a Permission Error and a Segmentation Fault?
+
+A **permission error** generally means an operation on a resource, such as opening a file, was rejected by an access-control check. A **segmentation fault** on a Unix-like system commonly indicates that a process made an invalid or disallowed memory access and received a signal as a result.
+
+## Summary
+
+Operating-system protection prevents applications from freely accessing or damaging resources that belong to other processes, users or the system itself. It establishes boundaries and checks requests before allowing sensitive operations.
+
+- **User mode and kernel mode** separate normal application privileges from privileged kernel operations.
+- **System calls** provide a controlled path for applications to request kernel services.
+- **Virtual memory** gives processes separate address spaces and helps protect memory.
+- **File permissions and user identity** decide who may read, write or execute files.
+- **Controlled device access** uses drivers, permissions and operating-system I/O paths.
+- **Resource limits and isolation** help prevent one process or group from monopolising system resources.
+- **IPC** allows processes to communicate without giving them unrestricted access to one another's memory.
+- **Threads in the same process** normally share memory and need synchronization when accessing shared data.
+
+The central idea is that **the operating system acts as a safety boundary**. It allows applications to use the computer's resources while restricting access that could harm other applications, users or the OS.

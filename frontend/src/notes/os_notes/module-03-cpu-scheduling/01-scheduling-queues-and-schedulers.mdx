@@ -1,0 +1,166 @@
+# Scheduling Queues and Schedulers
+
+## Introduction
+
+Before comparing CPU scheduling algorithms, it helps to understand two things: **where processes wait** and **which scheduler makes each decision**.
+
+Several processes can exist at the same time, but they are not necessarily doing the same thing. A process may be new, ready for CPU time, running, waiting for an event, suspended, or terminated. The operating system tracks these conditions and organizes work so that the next action can be taken efficiently.
+
+A useful distinction is:
+
+- A **process state** describes what is happening to a process.
+- A **scheduling queue** groups processes that are in a similar state or waiting for a similar event.
+- A **scheduler** decides which process or job should move forward next.
+
+## Why Scheduling Queues Exist
+
+The CPU has a limited number of execution cores. If ten processes are ready on an eight-core machine, they cannot all execute on a core at the same instant. Some must wait for CPU time.
+
+A running process can also become unable to continue. It may be waiting for a disk operation, network data, keyboard input, a timer, a lock, or a child process. The operating system can let another ready process use the CPU while the first one waits.
+
+The main process conditions are:
+
+| State | Meaning |
+|---|---|
+| **New** | The process is being created or admitted. |
+| **Ready** | It can run, but is waiting for CPU time. |
+| **Running** | A thread belonging to the process is executing on a CPU core. |
+| **Waiting / Blocked** | It cannot continue until an event or resource becomes available. |
+| **Suspended** | It has been paused or temporarily removed from active execution. |
+| **Terminated** | It has finished or has been stopped permanently. |
+
+![Process states and scheduling queues](https://static.takeuforward.org/content/1786084808_wjenucEi.webp)
+
+## Scheduling Queues
+
+A scheduling queue is a data structure or logical grouping used by the operating system to organize work. The names below are useful for learning the process lifecycle. Actual operating systems may use more complex kernel data structures rather than one literal queue for every state.
+
+### New Queue
+
+The new queue represents processes that have been created or submitted but are not yet admitted to the active set of processes. Once the system has prepared the required structures and resources, a process can move toward the ready state.
+
+### Ready Queue
+
+The ready queue contains processes or, in many systems, schedulable threads that are able to execute and are waiting for CPU time.
+
+A process in the ready queue is not waiting for disk or keyboard input. It has no outstanding event that must finish before it can run; it simply needs the scheduler to assign CPU time.
+
+The **short-term scheduler** selects runnable work from this group.
+
+### Running State
+
+A selected process becomes running when one of its threads is executing on a CPU core. In a multicore system, several threads can be running at the same instant, up to the available execution capacity.
+
+A running process may continue, block while waiting for an event, be preempted and return to ready, or terminate.
+
+### Waiting Queue
+
+A waiting or blocked queue contains work that cannot execute until a particular event occurs. Examples include:
+
+- Disk or other device I/O completion.
+- Network data arriving.
+- Keyboard or other user input.
+- A timer expiring.
+- A lock becoming available.
+- A child process changing state.
+
+When the event occurs, the process or thread can become ready again. It must still wait for CPU scheduling before it executes.
+
+### Suspended State
+
+A suspended process has been paused and is not currently eligible for normal execution. In some systems, suspension can involve moving memory pages or a process image out of RAM; in other cases, it may simply mean that execution has been stopped by a control action.
+
+When the process is resumed, it can return to an eligible state, depending on the reason it was suspended.
+
+### Terminated State
+
+A terminated process has finished or has been killed. The operating system releases its resources. On Unix-like systems, a small amount of information, including the exit status, may remain until the parent collects it with `wait()` or `waitpid()`. That temporary state is associated with a **zombie** process.
+
+“Terminated queue” is best treated as a teaching label for completed processes, not as a promise that every operating system maintains a normal queue with that exact name.
+
+![Typical process flow](https://static.takeuforward.org/content/1785743120_rTv3xNBP.webp)
+
+## Typical Process Flow
+
+A simplified lifecycle looks like this:
+
+1. A process is created and enters the **new** state.
+2. The system admits it and prepares the resources it needs.
+3. It becomes **ready** and waits for CPU time.
+4. The scheduler selects it, and it becomes **running**.
+5. It may block for an event and move to **waiting**.
+6. When the event completes, it becomes **ready** again.
+7. This ready-running-waiting cycle can repeat.
+8. When execution finishes or the process is terminated, it enters the **terminated** state and is cleaned up.
+
+## Types of Schedulers
+
+The classic operating-system model describes three scheduler types. The names refer to how frequently they make decisions and what each decision controls.
+
+### 1. Long-Term Scheduler
+
+The **long-term scheduler**, also called the job scheduler, decides which submitted jobs are admitted into the active system.
+
+In a traditional batch system, many jobs may wait in a job pool on secondary storage. The long-term scheduler selects some of them for admission. This controls the **degree of multiprogramming**—how many processes are active in the system together.
+
+Its key question is: **Which jobs should enter the active system?**
+
+The long-term scheduler runs relatively infrequently. It is especially visible in the classic batch-processing model and may not appear as a distinct scheduler in every modern general-purpose operating system.
+
+![Long-term scheduling](https://static.takeuforward.org/content/1786084768_xYlCmvnB.webp)
+
+### 2. Short-Term Scheduler
+
+The **short-term scheduler**, usually called the CPU scheduler, chooses which ready process or thread should run next.
+
+It makes decisions frequently—for example, when a running task blocks, exits, is preempted, or when another task becomes runnable. Because it runs so often, it must make decisions efficiently.
+
+Its key question is: **Who gets the CPU next?**
+
+Algorithms such as First Come First Served (FCFS), Shortest Job First (SJF), Shortest Remaining Time First (SRTF), Round Robin (RR), Priority Scheduling, and Multilevel Feedback Queue (MLFQ) describe CPU scheduling policies.
+
+![Short-term scheduling](https://static.takeuforward.org/content/1786084782_5c_emSZD.webp)
+
+### 3. Medium-Term Scheduler
+
+The **medium-term scheduler** temporarily suspends or swaps out processes and may later bring them back. In the classic model, this helps control memory pressure and the number of active processes.
+
+Its key question is: **Which process should be suspended for now, and which should return later?**
+
+The medium-term scheduler runs less frequently than the CPU scheduler but may act more often than the long-term scheduler. Full-process swapping is less central in many modern systems, but suspension and memory-pressure management remain useful concepts.
+
+![Medium-term scheduling](https://static.takeuforward.org/content/1786084794_tR_e00jt.webp)
+
+## Compare the Three Schedulers
+
+| Scheduler | Main decision | Typical frequency |
+|---|---|---|
+| **Long-term** | Which jobs enter the active system? | Relatively rare |
+| **Short-term** | Which ready task gets CPU time next? | Very frequent |
+| **Medium-term** | Which process is suspended or resumed? | Occasional |
+
+The easiest way to remember them is by their questions: **enter, execute, or suspend/resume**.
+
+![Scheduler comparison](https://static.takeuforward.org/content/1785743263_nTkSpbEY.webp)
+
+## Interview Perspective
+
+A strong interview explanation should distinguish the schedulers by their responsibilities rather than only saying that one is long-term and another is short-term.
+
+- The **long-term scheduler** controls admission and the degree of multiprogramming.
+- The **short-term scheduler** selects ready work for CPU execution.
+- The **medium-term scheduler** suspends and resumes processes, traditionally helping with memory management.
+
+Also remember that scheduling queues are a conceptual way to understand process states. Real implementations may track threads, wait events, priorities, and run queues using more specialized structures.
+
+## Summary
+
+Scheduling queues help the operating system organize work according to what it is doing or waiting for. The ready queue contains work waiting for CPU time; waiting queues contain work blocked on events; and new, suspended, and terminated labels describe other lifecycle stages.
+
+The three classic schedulers have distinct responsibilities:
+
+- **Long-term:** decides which jobs enter the active system.
+- **Short-term:** decides which ready task gets the CPU next.
+- **Medium-term:** suspends and resumes processes.
+
+The short-term scheduler is the focus of most CPU scheduling algorithms because it determines which ready process or thread executes next.

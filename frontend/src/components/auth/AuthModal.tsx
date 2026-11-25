@@ -1,0 +1,281 @@
+import React, { useState, useEffect } from 'react';
+import { X, CheckCircle2, ArrowRight } from 'lucide-react';
+import confetti from 'canvas-confetti';
+import VidyaLogo from '../ui/VidyaLogo';
+import { GithubIcon } from '../ui/Icons';
+
+interface AuthModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  defaultMode?: 'signup' | 'login';
+}
+
+export default function AuthModal({ isOpen, onClose, defaultMode = 'signup' }: AuthModalProps) {
+  const [mode, setMode] = useState<'signup' | 'login'>(defaultMode);
+  const [role, setRole] = useState<'student' | 'educator'>('student');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  useEffect(() => {
+    setMode(defaultMode);
+  }, [defaultMode]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) {
+        onClose();
+      }
+    };
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setIsSubmitted(true);
+      confetti({
+        particleCount: 80,
+        spread: 60,
+        origin: { y: 0.6 },
+        colors: ['#20C9B7', '#36E0CC', '#38BDF8', '#F5F7F7'],
+      });
+      setTimeout(() => {
+        setIsSubmitted(false);
+        onClose();
+      }, 2200);
+    }, 850);
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="auth-modal-title"
+    >
+      <div
+        className="relative w-full max-w-md rounded-2xl bg-[#0D1415] border border-[rgba(150,190,185,0.16)] p-6 sm:p-8 shadow-[0_24px_64px_rgba(0,0,0,0.88)] text-[#F5F7F7]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          className="absolute top-4 right-4 p-1.5 rounded-lg text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#142021] transition-colors focus-visible:ring-2 focus-visible:ring-[#20C9B7] cursor-pointer"
+          aria-label="Close dialog"
+        >
+          <X size={18} />
+        </button>
+
+        <div className="flex flex-col items-center text-center mb-6">
+          <VidyaLogo size={32} showWordmark={true} />
+          <h2 id="auth-modal-title" className="text-xl font-bold tracking-tight text-[#F5F7F7] mt-4 font-display">
+            {isSubmitted
+              ? 'Welcome to The Knowledge Galaxy!'
+              : mode === 'signup'
+                ? 'Begin Your Learning Odyssey'
+                : 'Welcome Back to VIDYA'}
+          </h2>
+          <p className="text-xs text-[#A3B1B0] mt-1.5">
+            {isSubmitted
+              ? 'Your personalized learning journey is calibrated.'
+              : mode === 'signup'
+                ? 'Master computer science, practice with purpose, and prepare for career milestones.'
+                : 'Access your roadmaps, compiler lab, and interview telemetry.'}
+          </p>
+        </div>
+
+        {isSubmitted ? (
+          <div className="py-8 flex flex-col items-center justify-center text-center space-y-3">
+            <div className="w-14 h-14 rounded-full bg-[#34D399]/15 border border-[#34D399]/40 flex items-center justify-center text-[#34D399]">
+              <CheckCircle2 size={32} />
+            </div>
+            <p className="text-sm font-semibold text-[#F5F7F7]">Account successfully activated!</p>
+            <p className="text-xs text-[#A3B1B0] max-w-xs">
+              Redirecting you to your personalized learning dashboard…
+            </p>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid grid-cols-2 p-1 rounded-xl bg-[#080D0E] border border-[rgba(150,190,185,0.14)]">
+              <button
+                type="button"
+                onClick={() => setMode('signup')}
+                className={`py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                  mode === 'signup'
+                    ? 'bg-[#142021] text-[#36E0CC] shadow-sm border border-[rgba(32,201,183,0.28)]'
+                    : 'text-[#A3B1B0] hover:text-[#F5F7F7]'
+                }`}
+              >
+                Sign Up
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode('login')}
+                className={`py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                  mode === 'login'
+                    ? 'bg-[#142021] text-[#36E0CC] shadow-sm border border-[rgba(32,201,183,0.28)]'
+                    : 'text-[#A3B1B0] hover:text-[#F5F7F7]'
+                }`}
+              >
+                Login
+              </button>
+            </div>
+
+            {mode === 'signup' && (
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-mono uppercase tracking-wider text-[#A3B1B0]">
+                  Select Track
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setRole('student')}
+                    className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                      role === 'student'
+                        ? 'border-[#20C9B7] bg-[#142021]'
+                        : 'border-[rgba(150,190,185,0.13)] bg-[#080D0E] text-[#A3B1B0] hover:border-[rgba(150,190,185,0.28)]'
+                    }`}
+                  >
+                    <div className="text-xs font-semibold text-[#F5F7F7]">Student / Learner</div>
+                    <div className="text-[10px] text-[#A3B1B0]">Master skills & interview</div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRole('educator')}
+                    className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                      role === 'educator'
+                        ? 'border-[#20C9B7] bg-[#142021]'
+                        : 'border-[rgba(150,190,185,0.13)] bg-[#080D0E] text-[#A3B1B0] hover:border-[rgba(150,190,185,0.28)]'
+                    }`}
+                  >
+                    <div className="text-xs font-semibold text-[#F5F7F7]">Educator / Mentor</div>
+                    <div className="text-[10px] text-[#A3B1B0]">Manage & grade cohorts</div>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {mode === 'signup' && (
+              <div className="space-y-1">
+                <label htmlFor="auth-name" className="text-xs font-medium text-[#A3B1B0]">
+                  Full Name
+                </label>
+                <input
+                  id="auth-name"
+                  name="name"
+                  type="text"
+                  required
+                  autoComplete="name"
+                  placeholder="Ada Lovelace"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#080D0E] border border-[rgba(150,190,185,0.15)] text-sm text-[#F5F7F7] placeholder-[#515F5E] focus:border-[#20C9B7] focus:outline-none transition-colors"
+                />
+              </div>
+            )}
+
+            <div className="space-y-1">
+              <label htmlFor="auth-email" className="text-xs font-medium text-[#A3B1B0]">
+                Email Address
+              </label>
+              <input
+                id="auth-email"
+                name="email"
+                type="email"
+                required
+                autoComplete="email"
+                spellCheck={false}
+                placeholder="developer@vidya.edu"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#080D0E] border border-[rgba(150,190,185,0.15)] text-sm text-[#F5F7F7] placeholder-[#515F5E] focus:border-[#20C9B7] focus:outline-none transition-colors"
+              />
+            </div>
+
+            <div className="space-y-1">
+              <label htmlFor="auth-password" className="text-xs font-medium text-[#A3B1B0]">
+                Password
+              </label>
+              <input
+                id="auth-password"
+                name="password"
+                type="password"
+                required
+                autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                placeholder="••••••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#080D0E] border border-[rgba(150,190,185,0.15)] text-sm text-[#F5F7F7] placeholder-[#515F5E] focus:border-[#20C9B7] focus:outline-none transition-colors"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full mt-2 py-3 px-4 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] hover:brightness-105 text-[#080D0E] shadow-[0_0_22px_rgba(32,201,183,0.26)] flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
+            >
+              {isSubmitting ? (
+                <span className="flex items-center gap-2">
+                  <span className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
+                  <span>Processing…</span>
+                </span>
+              ) : (
+                <>
+                  <span>{mode === 'signup' ? 'Create Free Account' : 'Sign In'}</span>
+                  <ArrowRight size={15} />
+                </>
+              )}
+            </button>
+
+            <div className="relative py-2 flex items-center justify-center">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-[rgba(150,190,185,0.13)]" />
+              </div>
+              <span className="relative px-2 text-[11px] uppercase tracking-wider bg-[#0D1415] text-[#748483]">
+                Or continue with
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setIsSubmitting(true);
+                setTimeout(() => {
+                  setIsSubmitting(false);
+                  setIsSubmitted(true);
+                  confetti({
+                    particleCount: 70,
+                    spread: 60,
+                    origin: { y: 0.6 },
+                    colors: ['#20C9B7', '#36E0CC', '#38BDF8', '#F5F7F7'],
+                  });
+                }, 700);
+              }}
+              className="w-full py-2.5 px-4 rounded-xl bg-[#080D0E] border border-[rgba(150,190,185,0.15)] hover:bg-[#142021] hover:border-[rgba(32,201,183,0.3)] text-xs font-semibold text-[#F5F7F7] flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            >
+              <GithubIcon size={15} />
+              <span>Continue with GitHub</span>
+            </button>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}

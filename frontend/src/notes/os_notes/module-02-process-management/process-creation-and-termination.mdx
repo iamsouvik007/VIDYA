@@ -1,0 +1,356 @@
+# Process Creation and Termination
+
+Processes have a lifecycle. They are created, prepared for execution, scheduled, allowed to run, and eventually terminated. The operating system must manage every stage so that process resources and relationships remain organized.
+
+This topic is important in everyday development. Terminal commands, browser processes, backend workers, build tools, test runners, containers and service supervisors all depend on process lifecycle behavior.
+
+By the end of this lesson, you should be able to explain how processes are created, what `fork()` and `exec()` do, how a parent collects a child's exit status, and why zombie and orphan processes occur.
+
+## 1. Why Process Creation and Termination Matter
+
+A process cannot simply appear and disappear without operating-system management. When a process is created, the OS prepares the information and resources needed to manage it.
+
+This may involve:
+
+- Allocating kernel data structures.
+- Assigning a Process ID (PID).
+- Establishing the parent-child relationship.
+- Preparing the process address-space behavior.
+- Initializing scheduling information.
+- Setting up file-descriptor behavior.
+- Applying credentials and resource limits.
+- Making the process runnable when setup is complete.
+
+On a typical Linux system, the first userspace process started during boot is an init process, commonly `systemd` on modern distributions. Other processes are created below it, forming a process tree.
+
+![Diagram: process creation and parent-child relationships](https://static.takeuforward.org/content/1786049204_7Y-7kpjv.webp)
+
+## 2. The Process Lifecycle
+
+A simplified process lifecycle looks like this:
+
+1. **Created:** the OS creates the process and initializes the data structures needed to manage it.
+2. **Made runnable:** after setup, the process can wait for CPU time.
+3. **Executed:** the scheduler selects a runnable thread and gives it CPU time.
+4. **May execute a new program:** the process can replace its current program image using an `exec()`-family call.
+5. **Exits or is terminated:** the process finishes normally or is stopped by a signal or another controlling process.
+6. **Parent collects the result:** the parent can use `wait()` or `waitpid()` to collect the child's termination status.
+7. **Cleanup completes:** the OS can release the remaining process record and resources once the lifecycle requirements are satisfied.
+
+![Diagram: process lifecycle](https://static.takeuforward.org/content/1786049252_pGYLufNF.webp)
+
+The parent-child relationship is important during this lifecycle. A parent creates a child, the child runs, the child eventually exits, and the parent can collect the child's result.
+
+## 3. `fork()`: Creating a Child Process
+
+On Unix-like systems, `fork()` creates a new child process based on the calling process.
+
+Before `fork()`, there is one process. After a successful `fork()`, there are two processes:
+
+- The original process, called the **parent**.
+- The newly created process, called the **child**.
+
+Both continue execution from the point after the `fork()` call, but they have separate process identities and separate execution states.
+
+![Diagram: the parent and child after fork](https://static.takeuforward.org/content/1785326233_SV2wJLew.webp)
+
+### Return values of `fork()`
+
+The return value tells the calling code which process it is executing in.
+
+| Return value | Meaning |
+|---|---|
+| Positive value in the parent | The PID of the newly created child. |
+| `0` in the child | This execution is in the child process. |
+| `-1` on failure | The child was not created; the parent receives an error indication. |
+
+This is why `fork()` is often described as returning twice after a successful call: once in the parent and once in the child.
+
+### Parent and child execution order
+
+After `fork()`, both processes are eligible to run. The scheduler decides which one runs first.
+
+The parent may run first, or the child may run first. Programs must not assume a fixed order unless they use synchronization.
+
+### Separate address spaces
+
+The parent and child have separate virtual address spaces. Initially, their memory contents may appear the same, but ordinary changes made by one process do not directly change the other's private memory.
+
+Modern Linux uses **copy-on-write (CoW)** to make this efficient. Physical memory pages can initially be shared safely; when one process writes to a shared page, the system creates a private copy as needed.
+
+![Diagram: copy-on-write after fork](https://static.takeuforward.org/content/1786049457_YGyJ6-iX.webp)
+
+## 4. `exec()`: Replacing the Current Program
+
+The `exec()` family of system calls performs a different job from `fork()`.
+
+**`exec()` does not create a new process.** It replaces the current process image with a new program.
+
+The process usually keeps the same PID, but its previous program code, data, heap and stack are replaced by the new program image.
+
+### What `exec()` does
+
+- It does not create a separate process.
+- It replaces the program image in the current process.
+- The PID usually remains the same.
+- The old code, data, heap and stack are replaced.
+- The new program receives its arguments and environment.
+- If `exec()` succeeds, it does not return to the old program code.
+
+![Diagram: replacing a process image with exec](https://static.takeuforward.org/content/1785326355_hLCGCPEf.webp)
+
+Remember the difference:
+
+> **`fork()` creates a child process. `exec()` replaces the current process image with another program.**
+
+## 5. Why `fork()` and `exec()` Are Separate
+
+Keeping process creation and program replacement separate gives a shell flexibility.
+
+A shell can create a child process, configure that child, and then replace the child's program image with the command the user requested.
+
+Before calling `exec()`, the child can perform setup such as:
+
+- Redirecting standard input, output or error.
+- Setting environment variables.
+- Connecting pipes.
+- Preparing other resources or permissions needed by the target program.
+
+### Example: `ls > out.txt`
+
+Consider this terminal command:
+
+```bash
+ls > out.txt
+```
+
+A simplified explanation is:
+
+1. The shell reads and interprets the command.
+2. The shell creates a child process using `fork()`.
+3. The child prepares output redirection so its standard output goes to `out.txt`.
+4. The child calls an `exec()`-family function to run `ls`.
+5. The `ls` program runs inside the child process and writes its output to the redirected destination.
+6. The command finishes, and the parent shell collects its status.
+7. The shell displays the next prompt.
+
+![Diagram: shell, fork, redirection and exec flow](https://static.takeuforward.org/content/1786050104_S2rqb7gE.webp)
+
+The shell does not normally turn itself into the `ls` command. It creates a child to run the command, allowing the shell to remain available afterward.
+
+## 6. `wait()` and `waitpid()`: Collecting a Child's Exit Status
+
+When a child process finishes, its parent may need to know how it ended.
+
+The `wait()` and `waitpid()` system calls allow a parent to wait for a child state change and collect the child's termination status.
+
+They are useful because they allow a parent to:
+
+- Wait for a child to finish.
+- Identify which child changed state.
+- Collect the child's exit status.
+- Complete the normal cleanup of the child's remaining process record.
+
+If the parent does not collect the status of a terminated child, the child may remain as a zombie.
+
+## 7. Ways a Process Can Terminate
+
+A process can finish in several ways.
+
+- **Normal exit:** it reaches the end of its work, such as returning from `main()`, or calls `exit()`.
+- **Error exit:** it finishes with a non-zero status to indicate a problem.
+- **Signal termination:** it is terminated by a signal, such as `SIGTERM` or `SIGKILL`, or it encounters a fatal condition.
+- **Supervisor termination:** a service supervisor, timeout mechanism or container manager stops it as part of its control policy.
+
+### What the OS does during termination
+
+The operating system generally:
+
+1. Stops the process from executing.
+2. Releases most of its memory and resources.
+3. Closes or releases references to open resources.
+4. Records the termination status.
+5. Notifies the parent where applicable.
+6. Retains a minimal exit record until the status is collected.
+
+This short-lived remaining record is what makes zombie-process handling relevant.
+
+![Diagram: process termination and parent wait](https://static.takeuforward.org/content/1786049850_vYjFOg1I.webp)
+
+## 8. Zombie Processes
+
+A **zombie process** is a child process that has terminated, but whose parent has not yet collected its exit status.
+
+A zombie:
+
+- Is no longer executing.
+- Does not consume CPU by running instructions.
+- Retains a minimal record, including its PID and exit status.
+- Remains until its parent or an appropriate reaper collects its status.
+
+### Why zombie cleanup matters
+
+A parent that creates child processes should collect their termination status using `wait()` or `waitpid()`.
+
+If a long-running parent repeatedly creates children but never reaps the ones that exit, zombie entries can accumulate and occupy process-table resources.
+
+This matters especially for:
+
+- Servers.
+- Shells.
+- Job runners.
+- Container entrypoints.
+- Process supervisors.
+
+A zombie is not a process that is consuming the CPU in the background. It has already finished; the remaining task is to collect its exit status.
+
+## 9. Orphan Processes
+
+An **orphan process** is a child that is still running after its original parent has terminated.
+
+On Linux, macOS and other Unix-like systems, an orphan is adopted by an init-like process or a configured subreaper. The new parent can then handle the child's lifecycle and cleanup.
+
+Behavior can differ on Windows. Parent-child process management and termination rules are not identical across operating systems, so Unix-like `fork()` and orphan behavior should not be assumed to describe Windows.
+
+### Zombie vs orphan
+
+| Zombie | Orphan |
+|---|---|
+| The child has already terminated. | The child is still running. |
+| Its parent has not collected its exit status. | Its original parent has exited. |
+| It retains a minimal exit record. | It is adopted by an init-like process or subreaper on Unix-like systems. |
+| It needs to be reaped. | It continues running under its new parent relationship. |
+
+## 10. Signals: Controlling Processes
+
+A **signal** is a notification mechanism used by the operating system and processes to communicate events or request certain process actions.
+
+The `kill` command can send a signal to a process identified by its PID.
+
+### Common signals
+
+| Signal | Typical meaning |
+|---|---|
+| `SIGTERM` | Requests that the process terminate gracefully. |
+| `SIGKILL` | Forces termination; it cannot be caught or ignored by the target. |
+| `SIGSTOP` | Stops the process. |
+| `SIGCONT` | Continues a stopped process. |
+| `SIGCHLD` | Notifies a parent that a child has changed state. |
+
+Example:
+
+```bash
+kill -SIGTERM 1234
+```
+
+Here, `SIGTERM` is the signal being sent and `1234` is the target PID.
+
+A graceful termination request gives an application an opportunity to perform its own shutdown work. A forceful signal such as `SIGKILL` does not allow the target to handle the request.
+
+![Diagram: signals and process control](https://static.takeuforward.org/content/1786049973_iW6wzHJS.webp)
+
+## 11. Process Creation Can Fail
+
+Creating a process is not guaranteed to succeed. The operating system may reject a creation request when resources or configured limits prevent it.
+
+Possible reasons include:
+
+- The system has reached a process limit.
+- Available memory is insufficient.
+- The system cannot allocate another PID.
+- The caller lacks the required permissions.
+- Container or cgroup limits prevent creation.
+- Configured resource limits, such as those applied through `ulimit`, have been reached.
+
+When creation fails, the calling program receives an error and should handle it instead of assuming the child exists.
+
+## 12. A Note About `clone()`
+
+Linux also provides the lower-level `clone()` mechanism for creating tasks with controlled resource sharing.
+
+It can be used to create tasks that share selected parts of an execution environment. Depending on what is shared, the resulting task can behave more like a separate process or a thread.
+
+For this lesson, remember only the main idea:
+
+**`clone()` offers more fine-grained control over which resources the new task shares.**
+
+## 13. What Happens When You Run a Terminal Command?
+
+When you type a command such as:
+
+```bash
+ls -l
+```
+
+the shell interprets the command. It commonly creates a child process to execute it.
+
+A simplified foreground-command flow is:
+
+1. The user types the command in the shell.
+2. The shell calls `fork()` to create a child.
+3. The parent shell and child process both exist.
+4. The child prepares any required redirection, pipes or environment.
+5. The child calls an `exec()`-family function to run the command.
+6. The command executes.
+7. The parent shell waits for the foreground command.
+8. The command exits.
+9. The shell collects the child's status and displays the prompt again.
+
+![Diagram: terminal command execution through fork and exec](https://static.takeuforward.org/content/1785326212_SuVRXlDz.webp)
+
+The compact flow is:
+
+```text
+Shell
+  |
+  +-- fork()
+        |
+        +-- Child
+              |
+              +-- Prepare resources
+              |
+              +-- exec(command)
+                    |
+                    +-- Command runs
+                    |
+                    +-- exit
+  |
+  +-- Parent wait()
+        |
+        +-- Collect exit status
+        |
+        +-- Show shell prompt
+```
+
+## 14. Key Takeaways
+
+- A process lifecycle includes creation, runnable execution, possible program replacement, termination, parent wait and cleanup.
+- `fork()` creates a child process based on the calling process.
+- After a successful `fork()`, the parent receives the child's PID and the child receives `0`.
+- The parent and child have separate address spaces, even if their initial contents are similar.
+- Copy-on-write can avoid copying physical pages until one process writes to them.
+- `exec()` replaces the current process image; it does not create a new process.
+- The PID usually remains the same across a successful `exec()`.
+- `wait()` and `waitpid()` let a parent collect a child's status.
+- A zombie has terminated but has not yet been reaped.
+- An orphan is still running after its original parent exits.
+- Signals can request termination, force termination, stop or continue a process.
+- Process creation can fail because of resource limits, memory pressure, permissions or container controls.
+- A shell commonly uses `fork()` and `exec()` to run a command while remaining available.
+
+The central idea is that **process creation and termination are controlled lifecycle operations**. The OS prepares a process before it runs, manages its execution, and coordinates its exit and cleanup.
+
+## 15. Check Your Understanding
+
+1. What information does the OS prepare when it creates a process?
+2. What does `fork()` do?
+3. What return value does the parent receive from a successful `fork()`?
+4. Why is `fork()` said to return twice?
+5. Does the parent or child always execute first after `fork()`?
+6. What is copy-on-write?
+7. Does `exec()` create a new process?
+8. Why do shells commonly use `fork()` followed by `exec()`?
+9. What is the purpose of `wait()` and `waitpid()`?
+10. What is the difference between a zombie and an orphan?
+11. What is the difference between `SIGTERM` and `SIGKILL`?
+12. Why might process creation fail?

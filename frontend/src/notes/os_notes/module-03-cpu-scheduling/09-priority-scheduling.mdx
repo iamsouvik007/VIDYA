@@ -1,0 +1,123 @@
+# Priority Scheduling
+
+## Introduction
+
+**Priority Scheduling** selects the highest-priority ready process whenever the scheduler makes a decision. It is useful when some work is considered more important or urgent than other work.
+
+Priority can be assigned using different policies. In the examples in this lesson, **a smaller priority number means a higher priority**. This is a convention for the exercise, not a universal rule across all systems.
+
+## Why Priority Scheduling Is Needed
+
+Some tasks may need preference over others, for example:
+
+- System-critical work before ordinary background work.
+- Interactive work before low-priority batch work.
+- Urgent work before routine work.
+- Tasks with stricter timing requirements before less time-sensitive tasks.
+
+The core rule is: **choose the highest-priority process among those currently ready**.
+
+## Non-Preemptive and Preemptive Priority Scheduling
+
+### Non-Preemptive Priority
+
+Once a process starts running, it continues until its CPU burst completes or it blocks. A higher-priority process that arrives during this time does not interrupt it.
+
+### Preemptive Priority
+
+If a higher-priority process becomes ready while a lower-priority process is running, the scheduler can preempt the current process and run the higher-priority one.
+
+The worked example below uses **non-preemptive** priority scheduling.
+
+## Worked Example: Non-Preemptive Priority
+
+Assume a smaller priority number means a higher priority. If two processes have the same priority, the earlier arrival wins.
+
+| Process | AT | BT | Priority |
+|---|---:|---:|---:|
+| P1 | 0 | 8 | 3 |
+| P2 | 1 | 4 | 1 |
+| P3 | 2 | 9 | 4 |
+| P4 | 3 | 5 | 2 |
+| P5 | 7 | 2 | 1 |
+
+### Build the Gantt Chart
+
+At time 0, only P1 is available, so it starts and runs non-preemptively until time 8. By then, P2, P3, P4, and P5 are ready.
+
+P2 and P5 both have priority 1. P2 arrived earlier, so P2 is selected first. After P2 finishes, P5 has the highest priority. P4 is selected next, followed by P3.
+
+| Time interval | Process | Reason |
+|---|---|---|
+| 0–8 | P1 | Only process available at time 0 |
+| 8–12 | P2 | Priority 1; earlier arrival than P5 |
+| 12–14 | P5 | Priority 1 |
+| 14–19 | P4 | Priority 2 |
+| 19–28 | P3 | Priority 4; last remaining |
+
+Text timeline: `0 | P1 | 8 | P2 | 12 | P5 | 14 | P4 | 19 | P3 | 28`
+
+## Calculate the Metrics
+
+\[
+TAT = CT - AT,\quad WT = TAT - BT,\quad RT = First\ Start - AT
+\]
+
+| Process | First start | CT | TAT | WT | RT |
+|---|---:|---:|---:|---:|---:|
+| P1 | 0 | 8 | 8 | 0 | 0 |
+| P2 | 8 | 12 | 11 | 7 | 7 |
+| P3 | 19 | 28 | 26 | 17 | 17 |
+| P4 | 14 | 19 | 16 | 11 | 11 |
+| P5 | 12 | 14 | 7 | 5 | 5 |
+
+- Average TAT = (8 + 11 + 26 + 16 + 7) / 5 = **13.6**
+- Average WT = (0 + 7 + 17 + 11 + 5) / 5 = **8.0**
+- Average RT = (0 + 7 + 17 + 11 + 5) / 5 = **8.0**
+
+## Starvation and Aging
+
+### Starvation
+
+**Starvation** occurs when a process waits for an extremely long time—or potentially indefinitely—because higher-priority processes continue to be selected ahead of it.
+
+A low-priority process can be repeatedly postponed when high-priority work keeps arriving.
+
+### Aging
+
+**Aging** gradually increases a process's priority as its waiting time grows. This gives a long-waiting process a better chance of being selected and helps reduce starvation.
+
+## Strengths of Priority Scheduling
+
+- Gives preference to important or urgent work.
+- Can support systems with distinct service requirements.
+- Allows flexible priority policies.
+- Aging can reduce starvation risk.
+
+## Weaknesses and Risks
+
+- **Starvation:** low-priority work may wait too long.
+- **Priority inversion:** a high-priority task may be blocked by a lower-priority task holding a resource it needs.
+- **Priority assignment:** choosing suitable priorities can be difficult.
+- **Fairness:** a poorly designed policy may let some tasks receive too little CPU time.
+
+## Priority Scheduling vs. SJF
+
+These algorithms use different selection criteria:
+
+- **SJF:** selects the process with the shortest available CPU burst.
+- **Priority Scheduling:** selects the process with the highest assigned priority.
+
+A long CPU-bound task can have higher priority than a short task. Priority is not a synonym for burst length.
+
+## Interview Perspective
+
+A strong answer explains the priority rule, states whether the version is preemptive or non-preemptive, and mentions starvation. Aging is a common technique for reducing starvation.
+
+Always state the priority-number convention used in a numerical problem. In this lesson's example, smaller numbers mean higher priority and equal priorities are resolved by earlier arrival.
+
+## Summary
+
+Priority Scheduling chooses the highest-priority ready process. The worked example uses non-preemptive scheduling, smaller numbers for higher priority, and earlier arrival as the tie-breaker.
+
+Its main advantage is importance-based selection. Its main risks are starvation, priority inversion, and difficult priority assignment. Aging can improve the chance that long-waiting processes eventually run.

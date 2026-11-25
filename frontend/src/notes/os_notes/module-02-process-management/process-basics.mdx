@@ -1,0 +1,284 @@
+# Process Basics
+
+A computer can run many applications, but the operating system needs a reliable way to keep track of each piece of work. It must know what is running, which memory belongs to it, what resources it is using, and what should happen when the work pauses or finishes.
+
+The operating system uses the **process** as one of its central abstractions for managing execution.
+
+By the end of this lesson, you should be able to explain why processes are needed, distinguish a program from a process, describe what a process contains, and explain how the operating system uses process information to manage running work.
+
+## 1. Why Do We Need Processes?
+
+Imagine opening a browser, a code editor, a terminal and a music player. Each application needs some combination of CPU time, memory, files, devices and network access.
+
+The operating system must keep track of each running program. For every one, it needs to know:
+
+- **What code is running** so it can manage the correct executable instructions.
+- **Which memory belongs to it** so one program does not freely overwrite another program's data.
+- **Its CPU execution state** so it can pause and resume the work correctly.
+- **Which files and sockets are open** so it can manage the resources being used.
+- **Which user and permissions apply** so access can be checked.
+- **Its current state** such as ready, running, waiting or terminated.
+- **How much CPU and memory it uses** so the system can monitor and manage resource consumption.
+- **What cleanup is required** when the work ends.
+
+Without a process abstraction, scheduling, protection, debugging, resource tracking and cleanup would become much harder to coordinate safely.
+
+![Diagram: why the operating system needs a process abstraction](./images/process-basics-why-processes.png)
+
+A useful mental model is:
+
+> **A process is the operating system's handle for a running program.**
+
+It gives the OS one manageable unit that it can schedule, protect, observe and clean up.
+
+## 2. Program vs Process
+
+The terms *program* and *process* are related, but they describe different things.
+
+### Program: stored instructions
+
+A **program** is a passive set of instructions stored in a file on a storage device. It contains executable code and other information needed to start the software.
+
+For example, an application executable may be stored on disk. Before it is started, it is simply a file; it is not currently performing work.
+
+### Process: managed execution
+
+A **process** is an active instance of a program that the operating system is managing. When the OS starts a program, it establishes the memory, execution context, identity and resources required for that instance.
+
+A process therefore contains more than the executable instructions. It also has information such as:
+
+- A Process ID (PID).
+- A virtual address space.
+- CPU execution state.
+- Open files and other resources.
+- User identity and permissions.
+- Scheduling and accounting information.
+
+| Program | Process |
+|---|---|
+| Passive instructions stored on disk | An OS-managed running instance |
+| Does not execute by itself | Has one or more threads that can execute |
+| Does not have a runtime execution state | Has execution state and process metadata |
+| Can be used to start multiple instances | Each instance is managed separately |
+
+Think of a program as a recipe and a process as one cooking session using that recipe. The recipe can be used more than once; each cooking session is a separate activity.
+
+## 3. How a Program Becomes a Process
+
+A program stored on disk is passive until it is launched. When a user starts it, the operating system prepares a managed execution environment.
+
+At a high level, the OS:
+
+1. Locates the executable and checks that it can be started.
+2. Creates the process and assigns it an identity, including a PID.
+3. Establishes the process's virtual address space and required memory mappings.
+4. Initializes the execution context needed to begin running.
+5. Sets up initial resources such as standard input, output and error, file handles, environment information and permissions.
+6. Makes the process runnable when it is ready for scheduling.
+7. Uses the scheduler to decide when a thread belonging to that process receives CPU time.
+
+The exact implementation differs across operating systems. Also, creating a process does not mean every byte of the executable is immediately copied into RAM; memory can be mapped and loaded as it is needed.
+
+## 4. The Same Program Can Create Multiple Processes
+
+One executable file can be started more than once. Each launch can create a separate process instance.
+
+For example, imagine opening two terminal windows from the same terminal application:
+
+- Both instances come from the same program.
+- Each running instance has its own process identity.
+- Each has its own process state and resources.
+- Work in one terminal is managed separately from work in the other.
+
+This is why the number of program files on disk is not the same as the number of processes currently present in the system.
+
+## 5. What Does a Process Contain?
+
+A process is not simply code executing on a CPU. It is a managed execution environment made up of several kinds of information and resources.
+
+A helpful way to organize it is into three broad groups:
+
+1. Memory used by the process.
+2. CPU execution state needed to run or resume it.
+3. Resources and identity information tracked by the operating system.
+
+### 5.1 Memory parts
+
+A process's virtual address space commonly contains several regions.
+
+| Region | Purpose |
+|---|---|
+| **Code / text** | Contains executable instructions. |
+| **Data** | Holds global and static data used by the program. |
+| **Heap** | Supports dynamic memory allocation while the program runs. |
+| **Stack** | Holds function-call information, local variables and return addresses. |
+
+The **stack** is used as functions call other functions and return. Each active call needs space for information such as its local variables and return point.
+
+The **heap** is used when a program requests memory dynamically during execution. The program can request and release heap memory as its needs change.
+
+These regions describe a common process memory layout; the exact layout and implementation vary by operating system and executable format.
+
+### 5.2 CPU execution state
+
+The operating system must preserve enough information to stop a thread and later continue it correctly.
+
+Important parts include:
+
+- **Program counter (PC):** identifies the next instruction to execute.
+- **Stack pointer (SP):** identifies the current position in the thread's stack.
+- **CPU registers:** hold values currently being used by the processor.
+
+For example, a process may be running and then need to wait for disk input. When it is scheduled again, the operating system and processor must restore the execution context so the work can continue from the correct point.
+
+### 5.3 Resources and identity
+
+A process also uses resources and carries identity information. Common examples include:
+
+- **File descriptors:** small non-negative integers that identify open files, devices, pipes or sockets within a process.
+- **Sockets:** endpoints used for communication.
+- **Signal handlers:** define how a process responds to particular signals.
+- **Credentials:** include user and group identity used for access checks.
+- **Resource limits:** constrain the amount of selected resources a process may consume.
+- **Kernel metadata:** information maintained by the operating system to manage the process.
+
+## 6. PID and PPID
+
+Every process needs an identity so that the operating system and system tools can refer to the correct running instance.
+
+### PID — Process ID
+
+A **Process ID (PID)** is the identifier assigned to a process. Tools and system calls use it to identify a particular process.
+
+### PPID — Parent Process ID
+
+A **Parent Process ID (PPID)** identifies the process that created the process being examined.
+
+For example, when a shell starts a command, the shell commonly acts as the parent and the command runs in a child process.
+
+| Term | Meaning |
+|---|---|
+| PID | Identity of this process |
+| PPID | PID of this process's parent |
+
+## 7. Parent and Child Processes
+
+Processes are often organized into parent-child relationships.
+
+A parent process can create a child process. The parent may then wait for the child to finish and collect its exit status.
+
+This relationship is useful for:
+
+- Organizing processes into a process tree.
+- Allowing a parent to wait for a child.
+- Collecting the child's exit status.
+- Managing worker processes.
+- Coordinating cleanup.
+
+A **zombie process** is a child process that has finished execution but whose parent has not yet collected its termination status. It is no longer running, but the OS retains a small record so the parent can collect the result.
+
+
+## 8. Application vs Process
+
+An **application** is the user-facing software that a person opens and interacts with. A **process** is an operating-system-managed execution instance.
+
+The relationship is not always one application to one process.
+
+A modern browser, for example, may use several processes for different responsibilities:
+
+- A main browser process.
+- Renderer processes for pages or tabs.
+- A GPU process.
+- A network-related process.
+- Processes for extensions or other isolated work.
+
+Using separate processes can improve isolation and help contain some failures. If one renderer process crashes, the entire browser does not necessarily have to crash.
+
+Remember:
+
+> **Applications are what users work with; processes are among the units the operating system manages.**
+
+## 9. How the Operating System Uses Processes
+
+The process abstraction gives the operating system a structured way to manage running work.
+
+### Scheduling
+
+The OS uses process and thread information to decide which work should receive CPU time. The scheduler selects runnable threads for available CPU cores.
+
+### Protection
+
+The operating system uses memory-management mechanisms to isolate process address spaces. This helps prevent one process from directly modifying another process's memory.
+
+### Resource tracking
+
+The OS tracks resources used by a process, such as memory, open files, sockets and CPU time.
+
+### Control
+
+The OS provides mechanisms to inspect, pause, resume, signal, wait for and terminate processes.
+
+### Cleanup
+
+When a process exits, the operating system releases resources associated with it. Parent-child cleanup may also require the parent to collect the child's exit status.
+
+## 10. Real-World Examples
+
+### Running a Python file
+
+When you run:
+
+```bash
+python app.py
+```
+
+the Python interpreter is started as a process. It reads and executes the instructions in `app.py` within that process.
+
+### Browser tabs
+
+A browser may use multiple processes to isolate different tasks. This can help limit the effect of a renderer crash and separate responsibilities.
+
+### Backend server
+
+A backend service may create worker processes to handle work separately. Each worker has its own process identity and resources.
+
+### Database
+
+A database process manages its execution, memory buffers, open files and network connections while serving requests.
+
+### Terminal command
+
+When a shell runs a command, it commonly creates a child process to execute that command. The shell can wait for it and then display the next prompt.
+
+These examples show why the process abstraction matters: it makes execution manageable, observable and easier to control.
+
+## 11. Key Takeaways
+
+- A **program** is passive instructions stored on disk.
+- A **process** is an OS-managed instance of a running program.
+- A process is more than code: it has memory, CPU execution state, resources and kernel metadata.
+- The process memory view commonly includes code, data, heap and stack.
+- The program counter, registers and stack pointer help preserve execution state.
+- A PID identifies a process; a PPID identifies its parent.
+- The same program can create multiple independent process instances.
+- Parent-child relationships support waiting, exit-status collection and cleanup.
+- One application can use multiple processes.
+- The OS uses processes to schedule, protect, track, control and clean up running work.
+
+The central idea is that **a process gives the operating system one manageable unit for running work**.
+
+## 12. Check Your Understanding
+
+1. What is the main difference between a program and a process?
+2. Why does the operating system need a process abstraction?
+3. What information does a process need beyond its executable code?
+4. What is the difference between PID and PPID?
+5. Can two processes be created from the same program file?
+6. What is the role of the stack and heap?
+7. Why does a process need a program counter and CPU registers?
+8. How can one browser application use multiple processes?
+9. What is a zombie process?
+10. Name five responsibilities the OS performs using process information.
+
+
+<!-- Asset note: the source notes mentioned Images 8–12 but did not include their image URLs or image files. Only the process-abstraction diagram visible in the supplied screenshot has been included. -->

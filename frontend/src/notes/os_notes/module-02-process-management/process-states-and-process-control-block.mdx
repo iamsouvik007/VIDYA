@@ -1,0 +1,332 @@
+# Process States and Process Control Block (PCB)
+
+A computer can have many processes present at the same time, but only a limited number of threads can execute on the available CPU cores at any one instant. Some processes are ready to run, some are waiting for events, and others may have already finished.
+
+The operating system needs two related concepts to manage this work:
+
+- **Process state** describes the current condition of a process.
+- **Process Control Block (PCB)** stores the information the operating system needs to manage that process.
+
+A useful way to remember the difference is:
+
+> **State tells what is happening now. PCB stores what the OS must remember.**
+
+## 1. Why Process States and the PCB Exist
+
+Imagine a computer with many processes open. Not all of them can use the CPU at the same time.
+
+Some may be:
+
+- Executing on a CPU core.
+- Ready and waiting for CPU time.
+- Waiting for disk or network activity.
+- Waiting for keyboard input or a timer.
+- Stopped by a signal or debugger.
+- Finished but not yet fully cleaned up.
+
+The operating system needs to know which situation applies to each process. That is the purpose of process state.
+
+It also needs to remember each process's identity, execution context, scheduling information, memory and resources. That is the purpose of the PCB.
+
+![Diagram: process state and process-management information](https://static.takeuforward.org/content/1786018976_B_Oqq4g3.webp)
+
+## 2. The Five Common Process States
+
+A process moves through different states during its lifetime. The traditional five-state model provides a simple way to understand its execution.
+
+### 2.1 New
+
+The process is in the **New** state while the operating system is creating it.
+
+During this phase, the OS initializes the information required to manage the process. This may include assigning a PID, preparing its memory environment, initializing resources and setting up scheduling information.
+
+The process is being created; it is not yet ready for normal CPU execution.
+
+### 2.2 Ready
+
+A process in the **Ready** state has everything needed to run, but it is waiting for CPU time.
+
+It is placed in a ready queue or equivalent scheduler data structure. When a CPU core becomes available, the scheduler can select it.
+
+Remember: a ready process is not waiting for an external event. It is waiting for the CPU.
+
+### 2.3 Running
+
+A process is in the **Running** state while one of its threads is executing on a CPU core.
+
+The CPU is currently carrying out instructions for that execution context.
+
+A process may stop running because its time slice ends, it needs to wait for I/O, it is interrupted or it finishes execution.
+
+### 2.4 Waiting or Blocked
+
+A process is **Waiting** (also called **Blocked**) when it cannot continue until a particular event happens.
+
+Examples include:
+
+- Waiting for keyboard input.
+- Waiting for a disk read or write to complete.
+- Waiting for network data.
+- Waiting for a timer.
+- Waiting for a lock or another required event.
+
+While the process is blocked, the scheduler can give CPU time to other runnable work. When the event completes, the process can become ready again.
+
+### 2.5 Terminated
+
+A process reaches the **Terminated** state when it finishes normally or is stopped permanently.
+
+The operating system begins cleanup, such as releasing resources and recording the exit status. Depending on the parent-child lifecycle, a minimal record may remain until the parent collects the child's status.
+
+## 3. Ready vs Waiting: The Important Difference
+
+This is one of the most important distinctions in process-state questions.
+
+| Ready | Waiting / Blocked |
+|---|---|
+| The process can run. | The process cannot run yet. |
+| It is waiting for CPU time. | It is waiting for an event or resource. |
+| The scheduler can select it when a core is available. | It must first receive the event it needs. |
+| Example: CPU is busy with another task. | Example: waiting for disk I/O or keyboard input. |
+
+For example, suppose a process requests a disk read.
+
+- While the disk operation is incomplete, the process is waiting.
+- When the disk operation completes, it becomes ready.
+- It can run again when the scheduler assigns CPU time.
+
+**Memory rule:** Ready means “I need the CPU.” Waiting means “I need an event.”
+
+## 4. Process-State Flow and Transitions
+
+A process typically begins in New. After creation and initialization, it becomes Ready. The scheduler can then select it for execution.
+
+![Diagram: the process-state transition model](https://static.takeuforward.org/content/1785325472_pmPT8w_Z.webp)
+
+### Main transitions
+
+| Transition | What causes it |
+|---|---|
+| **New → Ready** | The process has been initialized and can wait for CPU time. |
+| **Ready → Running** | The scheduler dispatches it to a CPU core. |
+| **Running → Waiting** | It requests I/O or must wait for an event. |
+| **Waiting → Ready** | The required event completes. |
+| **Running → Ready** | Its time slice ends or it is descheduled. |
+| **Running → Terminated** | It exits or is terminated. |
+
+### Time slices and descheduling
+
+A process does not have to keep the CPU until it finishes. The scheduler can allow it to run for a limited period, called a **time slice** or **time quantum**, and then move it back to Ready.
+
+For example, a scheduler on a dual-core system may run P1 and P2, then later schedule P3 and P4. The actual scheduling policy determines which work runs and for how long.
+
+This rapid switching helps multiple processes make progress over time.
+
+![Diagram: scheduling and process switching](https://static.takeuforward.org/content/1786020088_jRzM4QM0.webp)
+
+### CPU-bound and I/O-bound behavior
+
+- A **CPU-bound** workload spends much of its time doing computation. It may frequently move between Ready and Running.
+- An **I/O-bound** workload often requests input/output. It may move from Running to Waiting while the operation completes, then return to Ready.
+
+These patterns help explain why many open applications are not constantly using the CPU.
+
+## 5. Linux Process States
+
+Linux tools show process states using single-letter codes. These are useful when inspecting a running system.
+
+| Linux state | Meaning |
+|---|---|
+| `R` | Running or runnable |
+| `S` | Interruptible sleep |
+| `D` | Uninterruptible sleep, often associated with kernel or I/O wait |
+| `T` | Stopped |
+| `t` | Tracing stop |
+| `Z` | Zombie |
+| `I` | Idle kernel thread |
+
+### Important detail about `R`
+
+In Linux, `R` can mean either currently running or runnable and waiting for CPU time. It does not always mean the process is executing on a CPU core at that exact instant.
+
+### Interruptible sleep: `S`
+
+A process in interruptible sleep is waiting for an event and can generally be woken by an eligible signal or event.
+
+### Uninterruptible sleep: `D`
+
+A process in uninterruptible sleep is commonly waiting inside the kernel for an operation such as I/O to complete. Signals do not normally make it leave this state immediately; the kernel operation must reach a point where the task can be woken.
+
+### Zombie: `Z`
+
+A zombie is a child process that has already terminated, but its parent has not collected its exit status.
+
+A zombie:
+
+- Is not running.
+- Does not consume CPU to execute instructions.
+- Retains a minimal process record, including its PID and exit status.
+- Is removed when its status is collected by the parent or an appropriate reaper.
+
+### Stopped: `T` or `t`
+
+A stopped process is paused. This may happen after `Ctrl+Z`, a `SIGSTOP` signal or a debugger action.
+
+A stopped process can be continued with `SIGCONT`.
+
+![Diagram: Linux process states](https://static.takeuforward.org/content/1786020067_yThLxl_w.webp)
+
+### Observe process states on Linux
+
+Run:
+
+```bash
+ps -o pid,ppid,state,comm
+```
+
+This displays the PID, parent PID, state and command for processes.
+
+A quick interpretation:
+
+- `Z` means zombie.
+- `T` or `t` means stopped.
+- `S` or `D` usually indicates a sleeping or waiting task.
+- `R` means running or runnable.
+
+## 6. What Is a Process Control Block (PCB)?
+
+The **Process Control Block (PCB)** is the kernel-side record containing information the operating system needs to manage a process.
+
+It is not the program's source code or its entire memory. It is management information used by the OS to identify, schedule, pause, resume, track and clean up the process.
+
+![Diagram: the contents of a Process Control Block](https://static.takeuforward.org/content/1786018940_AwvTR571.webp)
+
+The PCB is commonly explained using five groups of information.
+
+### 6.1 Identity information
+
+This information identifies the process and the user or group associated with it.
+
+It can include:
+
+- **PID:** Process ID.
+- **PPID:** Parent Process ID.
+- **Process group or session:** groups processes for management and job control.
+- **UID:** User ID.
+- **GID:** Group ID.
+
+### 6.2 Execution state
+
+This information allows the operating system to understand the process's current condition and preserve its CPU execution context.
+
+It can include:
+
+- Current process state.
+- Program counter.
+- CPU registers.
+- Stack pointer.
+
+The program counter identifies the next instruction to execute. Registers contain current CPU working values. The stack pointer identifies the current position in the thread's stack.
+
+### 6.3 Scheduling information
+
+Scheduling information helps the OS decide when and where the process's runnable threads should execute.
+
+It can include:
+
+- Priority.
+- CPU usage or accounting information.
+- Scheduling policy or class.
+- Links to scheduler queues.
+
+### 6.4 Memory and resource information
+
+This group records the memory environment and resources associated with the process.
+
+It can include:
+
+- Address-space metadata.
+- Memory mappings.
+- Page-table-related information.
+- Open files and sockets.
+- Current directory.
+- I/O status.
+- Signal-related information.
+- Resource limits.
+
+### 6.5 Cleanup and accounting information
+
+The operating system also needs information to track resource usage, handle termination and complete cleanup. This may include exit status and resource-accounting details.
+
+The exact internal data structures vary by operating system. PCB is a useful conceptual model for the information needed to manage a process.
+
+## 7. Context Switching: How the PCB Helps
+
+A **context switch** happens when the CPU stops executing one thread and starts executing another. The operating system must preserve the outgoing execution context and restore the incoming one.
+
+Suppose Process A is running and Process B is ready.
+
+![Diagram: context switching between processes](https://static.takeuforward.org/content/1785325430_wjw2_arM.webp)
+
+### Simplified context-switch sequence
+
+1. Process A is executing.
+2. A timer interrupt, blocking event or other scheduling event causes the kernel to regain control.
+3. The operating system saves A's relevant CPU execution state.
+4. The scheduler selects runnable work belonging to Process B.
+5. The operating system restores B's saved execution state.
+6. The CPU continues executing B from its saved point.
+
+The saved context includes values such as registers, the program counter and the stack pointer. These values allow execution to resume correctly.
+
+### Why these values matter
+
+| Item | Why it matters |
+|---|---|
+| **Program counter (PC)** | Identifies the next instruction to execute. |
+| **Registers** | Preserve current CPU working values. |
+| **Stack pointer (SP)** | Preserves the current position in the thread's stack. |
+
+The scheduler makes the selection decision; the saved execution context allows the selected work to continue correctly. In real systems, context switching involves kernel data structures and hardware mechanisms beyond this simplified model.
+
+## 8. OS Queues and Lists
+
+The operating system organizes processes and tasks using kernel data structures. These are often explained using queues and lists.
+
+- **Ready queue:** runnable work waiting for CPU time.
+- **Wait queue:** tasks waiting for an event, such as I/O completion, lock availability or a signal.
+- **Device queue:** tasks waiting for a particular device operation.
+- **Child list:** information used to track parent-child relationships.
+
+The exact structures and scheduling implementation differ across operating systems, but the purpose is to organize work so it can be scheduled and managed.
+
+## 9. Key Takeaways
+
+- Process state describes the current condition of a process.
+- The PCB stores the information the OS needs to manage it.
+- **New** means the process is being created.
+- **Ready** means it can run but needs CPU time.
+- **Running** means one of its threads is executing on a CPU core.
+- **Waiting / Blocked** means it needs an event or resource before it can run.
+- **Terminated** means execution has ended and cleanup is taking place.
+- In Linux, `R` means running or runnable, `S` means interruptible sleep, `D` means uninterruptible sleep, `T` means stopped and `Z` means zombie.
+- The PCB contains identity, execution, scheduling, memory and resource information.
+- Context switching saves and restores execution context so work can pause and resume.
+- Ready queues and wait queues help organize runnable and waiting work.
+
+The central distinction is:
+
+> **Process state tells the OS what is happening to a process; the PCB helps the OS remember how to manage it.**
+
+## 10. Check Your Understanding
+
+1. Why can many processes exist even when only a few threads are executing?
+2. What is the difference between Ready and Waiting?
+3. What happens when a running process requests disk I/O?
+4. What is the difference between a zombie and a stopped process?
+5. What does Linux state `R` actually mean?
+6. What is stored in a PCB?
+7. Why does the OS preserve the program counter and CPU registers?
+8. What happens during a context switch?
+9. What is the purpose of the ready queue?
+10. Why is process state not the same thing as the PCB?

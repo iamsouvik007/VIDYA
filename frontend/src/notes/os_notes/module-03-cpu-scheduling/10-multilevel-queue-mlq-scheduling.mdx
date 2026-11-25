@@ -1,0 +1,141 @@
+# Multilevel Queue (MLQ) Scheduling
+
+## Introduction
+
+**Multilevel Queue (MLQ) Scheduling** divides the ready queue into multiple fixed queues. Each queue represents a category of work and can have its own priority and scheduling policy.
+
+This approach is useful when different types of work have different scheduling needs. For example, system tasks, interactive tasks, and batch tasks may not need the same treatment.
+
+## Why Multilevel Queue Scheduling Is Needed
+
+A single ready queue may not be enough when the system handles very different categories of work.
+
+- **System tasks** may need high priority.
+- **Interactive tasks** often need quick response.
+- **Batch tasks** may tolerate longer waits.
+
+MLQ separates these categories into queues so that the scheduler can apply different rules to each class.
+
+## Core Idea
+
+In a basic MLQ design:
+
+1. The ready work is divided into multiple fixed queues.
+2. Each process is assigned to a queue, usually when it enters the system.
+3. Each queue may use a different scheduling algorithm.
+4. The scheduler decides how CPU time is shared between queues.
+5. In the basic fixed-queue model, a process does not move between queues.
+
+![MLQ queue structure](https://static.takeuforward.org/content/1786181888_tCwAwAFV.webp)
+
+## Fixed Queue Assignment
+
+The key characteristic of basic MLQ is that queue membership is fixed. A process classified as batch work stays in the batch queue; it is not automatically promoted just because its behavior changes.
+
+This makes MLQ straightforward, but also rigid. Incorrect classification can place a process in a queue whose scheduling policy does not suit it.
+
+![Fixed queue assignment](https://static.takeuforward.org/content/1786181875_aEr3KLia.webp)
+
+## Worked Example
+
+Assume three queues with strict queue priority:
+
+| Queue | Category | Priority |
+|---|---|---|
+| Q0 | System | Highest |
+| Q1 | Interactive | Middle |
+| Q2 | Batch | Lowest |
+
+Within each queue, use FCFS. A higher-priority queue can preempt a lower-priority queue. There is no movement between queues.
+
+Given processes:
+
+| Process | AT | BT | Queue |
+|---|---:|---:|---|
+| P1 | 0 | 8 | Q2 (Batch) |
+| P2 | 1 | 4 | Q1 (Interactive) |
+| P3 | 2 | 9 | Q2 (Batch) |
+| P4 | 3 | 5 | Q1 (Interactive) |
+| P5 | 7 | 2 | Q0 (System) |
+
+### Build the Gantt Chart
+
+**0–1:** P1 begins in Q2 because it is the only available process.
+
+**At time 1:** P2 arrives in Q1. Q1 has higher priority than Q2, so P1 is preempted with 7 units remaining. P2 runs.
+
+**At time 2:** P3 arrives in Q2. It cannot preempt P2 because Q2 has lower priority than Q1.
+
+**At time 3:** P4 arrives in Q1. It joins behind P2 because FCFS is used within Q1.
+
+**1–5:** P2 completes. P4 is next in the highest non-empty queue.
+
+**5–7:** P4 runs. At time 7, P5 arrives in Q0, which has the highest priority, so P4 is preempted with 3 units remaining.
+
+**7–9:** P5 completes.
+
+**9–12:** P4 resumes and completes.
+
+**12–19:** Q0 and Q1 are empty. Q2 is selected, and P1 runs before P3 because P1 entered that queue first.
+
+**19–28:** P3 completes.
+
+Text timeline: `0 | P1 | 1 | P2 | 5 | P4 | 7 | P5 | 9 | P4 | 12 | P1 | 19 | P3 | 28`
+
+![MLQ worked example](https://static.takeuforward.org/content/1785767016_vfhTXQmC.webp)
+
+## Calculate the Metrics
+
+\[
+TAT = CT - AT,\quad WT = TAT - BT,\quad RT = First\ Start - AT
+\]
+
+| Process | First start | CT | TAT | WT | RT |
+|---|---:|---:|---:|---:|---:|
+| P1 | 0 | 19 | 19 | 11 | 0 |
+| P2 | 1 | 5 | 4 | 0 | 0 |
+| P3 | 19 | 28 | 26 | 17 | 17 |
+| P4 | 5 | 12 | 9 | 4 | 2 |
+| P5 | 7 | 9 | 2 | 0 | 0 |
+
+- Average TAT = (19 + 4 + 26 + 9 + 2) / 5 = **12.0**
+- Average WT = (11 + 0 + 17 + 4 + 0) / 5 = **6.4**
+- Average RT = (0 + 0 + 17 + 2 + 0) / 5 = **3.8**
+
+## Main Observation
+
+MLQ chooses the queue before it chooses a process within that queue. In this example, system work preempts interactive work, and interactive work preempts batch work. After the higher-priority queues become empty, batch work receives the CPU.
+
+## Strengths of MLQ
+
+- Separates different workload categories.
+- Allows each queue to use its own scheduling algorithm.
+- Can protect system or interactive work by giving it higher priority.
+- Provides a clear and manageable policy when process classes are known.
+
+## Weaknesses of MLQ
+
+- **Rigid assignment:** processes do not move between queues in the basic model.
+- **Starvation risk:** lower-priority queues may receive little or no CPU time if higher queues remain busy.
+- **Classification difficulty:** assigning a process to the wrong queue can hurt performance.
+- **Limited adaptation:** the algorithm does not automatically respond to changes in a process's behavior.
+
+## MLQ vs. MLFQ
+
+| MLQ | MLFQ |
+|---|---|
+| Queue assignment is fixed in the basic model. | Processes can move between queues. |
+| Classification is usually decided in advance. | Feedback from observed behavior influences priority. |
+| Simpler but rigid. | More adaptive but more complex. |
+
+## Interview Perspective
+
+Explain that MLQ separates ready processes into fixed classes. The scheduler first decides which queue gets CPU time, then applies the scheduling policy within that queue.
+
+Mention the two major concerns: fixed assignment and starvation of lower-priority queues under strict priority.
+
+## Summary
+
+Multilevel Queue Scheduling divides ready work into fixed queues for different process categories. In the example, Q0 is system, Q1 is interactive, and Q2 is batch. Strict queue priority is applied, with FCFS inside each queue.
+
+MLQ makes it possible to use different policies for different classes of work, but its fixed queue assignment is rigid and lower-priority queues can starve.

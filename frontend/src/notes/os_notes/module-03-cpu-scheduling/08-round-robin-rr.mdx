@@ -1,0 +1,104 @@
+# Round Robin (RR) Scheduling
+
+## Introduction
+
+**Round Robin (RR)** is a preemptive CPU scheduling algorithm designed for time-sharing systems. Each ready process receives a turn on the CPU for at most a fixed duration called the **time quantum**.
+
+Round Robin uses a ready queue, usually treated as a circular FIFO queue in the textbook model. It aims to give runnable processes regular opportunities to execute and improve response time.
+
+## Core Rule
+
+1. Select the process at the head of the ready queue.
+2. Run it for at most one time quantum.
+3. If it finishes, remove it from the queue.
+4. If it still has remaining CPU time, preempt it and place it at the tail of the ready queue.
+5. Continue with the next process.
+
+Round Robin requires preemption, a timer interrupt (or equivalent mechanism), and context switching.
+
+## Time Quantum Trade-off
+
+The time quantum has a major effect on Round Robin's behavior.
+
+| Quantum size | Effect |
+|---|---|
+| **Very small** | Better opportunity for frequent response, but many context switches and higher overhead. |
+| **Very large** | Fewer switches, but behavior approaches FCFS and response can worsen. |
+| **Balanced** | Tries to provide a useful compromise between responsiveness and switching cost. |
+
+There is no single ideal quantum for every workload. The appropriate choice depends on the system and its goals.
+
+## Worked Example
+
+Consider four processes and a time quantum of 4 time units:
+
+| Process | Arrival Time (AT) | Burst Time (BT) |
+|---|---:|---:|
+| P1 | 0 | 10 |
+| P2 | 1 | 5 |
+| P3 | 2 | 8 |
+| P4 | 3 | 4 |
+
+Assume one CPU core, zero context-switching cost, and that newly arrived processes join the ready queue in arrival order.
+
+### Build the Gantt Chart
+
+- **0–4: P1.** P1 is the only process initially available. It has 6 units remaining and returns to the queue's tail.
+- **4–8: P2.** P2 runs for 4 units and has 1 unit remaining.
+- **8–12: P3.** P3 runs for 4 units and has 4 units remaining.
+- **12–16: P4.** P4 uses its full 4 units and finishes.
+- **16–20: P1.** P1 runs again and has 2 units remaining.
+- **20–21: P2.** P2 uses its final unit and finishes.
+- **21–25: P3.** P3 completes its remaining 4 units.
+- **25–27: P1.** P1 completes its final 2 units.
+
+Text timeline: `0 | P1 | 4 | P2 | 8 | P3 | 12 | P4 | 16 | P1 | 20 | P2 | 21 | P3 | 25 | P1 | 27`
+
+## Calculate the Metrics
+
+\[
+TAT = CT - AT,\quad WT = TAT - BT,\quad RT = First\ Start - AT
+\]
+
+| Process | First start | CT | TAT | WT | RT |
+|---|---:|---:|---:|---:|---:|
+| P1 | 0 | 27 | 27 | 17 | 0 |
+| P2 | 4 | 21 | 20 | 15 | 3 |
+| P3 | 8 | 25 | 23 | 15 | 6 |
+| P4 | 12 | 16 | 13 | 9 | 9 |
+
+- Average TAT = (27 + 20 + 23 + 13) / 4 = **20.75**
+- Average WT = (17 + 15 + 15 + 9) / 4 = **14.0**
+- Average RT = (0 + 3 + 6 + 9) / 4 = **4.5**
+
+## Waiting Time vs. Response Time in RR
+
+Response time is measured only until the first CPU allocation. Waiting time includes all ready-queue waits, including the waits that occur after a process is preempted and returned to the queue.
+
+For P1, response time is 0 because it starts immediately. Its waiting time is 17 because it waits between its CPU turns. Therefore, WT can be much greater than RT in Round Robin.
+
+## Strengths of Round Robin
+
+- **Good response opportunity:** every ready process receives a turn after a bounded wait, assuming the scheduler continues making progress.
+- **Fair CPU sharing:** runnable processes receive CPU time in rotation under the basic model.
+- **Prevents one process from monopolizing a core:** a process is preempted when its quantum expires.
+- **Suitable for time-sharing:** regular turns help interactive workloads.
+
+## Weaknesses of Round Robin
+
+- A very small quantum creates excessive context-switch overhead.
+- A very large quantum makes the behavior resemble FCFS.
+- Turnaround time may be higher than algorithms that favor short jobs.
+- Performance depends on selecting an appropriate quantum.
+
+## Interview Perspective
+
+Explain the time-quantum rule and the two possible outcomes after a turn: the process either finishes or is preempted and moved to the tail of the queue.
+
+A good answer also mentions the quantum trade-off: a smaller quantum can improve responsiveness but increases switching overhead; a larger quantum reduces overhead but approaches FCFS behavior.
+
+## Summary
+
+Round Robin gives each ready process the CPU for at most one fixed time quantum. An unfinished process returns to the tail of the ready queue, while a completed process leaves the queue.
+
+For the example with quantum 4, the averages are **20.75** turnaround units, **14.0** waiting units, and **4.5** response units. Round Robin offers regular CPU sharing, but its performance depends strongly on the time quantum.

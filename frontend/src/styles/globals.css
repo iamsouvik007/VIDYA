@@ -1,0 +1,409 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #080D0E;
+  --bg-secondary: #0D1415;
+  --bg-section: #101819;
+  --bg-card: #142021;
+  --bg-elevated: #192728;
+  --bg-interactive: #203031;
+
+  --brand-primary: #20C9B7;
+  --brand-bright: #36E0CC;
+  --brand-deep: #0D9488;
+  --brand-soft: #80E8DA;
+  --brand-glow: rgba(32, 201, 183, 0.20);
+  --brand-hover-glow: rgba(32, 201, 183, 0.32);
+
+  --accent-blue: #38BDF8;
+  --accent-violet: #A78BFA;
+  --accent-green: #34D399;
+  --accent-amber: #F4A261;
+  --accent-rose: #FB7185;
+
+  --text-primary: #F5F7F7;
+  --text-secondary: #A3B1B0;
+  --text-muted: #748483;
+  --text-disabled: #515F5E;
+
+  --border-subtle: rgba(150, 190, 185, 0.13);
+  --border-strong: rgba(32, 201, 183, 0.28);
+
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+}
+
+html {
+  background-color: #080D0E;
+  color: #F5F7F7;
+  font-size: 16px;
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: #080D0E;
+  color: #F5F7F7;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.font-handwriting {
+  font-family: 'Caveat', cursive, sans-serif;
+}
+
+.font-mono-code {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+}
+
+/* ─── Custom Dark Minimalist Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080D0E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #182526;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #223536;
+}
+
+/* ─── Focus Visible Ring Standard ─── */
+:focus-visible {
+  outline: 2px solid #20C9B7;
+  outline-offset: 2px;
+}
+
+/* ─── 3D Dual-Page Flip Animations for the Original VIDYA Hero Book ─── */
+/* Leaf 1: First page turn from right to left across central spine */
+@keyframes flipLeafOne {
+
+  0%,
+  10% {
+    transform: rotateY(0deg) translateZ(3px) rotateZ(0deg);
+  }
+
+  14% {
+    transform: rotateY(-35deg) translateZ(26px) rotateZ(-1.5deg);
+  }
+
+  20% {
+    transform: rotateY(-90deg) translateZ(38px) rotateZ(-2.4deg);
+  }
+
+  26% {
+    transform: rotateY(-145deg) translateZ(26px) rotateZ(-1.5deg);
+  }
+
+  30%,
+  86% {
+    transform: rotateY(-180deg) translateZ(1.5px) rotateZ(0deg);
+  }
+
+  89% {
+    transform: rotateY(-135deg) translateZ(26px) rotateZ(1.5deg);
+  }
+
+  91% {
+    transform: rotateY(-90deg) translateZ(36px) rotateZ(2.2deg);
+  }
+
+  93.5% {
+    transform: rotateY(-45deg) translateZ(26px) rotateZ(1.5deg);
+  }
+
+  96%,
+  100% {
+    transform: rotateY(0deg) translateZ(3px) rotateZ(0deg);
+  }
+}
+
+/* Leaf 2: Second page turn from right to left, settling on top of Leaf 1 */
+@keyframes flipLeafTwo {
+
+  0%,
+  42% {
+    transform: rotateY(0deg) translateZ(1.5px) rotateZ(0deg);
+  }
+
+  46% {
+    transform: rotateY(-35deg) translateZ(26px) rotateZ(-1.5deg);
+  }
+
+  52% {
+    transform: rotateY(-90deg) translateZ(38px) rotateZ(-2.4deg);
+  }
+
+  58% {
+    transform: rotateY(-145deg) translateZ(26px) rotateZ(-1.5deg);
+  }
+
+  62%,
+  74% {
+    transform: rotateY(-180deg) translateZ(3.2px) rotateZ(0deg);
+  }
+
+  77% {
+    transform: rotateY(-135deg) translateZ(26px) rotateZ(1.5deg);
+  }
+
+  79% {
+    transform: rotateY(-90deg) translateZ(36px) rotateZ(2.2deg);
+  }
+
+  81.5% {
+    transform: rotateY(-45deg) translateZ(26px) rotateZ(1.5deg);
+  }
+
+  84%,
+  100% {
+    transform: rotateY(0deg) translateZ(1.5px) rotateZ(0deg);
+  }
+}
+
+/* Dynamic Spine Shadow pulsing with each turn */
+@keyframes dualPageSpineShadow {
+
+  0%,
+  9%,
+  31%,
+  41%,
+  63%,
+  73%,
+  85%,
+  97%,
+  100% {
+    opacity: 0.55;
+    transform: scaleX(1);
+  }
+
+  20%,
+  52% {
+    opacity: 0.95;
+    transform: scaleX(1.75);
+  }
+}
+
+/* Floating Hover Animation for Book */
+@keyframes bookFloating {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotateX(13deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotateX(12deg);
+  }
+}
+
+.animate-book-float {
+  animation: bookFloating 6s ease-in-out infinite;
+}
+
+/* Blinking Typewriter Cursor */
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Ambient Pulse for Nodes */
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.08);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+/* Horizon Curve Luminous Shimmer */
+@keyframes horizonShimmer {
+
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-horizon-shimmer {
+  animation: horizonShimmer 4s ease-in-out infinite;
+}
+
+/* ─── CTA Orbital Rotation Keyframes ─── */
+@keyframes orbitClockwise {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCounterClockwise {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes gentleFloat {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-orbit-cw-slow {
+  animation: orbitClockwise 120s linear infinite;
+}
+
+.animate-orbit-ccw-medium {
+  animation: orbitCounterClockwise 90s linear infinite;
+}
+
+.animate-orbit-cw-fast {
+  animation: orbitClockwise 60s linear infinite;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+/* ─── Energy Ring Animation ─── */
+@keyframes energyRingSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-energy-ring {
+  animation: energyRingSpin 12s linear infinite;
+}
+
+/* ─── Waveform Bar Animation ─── */
+@keyframes waveformOscillate {
+
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* ─── Chart Line Drawing ─── */
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: var(--line-length, 1000);
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ─── Fade In Up ─── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* Prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-book-float {
+    animation: none !important;
+    transform: rotateX(13deg) !important;
+  }
+
+  .animate-orbit-cw-slow,
+  .animate-orbit-ccw-medium,
+  .animate-orbit-cw-fast,
+  .animate-gentle-float,
+  .animate-energy-ring {
+    animation: none !important;
+  }
+}

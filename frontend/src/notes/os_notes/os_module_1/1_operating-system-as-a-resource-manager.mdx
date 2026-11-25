@@ -1,0 +1,327 @@
+# Operating System as a Resource Manager
+
+An operating system does more than provide a convenient way for applications to interact with hardware. It also **coordinates the resources of the computer** so that many programs can work safely and efficiently.
+
+A running computer may have a browser, code editor, terminal, music player, database and several background services active at the same time. Each of them needs some combination of CPU time, memory, files, storage, network access and input/output devices. These resources are limited, so the operating system must decide how they are used.
+
+By the end of this lesson, you should be able to explain how an operating system manages the CPU, memory, files and devices, why applications use system calls, and how these responsibilities appear in everyday activities.
+
+## 1. The Operating System as a Resource Manager
+
+A **resource** is anything a program needs from the computer to perform its work. Common examples include:
+
+- **CPU time** to execute instructions.
+- **RAM** to hold active code and data.
+- **Storage** to keep information for later use.
+- **Files and directories** to organize persistent data.
+- **Input/output devices** such as a keyboard, camera, microphone and display.
+- **Network resources** to communicate with other systems.
+
+Several programs may need the same resource at once. For example, a browser may be playing a video while a code editor is compiling a project and a music player is playing audio.
+
+The operating system coordinates these requests. It decides **which resource is available, which program may use it, and under what rules**. Without this central coordination, applications could compete unpredictably, interfere with one another or require every developer to write hardware-specific management code.
+
+![Diagram accompanying the resource-manager explanation](https://static.takeuforward.org/content/1785924637_X6P9dEey.webp)
+
+Resource management is therefore about more than distributing hardware. It also includes scheduling, allocation, access control and coordination.
+
+## 2. CPU Management: Who Gets to Execute?
+
+The CPU executes program instructions. When a program is running, the operating system represents its execution as one or more **processes** and **threads**.
+
+For example, Chrome is an application. When it runs, the operating system manages its running instances as processes. Other applications, such as WhatsApp or a code editor, also need CPU time while they are running.
+
+The challenge is that CPU execution capacity is limited. Many threads may be ready to run, but a CPU core can execute only a limited number of threads at a time.
+
+### The role of the scheduler
+
+The operating system's **CPU scheduler** selects a ready thread to run on an available CPU core. Scheduling decisions determine:
+
+- Which ready thread runs next.
+- Which threads must wait.
+- How CPU time is shared.
+- How priorities influence selection.
+- How the system balances responsiveness and efficient use of the CPU.
+
+The scheduler follows scheduling policies and algorithms. Those algorithms are covered separately; the essential idea here is that the operating system controls how CPU execution time is distributed instead of allowing one application to occupy the processor without coordination.
+
+Once a thread is selected, the CPU executes its instructions. In this way, CPU management answers a central question: **which thread gets to execute, and when?**
+
+![Diagram accompanying CPU scheduling](https://static.takeuforward.org/content/1785924687_p0r8Y2Q7.webp)
+
+## 3. Threads on Single-Core and Multi-Core Processors
+
+A **thread** is a path of execution within a process. A process can contain multiple threads, allowing different pieces of work within that process to make progress.
+
+### Single-core processor
+
+A single-core processor has one CPU core. At a given instant, that core executes one thread. When several threads are ready, the operating system can switch the core between them very quickly.
+
+For example:
+
+1. A browser thread runs for a short period.
+2. It then waits for an event, such as user input or an I/O operation.
+3. The scheduler selects a ready thread from another application.
+4. Later, when the browser thread is ready again, it may receive CPU time.
+
+This rapid switching is called **time-sharing** in the broad sense: the processor's time is divided among multiple threads. It can make several applications appear to run at the same time, even though a single core executes only one thread at any particular instant.
+
+### Multi-core processor
+
+A multi-core processor contains multiple CPU cores. Because more than one core is available, multiple threads can execute at the same time—one on each available core.
+
+The operating system still has to schedule work. It decides which threads should run on which cores and manages competition when more runnable threads exist than available execution capacity. Threads that cannot run immediately remain waiting until a core becomes available.
+
+![Diagram accompanying single-core and multi-core processing](https://static.takeuforward.org/content/1785138157_0lLFhFmY.webp)
+
+| Single-core processor | Multi-core processor |
+|---|---|
+| Has one CPU core. | Has two or more CPU cores. |
+| One thread executes on the core at a time. | Multiple threads can execute at the same time on different cores. |
+| The operating system switches between runnable threads to share CPU time. | The operating system schedules threads across the available cores and switches them when needed. |
+
+**Remember:** Concurrency means multiple tasks make progress over an interval. Parallel execution means tasks are executing at the same instant on different processing units. A single core can provide concurrency through switching; multiple cores can provide parallel execution.
+
+## 4. Memory Management: Where Does Each Program Live?
+
+Running programs need memory for their instructions and data. Since multiple processes may be active together, the operating system must allocate memory and keep one process from directly interfering with another.
+
+### Virtual memory
+
+**Virtual memory** gives each process its own virtual address space. A process works with virtual addresses rather than directly choosing physical RAM locations.
+
+Imagine three processes—A, B and C. Each process may see a virtual address range that begins at zero. The same virtual address in two different processes does not have to refer to the same physical location.
+
+For illustration:
+
+- Process A's virtual range `0–1000` could map to physical addresses `10000–11000`.
+- Process B's virtual range `0–1000` could map to physical addresses `50000–51000`.
+- Process C's virtual range `0–1000` could map to physical addresses `3000–4000`.
+
+These ranges are simplified examples, not fixed sizes or actual mappings from a particular computer. The important point is that the operating system and hardware memory-management mechanisms translate virtual addresses to physical memory locations.
+
+![Diagram accompanying virtual memory](https://static.takeuforward.org/content/1785924754_LYctKuKf.webp)
+
+### Why virtual memory matters
+
+Virtual memory helps provide **isolation**: processes operate within their own address spaces instead of freely writing to one another's memory. It also gives the system flexibility in allocating and managing physical RAM.
+
+Memory management answers the question: **where can each program keep its active code and data safely?**
+
+## 5. File Management: How Do Programs Store and Find Data?
+
+A **file** is a named unit of persistent data. Applications use files to store information that should remain available after the program closes or the computer restarts.
+
+The operating system manages the file system and controls how programs access files.
+
+### What the operating system manages
+
+File management includes several responsibilities:
+
+- **Names, directories and paths:** organising files and locating them.
+- **Metadata:** maintaining information such as file size, ownership and timestamps.
+- **Permissions:** controlling who may read, write or execute a file.
+- **Open-file tracking:** keeping track of files that processes have opened.
+- **File descriptors or handles:** giving a process a reference it can use to work with an open file.
+- **Caching:** keeping selected data temporarily in memory to improve access performance.
+- **Storage operations:** coordinating access to the underlying disk or SSD.
+
+Metadata is information about a file, rather than the file's main contents. Permissions define which operations a user or process is allowed to perform.
+
+### Example: opening `notes.txt`
+
+Suppose an application asks the operating system to open a file named `notes.txt`. The application does not need to manage the disk's physical layout itself. Instead, it makes a request and the operating system handles the file-system work.
+
+A simplified sequence is:
+
+1. The application requests that `notes.txt` be opened.
+2. The operating system checks whether the file can be accessed and whether the process has the required permission.
+3. It locates the file and its relevant metadata.
+4. It creates or updates the information used to track the open file.
+5. It returns a file descriptor or handle that the application can use for later operations.
+
+The request may fail—for example, because the file does not exist or access is not permitted. In that case, the application receives an error instead of a valid handle.
+
+![Diagram accompanying file management](https://static.takeuforward.org/content/1785924778_87N4rl9t.webp)
+
+File management answers the question: **how can programs store, locate and access data in a controlled way?**
+
+## 6. Device Management: How Do Programs Use Hardware?
+
+A computer may contain a keyboard, mouse, camera, microphone, display, printer, GPU, disk and network card. Applications need to use these devices, but they should not have unrestricted control over the hardware.
+
+The operating system coordinates device access and provides a consistent way for applications to request input and output.
+
+### Mechanisms used in device management
+
+- **Device drivers:** software that enables the operating system to communicate with a particular device or device family.
+- **Interrupts:** signals that let the processor know an event needs attention, such as a device completing an operation or reporting input.
+- **DMA (Direct Memory Access):** a mechanism that allows supported devices to transfer data to or from memory with less direct CPU involvement in each transfer.
+- **Buffers:** temporary memory areas used to hold data while it is being transferred or processed.
+
+For example, a keyboard event can cause an interrupt. The operating system handles the event and makes the resulting input available to the appropriate software.
+
+### A simplified device I/O flow
+
+When an application requests an input/output operation, the flow can be understood like this:
+
+1. The application requests an operation, such as reading data or sending output.
+2. The operating system routes the request through the appropriate driver and device-management path.
+3. The driver communicates with the device.
+4. The device performs the requested operation.
+5. Interrupts, DMA and buffers may help coordinate completion and data transfer, depending on the device and operation.
+6. The operating system makes the result available to the application.
+
+The exact sequence varies by device and operation. The key point is that the operating system and its drivers handle the hardware-specific details so that applications can work with a more consistent interface.
+
+![Diagram accompanying device management](https://static.takeuforward.org/content/1785141051_XWxu2_lV.webp)
+
+Device management answers the question: **how can programs use hardware without having to control every hardware detail themselves?**
+
+## 7. System Calls: The Controlled Gate to the Kernel
+
+Applications often need services that require privileged operating-system work. They request those services through **system calls**.
+
+A system call is a controlled mechanism through which a program asks the kernel to perform an operation or provide a service. It forms an important boundary between ordinary application code and privileged kernel functionality.
+
+### Examples of system-call operations
+
+Depending on the operating system, applications may use system calls to:
+
+- Create or manage processes.
+- Map or manage memory.
+- Open, read and write files.
+- Communicate through network sockets.
+- Request input/output operations involving devices.
+
+### A simplified system-call flow
+
+1. The application needs an operating-system service.
+2. It makes the appropriate system-call request.
+3. Control enters the kernel through the system-call mechanism.
+4. The kernel checks the request, its parameters and the permissions involved.
+5. The kernel performs the operation or coordinates the required resource.
+6. The result—or an error—is returned to the application.
+
+![Diagram accompanying the system-call flow](https://static.takeuforward.org/content/1785138297_HGMlxueP.webp)
+
+System calls matter because they provide a controlled route to privileged operations. They help the kernel enforce access rules, coordinate shared resources and prevent applications from simply taking unrestricted control of the hardware.
+
+A useful mental model is: **the application requests; the kernel validates and coordinates.**
+
+## 8. Putting It Together: What Happens During a Video Call?
+
+A video call is a useful example because it relies on several system resources at once. A single user action can involve CPU execution, memory, files, devices and network communication.
+
+### CPU
+
+The computer must execute the browser or calling application, process audio, handle video work and perform network-related tasks. The scheduler distributes CPU time among the runnable threads involved.
+
+### Memory
+
+RAM holds active code and data needed during the call. This can include video frames, application data and temporary buffers used while audio and video are processed or transferred.
+
+![Diagram accompanying the video-call example](https://static.takeuforward.org/content/1785924807_9NjdEKVC.webp)
+
+### Files
+
+The application may use stored information such as profile data, cached data and certificates. The operating system's file-management facilities control access to the relevant files.
+
+### Devices and network
+
+Different devices perform different parts of the call:
+
+- The **camera** captures video.
+- The **microphone** captures audio.
+- The **speaker** plays incoming audio.
+- The **display** shows the call.
+- The **network card** sends and receives network data.
+
+The operating system coordinates access to these devices and the related data transfers. This example shows why resource management cannot be understood as four completely separate jobs: real applications rely on several resources working together.
+
+## 9. Practical Observation Tools on Linux
+
+You can observe some operating-system activity directly on a Linux system. These tools do not replace the concepts in this lesson; they help connect those concepts to a running machine.
+
+| Command or interface | What it helps you inspect |
+|---|---|
+| `top` or `htop` | Running processes and CPU activity. |
+| `ps` | A snapshot of process information. |
+| `free` | Memory usage information. |
+| `vmstat` | Summaries of process, memory, CPU and I/O activity. |
+| `df` | File-system space usage. |
+| `lsof` | Files and other objects opened by processes. |
+| `/proc` | Kernel and process information exposed through a virtual filesystem. |
+| `dmesg` | Kernel messages, including many device and startup messages. |
+
+For example, open a terminal and try:
+
+```bash
+# View running processes and resource usage
+ top
+
+# Display memory usage
+ free -h
+
+# Display file-system space usage
+ df -h
+
+# Show processes for the current user
+ ps -u "$USER"
+```
+
+Some commands may show different details depending on Linux distribution, permissions and system configuration. `htop` may need to be installed separately.
+
+![Diagram accompanying the Linux observation tools](https://static.takeuforward.org/content/1785925086_BzgJXzTu.webp)
+
+## 10. Resource Managers Work Together
+
+It is useful to study CPU, memory, file and device management separately, but a real operating system does not treat them as unrelated activities. It coordinates them as parts of one system.
+
+Consider a database processing a query:
+
+- The **CPU** executes the query logic.
+- **Memory** holds working data, buffers and indexes.
+- **Files** store database information persistently.
+- The **disk or SSD** performs storage I/O.
+- The scheduler and I/O mechanisms coordinate when work can proceed.
+
+![Diagram accompanying the database resource-management example](https://static.takeuforward.org/content/1785925545_CnsB7TBS.webp)
+
+The resources are connected through hardware pathways, controllers and buses, but they do not independently decide how applications should use them. The operating system coordinates allocation, access, scheduling and data movement.
+
+The central idea is that the operating system is **one coordinator across many resources**, not a collection of unrelated managers.
+
+## Key Takeaways
+
+- An operating system is a resource manager: it coordinates the computer's limited resources for running programs.
+- **CPU management** determines which ready thread runs and when.
+- **Memory management** allocates memory and uses virtual address spaces to help isolate processes.
+- **File management** organizes persistent data and controls access to files.
+- **Device management** coordinates input/output through drivers and other hardware mechanisms.
+- **System calls** provide a controlled way for applications to request kernel services.
+- Real activities, such as a video call or database query, use several resources together.
+
+## Check Your Understanding
+
+Try answering these questions without looking back at the lesson.
+
+1. Why does an operating system need to manage resources instead of allowing each application to manage them independently?
+2. What is the role of the CPU scheduler?
+3. How can a single-core processor make multiple applications appear to run at the same time?
+4. What is the difference between virtual addresses and physical memory addresses?
+5. What information can file metadata contain? Why are file permissions important?
+6. What are device drivers, interrupts, DMA and buffers used for?
+7. Why do applications use system calls to request kernel services?
+8. During a video call, identify at least one task involving the CPU, memory, files, devices and network.
+9. Which Linux command would you use to inspect memory usage? Which would you use to inspect open files?
+
+## Interview Perspective
+
+**Question: Why is an operating system called a resource manager?**
+
+A strong answer is:
+
+> An operating system is called a resource manager because it coordinates the computer's limited resources among running programs. It schedules CPU time, manages memory, organizes files and controls access to input/output devices. It also provides controlled interfaces such as system calls so that applications can request services without directly managing privileged hardware operations.
+
+This answer is stronger than simply saying that the operating system is an interface between the user and hardware because it explains the actual responsibilities involved in resource management.

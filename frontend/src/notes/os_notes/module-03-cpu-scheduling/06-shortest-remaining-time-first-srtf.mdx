@@ -1,0 +1,115 @@
+# Shortest Remaining Time First (SRTF) Scheduling
+
+## Introduction
+
+**Shortest Remaining Time First (SRTF)** is the preemptive form of Shortest Job First (SJF). It is also known as **Shortest Time-to-Completion First (STCF)** in some operating-systems texts.
+
+SJF chooses the shortest available CPU burst when the CPU becomes free. SRTF makes a more dynamic decision: it chooses the ready process with the **least remaining CPU time** and can interrupt the current process when a shorter job arrives.
+
+## Core Rule
+
+At each scheduling decision, compare the remaining CPU time of the currently running process with the remaining or required CPU time of the other ready processes. The process with the smallest remaining time is selected.
+
+The word **remaining** is essential. If a process has already executed for part of its CPU burst, the scheduler compares only the time it still needs.
+
+SRTF requires:
+
+- Preemption support.
+- Context switching.
+- A known or estimated remaining CPU burst for each ready process.
+
+## Worked Example
+
+Consider the following processes:
+
+| Process | Arrival Time (AT) | Burst Time (BT) |
+|---|---:|---:|
+| P1 | 0 | 8 |
+| P2 | 1 | 4 |
+| P3 | 2 | 9 |
+| P4 | 3 | 5 |
+| P5 | 7 | 2 |
+
+Assume one CPU core, zero context-switching cost, and preemptive SRTF. If two processes have the same remaining time, use a consistent tie-break rule; no tie changes the schedule below.
+
+### Build the Gantt Chart Step by Step
+
+**Time 0:** Only P1 has arrived, so P1 starts. It has 8 units remaining.
+
+**Time 1:** P2 arrives with a burst of 4. P1 has 7 units remaining, so P2 preempts P1.
+
+**Times 2 and 3:** P3 and P4 arrive. P2 still has the least remaining time, so it continues until it completes at time 5.
+
+**Time 5:** The ready processes are P1 (7 remaining), P3 (9), and P4 (5). P4 is selected.
+
+**Time 7:** P5 arrives with 2 units. P4 has 3 units remaining, so P5 preempts P4 and runs until time 9.
+
+**Time 9:** P4 has 3 remaining, P1 has 7, and P3 has 9. P4 runs from 9 to 12, then P1 runs from 12 to 19, and P3 runs from 19 to 28.
+
+| Time interval | Process | Explanation |
+|---|---|---|
+| 0–1 | P1 | Only process initially available |
+| 1–5 | P2 | Arrives with less remaining time than P1 |
+| 5–7 | P4 | Shortest remaining time at time 5 |
+| 7–9 | P5 | Arrives with 2 units, less than P4's 3 remaining |
+| 9–12 | P4 | Resumes with 3 remaining |
+| 12–19 | P1 | 7 remaining |
+| 19–28 | P3 | 9 remaining |
+
+Text timeline: `0 | P1 | 1 | P2 | 5 | P4 | 7 | P5 | 9 | P4 | 12 | P1 | 19 | P3 | 28`
+
+## Calculate the Metrics
+
+\[
+TAT = CT - AT,\quad WT = TAT - BT,\quad RT = First\ Start - AT
+\]
+
+| Process | First start | CT | TAT | WT | RT |
+|---|---:|---:|---:|---:|---:|
+| P1 | 0 | 19 | 19 | 11 | 0 |
+| P2 | 1 | 5 | 4 | 0 | 0 |
+| P3 | 19 | 28 | 26 | 17 | 17 |
+| P4 | 5 | 12 | 9 | 4 | 2 |
+| P5 | 7 | 9 | 2 | 0 | 0 |
+
+### Why WT and RT Differ
+
+P1 gets the CPU immediately at time 0, so its response time is 0. However, P1 is preempted at time 1 and does not resume until time 12. It therefore spends 11 total units waiting in the ready queue.
+
+- Average TAT = (19 + 4 + 26 + 9 + 2) / 5 = **12.0**
+- Average WT = (11 + 0 + 17 + 4 + 0) / 5 = **6.4**
+- Average RT = (0 + 0 + 17 + 2 + 0) / 5 = **3.8**
+
+## Strengths of SRTF
+
+- **Short jobs can finish quickly:** a newly arrived job with a smaller remaining time can run immediately.
+- **Good average waiting time in the ideal model:** selecting the least remaining work can reduce waiting for many workloads when remaining times are known.
+- **Good average turnaround time in many textbook examples:** short jobs often complete earlier.
+- **Demonstrates preemption:** the scheduler can respond to new work rather than allowing the current process to run until completion.
+
+## Weaknesses of SRTF
+
+- **Needs remaining-time estimates:** future CPU demand is not usually known exactly.
+- **Starvation risk:** a long job can be repeatedly postponed by newly arriving short jobs.
+- **More switching overhead:** frequent preemption may require additional context switches.
+- **Fairness trade-off:** favoring short jobs can hurt long-running work.
+
+## SJF vs. SRTF
+
+| SJF | SRTF |
+|---|---|
+| Non-preemptive version | Preemptive version |
+| Chooses shortest available burst | Chooses least remaining time |
+| Running task normally continues until it blocks or completes | A newly arrived shorter task can interrupt it |
+
+## Interview Perspective
+
+Describe SRTF as **preemptive SJF**. The selection is based on remaining time, not the original burst time of a process that has already executed.
+
+A strong answer also mentions the trade-off: SRTF can reduce average waiting time and help short jobs complete sooner, but it needs remaining-time estimates and may starve long jobs.
+
+## Summary
+
+SRTF always favors the ready process with the least remaining CPU time. In the example, P2 preempts P1 at time 1, and P5 preempts P4 at time 7.
+
+The schedule gives average turnaround time **12.0**, waiting time **6.4**, and response time **3.8**. SRTF can be efficient for short jobs, but its reliance on remaining-time prediction and its potential for starvation make it unsuitable as a universal policy.

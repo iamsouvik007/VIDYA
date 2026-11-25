@@ -1,0 +1,112 @@
+# Shortest Job First (SJF) Scheduling
+
+## Introduction
+
+**Shortest Job First (SJF)** selects the ready process with the smallest CPU burst time. It addresses a weakness of FCFS: short jobs can be forced to wait behind a long job simply because the long job arrived first.
+
+In this lesson, SJF means the **non-preemptive** version. Once a process starts, it keeps the CPU until its CPU burst finishes or it blocks. The preemptive counterpart is SRTF, covered in a separate lesson.
+
+## Core Rule
+
+Whenever the CPU becomes free, SJF examines the processes that have already arrived and are ready. It selects the one with the shortest CPU burst among that available set.
+
+It does **not** select a process that has not arrived yet. Arrival time determines which processes are eligible for selection; burst time determines which eligible process is preferred.
+
+## Why SJF Helps
+
+When burst times are known, choosing a short job first can reduce average waiting time. Short tasks do not have to sit behind a long CPU burst when the scheduler has a choice.
+
+However, SJF needs the CPU burst length to be known or estimated. In a real system, the exact future CPU burst is generally not known in advance, which makes the idealized algorithm difficult to apply directly.
+
+## Worked Example
+
+Use the same process set as the FCFS example:
+
+| Process | AT | BT |
+|---|---:|---:|
+| P1 | 0 | 8 |
+| P2 | 1 | 4 |
+| P3 | 2 | 9 |
+| P4 | 3 | 5 |
+| P5 | 7 | 2 |
+
+Assume non-preemptive SJF, one CPU core, no context-switching cost, and no additional tie-break rule is needed.
+
+### Build the Gantt Chart
+
+At time 0, only P1 has arrived, so P1 must run first. Because SJF is non-preemptive, it runs until time 8.
+
+At time 8, P2, P3, P4, and P5 are all ready. Their burst times are 4, 9, 5, and 2. The shortest is P5, followed by P2, P4, and P3.
+
+| Time interval | Process | Selection reason |
+|---|---|---|
+| 0–8 | P1 | Only process available at time 0 |
+| 8–10 | P5 | Shortest available burst: 2 |
+| 10–14 | P2 | Shortest remaining available burst: 4 |
+| 14–19 | P4 | Next shortest burst: 5 |
+| 19–28 | P3 | Last available process |
+
+Text timeline: `0 | P1 | 8 | P5 | 10 | P2 | 14 | P4 | 19 | P3 | 28`
+
+### Calculate the Metrics
+
+\[
+TAT = CT - AT,\quad WT = TAT - BT,\quad RT = First\ Start - AT
+\]
+
+| Process | First start | CT | TAT | WT | RT |
+|---|---:|---:|---:|---:|---:|
+| P1 | 0 | 8 | 8 | 0 | 0 |
+| P2 | 10 | 14 | 13 | 9 | 9 |
+| P3 | 19 | 28 | 26 | 17 | 17 |
+| P4 | 14 | 19 | 16 | 11 | 11 |
+| P5 | 8 | 10 | 3 | 1 | 1 |
+
+### Example Calculation for P2
+
+P2 arrives at time 1, first starts at time 10, runs for 4 units, and completes at time 14.
+
+- CT = 14
+- TAT = 14 − 1 = 13
+- WT = 13 − 4 = 9
+- RT = 10 − 1 = 9
+
+### Average Values
+
+- Average TAT = (8 + 13 + 26 + 16 + 3) / 5 = **13.2**
+- Average WT = (0 + 9 + 17 + 11 + 1) / 5 = **7.6**
+- Average RT = (0 + 9 + 17 + 11 + 1) / 5 = **7.6**
+
+For a non-preemptive, single-CPU-burst example, WT and RT are equal because a process does not return to the ready queue after its first CPU allocation.
+
+## Strengths of SJF
+
+- **Low average waiting time in the ideal model:** selecting the shortest available burst can reduce the average wait when burst times are known.
+- **Can reduce the convoy effect:** short jobs are less likely to wait behind long jobs.
+- **Useful for batch workloads:** jobs with known processing times can be ordered effectively.
+- **Good theoretical benchmark:** it is useful for understanding how burst length influences waiting time.
+
+## Weaknesses of SJF
+
+- **Burst-time knowledge:** the scheduler needs a known or predicted CPU burst length.
+- **Starvation risk:** long jobs can wait for a long time if short jobs keep arriving.
+- **Non-preemptive behavior:** a newly arriving shorter job cannot interrupt the current process in this version.
+- **Not ideal for every interactive workload:** a task that arrives just after a long job starts may wait until that job blocks or completes.
+
+## SJF vs. SRTF
+
+| SJF | SRTF |
+|---|---|
+| Non-preemptive in this lesson | Preemptive form of SJF |
+| Chooses the shortest available CPU burst | Chooses the least remaining CPU time |
+| A running process is not interrupted by a shorter arrival | A shorter remaining-time job can preempt the current task |
+
+## Interview Perspective
+
+Explain the selection rule precisely: SJF chooses the shortest **available** CPU burst when the CPU becomes free. Then mention the limitation: burst time must be known or estimated, and long jobs may starve if short jobs continue arriving.
+
+## Summary
+
+SJF chooses the ready process with the smallest CPU burst. In the example, P1 runs first because it is the only available process at time 0. Once P1 completes, the scheduler chooses P5, P2, P4, and P3 by burst length.
+
+The example produces average turnaround time **13.2**, average waiting time **7.6**, and average response time **7.6**. SJF can reduce average waiting, but it depends on burst-time estimates and can disadvantage long jobs.

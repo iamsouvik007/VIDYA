@@ -1,0 +1,188 @@
+# CPU Scheduling Basics
+
+## Introduction
+
+**CPU scheduling** answers one central question: when multiple processes or threads are ready, which one should receive CPU time next?
+
+The short-term scheduler, also called the CPU scheduler, makes this decision. Different scheduling algorithms use different selection rules because no single policy is best for every workload or performance goal.
+
+## Why CPU Scheduling Is Needed
+
+Several processes may be ready at the same time, but a CPU core can execute only one thread at a time. A multicore CPU can execute multiple threads simultaneously, but the number of execution slots is still limited.
+
+The operating system therefore needs a policy for choosing the next runnable task. The chosen policy affects how quickly users receive a response, how much work the system completes, and how long tasks wait.
+
+## What CPU Scheduling Tries to Balance
+
+A scheduling algorithm may aim to:
+
+- **Maximize CPU utilization:** keep the CPU productively occupied when runnable work exists.
+- **Maximize throughput:** complete more processes per unit of time.
+- **Minimize turnaround time:** reduce the total time from arrival to completion.
+- **Minimize waiting time:** reduce time spent waiting in the ready queue.
+- **Minimize response time:** reduce the delay before a process first receives CPU time.
+- **Promote fairness:** avoid allowing one task to monopolize CPU time.
+- **Respect priorities:** give more important tasks preference when required.
+- **Prevent starvation:** avoid leaving a task waiting indefinitely.
+
+These goals can conflict. For example, favoring short jobs can reduce average waiting time but may delay long jobs. Frequent preemption can improve responsiveness but increases switching overhead.
+
+## Preemptive and Non-Preemptive Scheduling
+
+### Non-Preemptive Scheduling
+
+In **non-preemptive scheduling**, once a process receives the CPU, it continues until it finishes its CPU burst, blocks, or voluntarily gives up the CPU. The scheduler does not forcibly take the CPU away simply because another process arrives.
+
+Advantages:
+
+- Simpler scheduling behavior.
+- Lower preemption and context-switch overhead.
+- Easier to reason about for basic batch workloads.
+
+Disadvantages:
+
+- A long CPU burst can delay short or interactive work.
+- Response time can be poor when a long task runs first.
+
+Examples commonly taught as non-preemptive algorithms include FCFS, non-preemptive SJF, and HRRN.
+
+### Preemptive Scheduling
+
+In **preemptive scheduling**, the operating system can interrupt a running task and give the CPU to another task. Timer interrupts and context switching make this possible.
+
+Advantages:
+
+- Better responsiveness for interactive workloads.
+- A newly ready high-priority or short-remaining-time task can be selected sooner.
+- A single task is less able to monopolize a CPU core.
+
+Disadvantages:
+
+- More scheduling and context-switch overhead.
+- More complex execution timelines.
+- Shared data must be designed carefully around concurrent execution.
+
+Examples include SRTF, Round Robin, preemptive Priority Scheduling, and MLFQ.
+
+## Workload Types
+
+Scheduling decisions are influenced by the work a process performs.
+
+### CPU-Bound Workload
+
+A **CPU-bound** workload spends much of its time performing computation. It often has long CPU bursts.
+
+Examples include:
+
+- Video encoding.
+- Large software compilation.
+- Scientific computation.
+- Image or data processing.
+
+### I/O-Bound Workload
+
+An **I/O-bound** workload frequently waits for input/output operations and often has short CPU bursts between waits.
+
+Examples include:
+
+- A shell waiting for keyboard input.
+- A browser waiting for network data.
+- A server worker waiting for a database response.
+
+## Scheduling Metrics
+
+The following metrics are used when solving scheduling problems.
+
+| Symbol | Name | Meaning |
+|---|---|---|
+| **AT** | Arrival Time | Time when the process becomes ready for scheduling in the problem. |
+| **BT** | Burst Time | CPU time required by the process for the given CPU burst or workload. |
+| **CT** | Completion Time | Time at which the process finishes. |
+| **TAT** | Turnaround Time | Total elapsed time from arrival to completion. |
+| **WT** | Waiting Time | Total time spent waiting in the ready queue. |
+| **RT** | Response Time | Time from arrival until the process first receives the CPU. |
+| **Throughput** | — | Number of completed processes per unit of time. |
+
+For the standard single-CPU-burst scheduling exercises in this module:
+
+\[
+TAT = CT - AT
+\]
+
+\[
+WT = TAT - BT
+\]
+
+\[
+RT = First\ CPU\ start - AT
+\]
+
+These formulas assume the exercise's simplified model. In more complex workloads with multiple CPU bursts and I/O bursts, waiting time must be tracked from the actual timeline.
+
+**Important distinction:** CT is a point in time. TAT, WT, and RT are elapsed time intervals.
+
+## Gantt Charts
+
+A **Gantt chart** is a timeline showing which process uses the CPU during each interval. Each block identifies the running process, and the numbers mark the start and end times.
+
+Use the chart to find:
+
+- Completion time: the right edge of the process's final block.
+- First start time: the left edge of its first block.
+- Burst time: the total duration of all its CPU blocks.
+- Waiting time: all intervals spent ready but not running.
+
+### Worked Metric Example
+
+Consider this single-core schedule:
+
+| Time interval | Running process |
+|---|---|
+| 0–2 | P2 |
+| 2–5 | P3 |
+| 5–7 | P1 |
+| 7–9 | P4 |
+| 9–11 | P1 |
+
+For P1, assume AT = 2. P1 first starts at time 5, runs from 5 to 7, waits from 7 to 9, and finishes at 11.
+
+- **CT = 11** — P1 finishes at time 11.
+- **TAT = 11 − 2 = 9**.
+- **RT = 5 − 2 = 3** — P1 waits three units before its first CPU allocation.
+- **BT = (7 − 5) + (11 − 9) = 4**.
+- **WT = (5 − 2) + (9 − 7) = 5**.
+
+The same waiting time can be checked using `WT = TAT − BT = 9 − 4 = 5`.
+
+## Waiting Time vs. Response Time
+
+Response time measures only the delay before the **first** CPU allocation. Waiting time includes **all** time spent in the ready queue across the process's lifetime.
+
+In a non-preemptive single-burst exercise, WT and RT are often equal because the process does not return to the ready queue after its first start. In a preemptive exercise, WT can be greater than RT because the process may run, be preempted, and wait again.
+
+## Choosing an Algorithm
+
+The correct algorithm depends on the workload and the metric that matters most.
+
+- FCFS is simple and follows arrival order.
+- SJF favors the shortest available CPU burst.
+- SRTF favors the least remaining CPU time and can preempt.
+- HRRN combines burst time with waiting time.
+- Round Robin gives each ready process a time quantum.
+- Priority Scheduling favors higher-priority work.
+- MLQ separates work into fixed classes.
+- MLFQ adjusts priorities based on observed behavior.
+
+## Interview Perspective
+
+Do not memorize the formulas without understanding the timeline. Be able to explain what each metric measures, identify whether the algorithm is preemptive, and derive the result from a Gantt chart.
+
+A common interview trap is confusing response time with waiting time. Response time ends when the process first gets CPU time; waiting time adds every ready-queue wait.
+
+## Summary
+
+CPU scheduling selects which ready process or thread gets CPU time next. Scheduling policies balance utilization, throughput, turnaround time, waiting time, response time, fairness, priority, and starvation prevention.
+
+Preemptive algorithms can interrupt running work and often improve responsiveness, but they introduce more switching overhead. Non-preemptive algorithms are simpler, but a long CPU burst can delay other tasks.
+
+For numerical problems, use the Gantt chart and calculate CT, TAT, WT, and RT from the process's arrival, first start, CPU execution, and completion times.

@@ -1,0 +1,162 @@
+# Highest Response Ratio Next (HRRN) Scheduling
+
+## Introduction
+
+**Highest Response Ratio Next (HRRN)** is a non-preemptive CPU scheduling algorithm. Whenever the CPU becomes free, HRRN calculates a response ratio for each ready process and selects the process with the highest ratio.
+
+HRRN combines two considerations:
+
+- Shorter CPU bursts should not wait unnecessarily.
+- A process that has already waited for a long time should gradually become more likely to run.
+
+This helps address one weakness of SJF: a long process may repeatedly lose to newly arriving short processes.
+
+## Response Ratio Formula
+
+\[
+Response\ Ratio = \frac{Waiting\ Time + Burst\ Time}{Burst\ Time}
+\]
+
+The same formula can be written as:
+
+\[
+Response\ Ratio = 1 + \frac{Waiting\ Time}{Burst\ Time}
+\]
+
+Waiting time increases the ratio. This creates an **aging effect**: as a process waits longer, its ratio rises and its chance of being selected improves.
+
+## How HRRN Makes a Decision
+
+Whenever the CPU becomes free:
+
+1. Identify all processes that have arrived and are ready.
+2. Calculate each process's waiting time.
+3. Calculate its response ratio.
+4. Select the process with the highest ratio.
+5. Run it until its CPU burst completes or it blocks.
+6. Recalculate ratios at the next scheduling decision.
+
+HRRN is non-preemptive in the version taught here. A newly arriving process does not interrupt the process that is already running.
+
+## Why Waiting Time Matters
+
+Suppose two processes are ready:
+
+- Job A has waited 4 units and needs 2 units of CPU time: ratio = (4 + 2) / 2 = **3**.
+- Job B has waited 4 units and needs 4 units of CPU time: ratio = (4 + 4) / 4 = **2**.
+
+Job A is selected. Now suppose Job B has waited 20 units instead: its ratio becomes (20 + 4) / 4 = **6**. It now has a stronger claim to the CPU.
+
+## Worked Example
+
+Consider these processes:
+
+| Process | Arrival Time (AT) | Burst Time (BT) |
+|---|---:|---:|
+| P1 | 0 | 8 |
+| P2 | 1 | 4 |
+| P3 | 2 | 9 |
+| P4 | 3 | 5 |
+| P5 | 7 | 2 |
+
+Assume non-preemptive HRRN, one CPU core, and no context-switching cost.
+
+### Decision at Time 0
+
+Only P1 has arrived. Its waiting time is 0.
+
+\[
+RR(P1) = (0 + 8) / 8 = 1.00
+\]
+
+P1 runs from 0 to 8.
+
+### Decision at Time 8
+
+P2, P3, P4, and P5 are ready. Their waiting times are current time minus arrival time.
+
+| Process | Waiting time | Burst time | Response ratio |
+|---|---:|---:|---:|
+| P2 | 7 | 4 | (7 + 4) / 4 = **2.75** |
+| P3 | 6 | 9 | (6 + 9) / 9 = **1.67** |
+| P4 | 5 | 5 | (5 + 5) / 5 = **2.00** |
+| P5 | 1 | 2 | (1 + 2) / 2 = **1.50** |
+
+P2 has the highest ratio, so it runs from 8 to 12.
+
+### Decision at Time 12
+
+P3, P4, and P5 remain ready.
+
+| Process | Waiting time | Burst time | Response ratio |
+|---|---:|---:|---:|
+| P3 | 10 | 9 | (10 + 9) / 9 = **2.11** |
+| P4 | 9 | 5 | (9 + 5) / 5 = **2.80** |
+| P5 | 5 | 2 | (5 + 2) / 2 = **3.50** |
+
+P5 has the highest ratio, so it runs from 12 to 14.
+
+### Decision at Time 14
+
+P3 and P4 remain ready.
+
+| Process | Waiting time | Burst time | Response ratio |
+|---|---:|---:|---:|
+| P3 | 12 | 9 | (12 + 9) / 9 = **2.33** |
+| P4 | 11 | 5 | (11 + 5) / 5 = **3.20** |
+
+P4 runs from 14 to 19. P3 is the only remaining process and runs from 19 to 28.
+
+Text timeline: `0 | P1 | 8 | P2 | 12 | P5 | 14 | P4 | 19 | P3 | 28`
+
+## Final Scheduling Metrics
+
+\[
+TAT = CT - AT,\quad WT = TAT - BT,\quad RT = First\ Start - AT
+\]
+
+| Process | First start | CT | TAT | WT | RT |
+|---|---:|---:|---:|---:|---:|
+| P1 | 0 | 8 | 8 | 0 | 0 |
+| P2 | 8 | 12 | 11 | 7 | 7 |
+| P3 | 19 | 28 | 26 | 17 | 17 |
+| P4 | 14 | 19 | 16 | 11 | 11 |
+| P5 | 12 | 14 | 7 | 5 | 5 |
+
+- Average TAT = (8 + 11 + 26 + 16 + 7) / 5 = **13.6**
+- Average WT = (0 + 7 + 17 + 11 + 5) / 5 = **8.0**
+- Average RT = (0 + 7 + 17 + 11 + 5) / 5 = **8.0**
+
+## Strengths of HRRN
+
+- Balances short-job preference with waiting time.
+- Gives long-waiting processes a better chance through aging.
+- Can reduce starvation risk compared with basic SJF.
+- Has a relatively understandable decision formula.
+
+## Weaknesses of HRRN
+
+- Requires burst-time knowledge or estimation.
+- Is non-preemptive in the standard version taught here.
+- Must recalculate response ratios at each scheduling decision.
+- Is less commonly presented as the primary general-purpose scheduler in modern operating systems.
+
+## HRRN vs. SJF
+
+SJF selects based only on the shortest available CPU burst. HRRN also considers waiting time. A long process can eventually receive a high ratio after waiting long enough, even though its burst is longer.
+
+A useful memory aid is: **HRRN = short-job preference plus an aging effect**.
+
+## Interview Perspective
+
+State the formula, explain why waiting time increases the ratio, and identify HRRN as non-preemptive. Then mention that it reduces starvation risk compared with SJF, but still depends on burst-time estimates.
+
+## Summary
+
+HRRN selects the ready process with the highest response ratio:
+
+\[
+\frac{Waiting\ Time + Burst\ Time}{Burst\ Time}
+\]
+
+The algorithm favors short jobs while rewarding processes that have waited longer. In the example, the execution order is P1 → P2 → P5 → P4 → P3, with average turnaround time **13.6**, average waiting time **8.0**, and average response time **8.0**.

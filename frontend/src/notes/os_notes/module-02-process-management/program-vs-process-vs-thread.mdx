@@ -1,0 +1,296 @@
+# Program vs Process vs Thread
+
+Program, process and thread are closely related terms, but they describe different layers of running software. A simple way to remember them is:
+
+- **Program:** stored software.
+- **Process:** an operating-system-managed running instance of a program.
+- **Thread:** an execution path inside a process.
+
+These definitions are a starting point. To understand the difference properly, compare the three through storage, execution, memory, isolation and sharing.
+
+By the end of this lesson, you should be able to explain what each one represents, what it owns, how processes differ from threads, and why real applications often use both.
+
+## 1. Program: Software Stored on Disk
+
+A **program** is a passive collection of instructions and related data stored in a file. It may contain executable machine instructions, static data and metadata needed by the operating system or runtime.
+
+Examples include:
+
+- `/bin/ls` on a Linux system.
+- `chrome.exe` on Windows.
+- A compiled executable binary.
+- The Python interpreter.
+- Java `.class` or `.jar` files.
+
+A program is not executing just because its file exists. It becomes active only when it is started through an appropriate operating-system or runtime mechanism.
+
+![Diagram: a program stored as executable code](https://static.takeuforward.org/content/1786001222_FJbqFayQ.webp)
+
+### Program characteristics
+
+- It is stored on persistent storage.
+- It does not execute by itself.
+- It does not have a live CPU execution context.
+- It does not have a running process's private runtime state.
+- It provides the instructions from which an execution instance can be started.
+
+## 2. Process: A Running Program Instance
+
+A **process** is an operating-system-managed execution container for a running program. It gives the OS a manageable unit for scheduling, protection, resource tracking and cleanup.
+
+When a program is started, the OS establishes a process environment around it. That environment includes a process identity, a virtual address space, execution state, resources and kernel-maintained metadata.
+
+![Diagram: a program becoming a process](https://static.takeuforward.org/content/1786001351_irOBMkBS.webp)
+
+### What a process contains
+
+A process is more than its executable code. It is associated with:
+
+- **PID:** the process identifier.
+- **Address space:** the virtual memory view available to the process.
+- **Code and data:** executable instructions and program data.
+- **Heap and stack:** memory areas used during execution.
+- **Open files and sockets:** resources the process is using.
+- **CPU execution state:** information needed to pause and resume its threads.
+- **Credentials:** user and group identity used for access checks.
+- **Scheduling state:** whether the process is ready, running, waiting or in another state.
+
+The process is the unit the OS uses to organize and manage this running instance. The threads inside it are the execution paths that actually run instructions.
+
+### One program can create multiple processes
+
+The same program file can be started more than once. Each launch can create a separate process with its own identity and address space.
+
+For example, opening several terminal windows can create several processes from the same terminal application. They may run the same program, but each instance is managed independently.
+
+## 3. Thread: An Execution Path Inside a Process
+
+A **thread** is a sequence of execution within a process. A process needs at least one thread to execute its instructions.
+
+A process can have multiple threads so that different tasks within the same application can make progress. Threads are described as lightweight compared with processes because threads in one process share much of the same process environment instead of having completely separate address spaces.
+
+![Diagram: multiple threads within a process](https://static.takeuforward.org/content/1786003079_4JUYH0f.webp)
+
+### What threads share
+
+Threads belonging to the same process generally share:
+
+- The process's address space.
+- Executable code.
+- Heap memory.
+- Global variables.
+- Open files and other process resources.
+
+This shared environment allows threads to communicate through shared data without having to use inter-process communication for every exchange.
+
+### What each thread keeps private
+
+Each thread has its own execution context, including:
+
+- **Stack:** its own function-call stack.
+- **Program counter:** the next instruction for that thread.
+- **CPU registers:** the thread's current processor state.
+- **Thread ID (TID):** an identifier for the thread.
+
+The important distinction is: **threads share the process address space, but each thread has its own stack and CPU execution state.**
+
+## 4. Program vs Process vs Thread: Core Comparison
+
+The differences become clearer when the three are compared across several dimensions.
+
+![Diagram: program, process and thread comparison](https://static.takeuforward.org/content/1785322708_7x3i1t-l.webp)
+
+| Dimension | Program | Process | Thread |
+|---|---|---|---|
+| Meaning | Stored software | OS-managed running instance | Execution path inside a process |
+| Where it is represented | File on storage | Managed process with memory and kernel metadata | Managed execution context within a process |
+| Execution | Not executing by itself | Contains one or more threads that can execute | Executes instructions when scheduled |
+| Memory | No runtime address space of its own | Has a virtual address space | Uses its process's address space |
+| Stack | No live execution stack | Has stacks for its threads | Own stack |
+| CPU state | No live CPU state | Tracks state for its threads | Own program counter and registers |
+| Isolation | Not applicable as a stored file | Isolated from other processes by default | Shares memory with threads in the same process |
+| Sharing | Stored instructions may be used by many instances | Sharing with other processes is controlled | Shares process resources with sibling threads |
+
+## 5. Process vs Thread From First Principles
+
+A process and a thread solve different problems.
+
+A **process** provides a separate execution environment. Its address space and resources are managed separately from other processes. This makes processes useful when isolation, security boundaries or independent lifecycles matter.
+
+A **thread** provides another execution path inside an existing process. Since threads share the process's address space and many resources, communication can be efficient, but shared data must be handled carefully.
+
+### Why processes are useful
+
+Processes are useful when a system needs:
+
+- Separate memory environments.
+- Crash containment.
+- Stronger isolation between tasks.
+- Independent resource ownership.
+- An independent lifecycle.
+
+For example, if several terminal instances are running as separate processes, one terminal crashing does not automatically require all the others to crash.
+
+Processes can still communicate, but they normally use controlled **Inter-Process Communication (IPC)** mechanisms, such as pipes, sockets, signals, files or shared memory.
+
+### Why threads are useful
+
+Threads are useful when:
+
+- Multiple tasks belong to the same application.
+- Tasks need to share data.
+- Communication through shared memory is useful.
+- One task may wait while another continues.
+- Work may be executed in parallel on multiple CPU cores.
+
+For example, an editor may keep its user interface responsive while another thread indexes files in the background.
+
+### The trade-off
+
+Processes provide stronger isolation by default. Threads make sharing and communication easier by default.
+
+However, shared memory also creates risks. Threads can interfere with one another if access to shared data is not coordinated. This can lead to problems such as race conditions, deadlocks or memory corruption.
+
+![Diagram: why systems use processes and threads](https://static.takeuforward.org/content/1786003517_iniug2bY.webp)
+
+## 6. Memory View: Two Processes vs Two Threads
+
+Memory is one of the clearest ways to understand the difference.
+
+### Two separate processes
+
+Suppose Process P1 and Process P2 are running.
+
+Each process has its own virtual address space. Each has its own memory layout, including its own heap and the stacks used by its threads.
+
+In general:
+
+- P1 cannot directly read or overwrite P2's private memory.
+- P2 cannot directly read or overwrite P1's private memory.
+- The operating system and hardware enforce memory-access boundaries.
+- If the processes need to exchange data, they can use IPC.
+
+Common IPC mechanisms include:
+
+- **Pipes:** pass data between processes.
+- **Sockets:** exchange data locally or over a network.
+- **Files:** share data through persistent storage.
+- **Signals:** notify another process about an event.
+- **Shared memory:** allow processes to access a deliberately shared memory region.
+
+### Two threads in one process
+
+Now imagine Thread T1 and Thread T2 inside the same process.
+
+They share the process's address space, including its heap, global variables and open process resources. Each thread still has its own stack, program counter and registers.
+
+| Resource | Two separate processes | Two threads in one process |
+|---|---|---|
+| Address space | Separate | Shared |
+| Heap | Separate by default | Shared |
+| Global variables | Separate by default | Shared |
+| Stack | Separate per thread | Separate per thread |
+| CPU registers | Separate execution context | Separate execution context |
+| Open process resources | Independently managed | Common process resources |
+| Communication | Usually through IPC | Can use shared memory directly |
+
+![Diagram: memory layout of processes and threads](https://static.takeuforward.org/content/1785322873_HhFIIJCq.webp)
+
+**Key takeaway:** processes are isolated by default; threads within one process share by default.
+
+## 7. How Real Applications Use Processes and Threads
+
+The right design depends on the application's requirements. A system may use processes, threads, an event loop or a combination.
+
+### Browser architecture
+
+A modern browser may divide its work across several processes, such as:
+
+- **Main process:** coordinates browser-level activity.
+- **Renderer processes:** render web pages.
+- **GPU process:** handles graphics-related work.
+- **Network process:** handles network-related responsibilities.
+- **Extension processes:** isolate extension work where supported.
+
+This arrangement can improve stability and security. For example, a renderer crash may be contained to the affected page instead of bringing down the entire browser.
+
+### Backend server
+
+A backend server may use different execution models:
+
+- **Worker processes** provide separation, independent lifecycles and opportunities to use multiple CPU cores.
+- **Threads** allow concurrent work within a shared process.
+- **An event loop** can coordinate many I/O-bound connections without requiring one thread for every connection.
+
+These approaches are not mutually exclusive. A real server can combine them depending on its framework and workload.
+
+### Text editor
+
+A text editor may use multiple threads inside one process:
+
+| Thread or task | Responsibility |
+|---|---|
+| UI thread | Handles user interaction and interface updates. |
+| Indexing thread | Searches and indexes files in the background. |
+| File watcher | Detects changes made to files outside the editor. |
+| Plugin work | Runs extension-related tasks without unnecessarily blocking the UI. |
+
+![Diagram: examples of process and thread usage](https://static.takeuforward.org/content/1786003872_CavLOEvt.webp)
+
+## 8. When Should a System Use Processes or Threads?
+
+Neither processes nor threads are universally better. The choice depends on the requirements.
+
+### Prefer processes when
+
+- Safety and isolation are important.
+- Independent lifecycles are needed.
+- A failure should be contained.
+- Separate resource ownership is useful.
+
+### Prefer threads when
+
+- Tasks belong to the same application.
+- Shared memory is useful.
+- Fast communication is important.
+- Concurrent or parallel work is needed within the same process.
+
+The trade-off can be summarized as:
+
+| Processes | Threads |
+|---|---|
+| Stronger isolation by default | Shared memory by default |
+| Separate address spaces | Same process address space |
+| Communication usually needs IPC | Shared data can be accessed directly |
+| Separate lifecycle | Lifecycle is associated with the process |
+| More isolation overhead | Lower overhead for many same-process tasks |
+
+## 9. Key Takeaways
+
+- A **program** is stored software, usually represented by files on storage.
+- A **process** is an OS-managed running instance of a program.
+- A **thread** is a sequence of execution within a process.
+- A process has its own virtual address space.
+- Threads share the process address space and many resources.
+- Every thread has its own stack, program counter and CPU registers.
+- Processes provide stronger isolation by default.
+- Threads allow efficient sharing and communication within an application.
+- IPC lets separate processes exchange information through controlled mechanisms.
+- Applications such as browsers and backend servers can use multiple processes and threads together.
+
+The central idea is:
+
+> **A program is stored, a process is managed, and a thread executes.**
+
+## 10. Check Your Understanding
+
+1. Why is a program described as passive software?
+2. What does the operating system add when it creates a process?
+3. Can the same program file create multiple processes?
+4. What is the main purpose of a thread?
+5. Which resources are shared by threads in the same process?
+6. Which execution information is private to each thread?
+7. Why do processes provide stronger isolation than threads?
+8. What is IPC, and why do separate processes need it?
+9. Why might a browser use multiple processes?
+10. When would threads be a better choice than separate processes?

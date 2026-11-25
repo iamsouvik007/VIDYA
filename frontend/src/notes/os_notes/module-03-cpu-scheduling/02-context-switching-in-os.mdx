@@ -1,0 +1,136 @@
+# Context Switching in an Operating System
+
+## Introduction
+
+**Context switching** is the mechanism that allows a CPU core to stop executing one thread and later execute another. The first task does not need to finish before the CPU can move to the next one.
+
+A CPU core executes one thread at a time at a given instant. When another thread needs CPU time, the operating system must preserve enough information about the current execution so that it can resume later.
+
+A simple mental model is a bookmark: save where Task A stopped, load the saved state for Task B, and continue Task B from its previous point.
+
+## Why Context Switching Exists
+
+Context switching supports CPU sharing and responsive multitasking.
+
+- **Time sharing:** several runnable tasks take turns using a CPU core.
+- **Preemptive scheduling:** the operating system can interrupt a task even when it has not finished.
+- **Round Robin:** each runnable task receives a bounded time quantum.
+- **Blocking operations:** a task that waits for I/O or another event can give up the CPU so another task can run.
+- **Responsiveness:** interactive work gets opportunities to run instead of waiting behind one long computation indefinitely.
+
+![Context switching concept](https://static.takeuforward.org/content/1786094285_vuu2XI2Y.webp)
+
+## Context Switch: Step by Step
+
+Assume Process A is running and Process B is ready.
+
+1. **An event occurs.** A timer interrupt, blocking system call, interrupt, or scheduling event causes the kernel to regain control.
+2. **The kernel saves A's context.** The CPU state needed to resume A is recorded in kernel-managed structures.
+3. **The scheduler chooses the next task.** It selects B according to the active scheduling policy.
+4. **The kernel restores B's context.** The saved execution state for B is restored.
+5. **Execution resumes.** The CPU continues B from its saved point, rather than restarting it from the beginning.
+
+![Save and restore context](https://static.takeuforward.org/content/1785325430_wjw2_arM.webp)
+
+The compact sequence is:
+
+**A running → event/interrupt → save A → choose B → restore B → B running**.
+
+## What Is Saved in a Context?
+
+The exact context depends on the processor architecture and operating system, but it typically includes the information needed to resume execution correctly:
+
+| Context item | Purpose |
+|---|---|
+| **Program counter (PC)** | Identifies the instruction where execution should continue. |
+| **CPU registers** | Preserve temporary values and the current CPU working state. |
+| **Stack pointer (SP)** | Identifies the current stack position. |
+| **Scheduling state** | Records whether the task is ready, running, blocked, or in another state. |
+| **Memory-management context** | Identifies the address-space state needed for the task, where applicable. |
+| **Other architecture-specific state** | May include floating-point, vector, debug, or processor-control state. |
+
+The process or thread's kernel data structures also retain information such as scheduling metadata and resource references. A context switch does not mean that every item in the process is copied somewhere; the kernel saves and restores the processor state that must change between tasks.
+
+## Voluntary Context Switch
+
+A **voluntary context switch** occurs when a task gives up the CPU because it cannot usefully continue at that moment.
+
+Common reasons include:
+
+- Waiting for disk or network I/O.
+- Waiting for keyboard or other user input.
+- Sleeping until a timer expires.
+- Waiting for a lock, condition, or other synchronization event.
+- Waiting for a child process or another event.
+
+The task becomes blocked or waiting. When the event completes, it can become runnable again and compete for CPU time.
+
+## Involuntary Context Switch
+
+An **involuntary context switch** occurs when the operating system preempts a task that could otherwise continue executing.
+
+Typical reasons include:
+
+- Its time quantum expires.
+- A higher-priority task becomes runnable.
+- The scheduler decides another task should run according to its policy.
+
+The kernel preserves the interrupted task's context and schedules another task. The preempted task normally returns to a ready or runnable state.
+
+![Voluntary and involuntary switching](https://static.takeuforward.org/content/1786094272_dBzpfNS9.webp)
+
+## The Cost of Context Switching
+
+Context switching enables multitasking, but it consumes time. During the switch, the CPU performs management work instead of useful application work.
+
+The cost can include:
+
+- Saving and restoring registers and other execution state.
+- Running scheduler code to select the next task.
+- Changing address-space context when switching between processes.
+- Losing some useful cache locality.
+- TLB disruption or additional address-translation work, depending on the architecture and features such as address-space tags.
+- Pipeline and branch-prediction effects as execution moves to a different instruction stream.
+
+### Cache and TLB Effects
+
+A CPU cache stores recently used data and instructions. A task switch can reduce cache usefulness if the next task works on different data.
+
+The **Translation Lookaside Buffer (TLB)** caches recent virtual-to-physical address translations. When the address-space context changes, some translations may need to be invalidated or distinguished using hardware address-space identifiers. Therefore, TLB disruption is possible, but its size depends on the architecture and operating-system techniques.
+
+![Cache and TLB effects](https://static.takeuforward.org/content/1786094254_ng8ejRKp.webp)
+
+### Pipeline and Branch Prediction Effects
+
+Modern CPUs may execute instructions using pipelines and predict branches to improve performance. Moving to a different task can reduce the usefulness of in-flight work and previous branch predictions. The processor may need time to warm up its pipeline and prediction state for the new instruction stream.
+
+## Context Switch vs. Mode Switch
+
+A **mode switch** changes privilege level, such as moving from user mode into kernel mode for a system call or interrupt. A **context switch** changes which task is executing.
+
+They are related but not identical. A system call can enter kernel mode and return to the same task without switching to another task. A context switch usually involves kernel control, but not every entry into the kernel is a context switch.
+
+## Why Too Many Context Switches Can Hurt
+
+Frequent switching can consume a larger share of CPU time in scheduler and state-management work. It can also reduce cache locality. This is one reason why an extremely small Round Robin quantum can hurt throughput even though it improves the frequency with which tasks receive a turn.
+
+The goal is not to eliminate context switches. The goal is to use them when they improve sharing, fairness, or responsiveness enough to justify their cost.
+
+## Interview Perspective
+
+A strong answer should explain both the mechanism and the trade-off:
+
+> A context switch saves the execution state of the current task, selects another runnable task, restores that task's saved state, and resumes its execution. It enables multitasking and preemption, but it adds overhead through state saving, scheduling, and possible cache or TLB disruption.
+
+Remember:
+
+- **Voluntary:** the task gives up the CPU, commonly because it is waiting.
+- **Involuntary:** the scheduler preempts a task that could continue.
+- **Context switch:** a change from one executing task to another.
+- **Mode switch:** a change in privilege level; it does not necessarily change tasks.
+
+## Summary
+
+Context switching allows a CPU core to move between tasks without losing their execution progress. The operating system saves the current task's context, selects another runnable task, restores its context, and resumes execution.
+
+It is essential for time sharing, preemptive scheduling, Round Robin, and responsive interactive systems. However, it has a cost: scheduler work, state save/restore, possible address-space changes, and effects on caches, TLBs, pipelines, and branch prediction.

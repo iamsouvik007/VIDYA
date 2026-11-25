@@ -1,0 +1,113 @@
+# First Come, First Served (FCFS) Scheduling
+
+## Introduction
+
+**First Come, First Served (FCFS)** is a CPU scheduling algorithm that gives the CPU to processes in the order in which they arrive in the ready queue. It is also known as **FIFO (First In, First Out)** scheduling.
+
+The rule is straightforward: the process that becomes ready first is served first. FCFS is easy to understand and implement, which makes it a useful baseline for comparing other algorithms.
+
+## Core Rule and Properties
+
+FCFS normally uses a FIFO ready queue. When the CPU becomes free, the process at the front of the queue is selected.
+
+- **Non-preemptive:** once selected, a process keeps the CPU until its CPU burst finishes or it blocks.
+- **Arrival order:** earlier arrivals are served first.
+- **Low overhead:** the selection rule is simple.
+- **Easy to implement:** a basic FIFO queue is sufficient for the classroom model.
+
+“Fair by arrival time” does not always mean “good response for every user.” A short task may wait a long time behind a large task.
+
+## Main Weakness: Convoy Effect
+
+The **convoy effect** occurs when a long CPU-bound process at the front of the queue makes many shorter processes wait behind it.
+
+For example, imagine a long compilation job arrives before a small command that needs only a short amount of CPU time. Under FCFS, the short command cannot jump ahead. It waits until the long job finishes or blocks.
+
+FCFS is fair according to arrival order, but it can produce poor average waiting time and poor interactive response when the workload contains a mixture of long and short jobs.
+
+## Worked Example
+
+Consider five processes with the following arrival and burst times:
+
+| Process | Arrival Time (AT) | Burst Time (BT) |
+|---|---:|---:|
+| P1 | 0 | 8 |
+| P2 | 1 | 4 |
+| P3 | 2 | 9 |
+| P4 | 3 | 5 |
+| P5 | 7 | 2 |
+
+Assume one CPU core, no context-switching cost, and FCFS scheduling.
+
+### Build the Gantt Chart
+
+The arrival order is P1, P2, P3, P4, P5. P1 is the only process available at time 0, so it runs first. Every later process joins the queue in arrival order.
+
+| Time interval | Process | Reason |
+|---|---|---|
+| 0–8 | P1 | First process available |
+| 8–12 | P2 | Next arrival in the queue |
+| 12–21 | P3 | Next in the queue |
+| 21–26 | P4 | Next in the queue |
+| 26–28 | P5 | Last in the queue |
+
+Text timeline: `0 | P1 | 8 | P2 | 12 | P3 | 21 | P4 | 26 | P5 | 28`
+
+### Calculate the Metrics
+
+Use:
+
+\[
+TAT = CT - AT,\quad WT = TAT - BT,\quad RT = First\ Start - AT
+\]
+
+| Process | First start | CT | TAT | WT | RT |
+|---|---:|---:|---:|---:|---:|
+| P1 | 0 | 8 | 8 | 0 | 0 |
+| P2 | 8 | 12 | 11 | 7 | 7 |
+| P3 | 12 | 21 | 19 | 10 | 10 |
+| P4 | 21 | 26 | 23 | 18 | 18 |
+| P5 | 26 | 28 | 21 | 19 | 19 |
+
+### Example Calculation for P2
+
+P2 arrives at time 1, begins at time 8, runs for 4 units, and completes at time 12.
+
+- CT = 12
+- TAT = 12 − 1 = 11
+- WT = 11 − 4 = 7
+- RT = 8 − 1 = 7
+
+### Average Values
+
+- Average TAT = (8 + 11 + 19 + 23 + 21) / 5 = **16.4**
+- Average WT = (0 + 7 + 10 + 18 + 19) / 5 = **10.8**
+- Average RT = (0 + 7 + 10 + 18 + 19) / 5 = **10.8**
+
+In this non-preemptive single-burst example, waiting time and response time are equal for every process.
+
+## Strengths of FCFS
+
+- **Simple:** the queue follows arrival order.
+- **Low scheduling overhead:** no burst-time prediction or priority calculation is required.
+- **No priority-based starvation in a finite queue:** a process does not get skipped by later arrivals under the basic FIFO rule.
+- **Useful baseline:** it provides a simple reference point for evaluating other policies.
+
+## Weaknesses of FCFS
+
+- **Poor response time:** interactive tasks can wait behind long jobs.
+- **Convoy effect:** short processes may be delayed by a long process at the front.
+- **Long jobs delay many others:** a large CPU burst can increase waiting time for the whole queue.
+- **Limited suitability for interactive workloads:** it does not actively favor responsiveness.
+
+## Interview Perspective
+
+A good interview answer should mention three things: FCFS is **FIFO**, it is **non-preemptive** in the basic model, and its major weakness is the **convoy effect**.
+
+Avoid describing FCFS as universally fair. It is fair by arrival order, but may be unfair from the perspective of response time or average waiting time.
+
+## Summary
+
+FCFS schedules ready processes in arrival order. Its simplicity and low overhead make it an easy baseline, but its non-preemptive behavior can allow a long job to delay many short jobs.
+
+For the given example, the schedule is P1 → P2 → P3 → P4 → P5. The average turnaround time is **16.4**, average waiting time is **10.8**, and average response time is **10.8** time units.

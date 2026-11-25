@@ -1,0 +1,30 @@
+{
+  "moduleTitle": "Module 2 — Process Management in Operating System",
+  "slug": "process-management",
+  "lessons": [
+    {
+      "order": 1,
+      "title": "Process Basics",
+      "slug": "process-basics",
+      "file": "process-basics.mdx"
+    },
+    {
+      "order": 2,
+      "title": "Program vs. Process vs. Thread",
+      "slug": "program-vs-process-vs-thread",
+      "file": "program-vs-process-vs-thread.mdx"
+    },
+    {
+      "order": 3,
+      "title": "Process States and Process Control Block",
+      "slug": "process-states-and-process-control-block",
+      "file": "process-states-and-process-control-block.mdx"
+    },
+    {
+      "order": 4,
+      "title": "Process Creation and Termination",
+      "slug": "process-creation-and-termination",
+      "file": "process-creation-and-termination.mdx"
+    }
+  ]
+}

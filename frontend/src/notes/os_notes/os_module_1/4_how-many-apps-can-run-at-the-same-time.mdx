@@ -1,0 +1,324 @@
+# How Many Apps Can Run at the Same Time?
+
+## Introduction
+
+There is no single number of applications that every computer can run at once. The practical limit changes with the machine's hardware, the operating system's policies and limits, and the workload of the applications.
+
+A computer may have a browser, code editor, terminal, database, music player and several background services open together. From the user's point of view, they all seem to be running. Internally, however, the operating system distinguishes between applications that are open, processes that exist, threads that are ready to execute, threads that are waiting for an event, and threads that are executing on a CPU.
+
+The key distinction is:
+
+- Many applications and processes can exist at the same time.
+- Many threads can be ready or waiting at the same time.
+- Only a limited number of threads can execute on the CPU at one exact instant.
+
+![Overview of multitasking and application execution](https://static.takeuforward.org/content/1785939964_tKOl1gAG.webp)
+
+*The operating system coordinates many tasks, but not every open application is using the CPU continuously.*
+
+## A Thread Is What Executes on the CPU
+
+A **thread** is a path of execution inside a process. It contains the execution state needed for the CPU to continue a sequence of instructions. A process needs at least one thread in order to execute its program code.
+
+For example, a browser may be one application from the user's perspective, but internally it can contain multiple processes and threads. Some threads may be doing work, while others wait for network data, user input or another event.
+
+This is why counting open application windows does not tell us how many things are executing on the CPU. To understand actual execution, we need to look at threads and CPU cores.
+
+## How Does the Operating System Create Multitasking?
+
+The operating system creates the experience of multitasking mainly through **CPU scheduling**. The scheduler selects a runnable thread and gives it CPU time. When that thread's turn ends, or when it has to wait for an event, the OS can select another runnable thread.
+
+Imagine that a browser, code editor, terminal and music player are open. They may all have processes and threads, but they do not all need the CPU at every moment. The browser may be waiting for a network response, the terminal may be waiting for keyboard input, and the music player may be waiting for the next audio buffer. The scheduler can give CPU time to another thread while those tasks are waiting.
+
+The scheduler therefore answers two important questions:
+
+1. Which runnable thread should execute next?
+2. When should the CPU stop running one thread and give another thread a turn?
+
+The exact scheduling policy is a separate topic. For now, remember that **multitasking is coordinated by scheduling, not by allowing every application to control the CPU independently**.
+
+## Single-Core Multitasking
+
+A single-core CPU can execute one thread at a time on that core. It can still support many applications because the operating system switches between runnable threads very quickly.
+
+For example, the scheduler might give short turns in this order:
+
+`App A → App B → App C → App A → ...`
+
+This technique is called **time sharing**. Each runnable task receives a portion of CPU time. The switches happen quickly enough that users generally experience the applications as active together.
+
+Consider a browser and a messaging application:
+
+1. The browser receives CPU time and processes some instructions.
+2. The browser then waits for a network response.
+3. Because the browser cannot make progress until that response arrives, it becomes blocked or waiting.
+4. The scheduler can give the CPU to the messaging application's thread.
+5. When the browser's network event completes, its thread can become runnable again.
+
+The important point is that the CPU does not need to remain assigned to a thread that is waiting. It can execute other work instead.
+
+> **Remember:** On a single-core CPU, only one thread executes at a particular instant. Fast switching creates the experience that multiple tasks are progressing together.
+
+## Multi-Core Execution
+
+A multi-core processor contains more than one CPU core. Because different cores can execute independently, multiple threads can execute at the same instant.
+
+In a simplified model:
+
+- A dual-core CPU can execute up to two threads at the same instant.
+- An eight-core CPU can execute up to eight threads at the same instant.
+
+This does **not** mean an eight-core computer can have only eight applications open. It means that, in this simplified model, around eight threads can execute simultaneously across the eight cores. Many more threads can exist and wait for their turn or for an event.
+
+Some processors also support simultaneous multithreading (SMT), which can expose more than one logical CPU per physical core. Therefore, the number of logical execution contexts reported by the operating system can be higher than the physical core count. The core concept remains the same: hardware execution capacity is limited, and the scheduler decides which runnable threads use it.
+
+![Threads executing across multiple CPU cores](https://static.takeuforward.org/content/1785138157_0lLFhFmY.webp)
+
+*Multiple cores make true parallel execution possible, while the scheduler still controls which threads run on them.*
+
+> **Core count determines available execution capacity; the operating system decides which threads receive that capacity.**
+
+## Running, Runnable and Waiting
+
+To understand what an open application is doing, distinguish three thread states.
+
+### 1. Running
+
+A thread is **running** when it is currently executing instructions on a CPU.
+
+### 2. Runnable (Ready)
+
+A thread is **runnable** when it has everything it needs to execute but is waiting for the scheduler to give it CPU time. It is not blocked on an external event; it is waiting for its turn.
+
+### 3. Blocked (Waiting)
+
+A thread is **blocked** or **waiting** when it cannot continue until something happens. It may be waiting for:
+
+- A network response.
+- A disk read or write to finish.
+- Keyboard or mouse input.
+- A timer to expire.
+- A lock or another synchronization event to become available.
+
+When the required event occurs, the thread can become runnable again. The scheduler may then select it for execution.
+
+![Running, ready and waiting process or thread states](https://static.takeuforward.org/content/1785938386_bI8DELMg.webp)
+
+*The state of a thread changes as it receives CPU time or waits for an event.*
+
+### A Useful Way to Think About Open Applications
+
+At any moment, a computer can have:
+
+- Many open applications.
+- Many existing processes.
+- Many threads in runnable or waiting states.
+- Only a limited number of threads running on CPU execution contexts.
+
+Most open applications are not continuously using the CPU. Some are idle, sleeping, waiting for input or waiting for I/O.
+
+## What Determines the Practical Limit?
+
+The practical number of applications a computer can keep open and use comfortably depends on several factors. There is no universal app-count limit.
+
+### CPU Cores and Execution Capacity
+
+More CPU cores usually allow more threads to execute in parallel. This can help a system make progress on several CPU-bound tasks at once. It does not set a maximum number of applications that can be open.
+
+### RAM Capacity
+
+RAM holds the data and code that active applications need. More available RAM generally allows more applications to remain resident without creating memory pressure. If memory becomes scarce, the system may need to reclaim memory or move less-active pages to storage, which can make switching slower.
+
+### Storage Performance
+
+Applications frequently read and write files. Faster storage can reduce the time threads spend waiting for storage operations. Slow storage can make applications feel unresponsive even when the CPU is not fully busy.
+
+### Process and Thread Count
+
+Every process and thread requires operating-system bookkeeping and other resources. A very large number of processes or threads increases management overhead and can consume memory and kernel resources.
+
+### Open-File Limits
+
+Operating systems impose limits on the number of files and other file-like resources a process or user can keep open. Applications that need many files, sockets or pipes can be affected by these limits.
+
+### Network Load
+
+Applications that rely on network communication may become slow when the network is congested or remote services respond slowly. A system can feel slow because applications are waiting on the network, even when CPU usage is low.
+
+### Scheduling Policy
+
+The scheduler determines how CPU time is distributed. Its policy affects responsiveness, fairness and how quickly runnable work gets a chance to execute.
+
+### Container and Cgroup Limits
+
+On Linux, control groups (cgroups) can limit or account for resources such as CPU and memory for a group of processes. A process inside a container may therefore have less available capacity than the host machine as a whole.
+
+### Application Workload
+
+A lightweight text editor and a high-resolution video editor do not consume the same resources. A few demanding applications can create more pressure than many lightweight ones. The workload matters as much as the number of application windows.
+
+![Factors that influence the practical number of applications](https://static.takeuforward.org/content/1785940129_0qsK1bFW.webp)
+
+*The practical limit depends on hardware capacity, operating-system limits and what each application is doing.*
+
+## What Happens When Too Many Heavy Applications Are Open?
+
+When the combined workload exceeds available resources, performance can deteriorate in several ways.
+
+- **CPU saturation:** The CPU remains busy for most of the time, leaving runnable threads waiting longer for execution.
+- **Memory pressure:** Applications compete for limited RAM. The OS has to reclaim memory more aggressively.
+- **Swapping or paging activity:** Less-active memory pages may be moved between RAM and storage. Storage is much slower than RAM, so heavy paging can make the system feel sluggish.
+- **I/O bottlenecks:** Applications wait for disk, network or other input/output operations to complete.
+- **Poor responsiveness:** Windows may take longer to respond, applications may lag, and tasks may appear frozen.
+- **Process termination under severe pressure:** Depending on the operating system and its configuration, processes may be terminated to recover resources.
+
+![System slowdown when resource demand becomes too high](https://static.takeuforward.org/content/1785940324_L8FG5oWG.webp)
+
+A computer does not become slow simply because a particular number of apps are open. It slows when the combined workload creates pressure on one or more resources.
+
+## Real-World Examples of Multitasking
+
+### Music While Coding
+
+Suppose you are listening to music while using a code editor and terminal. The editor may use CPU while you type or compile code. The music player processes audio and interacts with the audio device. The terminal may be waiting for your next command.
+
+These activities appear simultaneous, but the OS continues to schedule runnable threads and allow waiting threads to resume when their events complete.
+
+### A Web Server
+
+A web server can handle many client requests. Some requests may be executing application code on the CPU, while others wait for database responses, disk operations or network events. A large number of requests can therefore exist without all of them executing on the CPU at the same instant.
+
+### A Browser with Many Tabs
+
+A browser can keep many tabs open. A tab that is actively rendering or running JavaScript may use CPU, while another tab may be waiting for a network response or timer. The browser and operating system manage this activity across processes and threads.
+
+![Examples of multiple applications making progress through scheduling](https://static.takeuforward.org/content/1785941287_Ne1kqDeK.webp)
+
+## Concurrency vs Parallelism
+
+These two terms are related, but they describe different ideas.
+
+### Concurrency
+
+**Concurrency** means that multiple tasks are in progress during the same period. The tasks can take turns making progress; they do not have to execute at the exact same instant.
+
+A single-core processor can support concurrency by switching between tasks. One thread runs, another waits, and the scheduler later gives that second thread a turn.
+
+### Parallelism
+
+**Parallelism** means that multiple tasks execute at the exact same instant. This requires multiple hardware execution contexts, such as multiple CPU cores.
+
+On a multi-core processor, separate threads can run at the same time on different cores. A system can support concurrency without parallelism, but parallel execution is one way to achieve concurrent progress.
+
+![Concurrency compared with parallel execution](https://static.takeuforward.org/content/1785144375_PQQ0p9-M.webp)
+
+| Concurrency | Parallelism |
+|---|---|
+| Multiple tasks make progress during the same period. | Multiple tasks execute at the same instant. |
+| Tasks may take turns on one core. | Requires multiple execution contexts. |
+| Fast switching can provide concurrency. | Multiple cores can provide parallelism. |
+
+> **Interview distinction:** Concurrency is about managing multiple tasks in progress. Parallelism is about executing multiple tasks simultaneously.
+
+## Observe Multitasking on Linux
+
+Linux provides command-line tools that help you inspect processes, CPU use, memory and system load. These tools connect the theory of scheduling and resource management to a real computer.
+
+### `top` or `htop` — Live System Activity
+
+```bash
+top
+```
+
+Or, if installed:
+
+```bash
+htop
+```
+
+These tools show processes and changing resource usage, including CPU and memory consumption.
+
+### `ps` — Process State and Identity
+
+```bash
+ps -e -o pid,stat,comm
+```
+
+This lists processes with their process IDs, state information and command names.
+
+### `uptime` — System Load
+
+```bash
+uptime
+```
+
+This displays how long the system has been running and reports load averages.
+
+### `/proc/loadavg` — Load Average Details
+
+```bash
+cat /proc/loadavg
+```
+
+This exposes the system's load-average information through the Linux `/proc` virtual filesystem.
+
+### `vmstat` — CPU, Memory and I/O Activity
+
+```bash
+vmstat 1
+```
+
+This reports system activity at one-second intervals. Press `Ctrl+C` to stop it.
+
+### `pidstat` — Per-Process Statistics
+
+```bash
+pidstat 1
+```
+
+If the `sysstat` tools are installed, `pidstat` can show resource statistics for individual processes over time.
+
+A slow computer does not always mean the CPU is at 100%. Memory pressure, disk latency, network delays, lock contention and I/O wait can also make a system feel slow.
+
+A useful troubleshooting habit is:
+
+1. **Observe** what the system is doing.
+2. **Measure** CPU, memory, storage and I/O activity.
+3. **Identify** the resource that is causing the bottleneck.
+4. **Choose** a fix based on the evidence rather than guessing.
+
+## Frequently Asked Interview Questions
+
+### If a CPU Has 8 Cores, Can Only 8 Applications Run?
+
+No. Many more than eight applications can be open, and many more than eight processes and threads can exist. In a simplified model, eight physical cores can execute around eight threads at the same instant. Other threads may be runnable or waiting. Hardware with SMT may expose additional logical execution contexts.
+
+### Why Does a Computer Slow Down When Many Applications Are Open?
+
+The combined workload may exceed available CPU, RAM, storage, network or other resources. The bottleneck can be in any one of these areas. The number of open windows alone does not explain the slowdown.
+
+### Does Every Background Application Use the CPU?
+
+No. A background application may be sleeping or waiting for user input, network data, disk I/O, a timer or another event. It uses CPU when one of its runnable threads is scheduled to execute.
+
+### What Is the Difference Between a Running and a Runnable Thread?
+
+A running thread is executing on a CPU. A runnable thread is ready to execute but is waiting for the scheduler to assign CPU time.
+
+### Can a Single-Core CPU Perform Multitasking?
+
+Yes. A single-core CPU can support concurrency through time sharing and rapid context switching. It executes only one thread at a time on that core, but different threads can take turns making progress.
+
+## Summary
+
+There is no fixed number of applications that a computer can run at the same time. The practical limit depends on CPU capacity, RAM, storage, process and thread counts, open-file limits, network load, scheduling policy, container limits and the workload of each application.
+
+- Many applications can be open at once.
+- Many processes and threads can exist simultaneously.
+- A thread can be running, runnable or waiting.
+- A single core executes one thread at a time, while multiple cores allow parallel execution.
+- Most open applications are not continuously using the CPU.
+- Concurrency means multiple tasks are in progress; parallelism means multiple tasks execute at the same instant.
+- Linux tools such as `top`, `ps`, `vmstat` and `pidstat` help observe system activity.
+
+The central idea is that **the operating system creates the experience of multitasking through scheduling**. It decides which runnable threads execute, which ones wait, and when they receive another turn. The number of open apps is not the same as the number of threads executing right now.
