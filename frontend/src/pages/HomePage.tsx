@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
+import '../styles/landing.css';
 import Navbar from '../components/navigation/Navbar';
-import HeroSection from '../components/hero/HeroSection';
-import FeatureBento from '../components/features/FeatureBento';
-import HowItWorksJourney from '../components/how-it-works/HowItWorksJourney';
-import GrowthVisualized from '../components/dashboard/GrowthVisualized';
-import CTASection from '../components/navigation/CTASection';
-import Footer from '../components/navigation/Footer';
+import LandingHeroSection from '../components/landing/LandingHeroSection';
+import DashboardShowcase from '../components/landing/DashboardShowcase';
+import FeatureCarousel from '../components/landing/FeatureCarousel';
+import LearningWorkflow from '../components/landing/LearningWorkflow';
+import AITutorShowcase from '../components/landing/AITutorShowcase';
+import ProgressShowcase from '../components/landing/ProgressShowcase';
+import LandingFinalCTA from '../components/landing/LandingFinalCTA';
+import LandingFooter from '../components/landing/LandingFooter';
 import AuthModal from '../components/auth/AuthModal';
 
 export default function HomePage() {
@@ -22,36 +25,40 @@ export default function HomePage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#080D0E] text-[#F5F7F7] overflow-x-hidden selection:bg-[#20C9B7]/25 selection:text-[#36E0CC]">
-      {/* ─── Navigation Bar with Mathematically Centered Links ─── */}
-      <Navbar onOpenAuth={handleOpenAuth} />
+    <div className="landing-page relative min-h-screen bg-[#070B14] text-[#F8FAFC] overflow-x-hidden selection:bg-[#3B82F6]/30 selection:text-[#93C5FD]">
+      {/* Preserved Glass Pill Navbar (landing blue variant) */}
+      <Navbar variant="landing" onOpenAuth={handleOpenAuth} />
 
-      {/* ─── The 5 Consolidated Major Sections ─── */}
       <main className="relative z-10 flex flex-col">
-        {/* SECTION 01 — HERO (Rich, Cinematic, Background Watermark, Horizon Arc & Original Book) */}
-        <HeroSection onOpenAuth={handleOpenAuth} />
+        {/* 1. Split Hero + Electric VIDYA Wordmark + Interactive Search + Open Book */}
+        <LandingHeroSection onOpenAuth={handleOpenAuth} />
 
-        {/* SECTION 02 — EVERYTHING YOU NEED TO GROW (Visual-First Asymmetric Bento Grid) */}
-        <FeatureBento />
+        {/* 2. Vercel-Style VIDYA Personal Learning Workspace Showcase */}
+        <DashboardShowcase />
 
-        {/* SECTION 03 — HOW VIDYA WORKS (4-Stage Product Journey & Continuous Loop Engine) */}
-        <HowItWorksJourney />
+        {/* 3. Raycast-Style "Everything you need to grow." 8-Card Filterable Carousel */}
+        <FeatureCarousel />
 
-        {/* SECTION 04 — YOUR GROWTH, VISUALIZED (Master Telemetry & Career Readiness Dashboard) */}
-        <GrowthVisualized />
+        {/* 4. Connected Learning Loop: Discover -> Learn -> Practice -> Evaluate -> Improve */}
+        <LearningWorkflow />
 
-        {/* SECTION 05 — FINAL CTA (Your future starts with what you learn today.) */}
-        <CTASection onOpenAuth={handleOpenAuth} />
+        {/* 5. Interactive AI-Powered Learning Demonstration */}
+        <AITutorShowcase />
+
+        {/* 6. Learning Analytics & Skill Progression Showcase */}
+        <ProgressShowcase />
+
+        {/* 7. Resend-Inspired Minimal Final CTA */}
+        <LandingFinalCTA onOpenAuth={handleOpenAuth} />
       </main>
 
-      {/* ─── SECTION 05 (Cont.): Professional Footer ─── */}
-      <Footer />
+      <LandingFooter />
 
-      {/* ─── Interactive Onboarding Auth Modal ─── */}
       <AuthModal
         isOpen={authModalOpen}
         onClose={handleCloseAuth}
         defaultMode={authMode}
+        variant="landing"
       />
     </div>
   );

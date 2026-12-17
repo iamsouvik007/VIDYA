@@ -8,9 +8,16 @@ interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
   defaultMode?: 'signup' | 'login';
+  variant?: 'default' | 'landing';
 }
 
-export default function AuthModal({ isOpen, onClose, defaultMode = 'signup' }: AuthModalProps) {
+export default function AuthModal({
+  isOpen,
+  onClose,
+  defaultMode = 'signup',
+  variant = 'default',
+}: AuthModalProps) {
+  const isLanding = variant === 'landing';
   const [modeOverride, setModeOverride] = useState<'signup' | 'login' | null>(null);
   const mode = modeOverride ?? defaultMode;
   const [role, setRole] = useState<'student' | 'educator'>('student');
@@ -56,7 +63,9 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signup' }: A
         particleCount: 80,
         spread: 60,
         origin: { y: 0.6 },
-        colors: ['#20C9B7', '#36E0CC', '#38BDF8', '#F5F7F7'],
+        colors: isLanding
+          ? ['#3B82F6', '#60A5FA', '#F472B6', '#F8FAFC']
+          : ['#20C9B7', '#36E0CC', '#38BDF8', '#F5F7F7'],
       });
       setTimeout(() => {
         setIsSubmitted(false);
@@ -73,20 +82,28 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signup' }: A
       aria-labelledby="auth-modal-title"
     >
       <div
-        className="relative w-full max-w-md rounded-2xl bg-[#0D1415] border border-[rgba(150,190,185,0.16)] p-6 sm:p-8 shadow-[0_24px_64px_rgba(0,0,0,0.88)] text-[#F5F7F7]"
+        className={`relative w-full max-w-md rounded-2xl p-6 sm:p-8 shadow-[0_24px_64px_rgba(0,0,0,0.88)] ${
+          isLanding
+            ? 'bg-[#0F172A] border border-[#1E293B] text-[#F8FAFC]'
+            : 'bg-[#0D1415] border border-[rgba(150,190,185,0.16)] text-[#F5F7F7]'
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={handleClose}
-          className="absolute top-4 right-4 p-1.5 rounded-lg text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#142021] transition-colors focus-visible:ring-2 focus-visible:ring-[#20C9B7] cursor-pointer"
+          className={`absolute top-4 right-4 p-1.5 rounded-lg transition-colors cursor-pointer ${
+            isLanding
+              ? 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#1E293B] focus-visible:ring-2 focus-visible:ring-[#60A5FA]'
+              : 'text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#142021] focus-visible:ring-2 focus-visible:ring-[#20C9B7]'
+          }`}
           aria-label="Close dialog"
         >
           <X size={18} />
         </button>
 
         <div className="flex flex-col items-center text-center mb-6">
-          <VidyaLogo size={32} showWordmark={true} />
+          <VidyaLogo size={32} showWordmark={true} variant={isLanding ? 'blue' : 'teal'} />
           <h2 id="auth-modal-title" className="text-xl font-bold tracking-tight text-[#F5F7F7] mt-4 font-display">
             {isSubmitted
               ? 'Welcome to The Knowledge Galaxy!'
@@ -115,24 +132,36 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signup' }: A
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 p-1 rounded-xl bg-[#080D0E] border border-[rgba(150,190,185,0.14)]">
+            <div
+              className={`grid grid-cols-2 p-1 rounded-xl border ${
+                isLanding
+                  ? 'bg-[#070B14] border-[#1E293B]'
+                  : 'bg-[#080D0E] border-[rgba(150,190,185,0.14)]'
+              }`}
+            >
               <button
                 type="button"
                 onClick={() => setModeOverride('signup')}
-                className={`py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${mode === 'signup'
-                  ? 'bg-[#142021] text-[#36E0CC] shadow-sm border border-[rgba(32,201,183,0.28)]'
-                  : 'text-[#A3B1B0] hover:text-[#F5F7F7]'
-                  }`}
+                className={`py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                  mode === 'signup'
+                    ? isLanding
+                      ? 'bg-[#111C32] text-[#60A5FA] shadow-sm border border-[#3B82F6]/35'
+                      : 'bg-[#142021] text-[#36E0CC] shadow-sm border border-[rgba(32,201,183,0.28)]'
+                    : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                }`}
               >
                 Sign Up
               </button>
               <button
                 type="button"
                 onClick={() => setModeOverride('login')}
-                className={`py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${mode === 'login'
-                  ? 'bg-[#142021] text-[#36E0CC] shadow-sm border border-[rgba(32,201,183,0.28)]'
-                  : 'text-[#A3B1B0] hover:text-[#F5F7F7]'
-                  }`}
+                className={`py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                  mode === 'login'
+                    ? isLanding
+                      ? 'bg-[#111C32] text-[#60A5FA] shadow-sm border border-[#3B82F6]/35'
+                      : 'bg-[#142021] text-[#36E0CC] shadow-sm border border-[rgba(32,201,183,0.28)]'
+                    : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                }`}
               >
                 Login
               </button>
@@ -140,31 +169,41 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signup' }: A
 
             {mode === 'signup' && (
               <div className="space-y-1.5">
-                <label className="text-[11px] font-mono uppercase tracking-wider text-[#A3B1B0]">
+                <label className="text-[11px] font-mono uppercase tracking-wider text-[#94A3B8]">
                   Select Track
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setRole('student')}
-                    className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${role === 'student'
-                      ? 'border-[#20C9B7] bg-[#142021]'
-                      : 'border-[rgba(150,190,185,0.13)] bg-[#080D0E] text-[#A3B1B0] hover:border-[rgba(150,190,185,0.28)]'
-                      }`}
+                    className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                      role === 'student'
+                        ? isLanding
+                          ? 'border-[#3B82F6] bg-[#111C32]'
+                          : 'border-[#20C9B7] bg-[#142021]'
+                        : isLanding
+                          ? 'border-[#1E293B] bg-[#070B14] text-[#94A3B8] hover:border-[#334155]'
+                          : 'border-[rgba(150,190,185,0.13)] bg-[#080D0E] text-[#A3B1B0] hover:border-[rgba(150,190,185,0.28)]'
+                    }`}
                   >
-                    <div className="text-xs font-semibold text-[#F5F7F7]">Student / Learner</div>
-                    <div className="text-[10px] text-[#A3B1B0]">Master skills & interview</div>
+                    <div className="text-xs font-semibold text-[#F8FAFC]">Student / Learner</div>
+                    <div className="text-[10px] text-[#94A3B8]">Master skills &amp; interview</div>
                   </button>
                   <button
                     type="button"
                     onClick={() => setRole('educator')}
-                    className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${role === 'educator'
-                      ? 'border-[#20C9B7] bg-[#142021]'
-                      : 'border-[rgba(150,190,185,0.13)] bg-[#080D0E] text-[#A3B1B0] hover:border-[rgba(150,190,185,0.28)]'
-                      }`}
+                    className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                      role === 'educator'
+                        ? isLanding
+                          ? 'border-[#3B82F6] bg-[#111C32]'
+                          : 'border-[#20C9B7] bg-[#142021]'
+                        : isLanding
+                          ? 'border-[#1E293B] bg-[#070B14] text-[#94A3B8] hover:border-[#334155]'
+                          : 'border-[rgba(150,190,185,0.13)] bg-[#080D0E] text-[#A3B1B0] hover:border-[rgba(150,190,185,0.28)]'
+                    }`}
                   >
-                    <div className="text-xs font-semibold text-[#F5F7F7]">Educator / Mentor</div>
-                    <div className="text-[10px] text-[#A3B1B0]">Manage & grade cohorts</div>
+                    <div className="text-xs font-semibold text-[#F8FAFC]">Educator / Mentor</div>
+                    <div className="text-[10px] text-[#94A3B8]">Manage &amp; grade cohorts</div>
                   </button>
                 </div>
               </div>
@@ -227,11 +266,21 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signup' }: A
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full mt-2 py-3 px-4 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] hover:brightness-105 text-[#080D0E] shadow-[0_0_22px_rgba(32,201,183,0.26)] flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
+              className={
+                isLanding
+                  ? 'w-full mt-2 py-3 px-4 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#60A5FA] hover:brightness-105 text-[#F8FAFC] shadow-[0_0_24px_rgba(59,130,246,0.3)] flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer'
+                  : 'w-full mt-2 py-3 px-4 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] hover:brightness-105 text-[#080D0E] shadow-[0_0_22px_rgba(32,201,183,0.26)] flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer'
+              }
             >
               {isSubmitting ? (
                 <span className="flex items-center gap-2">
-                  <span className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
+                  <span
+                    className={`w-4 h-4 border-2 rounded-full animate-spin ${
+                      isLanding
+                        ? 'border-white/30 border-t-white'
+                        : 'border-black/30 border-t-black'
+                    }`}
+                  />
                   <span>Processing…</span>
                 </span>
               ) : (
@@ -244,9 +293,17 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signup' }: A
 
             <div className="relative py-2 flex items-center justify-center">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-[rgba(150,190,185,0.13)]" />
+                <div
+                  className={`w-full border-t ${
+                    isLanding ? 'border-[#1E293B]' : 'border-[rgba(150,190,185,0.13)]'
+                  }`}
+                />
               </div>
-              <span className="relative px-2 text-[11px] uppercase tracking-wider bg-[#0D1415] text-[#748483]">
+              <span
+                className={`relative px-2 text-[11px] uppercase tracking-wider ${
+                  isLanding ? 'bg-[#0F172A] text-[#64748B]' : 'bg-[#0D1415] text-[#748483]'
+                }`}
+              >
                 Or continue with
               </span>
             </div>
@@ -262,11 +319,17 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signup' }: A
                     particleCount: 70,
                     spread: 60,
                     origin: { y: 0.6 },
-                    colors: ['#20C9B7', '#36E0CC', '#38BDF8', '#F5F7F7'],
+                    colors: isLanding
+                      ? ['#3B82F6', '#60A5FA', '#F472B6', '#F8FAFC']
+                      : ['#20C9B7', '#36E0CC', '#38BDF8', '#F5F7F7'],
                   });
                 }, 700);
               }}
-              className="w-full py-2.5 px-4 rounded-xl bg-[#080D0E] border border-[rgba(150,190,185,0.15)] hover:bg-[#142021] hover:border-[rgba(32,201,183,0.3)] text-xs font-semibold text-[#F5F7F7] flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className={`w-full py-2.5 px-4 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                isLanding
+                  ? 'bg-[#070B14] border-[#1E293B] hover:bg-[#111C32] hover:border-[#3B82F6]/45 text-[#F8FAFC]'
+                  : 'bg-[#080D0E] border-[rgba(150,190,185,0.15)] hover:bg-[#142021] hover:border-[rgba(32,201,183,0.3)] text-[#F5F7F7]'
+              }`}
             >
               <GithubIcon size={15} />
               <span>Continue with GitHub</span>

@@ -1,0 +1,132 @@
+/* Scoped design tokens & animations strictly for the public Landing Page (.landing-page).
+   Global :root, dashboard, workspace, and other routes remain completely untouched. */
+
+.landing-page {
+  --lp-bg-main: #070B14;
+  --lp-bg-alt: #020617;
+  --lp-bg-section: #080D1A;
+  --lp-card: #0F172A;
+  --lp-elevated: #111C32;
+  --lp-border: #1E293B;
+  --lp-border-strong: #334155;
+
+  --lp-blue-500: #3B82F6;
+  --lp-blue-400: #60A5FA;
+  --lp-blue-300: #93C5FD;
+
+  --lp-heading: #F8FAFC;
+  --lp-body: #94A3B8;
+  --lp-muted: #64748B;
+
+  --lp-pink-400: #F472B6;
+  --lp-pink-300: #F9A8D4;
+
+  background-color: var(--lp-bg-main);
+  color: var(--lp-heading);
+}
+
+/* Scoped focus ring for interactive elements inside the landing page */
+.landing-page :focus-visible {
+  outline: 2px solid #60A5FA;
+  outline-offset: 2px;
+}
+
+/* Scoped translucent surface utilities */
+.landing-page .lp-glass-panel {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid #1E293B;
+  box-shadow:
+    inset 0 1px 0 rgba(248, 250, 252, 0.06),
+    0 20px 50px rgba(2, 6, 23, 0.55);
+}
+
+.landing-page .lp-glass-elevated {
+  background: rgba(17, 28, 50, 0.78);
+  border: 1px solid #334155;
+  box-shadow:
+    inset 0 1px 0 rgba(147, 197, 253, 0.12),
+    0 24px 60px rgba(2, 6, 23, 0.65);
+}
+
+@media (min-width: 640px) {
+  .landing-page .lp-glass-panel {
+    backdrop-filter: blur(14px) saturate(135%);
+    -webkit-backdrop-filter: blur(14px) saturate(135%);
+  }
+
+  .landing-page .lp-glass-elevated {
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+  }
+}
+
+/* Travelling electric filament animations around the VIDYA wordmark */
+@keyframes lpFilamentTravel {
+  0% {
+    stroke-dashoffset: 680;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes lpFilamentReverse {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 520;
+  }
+}
+
+@keyframes lpSparkPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes lpWaveBar {
+  0%,
+  100% {
+    transform: scaleY(0.38);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.landing-page .lp-filament-primary {
+  stroke-dasharray: 165 515;
+  animation: lpFilamentTravel 5.4s linear infinite;
+}
+
+.landing-page .lp-filament-secondary {
+  stroke-dasharray: 95 425;
+  animation: lpFilamentReverse 7.2s linear infinite;
+}
+
+.landing-page .lp-spark-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lpSparkPulse 2.8s ease-in-out infinite;
+}
+
+.landing-page .lp-wave-bar {
+  transform-origin: bottom;
+  animation: lpWaveBar 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-page .lp-filament-primary,
+  .landing-page .lp-filament-secondary,
+  .landing-page .lp-spark-node,
+  .landing-page .lp-wave-bar {
+    animation: none !important;
+  }
+}
