@@ -118,19 +118,15 @@ export default function CodeEditorPreview() {
   const isInView = useInView(ref, { once: true, amount: 0.3 });
 
   const [activeTab, setActiveTab] = useState<TabKey>('ts');
-  const [typedChars, setTypedChars] = useState<number>(reducedMotion ? 999 : 0);
+  const [typedChars, setTypedChars] = useState<number>(0);
   const [runState, setRunState] = useState<'idle' | 'running' | 'passed'>('passed');
 
   const snippet = SNIPPETS[activeTab];
+  const effectiveChars = reducedMotion ? snippet.typedLine.length : typedChars;
 
   useEffect(() => {
-    if (!isInView) return;
-    if (reducedMotion) {
-      setTypedChars(snippet.typedLine.length);
-      return;
-    }
+    if (!isInView || reducedMotion) return;
 
-    setTypedChars(0);
     const interval = window.setInterval(() => {
       setTypedChars((prev) => {
         if (prev >= snippet.typedLine.length) {
@@ -194,6 +190,7 @@ export default function CodeEditorPreview() {
                     aria-selected={isSelected}
                     onClick={() => {
                       setActiveTab(key);
+                      setTypedChars(0);
                       setRunState('passed');
                     }}
                     className={`px-2.5 py-1 rounded-md text-[11px] font-mono font-medium transition-colors cursor-pointer ${
@@ -231,7 +228,7 @@ export default function CodeEditorPreview() {
           <div className="flex items-center gap-3 whitespace-nowrap">
             <span className="text-[#4B5B5B] select-none w-3 text-right tabular-nums">5</span>
             <span className="text-[#5EEAD4]">
-              {snippet.typedLine.slice(0, typedChars)}
+              {snippet.typedLine.slice(0, effectiveChars)}
               {!reducedMotion && (
                 <span
                   className="inline-block w-1.5 h-3.5 ml-0.5 align-middle bg-[#7DD3FC] animate-cursor-blink"

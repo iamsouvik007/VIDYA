@@ -1,0 +1,54 @@
+# Interrupt Handlers and Device Drivers
+
+## Lesson Introduction & Objectives
+
+Whenever a packet hits your network card or an NVMe drive completes a read, two bottom-layer kernel components handle the raw hardware handshake: **Interrupt Handlers** catch the immediate electrical signal, and **Device Drivers** translate OS requests into proprietary silicon register writes.
+
+By the end of this lesson, you will understand:
+- Hardware **Interrupt Vector Table (IVT)** dispatch and **Maskable vs. Non-Maskable Interrupts**.
+- **Top-Half vs. Bottom-Half** split interrupt architecture preventing system lockups.
+- Exact anatomy, loading, and responsibilities of a **Device Driver**.
+
+---
+
+## Interrupt Handlers (Interrupt Service Routines)
+
+An **Interrupt Handler (ISR)** is kernel code executed automatically when hardware asserts an IRQ line or software invokes a trap (`syscall`).
+
+### Exact Execution Steps
+1. Controller raises `IRQ #n` on the CPU interrupt controller (`APIC` / `GIC`).
+2. Hardware finishes current instruction, saves minimal trap context (`PC`, `FLAGS`), switches `Mode Bit = 0` (Kernel), and indexes slot `n` inside the **Interrupt Vector Table (IVT)** to jump to the matching ISR address.
+3. **Disable/Mask Nested Lower Interrupts:** Prevent lower-priority interrupts from re-entering before state settles (**Non-Maskable Interrupts `NMI`** still bypass for critical power/parity emergencies!).
+4. ISR acknowledges hardware IRQ, reads minimal status bytes, wakes sleeping driver thread (`up(&sem)` / `wakeup`), restores context, and returns via `iret`.
+
+### Top-Half vs. Bottom-Half Interrupt Architecture
+Interrupts arrive with interrupts masked—running slow tasks (checksum validation, TCP routing, updating file tables) *inside* the raw ISR would drop keystrokes and stall audio! Modern kernels split handling into two stages:
+- **Top-Half (Immediate Hard IRQ):** Runs instantaneously with interrupts masked; captures hardware timestamp/status, acknowledges PIC, and schedules deferred work—exiting in **microseconds**.
+- **Bottom-Half (`softirq` / `tasklet` / `threaded IRQ`):** Executes later with interrupts **re-enabled**, safely running slower protocol processing and waking user threads!
+
+[[DIAGRAM:io-software-stack]]
+
+[[CHECK:chk-u06-l04-1]]
+
+---
+
+## Device Drivers
+
+Because thousands of hardware vendors build incompatible controllers, the OS kernel stays clean by delegating every proprietary hardware quirk into modular plugins called **Device Drivers**.
+
+### Core Responsibilities of a Device Driver
+1. **Standard Interface Compliance:** Exports uniform kernel function pointers (`open()`, `read()`, `write()`, `ioctl()`) so Device-Independent I/O software treats an SSD and a SD card identically.
+2. **Translating Abstract Commands -> Registers:** Converts *"read logical block #42"* into exact controller register sequences (CHS/LBA geometry, DMA setup, status polling).
+3. **Managing Internal Device Queues & Timing:** Orders pending requests, initializes controller power states, and sleeps cleanly waiting for ISR signals.
+4. **Error Detection & Retry:** Automatically retries flaky sector reads before admitting hard I/O failure upward.
+
+> **Why Bad Drivers Crash Operating Systems:** Device drivers run inside **Kernel Mode (`Ring 0`)** with full pointer access to RAM. A single null-pointer bug inside a buggy GPU/Wi-Fi driver triggers a **Kernel Panic / Blue Screen of Death (BSOD)**—motivating microkernel user-space drivers and Rust-for-Linux driver safety!
+
+[[CHECK:chk-u06-l04-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 06)
+
+- Clearly explain **Top-Half vs. Bottom-Half** ISR splitting—it demonstrates modern Linux/Windows understanding in university exams.
+- Summarize why drivers execute in **Kernel Space** (direct MMIO/DMA access + interrupts) and present a uniform `block_device_operations` / `file_operations` interface upward.

@@ -1,0 +1,69 @@
+# Page Faults, Working Set and Dirty Bit
+
+## Lesson Introduction & Objectives
+
+Because milliseconds feel like geological epochs to a gigahertz CPU, even a **0.1% page fault rate** can bring performance crashing down unless page faults are rare and swap writes minimized. Three mechanisms govern real-world virtual memory efficiency: **Page-Fault Handling**, the **Dirty Bit**, and Denning's **Working Set Model**.
+
+By the end of this lesson, you will understand:
+- All **6 sequential hardware/OS steps** servicing a **Page Fault Trap**.
+- Why the **Dirty (Modify) Bit** cuts disk I/O latency nearly in half.
+- **Page-Fault EAT Formula** proving why page-fault rates must stay microscopic (`< 0.0001`).
+- **Thrashing** and how **Working Set Windows (`Δ`)** prevent performance collapse.
+
+---
+
+## Step-by-Step Handling of a Page Fault
+
+[[DIAGRAM:virtual-memory-flow]]
+
+When CPU accesses a page marked **`valid == 0`**:
+1. Hardware raises a **Page-Fault Trap** to the OS kernel (saving PC/registers in PCB).
+2. Kernel inspects an internal per-process memory map: if address is **invalid**, terminate process (`SIGSEGV`); if valid-but-unloaded, proceed.
+3. Kernel allocates a **free frame** from the Free-Frame List (if zero free frames exist, run a **Page Replacement Algorithm** to pick a victim frame first!).
+4. Kernel schedules a **disk read** from swap/backing store into the chosen frame; while disk DMA transfers, this process transitions to **`Waiting`** state so CPU schedules other ready jobs.
+5. Upon disk completion interrupt, kernel updates the Page Table (**sets `Frame #` and `Valid = 1`**) and moves the PCB back to `Ready`.
+6. When rescheduled, the CPU **restarts the exact interrupted instruction** seamlessly!
+
+### Page-Fault Effective Access Time (EAT)
+If memory access takes `ma` and page fault service takes `S` with fault probability `p` (`0 <= p <= 1`):
+
+$$\text{EAT} = (1 - p) \cdot ma + p \cdot S$$
+
+*Numerical Shock:* With `ma = 200 ns` and SSD/HDD page fault `S = 8 ms = 8,000,000 ns`, even `p = 0.001` (`1 in 1,000 accesses`) yields `EAT = 8.2 µs`—a **40× slowdown**! To keep degradation under `10%`, `p` must stay below **`0.0000025`**!
+
+[[CHECK:chk-u05-l08-1]]
+
+---
+
+## The Dirty Bit (Modify Bit)
+
+Whenever a full frame must be evicted during page replacement, naive swapping would *always* write the victim frame back out to disk first—wasting two disk operations (`write victim + read needed`)!
+
+Hardware adds a single **`Dirty` (`Modify` / `M`) Bit** per Page Table Entry:
+- Set to `0` when loaded from disk; hardware flips `M = 1` **automatically on any write/store** into that page.
+- Upon eviction:
+  - If **`Dirty == 0`**: The RAM frame still matches disk byte-for-byte! **Skip disk write completely** and overwrite the frame right away (cuts swap I/O **by 50%**!).
+  - If **`Dirty == 1`**: Page was modified—must write it safely back to backing store before reusing the frame.
+
+---
+
+## Working Set Model & Thrashing
+
+**Thrashing** occurs when a system spends **more time paging (swapping pages back and forth) than executing useful instructions**! As the OS raises the Degree of Multiprogramming too high, each process gets too few frames -> processes page-fault constantly -> CPU utilization collapses -> naive scheduler thinks CPU is idle and admits *even more* processes, cascading into total freeze!
+
+[[DIAGRAM:working-set-thrashing]]
+
+### Denning's Working Set Model (`WSS`)
+- Define **Working-Set Window `Δ`** as the last `Δ` memory references (e.g., `10,000` accesses).
+- **Working Set `WSS_i`** = exact set of distinct pages touched by process `P_i` within window `Δ`.
+- Total frame demand across all processes: \(D = \sum WSS_i\).
+- **Rule:** If `D > m` (`total available RAM frames`), **Thrashing will occur!** The Medium-Term Scheduler must **suspend one or more processes** so remaining active processes keep their entire Working Sets comfortably in RAM.
+
+[[CHECK:chk-u05-l08-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 05)
+
+- Draw BOTH the **6-Step Page Fault Handler flow** AND the classic **Thrashing Curve** (CPU Utilization peaking cleanly, then plunging abruptly past the thrashing cliff!).
+- Memorize **Working Set demand rule (`D = Sum WSS_i > m => Suspend a process`)** and explain **Dirty Bit (`M=0` skips disk writeback)** clearly.

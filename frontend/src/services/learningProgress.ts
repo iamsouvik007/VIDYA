@@ -1,208 +1,414 @@
-import { useState, useEffect, useCallback } from 'react';
-import { ALL_OS_LESSONS, OS_CURRICULUM } from '../data/osCurriculum';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  ALL_OS_LESSONS,
+  OS_COURSE,
+} from '../content/operating-systems/course';
+import { evaluateTotalQuestStats } from '../content/operating-systems/knowledgeQuest';
+import type { OSLessonMeta, PersonalNote } from '../content/operating-systems/types';
 
-export interface QuizAttemptRecord {
+export const PROGRESS_STORAGE_KEY_V2 = 'vidya_os_learning_progress_v2';
+export const LEGACY_PROGRESS_STORAGE_KEY_V1 = 'vidya_os_learning_progress_v1';
+export const LEGACY_PROGRESS_BACKUP_KEY_V1 = 'vidya_os_learning_progress_v1_backup';
+export const NOTES_STORAGE_KEY = 'vidya_os_personal_notes_v1';
+const CHANGE_EVENT = 'vidya_os_learning_progress_updated';
+
+export interface QuizAttempt {
+  attemptId: string;
+  lessonId: string;
   score: number;
   total: number;
   accuracy: number;
-  missedTopics: string[];
-  attemptedAt: string;
+  difficultyFilter: string;
+  missedQuestionIds: string[];
+  timestamp: string;
+}
+
+export interface LessonQuizRecord {
+  bestScore: number;
+  bestTotal: number;
+  bestAccuracy: number;
+  attemptsCount: number;
+  lastAttemptAt: string;
+}
+
+export interface FlashcardReviewState {
+  status: 'known' | 'needs-revision';
+  reviewCount: number;
+  lastReviewedAt: string;
+  nextReviewAt: string;
 }
 
 export interface QuestStageProgress {
+  stageId: string;
   bestAccuracy: number;
   stars: 0 | 1 | 2 | 3;
   attempts: number;
   passed: boolean;
-  xpAwarded: number;
-  lastMissedTopics: string[];
-  lastCompletedAt: string;
+  xpAwarded: boolean;
+  coinsAwarded: boolean;
+  missedTopics: string[];
+  lastAttemptAt: string;
 }
 
-export interface LearningProgressState {
-  activeLessonId: string;
-  openedLessonIds: string[];
+export type CoinTransactionCategory =
+  | 'quest-stage'
+  | 'unit-completion'
+  | 'lesson-milestone';
+
+export interface CoinTransaction {
+  txId: string;
+  sourceId: string;
+  amount: number;
+  category: CoinTransactionCategory;
+  reason: string;
+  timestamp: string;
+}
+
+export interface DailyActivityRecord {
+  lessonsCompleted: number;
+  quizzesCompleted: number;
+  minutesStudied: number;
+}
+
+export interface LearningProgressStateV2 {
+  schemaVersion: 2;
+  migratedFromV1: boolean;
+  lastLessonId: string | null;
   completedLessonIds: string[];
   bookmarkedLessonIds: string[];
-  revisionStatus: Record<string, 'revised' | 'needs-review'>;
-  lessonScrollProgress: Record<string, number>;
-  quizAttempts: Record<string, QuizAttemptRecord>;
+  revisedLessonIds: string[];
+  quickCheckResolvedIds: string[];
+  studiedQuestionIds: string[];
+  bookmarkedQuestionIds: string[];
+  quizHistory: QuizAttempt[];
+  quizScores: Record<string, LessonQuizRecord>;
+  flashcardReviews: Record<string, FlashcardReviewState>;
   questProgress: Record<string, QuestStageProgress>;
-  activityByDate: Record<string, number>;
-  lastVisitedAt: string | null;
+  coinBalance: number;
+  coinTransactions: CoinTransaction[];
+  dailyActivity: Record<string, DailyActivityRecord>;
+  totalMinutesStudied: number;
+  updatedAt: string;
 }
 
-const STORAGE_KEY = 'vidya_os_learning_progress_v1';
+const VALID_LESSON_ID_SET = new Set(ALL_OS_LESSONS.map((l) => l.id));
 
-const DEFAULT_STATE: LearningProgressState = {
-  activeLessonId: ALL_OS_LESSONS[0].id,
-  openedLessonIds: [],
-  completedLessonIds: [],
-  bookmarkedLessonIds: [],
-  revisionStatus: {},
-  lessonScrollProgress: {},
-  quizAttempts: {},
-  questProgress: {},
-  activityByDate: {},
-  lastVisitedAt: null,
-};
-
-function getTodayIso(): string {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
+function getLocalDateKey(date = new Date()): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 }
 
-function readStoredProgress(): LearningProgressState {
-  if (typeof window === 'undefined') return DEFAULT_STATE;
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_STATE;
-    const parsed = JSON.parse(raw) as Partial<LearningProgressState>;
-    return {
-      ...DEFAULT_STATE,
-      ...parsed,
-      openedLessonIds: Array.isArray(parsed.openedLessonIds) ? parsed.openedLessonIds : [],
-      completedLessonIds: Array.isArray(parsed.completedLessonIds) ? parsed.completedLessonIds : [],
-      bookmarkedLessonIds: Array.isArray(parsed.bookmarkedLessonIds) ? parsed.bookmarkedLessonIds : [],
-      revisionStatus: parsed.revisionStatus && typeof parsed.revisionStatus === 'object' ? parsed.revisionStatus : {},
-      lessonScrollProgress:
-        parsed.lessonScrollProgress && typeof parsed.lessonScrollProgress === 'object'
-          ? parsed.lessonScrollProgress
-          : {},
-      quizAttempts:
-        parsed.quizAttempts && typeof parsed.quizAttempts === 'object' ? parsed.quizAttempts : {},
-      questProgress:
-        parsed.questProgress && typeof parsed.questProgress === 'object' ? parsed.questProgress : {},
-      activityByDate:
-        parsed.activityByDate && typeof parsed.activityByDate === 'object'
-          ? parsed.activityByDate
-          : {},
-    };
-  } catch {
-    return DEFAULT_STATE;
+export function createInitialProgressStateV2(migratedFromV1 = false): LearningProgressStateV2 {
+  return {
+    schemaVersion: 2,
+    migratedFromV1,
+    lastLessonId: null,
+    completedLessonIds: [],
+    bookmarkedLessonIds: [],
+    revisedLessonIds: [],
+    quickCheckResolvedIds: [],
+    studiedQuestionIds: [],
+    bookmarkedQuestionIds: [],
+    quizHistory: [],
+    quizScores: {},
+    flashcardReviews: {},
+    questProgress: {},
+    coinBalance: 0,
+    coinTransactions: [],
+    dailyActivity: {},
+    totalMinutesStudied: 0,
+    updatedAt: '',
+  };
+}
+
+/**
+ * Safely migrates legacy `v1` records without falsely mapping retired 20-lesson IDs
+ * onto new 56-lesson MAKAUT IDs. Only valid activity telemetry & valid IDs carry over.
+ */
+export function migrateV1ToV2(v1Raw: unknown): LearningProgressStateV2 {
+  const fresh = createInitialProgressStateV2(true);
+  if (!v1Raw || typeof v1Raw !== 'object') return fresh;
+  const legacy = v1Raw as Record<string, unknown>;
+
+  const filterValidIds = (arr: unknown): string[] =>
+    Array.isArray(arr)
+      ? arr.filter((id): id is string => typeof id === 'string' && VALID_LESSON_ID_SET.has(id))
+      : [];
+
+  fresh.completedLessonIds = filterValidIds(legacy.completedLessonIds);
+  fresh.bookmarkedLessonIds = filterValidIds(legacy.bookmarkedLessonIds);
+  fresh.revisedLessonIds = filterValidIds(legacy.revisedLessonIds);
+  if (typeof legacy.lastLessonId === 'string' && VALID_LESSON_ID_SET.has(legacy.lastLessonId)) {
+    fresh.lastLessonId = legacy.lastLessonId;
   }
+
+  if (legacy.dailyActivity && typeof legacy.dailyActivity === 'object') {
+    const cleanedActivity: Record<string, DailyActivityRecord> = {};
+    for (const [k, v] of Object.entries(legacy.dailyActivity as Record<string, unknown>)) {
+      if (v && typeof v === 'object') {
+        const rec = v as Partial<DailyActivityRecord>;
+        cleanedActivity[k] = {
+          lessonsCompleted: Number(rec.lessonsCompleted) || 0,
+          quizzesCompleted: Number(rec.quizzesCompleted) || 0,
+          minutesStudied: Number(rec.minutesStudied) || 0,
+        };
+      }
+    }
+    fresh.dailyActivity = cleanedActivity;
+  }
+
+  if (typeof legacy.totalMinutesStudied === 'number' && Number.isFinite(legacy.totalMinutesStudied)) {
+    fresh.totalMinutesStudied = Math.max(0, legacy.totalMinutesStudied);
+  }
+
+  fresh.updatedAt =
+    typeof legacy.updatedAt === 'string' ? legacy.updatedAt : new Date().toISOString();
+  return fresh;
 }
 
-function writeStoredProgress(next: LearningProgressState) {
+/**
+ * Pure immutable coin ledger append preventing duplicate rewards for the same `sourceId`.
+ */
+export function appendCoinTransactionSafely(
+  state: LearningProgressStateV2,
+  entry: {
+    sourceId: string;
+    amount: number;
+    category: CoinTransactionCategory;
+    reason: string;
+    timestamp?: string;
+  }
+): LearningProgressStateV2 {
+  if (entry.amount <= 0) return state;
+  const alreadyAwarded = state.coinTransactions.some((tx) => tx.sourceId === entry.sourceId);
+  if (alreadyAwarded) {
+    return state;
+  }
+
+  const ts = entry.timestamp ?? new Date().toISOString();
+  const tx: CoinTransaction = {
+    txId: `ctx-${state.coinTransactions.length + 1}-${entry.sourceId}`,
+    sourceId: entry.sourceId,
+    amount: Math.floor(entry.amount),
+    category: entry.category,
+    reason: entry.reason,
+    timestamp: ts,
+  };
+
+  const nextTransactions = [tx, ...state.coinTransactions];
+  const nextBalance = nextTransactions.reduce((sum, item) => sum + item.amount, 0);
+
+  return {
+    ...state,
+    coinBalance: nextBalance,
+    coinTransactions: nextTransactions,
+    updatedAt: ts,
+  };
+}
+
+function readProgressState(): LearningProgressStateV2 {
+  if (typeof window === 'undefined') return createInitialProgressStateV2(false);
+
+  try {
+    const rawV2 = window.localStorage.getItem(PROGRESS_STORAGE_KEY_V2);
+    if (rawV2) {
+      const parsed = JSON.parse(rawV2) as Partial<LearningProgressStateV2>;
+      const base = createInitialProgressStateV2(Boolean(parsed.migratedFromV1));
+      const txs = Array.isArray(parsed.coinTransactions) ? parsed.coinTransactions : [];
+      const verifiedBalance = txs.reduce((s, tx) => s + (Number(tx.amount) || 0), 0);
+
+      return {
+        ...base,
+        ...parsed,
+        schemaVersion: 2,
+        completedLessonIds: Array.isArray(parsed.completedLessonIds)
+          ? parsed.completedLessonIds.filter((id) => VALID_LESSON_ID_SET.has(id))
+          : [],
+        bookmarkedLessonIds: Array.isArray(parsed.bookmarkedLessonIds)
+          ? parsed.bookmarkedLessonIds.filter((id) => VALID_LESSON_ID_SET.has(id))
+          : [],
+        revisedLessonIds: Array.isArray(parsed.revisedLessonIds)
+          ? parsed.revisedLessonIds.filter((id) => VALID_LESSON_ID_SET.has(id))
+          : [],
+        quickCheckResolvedIds: Array.isArray(parsed.quickCheckResolvedIds)
+          ? parsed.quickCheckResolvedIds
+          : [],
+        studiedQuestionIds: Array.isArray(parsed.studiedQuestionIds)
+          ? parsed.studiedQuestionIds
+          : [],
+        bookmarkedQuestionIds: Array.isArray(parsed.bookmarkedQuestionIds)
+          ? parsed.bookmarkedQuestionIds
+          : [],
+        quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
+        quizScores: parsed.quizScores && typeof parsed.quizScores === 'object' ? parsed.quizScores : {},
+        flashcardReviews:
+          parsed.flashcardReviews && typeof parsed.flashcardReviews === 'object'
+            ? parsed.flashcardReviews
+            : {},
+        questProgress:
+          parsed.questProgress && typeof parsed.questProgress === 'object'
+            ? parsed.questProgress
+            : {},
+        coinTransactions: txs,
+        coinBalance: verifiedBalance,
+        dailyActivity:
+          parsed.dailyActivity && typeof parsed.dailyActivity === 'object'
+            ? parsed.dailyActivity
+            : {},
+      };
+    }
+
+    const rawV1 = window.localStorage.getItem(LEGACY_PROGRESS_STORAGE_KEY_V1);
+    if (rawV1) {
+      window.localStorage.setItem(LEGACY_PROGRESS_BACKUP_KEY_V1, rawV1);
+      const migrated = migrateV1ToV2(JSON.parse(rawV1));
+      window.localStorage.setItem(PROGRESS_STORAGE_KEY_V2, JSON.stringify(migrated));
+      return migrated;
+    }
+  } catch {
+    return createInitialProgressStateV2(false);
+  }
+
+  return createInitialProgressStateV2(false);
+}
+
+function writeProgressState(next: LearningProgressStateV2) {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    window.dispatchEvent(new CustomEvent('vidya-progress-updated'));
+    window.localStorage.setItem(PROGRESS_STORAGE_KEY_V2, JSON.stringify(next));
+    window.dispatchEvent(new CustomEvent(CHANGE_EVENT));
   } catch {
-    // Ignore storage quota / private mode issues gracefully
+    // ignore storage quota failures cleanly
   }
 }
 
-export function computeStreakDays(activityByDate: Record<string, number>): number {
-  const today = new Date();
+export function computeStreakDays(dailyActivity: Record<string, DailyActivityRecord>): number {
   let streak = 0;
+  const cursor = new Date();
+  const todayKey = getLocalDateKey(cursor);
 
-  for (let offset = 0; offset < 365; offset++) {
-    const probe = new Date(today);
-    probe.setDate(today.getDate() - offset);
-    const key = `${probe.getFullYear()}-${String(probe.getMonth() + 1).padStart(2, '0')}-${String(
-      probe.getDate()
-    ).padStart(2, '0')}`;
-    const count = activityByDate[key] ?? 0;
+  const hasActivityOn = (key: string) => {
+    const rec = dailyActivity[key];
+    return Boolean(
+      rec && (rec.lessonsCompleted > 0 || rec.quizzesCompleted > 0 || rec.minutesStudied > 0)
+    );
+  };
 
-    if (count > 0) {
-      streak++;
-    } else if (offset === 0) {
-      // If user hasn't studied yet today, allow streak from yesterday to stay intact
-      continue;
+  if (!hasActivityOn(todayKey)) {
+    cursor.setDate(cursor.getDate() - 1);
+  }
+
+  for (let i = 0; i < 365; i++) {
+    const key = getLocalDateKey(cursor);
+    if (hasActivityOn(key)) {
+      streak += 1;
+      cursor.setDate(cursor.getDate() - 1);
     } else {
       break;
     }
   }
+
   return streak;
 }
 
+export interface UnitProgressSummary {
+  unitId: string;
+  unitNumber: string;
+  title: string;
+  completedCount: number;
+  totalCount: number;
+  percent: number;
+}
+
 export function useLearningProgress() {
-  const [state, setState] = useState<LearningProgressState>(() => readStoredProgress());
+  const [state, setState] = useState<LearningProgressStateV2>(() => readProgressState());
 
   useEffect(() => {
-    const sync = () => setState(readStoredProgress());
-    window.addEventListener('storage', sync);
-    window.addEventListener('vidya-progress-updated', sync);
+    const onExternalUpdate = () => setState(readProgressState());
+    window.addEventListener('storage', onExternalUpdate);
+    window.addEventListener(CHANGE_EVENT, onExternalUpdate);
     return () => {
-      window.removeEventListener('storage', sync);
-      window.removeEventListener('vidya-progress-updated', sync);
+      window.removeEventListener('storage', onExternalUpdate);
+      window.removeEventListener(CHANGE_EVENT, onExternalUpdate);
     };
   }, []);
 
   const updateState = useCallback(
-    (updater: (prev: LearningProgressState) => LearningProgressState) => {
-      setState((prev) => {
-        const next = updater(prev);
-        writeStoredProgress(next);
-        return next;
-      });
+    (updater: (prev: LearningProgressStateV2) => LearningProgressStateV2) => {
+      const current = readProgressState();
+      const next = {
+        ...updater(current),
+        schemaVersion: 2 as const,
+        updatedAt: new Date().toISOString(),
+      };
+      writeProgressState(next);
+      setState(next);
+      return next;
     },
     []
   );
 
-  const markLessonOpened = useCallback(
+  const touchLesson = useCallback(
     (lessonId: string) => {
-      updateState((prev) => {
-        const opened = prev.openedLessonIds.includes(lessonId)
-          ? prev.openedLessonIds
-          : [...prev.openedLessonIds, lessonId];
-        return {
-          ...prev,
-          activeLessonId: lessonId,
-          openedLessonIds: opened,
-          lastVisitedAt: new Date().toISOString(),
-        };
-      });
+      if (!VALID_LESSON_ID_SET.has(lessonId)) return;
+      updateState((prev) => ({
+        ...prev,
+        lastLessonId: lessonId,
+      }));
     },
     [updateState]
   );
 
-  const updateScrollProgress = useCallback(
-    (lessonId: string, pct: number) => {
-      const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+  const toggleComplete = useCallback(
+    (lesson: OSLessonMeta) => {
       updateState((prev) => {
-        const current = prev.lessonScrollProgress[lessonId] ?? 0;
-        if (clamped <= current) return prev;
-        return {
+        const exists = prev.completedLessonIds.includes(lesson.id);
+        const completedLessonIds = exists
+          ? prev.completedLessonIds.filter((id) => id !== lesson.id)
+          : [...prev.completedLessonIds, lesson.id];
+
+        const todayKey = getLocalDateKey();
+        const prevDay = prev.dailyActivity[todayKey] ?? {
+          lessonsCompleted: 0,
+          quizzesCompleted: 0,
+          minutesStudied: 0,
+        };
+
+        let nextState: LearningProgressStateV2 = {
           ...prev,
-          lessonScrollProgress: {
-            ...prev.lessonScrollProgress,
-            [lessonId]: clamped,
+          lastLessonId: lesson.id,
+          completedLessonIds,
+          totalMinutesStudied: !exists
+            ? prev.totalMinutesStudied + lesson.estimatedMinutes
+            : Math.max(0, prev.totalMinutesStudied - lesson.estimatedMinutes),
+          dailyActivity: {
+            ...prev.dailyActivity,
+            [todayKey]: !exists
+              ? {
+                  ...prevDay,
+                  lessonsCompleted: prevDay.lessonsCompleted + 1,
+                  minutesStudied: prevDay.minutesStudied + lesson.estimatedMinutes,
+                }
+              : prevDay,
           },
         };
-      });
-    },
-    [updateState]
-  );
 
-  const toggleLessonComplete = useCallback(
-    (lessonId: string) => {
-      updateState((prev) => {
-        const already = prev.completedLessonIds.includes(lessonId);
-        const today = getTodayIso();
-        const completedLessonIds = already
-          ? prev.completedLessonIds.filter((id) => id !== lessonId)
-          : [...prev.completedLessonIds, lessonId];
+        // Award unit completion bonus coins once if the entire unit just hit 100%
+        if (!exists) {
+          const unit = OS_COURSE.units.find((u) => u.id === lesson.unitId);
+          if (unit && unit.lessons.every((l) => completedLessonIds.includes(l.id))) {
+            nextState = appendCoinTransactionSafely(nextState, {
+              sourceId: `unit-complete-${unit.id}`,
+              amount: 40,
+              category: 'unit-completion',
+              reason: `Completed all ${unit.lessons.length} lessons in ${unit.unitNumber}: ${unit.title}`,
+            });
+          }
+        }
 
-        const activityByDate = already
-          ? prev.activityByDate
-          : {
-              ...prev.activityByDate,
-              [today]: (prev.activityByDate[today] ?? 0) + 1,
-            };
-
-        return {
-          ...prev,
-          completedLessonIds,
-          lessonScrollProgress: already
-            ? prev.lessonScrollProgress
-            : { ...prev.lessonScrollProgress, [lessonId]: 100 },
-          activityByDate,
-        };
+        return nextState;
       });
     },
     [updateState]
@@ -223,27 +429,150 @@ export function useLearningProgress() {
     [updateState]
   );
 
-  const recordQuizAttempt = useCallback(
-    (lessonId: string, score: number, total: number, missedTopics: string[]) => {
-      const accuracy = total > 0 ? Math.round((score / total) * 100) : 0;
-      const today = getTodayIso();
-      updateState((prev) => ({
-        ...prev,
-        quizAttempts: {
-          ...prev.quizAttempts,
-          [lessonId]: {
-            score,
-            total,
-            accuracy,
-            missedTopics,
-            attemptedAt: new Date().toISOString(),
+  const markRevised = useCallback(
+    (lessonId: string) => {
+      updateState((prev) => {
+        if (prev.revisedLessonIds.includes(lessonId)) return prev;
+        return {
+          ...prev,
+          revisedLessonIds: [...prev.revisedLessonIds, lessonId],
+        };
+      });
+    },
+    [updateState]
+  );
+
+  const markQuickCheckResolved = useCallback(
+    (checkId: string) => {
+      updateState((prev) => {
+        if (prev.quickCheckResolvedIds.includes(checkId)) return prev;
+        return {
+          ...prev,
+          quickCheckResolvedIds: [...prev.quickCheckResolvedIds, checkId],
+        };
+      });
+    },
+    [updateState]
+  );
+
+  const toggleExamQuestionStudied = useCallback(
+    (questionId: string) => {
+      updateState((prev) => {
+        const exists = prev.studiedQuestionIds.includes(questionId);
+        return {
+          ...prev,
+          studiedQuestionIds: exists
+            ? prev.studiedQuestionIds.filter((id) => id !== questionId)
+            : [...prev.studiedQuestionIds, questionId],
+        };
+      });
+    },
+    [updateState]
+  );
+
+  const toggleExamQuestionBookmarked = useCallback(
+    (questionId: string) => {
+      updateState((prev) => {
+        const exists = prev.bookmarkedQuestionIds.includes(questionId);
+        return {
+          ...prev,
+          bookmarkedQuestionIds: exists
+            ? prev.bookmarkedQuestionIds.filter((id) => id !== questionId)
+            : [...prev.bookmarkedQuestionIds, questionId],
+        };
+      });
+    },
+    [updateState]
+  );
+
+  const recordFlashcardReview = useCallback(
+    (cardId: string, status: 'known' | 'needs-revision') => {
+      updateState((prev) => {
+        const now = new Date();
+        const prior = prev.flashcardReviews[cardId];
+        const reviewCount = (prior?.reviewCount ?? 0) + 1;
+        // Spaced-repetition interval: known -> +3 days, needs-revision -> +4 hours
+        const nextDue = new Date(
+          now.getTime() +
+            (status === 'known' ? Math.min(14, reviewCount * 2) * 86_400_000 : 4 * 3_600_000)
+        );
+        return {
+          ...prev,
+          flashcardReviews: {
+            ...prev.flashcardReviews,
+            [cardId]: {
+              status,
+              reviewCount,
+              lastReviewedAt: now.toISOString(),
+              nextReviewAt: nextDue.toISOString(),
+            },
           },
-        },
-        activityByDate: {
-          ...prev.activityByDate,
-          [today]: (prev.activityByDate[today] ?? 0) + 1,
-        },
-      }));
+        };
+      });
+    },
+    [updateState]
+  );
+
+  const recordQuizAttempt = useCallback(
+    (
+      lessonId: string,
+      score: number,
+      total: number,
+      options?: { difficultyFilter?: string; missedQuestionIds?: string[] }
+    ) => {
+      const accuracy = total > 0 ? Math.round((score / total) * 100) : 0;
+      updateState((prev) => {
+        const nowIso = new Date().toISOString();
+        const todayKey = getLocalDateKey();
+        const prevDay = prev.dailyActivity[todayKey] ?? {
+          lessonsCompleted: 0,
+          quizzesCompleted: 0,
+          minutesStudied: 0,
+        };
+        const attempt: QuizAttempt = {
+          attemptId: `qa-${prev.quizHistory.length + 1}-${Date.now()}`,
+          lessonId,
+          score,
+          total,
+          accuracy,
+          difficultyFilter: options?.difficultyFilter ?? 'All',
+          missedQuestionIds: options?.missedQuestionIds ?? [],
+          timestamp: nowIso,
+        };
+        const existingBest = prev.quizScores[lessonId];
+        const bestRecord: LessonQuizRecord =
+          !existingBest || accuracy >= existingBest.bestAccuracy
+            ? {
+                bestScore: score,
+                bestTotal: total,
+                bestAccuracy: accuracy,
+                attemptsCount: (existingBest?.attemptsCount ?? 0) + 1,
+                lastAttemptAt: nowIso,
+              }
+            : {
+                ...existingBest,
+                attemptsCount: existingBest.attemptsCount + 1,
+                lastAttemptAt: nowIso,
+              };
+
+        return {
+          ...prev,
+          quizHistory: [attempt, ...prev.quizHistory],
+          quizScores: {
+            ...prev.quizScores,
+            [lessonId]: bestRecord,
+          },
+          dailyActivity: {
+            ...prev.dailyActivity,
+            [todayKey]: {
+              ...prevDay,
+              quizzesCompleted: prevDay.quizzesCompleted + 1,
+              minutesStudied: prevDay.minutesStudied + 4,
+            },
+          },
+          totalMinutesStudied: prev.totalMinutesStudied + 4,
+        };
+      });
     },
     [updateState]
   );
@@ -254,137 +583,244 @@ export function useLearningProgress() {
       accuracy: number,
       stars: 0 | 1 | 2 | 3,
       passed: boolean,
-      stageXpReward: number,
-      missedTopics: string[]
+      xpReward: number,
+      missedTopics: string[],
+      coinReward = 0
     ) => {
-      const today = getTodayIso();
       updateState((prev) => {
-        const existing = prev.questProgress[stageId];
-        const nextBestAccuracy = Math.max(existing?.bestAccuracy ?? 0, accuracy);
-        const nextStars = Math.max(existing?.stars ?? 0, stars) as 0 | 1 | 2 | 3;
-        const nextPassed = Boolean(existing?.passed || passed);
-        // Replay protection: never award completion XP more than once per stage
-        const nextXpAwarded = existing?.xpAwarded
-          ? existing.xpAwarded
-          : passed
-          ? stageXpReward
-          : 0;
+        const nowIso = new Date().toISOString();
+        const prior = prev.questProgress[stageId];
+        const todayKey = getLocalDateKey();
+        const prevDay = prev.dailyActivity[todayKey] ?? {
+          lessonsCompleted: 0,
+          quizzesCompleted: 0,
+          minutesStudied: 0,
+        };
 
-        return {
+        const alreadyClaimedXp = Boolean(prior?.xpAwarded);
+        const alreadyClaimedCoins = Boolean(prior?.coinsAwarded);
+        const grantXpNow = passed && !alreadyClaimedXp;
+        const grantCoinsNow = passed && !alreadyClaimedCoins && coinReward > 0;
+
+        let nextState: LearningProgressStateV2 = {
           ...prev,
           questProgress: {
             ...prev.questProgress,
             [stageId]: {
-              bestAccuracy: nextBestAccuracy,
-              stars: nextStars,
-              attempts: (existing?.attempts ?? 0) + 1,
-              passed: nextPassed,
-              xpAwarded: nextXpAwarded,
-              lastMissedTopics: missedTopics,
-              lastCompletedAt: new Date().toISOString(),
+              stageId,
+              bestAccuracy: Math.max(prior?.bestAccuracy ?? 0, accuracy),
+              stars: Math.max(prior?.stars ?? 0, stars) as 0 | 1 | 2 | 3,
+              attempts: (prior?.attempts ?? 0) + 1,
+              passed: Boolean(prior?.passed) || passed,
+              xpAwarded: alreadyClaimedXp || grantXpNow,
+              coinsAwarded: alreadyClaimedCoins || grantCoinsNow,
+              missedTopics,
+              lastAttemptAt: nowIso,
             },
           },
-          activityByDate: {
-            ...prev.activityByDate,
-            [today]: (prev.activityByDate[today] ?? 0) + 1,
+          dailyActivity: {
+            ...prev.dailyActivity,
+            [todayKey]: {
+              ...prevDay,
+              quizzesCompleted: passed
+                ? prevDay.quizzesCompleted + 1
+                : prevDay.quizzesCompleted,
+              minutesStudied: prevDay.minutesStudied + 5,
+            },
           },
+          totalMinutesStudied: prev.totalMinutesStudied + 5,
         };
-      });
-    },
-    [updateState]
-  );
 
-  const setRevisionState = useCallback(
-    (lessonId: string, status: 'revised' | 'needs-review' | null) => {
-      const today = getTodayIso();
-      updateState((prev) => {
-        const nextRev = { ...prev.revisionStatus };
-        if (status === null) {
-          delete nextRev[lessonId];
-        } else {
-          nextRev[lessonId] = status;
+        if (grantCoinsNow) {
+          nextState = appendCoinTransactionSafely(nextState, {
+            sourceId: `quest-stage-${stageId}`,
+            amount: coinReward,
+            category: 'quest-stage',
+            reason: `Cleared Knowledge Quest stage (${stageId}) with ${accuracy}% accuracy (${stars}★)`,
+            timestamp: nowIso,
+          });
         }
-        return {
-          ...prev,
-          revisionStatus: nextRev,
-          activityByDate:
-            status === 'revised'
-              ? {
-                  ...prev.activityByDate,
-                  [today]: (prev.activityByDate[today] ?? 0) + 1,
-                }
-              : prev.activityByDate,
-        };
+
+        // Preserve xpReward reference cleanly
+        void xpReward;
+        return nextState;
       });
     },
     [updateState]
   );
 
   const resetProgress = useCallback(() => {
-    writeStoredProgress(DEFAULT_STATE);
-    setState(DEFAULT_STATE);
+    const fresh = createInitialProgressStateV2(false);
+    writeProgressState(fresh);
+    setState(fresh);
   }, []);
 
   const totalLessons = ALL_OS_LESSONS.length;
-  const completedCount = state.completedLessonIds.filter((id) =>
-    ALL_OS_LESSONS.some((l) => l.id === id)
-  ).length;
-  const overallProgressPct = totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
+  const completedCount = state.completedLessonIds.length;
+  const overallProgressPct =
+    totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
 
-  const quizValues = Object.values(state.quizAttempts);
+  const quizEntries = Object.values(state.quizScores);
   const averageQuizAccuracy =
-    quizValues.length > 0
-      ? Math.round(quizValues.reduce((sum, item) => sum + item.accuracy, 0) / quizValues.length)
+    quizEntries.length > 0
+      ? Math.round(
+          quizEntries.reduce((sum, entry) => sum + entry.bestAccuracy, 0) /
+            quizEntries.length
+        )
       : null;
 
-  const revisedCount = Object.values(state.revisionStatus).filter((v) => v === 'revised').length;
-  const streakDays = computeStreakDays(state.activityByDate);
-
-  const moduleProgress = OS_CURRICULUM.modules.map((mod) => {
-    const done = mod.lessons.filter((l) => state.completedLessonIds.includes(l.id)).length;
-    return {
-      id: mod.id,
-      moduleNumber: mod.moduleNumber,
-      title: mod.title,
-      completed: done,
-      total: mod.lessons.length,
-      pct: mod.lessons.length > 0 ? Math.round((done / mod.lessons.length) * 100) : 0,
-    };
-  });
-
-  const estimatedMinutesStudied = ALL_OS_LESSONS.reduce((sum, lesson) => {
-    if (state.completedLessonIds.includes(lesson.id)) {
-      return sum + lesson.estimatedMinutes;
-    }
-    const pct = state.lessonScrollProgress[lesson.id] ?? 0;
-    return sum + Math.round((lesson.estimatedMinutes * pct) / 100);
-  }, 0);
-
-  const questXpEarned = Object.values(state.questProgress).reduce(
-    (sum, item) => sum + item.xpAwarded,
-    0
+  const unitProgress: UnitProgressSummary[] = useMemo(
+    () =>
+      OS_COURSE.units.map((unit) => {
+        const total = unit.lessons.length;
+        const done = unit.lessons.filter((l) =>
+          state.completedLessonIds.includes(l.id)
+        ).length;
+        return {
+          unitId: unit.id,
+          unitNumber: unit.unitNumber,
+          title: unit.title,
+          completedCount: done,
+          totalCount: total,
+          percent: total > 0 ? Math.round((done / total) * 100) : 0,
+        };
+      }),
+    [state.completedLessonIds]
   );
-  const xpPoints = completedCount * 25 + quizValues.length * 15 + revisedCount * 10 + questXpEarned;
+
+  const questSummary = useMemo(
+    () =>
+      evaluateTotalQuestStats(
+        OS_COURSE.units,
+        state.completedLessonIds,
+        state.questProgress
+      ),
+    [state.completedLessonIds, state.questProgress]
+  );
+
+  const streakDays = computeStreakDays(state.dailyActivity);
+
+  const xpPoints =
+    completedCount * 50 +
+    quizEntries.length * 25 +
+    state.revisedLessonIds.length * 15 +
+    questSummary.questXp;
 
   return {
-    progress: state,
+    state,
     totalLessons,
     completedCount,
     overallProgressPct,
     averageQuizAccuracy,
-    revisedCount,
+    revisedCount: state.revisedLessonIds.length,
     streakDays,
-    moduleProgress,
-    estimatedMinutesStudied,
-    questXpEarned,
+    unitProgress,
+    /** Alias for components still referring to moduleProgress */
+    moduleProgress: unitProgress,
+    estimatedMinutesStudied: state.totalMinutesStudied,
     xpPoints,
-    markLessonOpened,
-    updateScrollProgress,
-    toggleLessonComplete,
+    coinBalance: state.coinBalance,
+    coinTransactions: state.coinTransactions,
+    questSummary,
+    touchLesson,
+    toggleComplete,
     toggleBookmark,
+    markRevised,
+    markQuickCheckResolved,
+    toggleExamQuestionStudied,
+    toggleExamQuestionBookmarked,
+    recordFlashcardReview,
     recordQuizAttempt,
     recordQuestStageAttempt,
-    setRevisionState,
     resetProgress,
+  };
+}
+
+// ---------- PERSONAL NOTES REPOSITORY (LocalStorage Adapter) ----------
+
+function readAllPersonalNotes(): PersonalNote[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(NOTES_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as PersonalNote[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeAllPersonalNotes(notes: PersonalNote[]) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notes));
+  } catch {
+    // ignore quota issues cleanly
+  }
+}
+
+export function usePersonalNotes(lessonId: string, unitId: string) {
+  const [allNotes, setAllNotes] = useState<PersonalNote[]>(() => readAllPersonalNotes());
+
+  const lessonNotes = useMemo(
+    () =>
+      allNotes
+        .filter((n) => n.lessonId === lessonId)
+        .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
+    [allNotes, lessonId]
+  );
+
+  const upsertNote = useCallback(
+    (payload: { noteId?: string; title: string; content: string }): PersonalNote => {
+      const now = new Date().toISOString();
+      const current = readAllPersonalNotes();
+      let saved: PersonalNote | undefined;
+
+      const updated = current.map((n) => {
+        if (payload.noteId && n.noteId === payload.noteId) {
+          saved = {
+            ...n,
+            title: payload.title.trim() || 'Untitled Note',
+            content: payload.content,
+            updatedAt: now,
+          };
+          return saved;
+        }
+        return n;
+      });
+
+      if (!saved) {
+        saved = {
+          noteId: `note-${lessonId}-${Date.now()}`,
+          studentId: 'local-student',
+          courseId: OS_COURSE.courseId,
+          unitId,
+          lessonId,
+          title: payload.title.trim() || 'Study Note',
+          content: payload.content,
+          createdAt: now,
+          updatedAt: now,
+        };
+        updated.unshift(saved);
+      }
+
+      writeAllPersonalNotes(updated);
+      setAllNotes(updated);
+      return saved;
+    },
+    [lessonId, unitId]
+  );
+
+  const deleteNote = useCallback((noteId: string) => {
+    const filtered = readAllPersonalNotes().filter((n) => n.noteId !== noteId);
+    writeAllPersonalNotes(filtered);
+    setAllNotes(filtered);
+  }, []);
+
+  return {
+    lessonNotes,
+    allNotesCount: allNotes.length,
+    upsertNote,
+    deleteNote,
   };
 }

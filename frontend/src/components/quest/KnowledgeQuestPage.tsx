@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import {
   evaluateModuleQuest,
   type EvaluatedQuestStage,
-} from '../../data/knowledgeQuest';
-import type { OSLessonDefinition, OSModuleDefinition } from '../../data/osCurriculum';
+} from '../../content/operating-systems/knowledgeQuest';
+import type { OSLessonMeta, OSUnitMeta } from '../../content/operating-systems/types';
 import type { QuestStageProgress } from '../../services/learningProgress';
 import QuestUnitHeader from './QuestUnitHeader';
 import QuestPath from './QuestPath';
@@ -11,7 +11,7 @@ import StagePreview from './StagePreview';
 import StageChallenge from './StageChallenge';
 
 interface KnowledgeQuestPageProps {
-  moduleDef: OSModuleDefinition;
+  unitDef: OSUnitMeta;
   completedLessonIds: string[];
   questProgress: Record<string, QuestStageProgress>;
   streakDays: number;
@@ -21,14 +21,15 @@ interface KnowledgeQuestPageProps {
     stars: 0 | 1 | 2 | 3,
     passed: boolean,
     xpReward: number,
-    missedTopics: string[]
+    missedTopics: string[],
+    coinReward?: number
   ) => void;
-  onJumpToLesson: (lesson: OSLessonDefinition) => void;
+  onJumpToLesson: (lesson: OSLessonMeta) => void;
   onReturnToCurriculum: () => void;
 }
 
 export default function KnowledgeQuestPage({
-  moduleDef,
+  unitDef,
   completedLessonIds,
   questProgress,
   streakDays,
@@ -37,7 +38,7 @@ export default function KnowledgeQuestPage({
   onReturnToCurriculum,
 }: KnowledgeQuestPageProps) {
   const evaluatedUnit = evaluateModuleQuest(
-    moduleDef,
+    unitDef,
     completedLessonIds,
     questProgress
   );

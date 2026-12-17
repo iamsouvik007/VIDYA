@@ -28,9 +28,9 @@ export const SUBJECTS_CATALOG: SubjectItem[] = [
     aliases: ['os', 'cs-301'],
     code: 'CS-301',
     title: 'Operating Systems',
-    subtitle: 'Kernel Architecture, Processes & CPU Scheduling',
+    subtitle: '6 Units · 56 Lessons · MAKAUT CS-301 (37 Hours)',
     description:
-      'OS roles as resource manager, process abstractions, PCBs, fork/exec lifecycles, context switching, and CPU scheduling algorithms.',
+      'Complete MAKAUT Operating Systems curriculum: OS architectures, Process/Thread scheduling, IPC, Deadlocks & Banker’s Algorithm, Virtual Memory paging & replacement, I/O, DMA, Disk scheduling & File systems.',
     icon: Cpu,
     status: 'unlocked',
     path: '/learn/operating-systems',

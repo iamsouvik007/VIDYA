@@ -1,0 +1,68 @@
+# Virtual Memory, Locality and Demand Paging
+
+## Lesson Introduction & Objectives
+
+How can a laptop with only `8 GB` of physical RAM smoothly run a `16 GB` video game or dozens of heavy IDE tabs simultaneously? Programs rarely touch all their code and data at once. **Virtual Memory** exploits this fact by decoupling logical address space from physical RAM—keeping only actively needed pages in DRAM and backing the rest cleanly on SSD/swap.
+
+By the end of this lesson, you will understand:
+- Core concept and benefits of **Virtual Memory**.
+- **Locality of Reference** (**Temporal** vs. **Spatial Locality**) making Virtual Memory fast.
+- **Demand Paging** (*lazy loading*) and hardware/control bit structures inside each **PTE**.
+
+---
+
+## What Is Virtual Memory?
+
+**Virtual Memory** separates user logical memory from physical memory so programmers see an enormous, clean uniform address space—even when physical RAM is much smaller!
+
+### Three Compelling Advantages
+1. **Run Programs Larger Than Physical RAM:** Only currently needed code/data segments reside in DRAM; cold error-handling routines or unused arrays stay on disk.
+2. **Higher Degree of Multiprogramming:** Because each running process needs fewer physical frames simultaneously, more applications stay resident concurrently without lowering CPU utilization.
+3. **Cleaner Sharing & Fast Process Creation:** Enables **Copy-on-Write (`fork()`)** and **Memory-Mapped Files (`mmap()`)** seamlessly.
+
+---
+
+## Locality of Reference
+
+Virtual Memory would collapse under constant slow disk fetches if programs jumped wildly across random addresses every instruction. Fortunately, Peter Denning observed **Locality of Reference**:
+
+1. **Temporal Locality (*Time*):** If a memory location (`loop counter`, `frequently called helper`) is referenced right now, it is highly likely to be referenced **again soon**.
+2. **Spatial Locality (*Space*):** If an address `X` is referenced right now, nearby addresses `X + 1, X + 2` (sequential instructions, array traversal `arr[i++]`) are likely to be referenced **next**.
+
+Because a process typically actively uses under `10%–20%` of its pages during any execution phase, holding just that active cluster in RAM yields `99.99%+` RAM hit rates!
+
+[[DIAGRAM:virtual-memory-flow]]
+
+[[CHECK:chk-u05-l07-1]]
+
+---
+
+## Demand Paging & Control Structures
+
+**Demand Paging** combines Paging with Swapping using a **"lazy swapper" (Pager)**: never load a page into physical RAM until an instruction **actually tries to reference it**!
+
+### Hardware & Control Structure Bits inside Each PTE
+Every Page Table Entry augments the frame number with critical hardware bits:
+- **Valid–Invalid (`Present`) Bit:**
+  - `v (1)` = Page is legal **and currently resident in RAM**.
+  - `i (0)` = Either **illegal address** OR valid virtual page **currently sitting on disk** (`Swap Space`)!
+- **Reference (`Accessed / R`) Bit:** Automatically set to `1` by CPU hardware whenever the page is read or written (drives NRU/Clock replacement).
+- **Modify (`Dirty / M`) Bit:** Automatically set to `1` when written (tracks whether disk copy is stale).
+- **Protection (`R/W/X`) Bits:** Enforces security access rules.
+
+```
+CPU requests Page P
+   ├── PageTable[P].valid == 1  ──► Direct Physical RAM Access (nanoseconds)
+   └── PageTable[P].valid == 0  ──► TRAP to OS!
+                                      ├── Illegal address? -> Abort (SIGSEGV)
+                                      └── Valid on disk?   -> Page Fault Handler loads frame!
+```
+
+[[CHECK:chk-u05-l07-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 05)
+
+- Distinguish **Temporal Locality** (reusing *same* address soon -> caches & active frames) vs. **Spatial Locality** (using *adjacent* addresses -> loading multi-KB pages/cache lines).
+- Explain **Demand Paging** cleanly as **"never bring a page into RAM until demanded by an instruction access (`Valid-Invalid bit`)"**.

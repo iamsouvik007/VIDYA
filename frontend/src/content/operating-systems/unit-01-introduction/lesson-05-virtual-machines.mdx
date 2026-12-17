@@ -1,0 +1,68 @@
+# Virtual Machines
+
+## Lesson Introduction & Objectives
+
+Could one physical x86 server safely run Ubuntu Linux, Windows Server, and a legacy FreeBSD kernel simultaneously on bare silicon without modifying their guest applications? **Virtual Machines (VMs)** achieve exactly this by turning physical hardware itself into a virtualizable shared resource.
+
+By the end of this lesson, you will understand:
+- What a **Virtual Machine** and a **Hypervisor / Virtual Machine Monitor (VMM)** are.
+- Structural differences between **Type 1 (Bare-Metal)** and **Type 2 (Hosted)** hypervisors.
+- How privileged guest instructions are trapped and emulated safely (**Trap-and-Emulate** & hardware extensions).
+- Real-world benefits and performance overhead compared to OS-level containers.
+
+---
+
+## Basic Concept & Architecture
+
+Recall that an OS virtualizes CPU and memory into isolated **processes**. A **Virtual Machine Monitor (Hypervisor)** pushes that abstraction one layer lower: it virtualizes the entire physical CPU, motherboard chipset, RAM, NICs, and disk controllers so **each Guest OS believes it owns a dedicated hardware machine**.
+
+[[DIAGRAM:virtual-machine-arch]]
+
+### Type 1 vs. Type 2 Hypervisors
+
+| Aspect | Type 1 (Bare-Metal) Hypervisor | Type 2 (Hosted) Hypervisor |
+|---|---|---|
+| **Runs Directly On** | Physical hardware hardware (acts as thin OS) | Top of an existing Host OS (Windows/Linux/macOS) |
+| **Performance** | Near-native (~95%+), minimal I/O hops | Lower due to double scheduling & Host OS VFS overhead |
+| **Primary Use Case** | Enterprise data centers, cloud clouds (AWS/Azure) | Developer laptops, cross-OS testing desktops |
+| **Examples** | VMware ESXi, Microsoft Hyper-V, Xen, KVM | VirtualBox, VMware Workstation, Parallels |
+
+---
+
+## How Does Privileged Instruction Virtualization Work?
+
+Guest operating systems expect to execute privileged instructions (like modifying Page Table Base Register `CR3` or disabling interrupts) in Ring 0. However, only the **Hypervisor** actually owns real hardware Ring 0!
+
+### Trap-and-Emulate & Hardware Assist (Intel VT-x / AMD-V)
+1. Guest OS kernels historically ran in degraded privilege (User/Ring 1) while Guest Apps ran in Ring 3 (**Dual Virtual Modes** vs physical Dual Mode).
+2. When Guest OS attempts a privileged instruction, hardware raises a **VM-Exit / Trap** to the Hypervisor.
+3. Hypervisor inspects Guest intent, updates the **shadow or Extended Page Table (EPT)** or virtual device state, and resumes the Guest safely (**VM-Entry**).
+4. Modern CPUs (`Intel VT-x`, `AMD-V`) added dedicated hypervisor root mode (`Ring -1`), allowing unmodified OSes to run unmodified kernel code cleanly without binary rewriting.
+
+[[CHECK:chk-u01-l05-1]]
+
+---
+
+## Benefits & Applications of Virtual Machines
+
+1. **Strong Fault & Security Isolation:** Even a kernel crash (`BSOD` / Kernel Panic) or malware inside Guest VM A cannot reach Guest VM B or the Hypervisor.
+2. **Server Consolidation:** One 64-core host replaces dozens of underutilized standalone physical servers, slashing power and rack costs.
+3. **Live Snapshots & Migration:** Whole OS RAM + register state can be snapshotted, cloned, or migrated live across physical racks without downtime.
+4. **Cross-Platform Development & Legacy Preservation:** Safely run legacy 32-bit OS software alongside modern 64-bit distributions.
+
+### VMs vs. OS Containers (Additional Context)
+Containers (e.g., Docker running on Linux namespaces & cgroups) **share one single host OS kernel** and isolate user-space processes cleanly in milliseconds with negligible overhead—whereas VMs emulate complete separate OS kernels per instance.
+
+[[CHECK:chk-u01-l05-2]]
+
+---
+
+## University Exam & Interview Focus
+
+- **MAKAUT Exam Focus:** Be ready to draw a labeled diagram contrasting **Non-Virtualized Machine vs. Virtual Machine (Type 1 & Type 2 Hypervisor)** and list 4 key advantages (**Isolation, Consolidation, Portability/Snapshots, Legacy support**).
+
+## Lesson Summary & Key Takeaways
+
+- A **Hypervisor (VMM)** abstracts physical hardware so multiple independent Guest OSes run concurrently in strict isolation.
+- **Type 1** hypervisors execute directly on bare hardware for cloud performance; **Type 2** hypervisors run atop a host OS for developer convenience.
+- Virtualization enables safe R&D sandboxes, cloud multi-tenancy, and hardware server consolidation.

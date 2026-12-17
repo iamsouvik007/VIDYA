@@ -1,0 +1,67 @@
+# Second Chance, NRU and LRU Page Replacement
+
+## Lesson Introduction & Objectives
+
+Since operating systems cannot predict future references (Optimal) and FIFO ignores page popularity, practical replacement algorithms look **backward** at recent usage instead: assuming pages referenced heavily just now will likely stay active next (**Temporal Locality**).
+
+By the end of this lesson, you will understand:
+- **Least Recently Used (LRU)** exact rule, solved frame trace (`12 faults`), and hardware counters/stack implementation.
+- **Second Chance (Clock)** algorithm approximating LRU cheaply via a single **Reference (`R`) bit**.
+- **Not Recently Used (NRU)** 4-class classification using both **`R` (Referenced)** and **`M` (Modified/Dirty)** bits.
+
+---
+
+## 1. Least Recently Used (LRU)
+
+- **Rule:** Evict the resident page that has **not been referenced for the longest time in the past** (backward-looking twin of Optimal!).
+- **Stack Algorithm Guarantee:** Because the set of pages kept in `k` frames is always a subset of `k+1` frames (**Inclusion / Stack Property**), **LRU NEVER suffers Belady's Anomaly!**
+
+### Benchmark Trace (`7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1`, `3 Frames`)
+- `7(F), 0(F), 1(F)` -> `[7, 0, 1]`
+- `2(F)` evicts LRU `7` -> `[2, 0, 1]` | `0(Hit)` moves `0` to most-recent
+- `3(F)` evicts LRU `1` -> `[2, 0, 3]` | `0(Hit)`
+- `4(F)` evicts LRU `2` -> `[4, 0, 3]` | `2(F)` evicts LRU `3` -> `[4, 0, 2]`
+- `3(F)` evicts LRU `0` -> `[4, 3, 2]` | `0(F)` evicts LRU `4` -> `[0, 3, 2]`
+- `3(Hit), 2(Hit)` | `1(F)` evicts LRU `0` -> `[1, 3, 2]`
+- `2(Hit)` | `0(F)` evicts LRU `3` -> `[1, 0, 2]` | `1(Hit)`
+- `7(F)` evicts LRU `2` -> `[1, 0, 7]` | `0(Hit), 1(Hit)`
+- **LRU Result:** **`12` Page Faults, `8` Hits** (dramatically better than FIFO's `15`, close to Optimal's `9`).
+- **Hardware Expense:** Maintaining exact global timestamp counters or rearranging a doubly linked LRU stack on *every single CPU memory instruction* is too costly without specialized MMU circuits.
+
+[[CHECK:chk-u05-l10-1]]
+
+---
+
+## 2. Second Chance (SC / Clock Algorithm)
+
+How do Linux, FreeBSD, and Windows approximate LRU with minimal hardware cost? Using **1 Reference Bit (`R`)** per page:
+1. Arrange resident frames in a **Circular FIFO Queue** (like a **Clock face**) with a pointer hand.
+2. Hardware sets `R = 1` whenever a page is touched.
+3. On a page fault, inspect the page under the hand:
+   - **If `R == 0`:** Page is old *and* untouched recently -> **EVICT IT!** Advance hand by 1.
+   - **If `R == 1`:** Give it a **Second Chance!** Clear `R = 0`, move it conceptually behind the hand (advance hand clockwise), and inspect the *next* frame!
+4. If every frame has `R == 1`, the hand clears them all around one full circle and evicts the original oldest page (`degenerates safely to FIFO`).
+
+---
+
+## 3. Not Recently Used (NRU) Page Replacement
+
+Periodically (every clock tick ~20 ms), the OS clears **`R = 0`** across all pages (keeping **`M` Dirty Bit** intact!). On a page fault, NRU sorts all resident pages into **four priority classes (`0` to `3`)** and randomly evicts any page from the **lowest non-empty class**:
+
+| Class | `(R, M)` Bits | Meaning | Eviction Priority |
+|---|---|---|---|
+| **Class 0** | `R = 0, M = 0` | Not referenced, not dirty (clean!) | **Best victim** — evict immediately (zero disk writeback!) |
+| **Class 1** | `R = 0, M = 1` | Not referenced, dirty | Needs swap writeback, yet inactive |
+| **Class 2** | `R = 1, M = 0` | Referenced recently, clean | Likely needed again soon |
+| **Class 3** | `R = 1, M = 1` | Referenced recently, dirty | **Worst victim** — keep in RAM! |
+
+[[SIM:sim-page-replacement]]
+
+[[CHECK:chk-u05-l10-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 05)
+
+- Compare all 5 algorithms in a single final summary: **Optimal (`9 faults`, clairvoyant)**, **LRU (`12 faults`, stack property, costly)**, **Second Chance (`Clock` w/ R bit)**, **NRU (`4 classes (R,M)`)**, **FIFO (`15 faults`, Belady's anomaly)**.
+- Remember why **NRU prefers Class `0` (`R=0, M=0`) over Class `1` (`R=0, M=1`)**: a clean inactive page avoids disk writeback overhead!

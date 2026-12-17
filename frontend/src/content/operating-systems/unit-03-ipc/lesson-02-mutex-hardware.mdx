@@ -1,0 +1,89 @@
+# Mutual Exclusion and Hardware Solutions
+
+## Lesson Introduction & Objectives
+
+Software-only locks on modern multi-core CPUs face store-buffer delays and instruction reordering hazards. Fortunately, every commercial processor (`x86`, `ARM`, `RISC-V`) provides dedicated **atomic hardware instructions** capable of reading and modifying a lock word in a single uninterruptible memory cycle.
+
+By the end of this lesson, you will understand:
+- Why **Disabling Interrupts** fails on multi-core processors and endangers user systems.
+- **Test-and-Set Lock (`TestAndSet`)** atomic hardware instructions.
+- **Compare-and-Swap (`CompareAndSwap` / `CAS`)** instructions and bounded-waiting spinlocks.
+
+---
+
+## Approach 1: Disabling Interrupts (Single-Core Only)
+
+Before entering its critical section, a kernel routine executes `cli` (Clear Interrupt Flag), modifies shared structures without timer preemption, and calls `sti` (Set Interrupt Flag) upon exit.
+
+### Why It Fails for General Applications & SMP
+1. **Multicore Uselessness:** Disabling interrupts on Core `0` does **not** stop Core `1`, Core `2`, or Core `3` from concurrently reading/modifying the same shared RAM!
+2. **Unacceptable Risk in User Space:** If an untrusted user program could disable interrupts and enter an infinite `while(1)` loop, the entire computer would freeze permanently.
+
+---
+
+## Approach 2: Atomic Hardware Primitives
+
+Hardware architects solve this with **atomic (indivisible)** instructions executed on the memory bus cleanly across cores: if two cores execute `TestAndSet` simultaneously, hardware serializes them strictly one after another.
+
+[[DIAGRAM:critical-section-race]]
+
+### 1. `TestAndSet` (`TSL`)
+
+```c
+bool TestAndSet(bool *target) {
+    bool oldValue = *target;
+    *target = true;   // Atomically reads old value AND sets *target = true
+    return oldValue;
+}
+
+// Mutual Exclusion Lock Using TestAndSet:
+bool lock = false; // Shared across threads
+
+while (TestAndSet(&lock)) {
+    // Busy-wait (spinlock) until previous holder sets lock = false
+}
+/* --- Critical Section --- */
+lock = false; // Exit Section
+```
+
+- **Satisfies Mutual Exclusion?** **Yes!** First thread receives `false` and enters while simultaneously flipping `lock = true`. All challengers see `true` and spin.
+- **Satisfies Progress?** **Yes!** When the holder sets `lock = false`, waiting threads immediately compete and one succeeds.
+- **Satisfies Bounded Waiting?** **No (naive version)!** An unlucky thread might lose every race while new arrivals acquire `lock` repeatedly. (Adding a shared boolean `waiting[n]` + round-robin scan fixes Bounded Waiting!)
+
+[[CHECK:chk-u03-l02-1]]
+
+---
+
+### 2. `CompareAndSwap` (`CAS`)
+
+`CompareAndSwap` generalizes atomic updates beyond single booleans—forming the backbone of modern **lock-free data structures** (`std::atomic`, Java `AtomicInteger`):
+
+```c
+int CompareAndSwap(int *value, int expected, int new_value) {
+    int temp = *value;
+    if (*value == expected) {
+        *value = new_value; // Atomically swaps only if unchanged
+    }
+    return temp;            // Always returns the original value
+}
+
+// Lock Usage:
+int lock = 0; // 0 = unlocked, 1 = locked
+while (CompareAndSwap(&lock, 0, 1) != 0) {
+    // Spin until CAS observes lock == 0 and updates it to 1
+}
+/* --- Critical Section --- */
+lock = 0;
+```
+
+### Limitations of Pure Hardware Spinlocks
+- **Busy Waiting (Spinning):** Waiting threads consume `100%` of their allocated CPU core looping on `while(TestAndSet(...))`—wasting cycles on single-core CPUs (`Priority Inversion` hazard!). Therefore spinlocks are ideal only inside kernels when locks are held for **microseconds**.
+
+[[CHECK:chk-u03-l02-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 03)
+
+- Write the **atomic definition + C pseudocode + Mutual Exclusion loop** for both `TestAndSet` and `CompareAndSwap`.
+- Explicitly note the **Bounded Waiting gap** of basic `TestAndSet`/`CAS` spinlocks and **Priority Inversion / Busy-Wait waste** as key limitations.

@@ -1,0 +1,86 @@
+# Deadlock Avoidance and Banker's Algorithm
+
+## Lesson Introduction & Objectives
+
+Static deadlock prevention restricts programmers harshly. **Deadlock Avoidance** takes a smarter, dynamic route: each process declares its **maximum resource claim upfront**, and every time a request arrives, the OS runs an avoidance test to check whether granting it leaves the system in a **Safe State** where *everyone* can eventually finish.
+
+By the end of this lesson, you will understand:
+- **Safe State vs. Unsafe State** (and why Unsafe does not *automatically* mean Deadlocked).
+- All four matrices of **Dijkstra's Banker's Algorithm** (`Available`, `Max`, `Allocation`, `Need`).
+- Step-by-step **Safety Algorithm** and **Resource-Request Algorithm** worked traces.
+- Live experimentation via the interactive **Banker's Algorithm Simulator**.
+
+---
+
+## Safe State vs. Unsafe State
+
+A system is in a **Safe State** if there exists at least one ordering of all processes \(\langle P_1, P_2, \dots, P_n \rangle\)—called a **Safe Sequence**—such that each \(P_i\) can obtain its remaining `Need[i]` using currently `Available` resources plus all resources held by earlier finished processes \(P_1 \dots P_{i-1}\).
+
+[[DIAGRAM:deadlock-prevention-avoidance]]
+
+- **Safe State \(\implies\) Zero Deadlock Guaranteed:** Even if all processes demand their remaining maximum at once, the OS can serialize them along the safe sequence!
+- **Unsafe State \(\implies\) Deadlock Possible (Not Guaranteed):** Some *adversarial* execution order *could* trap the system in deadlock, though if processes release resources early without demanding max, the system might survive. **Banker's Algorithm guarantees the OS NEVER enters an Unsafe State.**
+
+---
+
+## Banker's Algorithm Data Structures
+
+For \(n\) processes and \(m\) resource types:
+1. **`Available[m]`:** Vector showing currently free instances of each resource type.
+2. **`Max[n][m]`:** Maximum total instances each process \(P_i\) may ever demand.
+3. **`Allocation[n][m]`:** Instances currently held by each process \(P_i\).
+4. **`Need[n][m]`:** Remaining future claim of each process:
+   $$\text{Need}[i][j] = \text{Max}[i][j] - \text{Allocation}[i][j]$$
+
+---
+
+## Solved Textbook Benchmark (`5 Processes, Resources: A=10, B=5, C=7`)
+
+Suppose at `T0`, current allocations and maximum demands are:
+
+| Process | `Allocation (A B C)` | `Max (A B C)` | `Need = Max - Alloc` |
+|---|---|---|---|
+| `P0` | `0  1  0` | `7  5  3` | **`7  4  3`** |
+| `P1` | `2  0  0` | `3  2  2` | **`1  2  2`** |
+| `P2` | `3  0  2` | `9  0  2` | **`6  0  0`** |
+| `P3` | `2  1  1` | `2  2  2` | **`0  1  1`** |
+| `P4` | `0  0  2` | `4  3  3` | **`4  3  1`** |
+
+- **Total Allocated:** `(7, 2, 5)` -> **`Available = (10, 5, 7) - (7, 2, 5) = (3, 3, 2)`**.
+
+### Step 1: Run Safety Algorithm (`Work = Available = [3, 3, 2]`)
+1. Check `P0`: `Need (7,4,3) <= (3,3,2)`? **No.**
+2. Check **`P1`**: `Need (1,2,2) <= (3,3,2)`? **Yes!** `P1` finishes -> `Work = (3,3,2) + (2,0,0) = (5, 3, 2)`.
+3. Check `P2`: `Need (6,0,0) <= (5,3,2)`? **No.**
+4. Check **`P3`**: `Need (0,1,1) <= (5,3,2)`? **Yes!** `P3` finishes -> `Work = (5,3,2) + (2,1,1) = (7, 4, 3)`.
+5. Check **`P4`**: `Need (4,3,1) <= (7,4,3)`? **Yes!** `P4` finishes -> `Work = (7,4,3) + (0,0,2) = (7, 4, 5)`.
+6. Re-check **`P0`**: `Need (7,4,3) <= (7,4,5)`? **Yes!** `P0` finishes -> `Work = (7,4,5) + (0,1,0) = (7, 5, 5)`.
+7. Re-check **`P2`**: `Need (6,0,0) <= (7,5,5)`? **Yes!** `P2` finishes -> `Work = (7,5,5) + (3,0,2) = (10, 5, 7)`.
+
+All 5 finished! **Safe Sequence Found: `<P1, P3, P4, P0, P2>` -> System is SAFE!**
+
+### Step 2: Resource-Request Verification (`P1 requests (1, 0, 2)`)
+1. **Exceeds Need?** `(1,0,2) <= Need[P1]=(1,2,2)` -> **OK.**
+2. **Exceeds Available?** `(1,0,2) <= Available=(3,3,2)` -> **OK.**
+3. **Tentative Pretend State:** `Available = (2,3,0)`, `Alloc[P1] = (3,0,2)`, `Need[P1] = (0,2,0)`.
+4. **Re-run Safety Check:** Sequence **`<P1, P3, P4, P0, P2>`** still satisfies `Work` at every step -> **Request GRANTED!**
+
+[[CHECK:chk-u04-l03-1]]
+
+---
+
+## Try the Interactive Banker's Algorithm Simulator
+
+Test arbitrary `Allocation`, `Max`, and `Available` states—or simulate an incoming `Request` vector—to see every `Work` step verified live.
+
+[[SIM:sim-bankers-algorithm]]
+
+[[CHECK:chk-u04-l03-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 04)
+
+- Compute **`Need = Max - Allocation`** FIRST in a clean third column before scanning processes.
+- Always test both initial checks before running the pretend state for a Resource Request: **`Request <= Need`** (else error!) and **`Request <= Available`** (else wait!).
+- State the time complexity: \(O(m \cdot n^2)\), and explain its practical limit (rarely know `Max` dynamically upfront in general desktop OSes).

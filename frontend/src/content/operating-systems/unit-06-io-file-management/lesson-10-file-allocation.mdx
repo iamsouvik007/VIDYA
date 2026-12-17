@@ -1,0 +1,70 @@
+# File Allocation Methods
+
+## Lesson Introduction & Objectives
+
+Once a file grows across dozens or millions of `4 KB` disk blocks, how does the File-Organization Module track *which* physical blocks belong to *which* file cleanly without crippling either random access speed or storage efficiency? Three classical strategies exist: **Contiguous**, **Linked (FAT)**, and **Indexed (i-node)** allocation.
+
+By the end of this lesson, you will understand:
+- Exact layout, directory entries, pros, and flaws of **Contiguous Allocation**.
+- **Linked Allocation** and Microsoft's **File Allocation Table (FAT)** caching improvement.
+- **Indexed Allocation** (`Single-Level`, **Combined Multi-Level UNIX `i-node`**) and max file size calculation.
+
+---
+
+## 1. Contiguous Allocation
+
+- **Mechanism:** Every file occupies a single **contiguous sequence of blocks** on disk. The directory entry needs only two fields: **`(Start Block, Length)`**.
+- **Strengths:** Ultra-fast sequential **and Direct (Random) access** (`Block i = Start + i`) with minimal disk arm seeks!
+- **Severe Flaws:**
+  1. **External Fragmentation:** Deleting files leaves gaps requiring periodic disk defragmentation.
+  2. **File Growth Problem:** File size must often be pre-declared; if a file outgrows its contiguous gap, the entire file must be **copied** elsewhere!
+
+---
+
+## 2. Linked Allocation (& FAT)
+
+- **Mechanism:** File blocks scatter anywhere across free blocks; each block stores a small **pointer** (`e.g. 4 bytes`) in its header pointing to the **next block** (`last block = NIL`). Directory stores `(Start Block, End Block)`.
+- **Strengths:** **ZERO External Fragmentation**; files grow endlessly block-by-block!
+- **Flaws:**
+  1. **No Fast Random Access:** Reading block `500` requires chasing `499` sequential disk pointers!
+  2. **Pointer Space Overhead & Reliability Loss:** One corrupted pointer breaks the remainder of the file.
+- **MS-DOS / USB FAT Improvement:** Pull all next-block pointers out of data sectors into one centralized **File Allocation Table (FAT)** cached inside RAM! Now following `500` hops runs at **nanosecond RAM speed**, giving fast pseudo-random access while keeping data blocks clean (`power-of-2` bytes)!
+
+[[DIAGRAM:file-allocation-methods]]
+
+[[CHECK:chk-u06-l10-1]]
+
+---
+
+## 3. Indexed Allocation (& UNIX Combined `i-node`)
+
+- **Mechanism:** Solve random access *and* fragmentation cleanly by placing all block pointers of a file into one dedicated **Index Block**! Directory simply records the Index Block address; reading logical block `i` simply indexes `IndexBlock[i]` in \(O(1)\) direct lookups!
+- **Challenge for Giant Files:** What if a `4 KB` index block holds `1024` pointers (capping max file size at `4 MB`)?
+
+### UNIX / Linux `ext` Combined Multi-Level `i-node` Scheme
+An `inode` splits its `15` block pointers smartly so **tiny files are blazingly fast AND multi-GB files scale effortlessly**:
+1. **12 Direct Pointers:** Point straight to the first 12 data blocks (`48 KB` for `4 KB` blocks) — **1 single disk read!**
+2. **1 Single-Indirect Pointer:** Points to an index block holding `N` data pointers.
+3. **1 Double-Indirect Pointer:** Index block -> Index blocks -> Data blocks (`N²` blocks!).
+4. **1 Triple-Indirect Pointer:** 3 levels deep -> handles **`N³` data blocks** (Terabytes!).
+
+---
+
+## Comprehensive Comparison Table
+
+| Metric | Contiguous | Linked | FAT | Indexed (`i-node`) |
+|---|---|---|---|---|
+| **External Fragmentation** | **High** | **None** | **None** | **None** |
+| **Dynamic File Growth** | Hard (must copy if blocked) | Easy | Easy | Easy (multi-level expansion) |
+| **Sequential Access Speed** | Fastest | Fast | Fast | Fast |
+| **Direct / Random Access** | **O(1) Fastest** | **O(n) Very Slow** | **Fast (if FAT in RAM)** | **O(1) Direct / Shallow** |
+| **Space Overhead** | Minimal (`Start, Len`) | 1 pointer per data block | Fixed RAM/disk FAT table | Dedicated index block(s) per file |
+
+[[CHECK:chk-u06-l10-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 06)
+
+- Always draw clear block-map diagrams for **ALL THREE** (`Contiguous`, `Linked`, `Indexed`) plus **FAT** and the **12 Direct + Single/Double/Triple Indirect UNIX `i-node`**!
+- Practice calculating maximum file size in UNIX `i-node`: e.g., with `4 KB` blocks and `4 B` pointers (`1024` entries/block), Max Size \(= (12 + 1024 + 1024^2 + 1024^3) \times 4\text{ KB} \approx \mathbf{4\text{ TB}}\)!

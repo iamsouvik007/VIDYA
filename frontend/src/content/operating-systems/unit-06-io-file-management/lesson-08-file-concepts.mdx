@@ -1,0 +1,64 @@
+# File Concepts, Types, Operations and Access Methods
+
+## Lesson Introduction & Objectives
+
+Users never think in disk cylinder `42`, surface `3`, sector `118`. Instead, they work with clean named documents, source files, and executables called **Files**—a uniform logical storage abstraction managed by the Operating System's File System.
+
+By the end of this lesson, you will understand:
+- Definition and core **File Attributes** stored in metadata/inodes.
+- The **6 Fundamental File Operations** and **Open-File Table** tracking (`File Pointer`, `Open Count`).
+- Common **File Types** & extensions (plus UNIX **Magic Numbers**).
+- **Sequential**, **Direct (Random)**, and **Indexed File Access Methods**.
+
+---
+
+## Concept of a File & Attributes
+
+A **File** is a named collection of related information recorded on secondary storage—representing data (`numeric`, `character`, `binary`) or executable programs.
+
+### Essential File Attributes
+1. **Name:** Human-readable symbolic name (`main.c`).
+2. **Identifier:** Unique numeric tag inside the file system (`inode #` in UNIX) unknown to casual users.
+3. **Type:** File format (`.c`, `.pdf`, executable binary).
+4. **Location:** Pointer to storage device and starting block list on disk.
+5. **Size:** Current byte/block size (`and max allowed size`).
+6. **Protection:** Access-control bits defining `Read`, `Write`, and `Execute` privileges (`rwxr-xr--`).
+7. **Timestamps & Owner:** Creation, last-modification, last-access times, and `UID`/`GID`.
+
+---
+
+## File Types & Six Fundamental Operations
+
+- **Common File Types:** Executable (`.exe`, ELF binary), Object (`.o`, `.obj`), Source Code (`.c`, `.java`, `.py`), Batch/Shell (`.sh`), Text/Markup (`.txt`, `.md`), Archive (`.zip`, `.tar`).
+- **How UNIX Identifies Binaries:** Rather than trusting extensions alone, UNIX inspects a **Magic Number** inside the first few bytes of the file (`0x7F E L F` for executables, `#!/bin/bash` for scripts).
+
+### Six Basic File Operations
+1. **Create:** Find free space on disk and add a new entry inside the parent directory.
+2. **Open (`open()`):** Look up the directory path once and cache metadata in an in-memory **Open-File Table**, returning a fast **File Descriptor (`fd`)**—preserving a per-process **File Pointer** (read/write offset) and system-wide **Open Count**.
+3. **Write (`write()`):** Specify `fd` and data buffer; write starting at the current file pointer and advance it.
+4. **Read (`read()`):** Specify `fd` and byte count; copy bytes from current file pointer and advance it.
+5. **Reposition / Seek (`lseek()`):** Move the current file pointer to a new byte offset (`zero disk I/O`!).
+6. **Delete / Truncate:** Free disk blocks back to free-space map (or zero length in `truncate` while keeping metadata!).
+
+[[CHECK:chk-u06-l08-1]]
+
+---
+
+## File Access Methods
+
+[[DIAGRAM:file-allocation-methods]]
+
+| Access Method | Working Mechanism | Best Use Case |
+|---|---|---|
+| **1. Sequential Access** | Information processed **one record after another in order**. Reading/writing advances file pointer automatically; `rewind()` or `skip(n)` resets position. | Text streams, logs, compilers, magnetic tapes. |
+| **2. Direct (Relative / Random) Access** | File modeled as numbered fixed-length blocks (`Block 0, 1, 2...`). Program jumps directly to **any block `N`** (`read(block=N)`) in \(O(1)\) without reading earlier blocks! | **Relational databases**, virtual swap, indexed files. |
+| **3. Indexed Access** | Built atop direct access: maintains a compact **Index** mapping search keys -> direct block pointers. Supports binary searching the index followed by 1 direct read (`ISAM`). | Huge customer catalogs & multi-GB database tables. |
+
+[[CHECK:chk-u06-l08-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 06)
+
+- List all **6 File Operations** and highlight **why `open()` splits Open-File Tables into a Per-Process Table (file pointer + access rights) and a System-Wide Table (`open count`, metadata)**!
+- Compare **Sequential vs. Direct vs. Indexed Access** clearly with concrete examples.

@@ -1,14 +1,17 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { useSearchParams, useParams } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { useParams, useSearchParams } from 'react-router-dom';
 import {
-  BookOpen,
-  RotateCcw,
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
-  CheckCircle2,
   Bookmark,
+  BookOpen,
+  CheckCircle2,
+  Coins,
+  GraduationCap,
+  NotebookPen,
+  RotateCcw,
   Target,
-  AlertTriangle,
   Trophy,
 } from 'lucide-react';
 import LearningWorkspaceHeader from '../components/workspace/LearningWorkspaceHeader';
@@ -16,61 +19,72 @@ import OSCurriculumSidebar from '../components/workspace/OSCurriculumSidebar';
 import OSNotesRenderer from '../components/workspace/OSNotesRenderer';
 import LessonQuizView from '../components/workspace/LessonQuizView';
 import LessonRevisionView from '../components/workspace/LessonRevisionView';
+import { ExamQaView } from '../components/workspace/ExamQaView';
+import { MyNotesView } from '../components/workspace/MyNotesView';
 import VidyaAssistantWidget from '../components/workspace/VidyaAssistantWidget';
 import KnowledgeQuestPage from '../components/quest/KnowledgeQuestPage';
 import {
-  OS_CURRICULUM,
   ALL_OS_LESSONS,
-  OSLessonDefinition,
-  OSModuleDefinition,
+  OS_COURSE,
   findOSLessonById,
-  findOSModuleById,
+  findOSUnitById,
   loadOSLessonMarkdown,
-} from '../data/osCurriculum';
-import { OS_LESSON_QUIZZES } from '../data/osQuizzes';
-import { OS_LESSON_REVISIONS } from '../data/osRevisions';
+} from '../content/operating-systems/course';
+import { getQuizQuestionsForLesson } from '../content/operating-systems/quizzes';
+import { getExamQaForLesson } from '../content/operating-systems/examQa';
+import type { OSLessonMeta, OSUnitMeta } from '../content/operating-systems/types';
 import { useLearningProgress } from '../services/learningProgress';
 
-type WorkspaceTab = 'notes' | 'quiz' | 'revision';
+type WorkspaceTab = 'theory' | 'quiz' | 'revision' | 'qa' | 'notes';
 
 interface CachedNoteEntry {
   content?: string;
   error?: string;
 }
 
+function normalizeTab(raw: string | null): WorkspaceTab {
+  if (raw === 'quiz' || raw === 'revision' || raw === 'qa' || raw === 'notes') {
+    return raw;
+  }
+  return 'theory';
+}
+
 export default function WorkspacePage() {
-  const { moduleId: routeQuestModuleId } = useParams<{ moduleId?: string }>();
+  const { moduleId: routeQuestUnitId } = useParams<{ moduleId?: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const {
-    progress,
+    state,
     streakDays,
-    markLessonOpened,
-    updateScrollProgress,
-    toggleLessonComplete,
+    coinBalance,
+    touchLesson,
+    toggleComplete,
     toggleBookmark,
+    markRevised,
+    markQuickCheckResolved,
+    toggleExamQuestionStudied,
+    toggleExamQuestionBookmarked,
+    recordFlashcardReview,
     recordQuizAttempt,
     recordQuestStageAttempt,
-    setRevisionState,
   } = useLearningProgress();
 
-  const paramLessonId = searchParams.get('lesson') || progress.activeLessonId;
-  const paramQuestModuleId = searchParams.get('quest') || routeQuestModuleId || null;
-  const paramTab = searchParams.get('tab');
+  const paramLessonId = searchParams.get('lesson') || state.lastLessonId;
+  const paramQuestUnitId = searchParams.get('quest') || routeQuestUnitId || null;
+  const activeTab = normalizeTab(searchParams.get('tab'));
 
-  const isQuestMode = Boolean(paramQuestModuleId);
-  const activeQuestModule = isQuestMode ? findOSModuleById(paramQuestModuleId) : null;
+  const isQuestMode = Boolean(paramQuestUnitId);
+  const activeQuestUnit = isQuestMode ? findOSUnitById(paramQuestUnitId) : null;
 
-  const { lesson: activeLesson, module: lessonModule } = findOSLessonById(paramLessonId);
-  const activeModule = activeQuestModule ?? lessonModule;
-  const activeTab: WorkspaceTab =
-    paramTab === 'quiz' || paramTab === 'revision' ? paramTab : 'notes';
+  const { lesson: activeLesson, unit: lessonUnit } = findOSLessonById(paramLessonId);
+  const activeUnit = activeQuestUnit ?? lessonUnit;
 
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [focusMode, setFocusMode] = useState(false);
 
   const [mdxCache, setMdxCache] = useState<Record<string, CachedNoteEntry>>({});
+  const [scrollPctByLesson, setScrollPctByLesson] = useState<Record<string, number>>({});
   const mainScrollRef = useRef<HTMLElement>(null);
 
   const currentNoteEntry = mdxCache[activeLesson.id];
@@ -78,13 +92,12 @@ export default function WorkspacePage() {
   const mdxError = currentNoteEntry?.error ?? null;
   const markdown = currentNoteEntry?.content ?? '';
 
-  // Dynamically load authentic MDX source for active OS lesson without synchronous setState in effect body
   useEffect(() => {
     let cancelled = false;
 
     if (currentNoteEntry) {
-      if (progress.activeLessonId !== activeLesson.id) {
-        const timerId = window.setTimeout(() => markLessonOpened(activeLesson.id), 0);
+      if (state.lastLessonId !== activeLesson.id) {
+        const timerId = window.setTimeout(() => touchLesson(activeLesson.id), 0);
         return () => window.clearTimeout(timerId);
       }
       return;
@@ -97,7 +110,7 @@ export default function WorkspacePage() {
             ...prev,
             [activeLesson.id]: { content },
           }));
-          markLessonOpened(activeLesson.id);
+          touchLesson(activeLesson.id);
         }
       })
       .catch((err) => {
@@ -114,16 +127,16 @@ export default function WorkspacePage() {
     return () => {
       cancelled = true;
     };
-  }, [activeLesson, currentNoteEntry, markLessonOpened, progress.activeLessonId]);
+  }, [activeLesson, currentNoteEntry, touchLesson, state.lastLessonId]);
 
-  const handleSelectLesson = (lesson: OSLessonDefinition) => {
+  const handleSelectLesson = (lesson: OSLessonMeta) => {
     setSearchParams({ lesson: lesson.id, tab: activeTab });
     mainScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSelectKnowledgeQuest = (mod: OSModuleDefinition) => {
-    const fallbackLesson = mod.lessons[mod.lessons.length - 1]?.id ?? activeLesson.id;
-    setSearchParams({ lesson: fallbackLesson, quest: mod.id });
+  const handleSelectKnowledgeQuest = (unit: OSUnitMeta) => {
+    const fallbackLesson = unit.lessons[unit.lessons.length - 1]?.id ?? activeLesson.id;
+    setSearchParams({ lesson: fallbackLesson, quest: unit.id });
     mainScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -132,15 +145,16 @@ export default function WorkspacePage() {
   };
 
   const handleNotesScroll = () => {
-    if (isQuestMode || activeTab !== 'notes' || !mainScrollRef.current) return;
+    if (isQuestMode || activeTab !== 'theory' || !mainScrollRef.current) return;
     const el = mainScrollRef.current;
     const maxScroll = el.scrollHeight - el.clientHeight;
-    if (maxScroll <= 40) {
-      updateScrollProgress(activeLesson.id, 100);
-      return;
-    }
-    const pct = (el.scrollTop / maxScroll) * 100;
-    updateScrollProgress(activeLesson.id, pct);
+    const pct =
+      maxScroll <= 40 ? 100 : Math.min(100, Math.round((el.scrollTop / maxScroll) * 100));
+    setScrollPctByLesson((prev) =>
+      (prev[activeLesson.id] ?? 0) >= pct
+        ? prev
+        : { ...prev, [activeLesson.id]: pct }
+    );
   };
 
   const handleSidebarToggle = () => {
@@ -156,48 +170,47 @@ export default function WorkspacePage() {
   const nextLesson =
     currentIndex < ALL_OS_LESSONS.length - 1 ? ALL_OS_LESSONS[currentIndex + 1] : null;
 
-  const isCompleted = progress.completedLessonIds.includes(activeLesson.id);
-  const isBookmarked = progress.bookmarkedLessonIds.includes(activeLesson.id);
-  const scrollPct = isCompleted ? 100 : progress.lessonScrollProgress[activeLesson.id] ?? 0;
+  const isCompleted = state.completedLessonIds.includes(activeLesson.id);
+  const isBookmarked = state.bookmarkedLessonIds.includes(activeLesson.id);
+  const isRevised = state.revisedLessonIds.includes(activeLesson.id);
+  const scrollPct = isCompleted ? 100 : scrollPctByLesson[activeLesson.id] ?? 0;
 
   const wordCount = markdown ? markdown.trim().split(/\s+/).length : 0;
   const computedReadMinutes =
     wordCount > 0 ? Math.max(1, Math.ceil(wordCount / 200)) : activeLesson.estimatedMinutes;
 
-  const lessonQuestions = OS_LESSON_QUIZZES[activeLesson.id] ?? [];
-  const lessonRevision = OS_LESSON_REVISIONS[activeLesson.id];
-  const previousQuizAttempt = progress.quizAttempts[activeLesson.id];
+  const lessonQuestionsCount = getQuizQuestionsForLesson(activeLesson.id).length;
+  const lessonExamQaCount = getExamQaForLesson(activeLesson.id).length;
+  const previousQuizRecord = state.quizScores[activeLesson.id];
 
   return (
     <div className="h-screen bg-[#080D0E] text-[#F5F7F7] flex flex-col overflow-hidden antialiased selection:bg-[#20C9B7]/25 selection:text-[#36E0CC]">
-      {/* State C: Dedicated Operating Systems Top Header */}
       <LearningWorkspaceHeader
         sidebarOpen={sidebarOpen}
         onToggleSidebar={handleSidebarToggle}
-        subjectTitle={OS_CURRICULUM.subjectTitle}
-        moduleTitle={activeModule.title}
-        lessonTitle={activeQuestModule ? activeQuestModule.questTitle : activeLesson.title}
+        subjectTitle={OS_COURSE.title}
+        moduleTitle={activeUnit.title}
+        lessonTitle={activeQuestUnit ? activeQuestUnit.questTitle : activeLesson.title}
         lessonProgressPct={scrollPct}
         isCompleted={isCompleted}
         isBookmarked={isBookmarked}
         onToggleBookmark={() => toggleBookmark(activeLesson.id)}
         focusMode={focusMode}
         onToggleFocusMode={() => setFocusMode((prev) => !prev)}
-        onSelectSubjectOverview={() => handleTabChange('notes')}
+        onSelectSubjectOverview={() => handleTabChange('theory')}
       />
 
-      {/* Body Split: OS Curriculum Sidebar + Main Workspace Viewport */}
       <div className="flex-1 flex overflow-hidden">
         {!focusMode && sidebarOpen && (
           <OSCurriculumSidebar
-            manifest={OS_CURRICULUM}
+            manifest={OS_COURSE}
             activeLessonId={activeLesson.id}
-            activeModuleId={activeModule.id}
-            activeQuestModuleId={activeQuestModule?.id ?? null}
-            completedLessonIds={progress.completedLessonIds}
-            bookmarkedLessonIds={progress.bookmarkedLessonIds}
-            quizAttempts={progress.quizAttempts}
-            questProgress={progress.questProgress}
+            activeModuleId={activeUnit.id}
+            activeQuestModuleId={activeQuestUnit?.id ?? null}
+            completedLessonIds={state.completedLessonIds}
+            bookmarkedLessonIds={state.bookmarkedLessonIds}
+            quizAttempts={state.quizScores}
+            questProgress={state.questProgress}
             onSelectLesson={handleSelectLesson}
             onSelectKnowledgeQuest={handleSelectKnowledgeQuest}
             onToggleBookmark={toggleBookmark}
@@ -208,14 +221,14 @@ export default function WorkspacePage() {
 
         {!focusMode && !sidebarOpen && mobileDrawerOpen && (
           <OSCurriculumSidebar
-            manifest={OS_CURRICULUM}
+            manifest={OS_COURSE}
             activeLessonId={activeLesson.id}
-            activeModuleId={activeModule.id}
-            activeQuestModuleId={activeQuestModule?.id ?? null}
-            completedLessonIds={progress.completedLessonIds}
-            bookmarkedLessonIds={progress.bookmarkedLessonIds}
-            quizAttempts={progress.quizAttempts}
-            questProgress={progress.questProgress}
+            activeModuleId={activeUnit.id}
+            activeQuestModuleId={activeQuestUnit?.id ?? null}
+            completedLessonIds={state.completedLessonIds}
+            bookmarkedLessonIds={state.bookmarkedLessonIds}
+            quizAttempts={state.quizScores}
+            questProgress={state.questProgress}
             onSelectLesson={handleSelectLesson}
             onSelectKnowledgeQuest={handleSelectKnowledgeQuest}
             onToggleBookmark={toggleBookmark}
@@ -224,14 +237,12 @@ export default function WorkspacePage() {
           />
         )}
 
-        {/* Main Scrollable Lesson / Knowledge Quest / Quiz / Revision Reading Surface */}
         <main
           ref={mainScrollRef}
           onScroll={handleNotesScroll}
           className="flex-1 overflow-y-auto bg-[#080D0E]"
         >
-          {/* Sticky Top Reading Progress Bar inside Notes Scroll Viewport */}
-          {!isQuestMode && activeTab === 'notes' && (
+          {!isQuestMode && activeTab === 'theory' && (
             <div className="sticky top-0 z-20 bg-[#080D0E]/90 backdrop-blur-md border-b border-[rgba(150,190,185,0.1)]">
               <div className="h-[2.5px] w-full bg-[#101819]">
                 <div
@@ -239,34 +250,38 @@ export default function WorkspacePage() {
                   style={{ width: `${scrollPct}%` }}
                 />
               </div>
-              <div className="mx-auto max-w-[920px] px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between text-[11px] font-mono text-[#889B9A]">
+              <div className="mx-auto max-w-[940px] px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between text-[11px] font-mono text-[#889B9A]">
                 <span className="truncate">
-                  Lesson {activeLesson.lessonNumber} · {activeLesson.title}
+                  {activeUnit.unitNumber} · Lesson {activeLesson.lessonNumber}: {activeLesson.title}
                 </span>
-                <span className="text-[#36E0CC] tabular-nums shrink-0 pl-3">
-                  {scrollPct}% read
-                </span>
+                <div className="flex items-center gap-3 shrink-0 pl-3">
+                  <span className="inline-flex items-center gap-1 text-[#FDBA74]">
+                    <Coins size={11} className="text-[#F4A261]" />
+                    {coinBalance}
+                  </span>
+                  <span className="text-[#36E0CC] tabular-nums">{scrollPct}% read</span>
+                </div>
               </div>
             </div>
           )}
 
           <div className="p-4 sm:p-6 lg:p-8 pb-24">
             <div className="mx-auto max-w-[940px] space-y-6">
-              {activeQuestModule ? (
+              {activeQuestUnit ? (
                 <KnowledgeQuestPage
-                  key={activeQuestModule.id}
-                  moduleDef={activeQuestModule}
-                  completedLessonIds={progress.completedLessonIds}
-                  questProgress={progress.questProgress}
+                  key={activeQuestUnit.id}
+                  unitDef={activeQuestUnit}
+                  completedLessonIds={state.completedLessonIds}
+                  questProgress={state.questProgress}
                   streakDays={streakDays}
                   onRecordStageAttempt={recordQuestStageAttempt}
                   onJumpToLesson={(lesson) => {
-                    setSearchParams({ lesson: lesson.id, tab: 'notes' });
+                    setSearchParams({ lesson: lesson.id, tab: 'theory' });
                     mainScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   onReturnToCurriculum={() => {
-                    const firstLesson = activeQuestModule.lessons[0] ?? activeLesson;
-                    setSearchParams({ lesson: firstLesson.id, tab: 'notes' });
+                    const firstLesson = activeQuestUnit.lessons[0] ?? activeLesson;
+                    setSearchParams({ lesson: firstLesson.id, tab: 'theory' });
                   }}
                 />
               ) : (
@@ -276,7 +291,7 @@ export default function WorkspacePage() {
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="space-y-1.5 min-w-0">
                         <div className="text-[11px] font-mono text-[#20C9B7] font-semibold">
-                          {activeModule.moduleNumber} · {activeModule.title}
+                          {activeUnit.unitNumber} · {activeUnit.title} ({activeUnit.teachingHours} hrs)
                         </div>
                         <h1 className="font-display font-bold text-[28px] sm:text-[34px] lg:text-[38px] leading-[1.16] text-[#F5F7F7] tracking-tight">
                           Lesson {activeLesson.lessonNumber}: {activeLesson.title}
@@ -286,7 +301,7 @@ export default function WorkspacePage() {
                       <div className="flex items-center gap-2 shrink-0">
                         <button
                           type="button"
-                          onClick={() => toggleLessonComplete(activeLesson.id)}
+                          onClick={() => toggleComplete(activeLesson)}
                           className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-display font-bold border transition-all cursor-pointer ${
                             isCompleted
                               ? 'bg-[#34D399]/16 border-[#34D399] text-[#6EE7B7]'
@@ -312,40 +327,43 @@ export default function WorkspacePage() {
                       </div>
                     </div>
 
-                    {/* Reliable Lesson Metadata Row */}
+                    {/* Lesson Metadata Strip */}
                     <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-[#A3B1B0]">
                       <span className="px-2.5 py-0.5 rounded-md bg-[#142021] text-[#36E0CC] border border-[rgba(32,201,183,0.28)]">
-                        CS-301 · OS
+                        {OS_COURSE.subjectCode} · MAKAUT 2023–24
                       </span>
                       <span className="tabular-nums">~{computedReadMinutes} min read</span>
                       <span className="text-[#515F5E]">·</span>
                       <span className="tabular-nums">
-                        {activeLesson.coreConcepts.length} core concepts
+                        {activeLesson.syllabusTopics.length} syllabus topics
                       </span>
                       <span className="text-[#515F5E]">·</span>
-                      <span className="text-[#36E0CC] tabular-nums">{scrollPct}% read</span>
+                      <span className="inline-flex items-center gap-1 text-[#FDBA74]">
+                        <Coins size={12} className="text-[#F4A261]" />
+                        {coinBalance} Coins
+                      </span>
                     </div>
 
-                    {/* Preserved Three-Mode Tab Bar (Notes / Quiz / Revision) */}
+                    {/* Exact 5 Primary Workspace Sections: 1. Theory, 2. Quiz, 3. Revision, 4. Questions & Answers, 5. My Notes */}
                     <div
                       className="flex flex-wrap items-center justify-between gap-2 pt-2"
                       role="tablist"
-                      aria-label="Lesson learning modes"
+                      aria-label="Lesson workspace tabs"
                     >
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <button
                           type="button"
                           role="tab"
-                          aria-selected={activeTab === 'notes'}
-                          onClick={() => handleTabChange('notes')}
-                          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-display font-bold border transition-all cursor-pointer ${
-                            activeTab === 'notes'
+                          aria-selected={activeTab === 'theory'}
+                          onClick={() => handleTabChange('theory')}
+                          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-display font-bold border transition-all cursor-pointer ${
+                            activeTab === 'theory'
                               ? 'bg-[#142021] text-[#36E0CC] border-[rgba(32,201,183,0.42)] shadow-xs'
                               : 'bg-transparent border-transparent text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#0D1415]'
                           }`}
                         >
                           <BookOpen size={14} />
-                          <span>Notes</span>
+                          <span>Theory</span>
                         </button>
 
                         <button
@@ -353,14 +371,14 @@ export default function WorkspacePage() {
                           role="tab"
                           aria-selected={activeTab === 'quiz'}
                           onClick={() => handleTabChange('quiz')}
-                          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-display font-bold border transition-all cursor-pointer ${
+                          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-display font-bold border transition-all cursor-pointer ${
                             activeTab === 'quiz'
                               ? 'bg-[#142021] text-[#36E0CC] border-[rgba(32,201,183,0.42)] shadow-xs'
                               : 'bg-transparent border-transparent text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#0D1415]'
                           }`}
                         >
                           <Target size={14} />
-                          <span>Quiz ({lessonQuestions.length})</span>
+                          <span>Quiz ({lessonQuestionsCount})</span>
                         </button>
 
                         <button
@@ -368,7 +386,7 @@ export default function WorkspacePage() {
                           role="tab"
                           aria-selected={activeTab === 'revision'}
                           onClick={() => handleTabChange('revision')}
-                          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-display font-bold border transition-all cursor-pointer ${
+                          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-display font-bold border transition-all cursor-pointer ${
                             activeTab === 'revision'
                               ? 'bg-[#142021] text-[#36E0CC] border-[rgba(32,201,183,0.42)] shadow-xs'
                               : 'bg-transparent border-transparent text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#0D1415]'
@@ -377,21 +395,51 @@ export default function WorkspacePage() {
                           <RotateCcw size={14} />
                           <span>Revision</span>
                         </button>
+
+                        <button
+                          type="button"
+                          role="tab"
+                          aria-selected={activeTab === 'qa'}
+                          onClick={() => handleTabChange('qa')}
+                          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-display font-bold border transition-all cursor-pointer ${
+                            activeTab === 'qa'
+                              ? 'bg-[#142021] text-[#36E0CC] border-[rgba(32,201,183,0.42)] shadow-xs'
+                              : 'bg-transparent border-transparent text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#0D1415]'
+                          }`}
+                        >
+                          <GraduationCap size={14} />
+                          <span>Questions &amp; Answers ({lessonExamQaCount})</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          role="tab"
+                          aria-selected={activeTab === 'notes'}
+                          onClick={() => handleTabChange('notes')}
+                          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-display font-bold border transition-all cursor-pointer ${
+                            activeTab === 'notes'
+                              ? 'bg-[#142021] text-[#36E0CC] border-[rgba(32,201,183,0.42)] shadow-xs'
+                              : 'bg-transparent border-transparent text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#0D1415]'
+                          }`}
+                        >
+                          <NotebookPen size={14} />
+                          <span>My Notes</span>
+                        </button>
                       </div>
 
                       <button
                         type="button"
-                        onClick={() => handleSelectKnowledgeQuest(activeModule)}
+                        onClick={() => handleSelectKnowledgeQuest(activeUnit)}
                         className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#20C9B7]/14 to-[#A78BFA]/16 border border-[rgba(167,139,250,0.34)] hover:border-[#36E0CC]/55 text-xs font-mono font-bold text-[#C4B5FD] hover:text-[#5EEAD4] transition-all cursor-pointer"
                       >
                         <Trophy size={13} />
-                        <span>Module Knowledge Quest</span>
+                        <span>{activeUnit.unitNumber} Quest</span>
                       </button>
                     </div>
                   </div>
 
-                  {/* Tab 1: Full MDX Educational Notes + Technical Diagrams */}
-                  {activeTab === 'notes' && (
+                  {/* Tab 1: Theory (MDX Notes + Diagrams + Simulators + Inline Quick Checks) */}
+                  {activeTab === 'theory' && (
                     <>
                       {mdxLoading && (
                         <div className="rounded-2xl bg-[#0D1415] border border-[rgba(150,190,185,0.13)] p-8 space-y-4 animate-pulse">
@@ -417,10 +465,11 @@ export default function WorkspacePage() {
                           lesson={activeLesson}
                           markdown={markdown}
                           scrollContainerRef={mainScrollRef}
+                          resolvedQuickCheckIds={state.quickCheckResolvedIds}
+                          onResolveQuickCheck={markQuickCheckResolved}
                         />
                       )}
 
-                      {/* Lesson Footer Navigation */}
                       <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[rgba(150,190,185,0.14)]">
                         {prevLesson ? (
                           <button
@@ -438,7 +487,7 @@ export default function WorkspacePage() {
                         <div className="flex items-center gap-2.5 ml-auto">
                           <button
                             type="button"
-                            onClick={() => toggleLessonComplete(activeLesson.id)}
+                            onClick={() => toggleComplete(activeLesson)}
                             className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border text-xs font-display font-bold transition-all cursor-pointer ${
                               isCompleted
                                 ? 'bg-[#34D399]/16 border-[#34D399] text-[#6EE7B7]'
@@ -461,11 +510,11 @@ export default function WorkspacePage() {
                           ) : (
                             <button
                               type="button"
-                              onClick={() => handleSelectKnowledgeQuest(activeModule)}
+                              onClick={() => handleSelectKnowledgeQuest(activeUnit)}
                               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#20C9B7] to-[#A78BFA] text-[#080D0E] font-display font-bold text-xs shadow-md hover:brightness-105 transition-all cursor-pointer"
                             >
                               <Trophy size={14} />
-                              <span>Start Knowledge Quest</span>
+                              <span>Start {activeUnit.unitNumber} Quest</span>
                             </button>
                           )}
                         </div>
@@ -473,28 +522,49 @@ export default function WorkspacePage() {
                     </>
                   )}
 
-                  {/* Tab 2: Curriculum-Aligned Individual Lesson Quiz */}
+                  {/* Tab 2: Multi-Format Lesson Quiz + History */}
                   {activeTab === 'quiz' && (
                     <LessonQuizView
                       key={`quiz-${activeLesson.id}`}
-                      lessonTitle={activeLesson.title}
-                      questions={lessonQuestions}
-                      previousAttempt={previousQuizAttempt}
-                      onCompleteQuiz={(score, total, missedTopics) =>
-                        recordQuizAttempt(activeLesson.id, score, total, missedTopics)
-                      }
-                      onReturnToNotes={() => handleTabChange('notes')}
+                      lesson={activeLesson}
+                      previousRecord={previousQuizRecord}
+                      attemptHistory={state.quizHistory}
+                      onRecordAttempt={recordQuizAttempt}
                     />
                   )}
 
-                  {/* Tab 3: Interactive Revision & Flashcard Studio */}
-                  {activeTab === 'revision' && lessonRevision && (
+                  {/* Tab 3: Revision Lab (Flashcards + Glossary + Compare + Active Recall) */}
+                  {activeTab === 'revision' && (
                     <LessonRevisionView
                       key={`rev-${activeLesson.id}`}
-                      lessonTitle={activeLesson.title}
-                      data={lessonRevision}
-                      revisionStatus={progress.revisionStatus[activeLesson.id]}
-                      onSetRevisionStatus={(status) => setRevisionState(activeLesson.id, status)}
+                      lesson={activeLesson}
+                      unit={activeUnit}
+                      isRevised={isRevised}
+                      flashcardReviews={state.flashcardReviews}
+                      onMarkRevised={markRevised}
+                      onRecordFlashcardReview={recordFlashcardReview}
+                    />
+                  )}
+
+                  {/* Tab 4: 5-Mark University Questions & Model Answers */}
+                  {activeTab === 'qa' && (
+                    <ExamQaView
+                      key={`qa-${activeLesson.id}`}
+                      lesson={activeLesson}
+                      unit={activeUnit}
+                      studiedQuestionIds={state.studiedQuestionIds}
+                      bookmarkedQuestionIds={state.bookmarkedQuestionIds}
+                      onToggleStudied={toggleExamQuestionStudied}
+                      onToggleBookmark={toggleExamQuestionBookmarked}
+                    />
+                  )}
+
+                  {/* Tab 5: Persistent Personal Study Notes Editor */}
+                  {activeTab === 'notes' && (
+                    <MyNotesView
+                      key={`notes-${activeLesson.id}`}
+                      lesson={activeLesson}
+                      unit={activeUnit}
                     />
                   )}
                 </>
@@ -504,10 +574,9 @@ export default function WorkspacePage() {
         </main>
       </div>
 
-      {/* Floating Ask VIDYA Friendly Robot Study Assistant (OS Workspace Only) */}
       <VidyaAssistantWidget
         lesson={activeLesson}
-        moduleTitle={activeModule.title}
+        moduleTitle={activeUnit.title}
         markdownContent={markdown}
         activeTab={activeTab}
       />

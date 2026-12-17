@@ -1,0 +1,70 @@
+# Optimal and FIFO Page Replacement
+
+## Lesson Introduction & Objectives
+
+When every physical frame in RAM is occupied and a new Page Fault strikes, the kernel must pick one unfortunate **Victim Frame** to evict. Choosing poorly causes immediate follow-up faults ("ping-ponging"), whereas choosing wisely cuts faults drastically. Let's analyze the simplest queue policy (**FIFO**) alongside the theoretical gold standard (**Optimal / Belady's MIN**).
+
+By the end of this lesson, you will understand:
+- Exact trace mechanics of **First-In, First-Out (FIFO)** replacement.
+- Why **Belady's Anomaly** can make FIFO perform *worse* when given **more** RAM frames!
+- How **Optimal (OPT / Belady's MIN)** achieves the mathematical lower bound on page faults.
+- Interactive frame-by-frame simulation via the **Page Replacement Simulator**.
+
+---
+
+## 1. First-In, First-Out (FIFO) Page Replacement
+
+- **Rule:** Track page arrival order in a simple FIFO queue. When a fault occurs and all frames are full, **evict the oldest resident page** (at queue head), regardless of how heavily it was accessed recently!
+- **Pros:** Dirt-simple \(O(1)\) queue; requires zero hardware reference bits.
+- **Cons:** Poor performance—frequently evicts heavily used initialization or global data structures purely because they loaded earliest!
+
+### Complete Benchmark Trace (`3 Frames`)
+Reference string (`20` requests): **`7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1`**
+
+- **Step trace (FIFO):**
+  - `7(F), 0(F), 1(F)` -> `[7, 0, 1]`
+  - `2(F)` evicts `7` -> `[2, 0, 1]` | `0(Hit)` -> `[2, 0, 1]`
+  - `3(F)` evicts `0` -> `[2, 3, 1]` | `0(F)` evicts `1` -> `[2, 3, 0]`
+  - `4(F)` evicts `2` -> `[4, 3, 0]` | `2(F)` evicts `3` -> `[4, 2, 0]`
+  - `3(F)` evicts `0` -> `[4, 2, 3]` | `0(F)` evicts `4` -> `[0, 2, 3]`
+  - `3(Hit), 2(Hit)` -> `[0, 2, 3]`
+  - `1(F)` evicts `2` -> `[0, 1, 3]` | `2(F)` evicts `3` -> `[0, 1, 2]`
+  - `0(Hit), 1(Hit)` -> `[0, 1, 2]`
+  - `7(F)` evicts `0` -> `[7, 1, 2]` | `0(F)` evicts `1` -> `[7, 0, 2]` | `1(F)` evicts `2` -> `[7, 0, 1]`
+- **FIFO Result (`3 Frames`):** **`15` Page Faults**, **`5` Hits** (`75%` fault rate).
+
+### Belady's Anomaly
+Intuitively, buying *more* RAM frames should *never* increase page faults. Yet in 1969, Laszlo Belady proved FIFO violates that expectation!
+Try **`1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5`** in the simulator below:
+- **With `3 Frames` -> `9` Page Faults.**
+- **With `4 Frames` -> `10` Page Faults!** (**More frames = WORSE faults!**)
+
+[[CHECK:chk-u05-l09-1]]
+
+---
+
+## 2. Optimal (OPT / Belady's MIN) Replacement
+
+- **Rule:** Replace whichever resident page **will NOT be used for the longest period of time in the future**.
+- **Same `20`-ref Trace (`3 Frames`):**
+  - `7(F), 0(F), 1(F)` -> `[7, 0, 1]`
+  - `2(F)`: look ahead: `0` at +1, `1` at +9, `7` at +13 -> evict `7`! `[2, 0, 1]`
+  - `0(Hit)` | `3(F)`: `2` at +2, `0` at +1, `1` at +7 -> evict `1`! `[2, 0, 3]`
+  - `0(Hit)` | `4(F)`: `2` at +1, `3` at +2, `0` at +3 -> evict `0`! `[2, 4, 3]`
+  - `2(Hit), 3(Hit)` | `0(F)`: `4` never appears again -> evict `4`! `[2, 0, 3]`
+  - `3(Hit), 2(Hit)` | `1(F)`: `3` never appears again -> evict `3`! `[2, 0, 1]`
+  - `2(Hit), 0(Hit), 1(Hit)` | `7(F)`: `2` never appears again -> evict `2`! `[7, 0, 1]`
+  - `0(Hit), 1(Hit)`
+- **Optimal Result (`3 Frames`):** **`9` Page Faults**, **`11` Hits**!
+- **Why Isn't Optimal Used in Real OS Kernels?** It requires **clairvoyant knowledge of future memory references**! Instead, researchers use Optimal purely as a **theoretical baseline benchmark** to judge how close practical algorithms (`LRU`, `Clock`) get to perfection.
+
+[[SIM:sim-page-replacement]]
+
+[[CHECK:chk-u05-l09-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 05)
+
+- Always prove **Belady's Anomaly** explicitly using `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5` (`3 frames = 9 faults` vs `4 frames = 10 faults`).
+- Memorize Optimal's limitation (*unimplementable without future knowledge*) and status (*provably minimal fault count; free of Belady's Anomaly because it satisfies the **Stack Property***).

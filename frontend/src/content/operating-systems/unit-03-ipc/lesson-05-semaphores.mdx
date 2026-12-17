@@ -1,0 +1,92 @@
+# Semaphores
+
+## Lesson Introduction & Objectives
+
+In 1965, **Edsger W. Dijkstra** solved the Lost Wakeup Problem and busy-waiting waste in one stroke by introducing the **Semaphore**—an integer synchronization primitive whose counter remembers *past* wakeup signals so none are ever lost.
+
+By the end of this lesson, you will understand:
+- Exact semantics of **`wait(S)` (`P`)** and **`signal(S)` (`V`)**.
+- **Counting Semaphores** vs. **Binary Semaphores (Mutexes)**.
+- How **blocking waiting queues** eliminate busy-waiting spinloops.
+- Full, deadlock-free **Semaphore solution to the Bounded-Buffer Producer-Consumer problem**.
+
+---
+
+## Semaphore Operations: `wait()` (`P`) and `signal()` (`V`)
+
+Named after Dutch railroad signals (`Proberen` = *to test*, `Verhogen` = *to increment*), a **Semaphore `S`** is an integer accessed *only* through two **atomic** operations:
+
+### Blocking Implementation (Zero Busy-Waiting)
+
+```c
+typedef struct {
+    int value;
+    struct pcb_queue *list; // Waiting queue of blocked processes
+} semaphore;
+
+void wait(semaphore *S) {   // P(S)
+    S->value--;
+    if (S->value < 0) {
+        // Add caller PCB to S->list and invoke block() -> Waiting state
+        block();
+    }
+}
+
+void signal(semaphore *S) { // V(S)
+    S->value++;
+    if (S->value <= 0) {
+        // Remove one waiting PCB from S->list and wakeup() -> Ready state
+        wakeup(next_pcb);
+    }
+}
+```
+
+> **Crucial Property:** When `S->value` is negative (`e.g., -3`), its **magnitude `|-3| = 3`** equals the exact count of processes currently sleeping in `S->list`! Because `wait()` decrements atomically before checking `< 0`, signals emitted early simply increment `S->value` positively—preventing Lost Wakeups completely.
+
+[[DIAGRAM:semaphore-internals]]
+
+[[CHECK:chk-u03-l05-1]]
+
+---
+
+## Binary vs. Counting Semaphores
+
+| Feature | Counting Semaphore | Binary Semaphore |
+|---|---|---|
+| **Domain of Values** | Any integer (`..., -2, -1, 0, 1, 2, ...`, initialized to `N >= 0`) | Restricted conceptually to `0` and `1` |
+| **Primary Role** | Tracking finite multi-instance resources (e.g., `N` empty buffer slots or `K` printers) | Achieving **Mutual Exclusion** across Critical Sections (similar to a Mutex lock) |
+| **Who Releases It?** | Any signaling thread (Producer signals `full`, Consumer waits `full`) | Typically the *same* acquiring thread releases lock upon Critical Section exit |
+
+---
+
+## Semaphore Solution to Producer-Consumer (`Buffer Size = N`)
+
+We coordinate using **3 Semaphores**:
+1. `mutex = 1` (Binary): Guards exclusive access to the buffer pointers.
+2. `empty = N` (Counting): Counts remaining **free** slots (initially `N`).
+3. `full = 0` (Counting): Counts **occupied** items ready for consumption (initially `0`).
+
+```c
+// PRODUCER                                // CONSUMER
+while (true) {                             while (true) {
+    item = produce_item();                     wait(&full);   // Wait if filled == 0
+    wait(&empty);  // Wait if free == 0        wait(&mutex);  // Enter Critical Section
+    wait(&mutex);  // Enter Critical Section   item = remove_from_buffer();
+    insert_into_buffer(item);                  signal(&mutex);// Exit Critical Section
+    signal(&mutex);// Exit Critical Section   signal(&empty);// +1 free slot!
+    signal(&full); // +1 filled slot!          consume_item(item);
+}                                          }
+```
+
+[[DIAGRAM:producer-consumer-sem]]
+
+> **Deadlock Trap Warning!** Look at the lock acquisition order in Producer: **`wait(&empty)` MUST precede `wait(&mutex)`**! If Producer calls `wait(&mutex)` *first* when the buffer is full (`empty == 0`), Producer sleeps inside `wait(&empty)` **while still holding `mutex`**. Now Consumer arrives, tries `wait(&mutex)` to drain an item, and freezes forever—classic **Deadlock**!
+
+[[CHECK:chk-u03-l05-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 03)
+
+- Write the **blocking `wait(P)` and `signal(V)` struct pseudocode**, explicitly noting that `wait` and `signal` themselves execute **atomically** (protected internally via short kernel spinlocks or interrupt masks).
+- In Producer-Consumer, always highlight **`mutex = 1`, `empty = N`, `full = 0`** and warn why swapping `wait(&mutex)` before `wait(&empty)` / `wait(&full)` causes Deadlock!

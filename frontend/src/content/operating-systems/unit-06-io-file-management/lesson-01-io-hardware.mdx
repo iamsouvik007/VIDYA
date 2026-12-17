@@ -1,0 +1,71 @@
+# I/O Hardware, Devices and Controllers
+
+## Lesson Introduction & Objectives
+
+A computer without Input/Output is merely an expensive space heater. Yet keyboards stream single bytes slowly, gigabit NICs burst packets rapidly, and NVMe disks transfer megabyte blocks asynchronously. **OS I/O Hardware & Controllers** bridge the vast speed and electrical gap between CPU cores and diverse peripherals.
+
+By the end of this lesson, you will understand:
+- Broad hardware classification (**Block Devices**, **Character Devices**, **Network/Clocks**).
+- Anatomy and **four register groups** inside every **Device Controller**.
+- **Port-Mapped (Programmed) I/O** vs. **Memory-Mapped I/O**.
+- How **Polling (Busy Waiting)** vs. **Interrupt-Driven I/O** coordinate CPU communication.
+
+---
+
+## Classification of I/O Devices
+
+1. **Block Devices:** Store data in fixed-size addressable blocks (typically `512 B` to `4 KB`, e.g., HDDs, SSDs, USB flash drives) supporting random seeks (`read()`, `write()`, `lseek()`).
+2. **Character Devices:** Deliver or accept an unaddressable sequential **stream of bytes** with no seek ability (e.g., keyboards, mice, serial ports, printers).
+3. **Network Devices & Clocks:** Network sockets (`socket()`) and programmable timers generating periodic interrupts without fitting pure block/character semantics.
+
+---
+
+## Device Controllers & Port Addressing
+
+Every I/O unit splits into a **mechanical/physical component** (the device itself) and an **electronic component** called the **Device Controller** (adapter chip or motherboard chipset) managing low-level signals and error-correction codes.
+
+Inside every controller sit local buffers and **four standard I/O registers**:
+
+| Register | Purpose |
+|---|---|
+| **Data-In Register** | CPU reads incoming bytes received from the peripheral |
+| **Data-Out Register** | CPU writes outgoing bytes destined for the peripheral |
+| **Status Register** | Exposes live bits: `Command-Ready`, `Busy`, `Data-Available`, or `Error` |
+| **Control Register** | CPU writes command bits (e.g., *"start sector read"*, *"enable interrupt"*) |
+
+[[DIAGRAM:io-hardware-dma]]
+
+### Port-Mapped I/O vs. Memory-Mapped I/O
+- **Port-Mapped I/O (Isolated I/O):** Controller registers occupy a separate I/O address space accessed only via special CPU instructions (`in` / `out` on x86).
+- **Memory-Mapped I/O (MMIO):** Controller registers and device video buffers are mapped straight into **standard physical memory addresses**. Ordinary `mov` / load-store instructions read/write devices (and MMU protection isolates user processes cleanly!).
+
+[[CHECK:chk-u06-l01-1]]
+
+---
+
+## Polling (Programmed I/O) vs. Interrupts
+
+How does the OS detect when a slow device finishes transferring a byte?
+
+### 1. Polling (Busy-Waiting)
+```c
+while (status_reg & BUSY_BIT) {
+    // CPU repeatedly spins reading status register!
+}
+write_data_reg(next_byte);
+```
+- **Verdict:** Simple, low latency for ultra-fast microsecond devices, yet **burns 100% CPU** when waiting on slow millisecond peripherals!
+
+### 2. Interrupt-Driven I/O
+- CPU writes command to controller, puts calling thread to `Waiting`, and runs **other useful user processes**.
+- Once hardware finishes, the controller raises an **Interrupt Request (`IRQ`)** line on the CPU bus -> Interrupt Handler services the data quickly and marks the thread `Ready`.
+- However, Interrupt-Driven **1-byte-at-a-time** I/O still interrupts the CPU *millions* of times per second during gigabyte disk transfers—solved cleanly in the next lesson by **DMA**!
+
+[[CHECK:chk-u06-l01-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 06)
+
+- Name all **4 controller registers** (`Data-In`, `Data-Out`, `Status`, `Control`) and clearly distinguish **Port-Mapped I/O (`in/out`)** vs. **Memory-Mapped I/O (standard addresses)**.
+- Always mention the **Interrupt Storm problem** during bulk disk transfers to motivate **Direct Memory Access (DMA)**.

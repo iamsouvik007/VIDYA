@@ -1,0 +1,51 @@
+# Multiprocessor Scheduling
+
+## Lesson Introduction & Objectives
+
+Modern laptops, servers, and smartphones contain **multi-core CPUs** and multi-socket NUMA architectures—not one lone processor. Scheduling threads across multiple cores adds new challenges: keeping caches warm (**Processor Affinity**) while ensuring no core sits idle while another overflows (**Load Balancing**).
+
+By the end of this lesson, you will understand:
+- **Asymmetric Multiprocessing (AMP)** vs. **Symmetric Multiprocessing (SMP)**.
+- **Soft vs. Hard Processor Affinity** and why migrating threads hurts performance.
+- **Push Migration** vs. **Pull Migration** load balancing.
+- How **NUMA (Non-Uniform Memory Access)** influences thread & memory placement.
+
+---
+
+## AMP vs. SMP Scheduling Architectures
+
+| Architecture | Scheduling Design | Pros & Cons |
+|---|---|---|
+| **Asymmetric Multiprocessing (AMP)** | One **master core** makes all scheduling, I/O, and kernel decisions; remaining slave cores run only user code. | Simple synchronization (no concurrent kernel data access), but master core becomes a severe bottleneck. |
+| **Symmetric Multiprocessing (SMP)** | **Every core schedules itself** independently—either pulling from one shared Ready Queue (protected by locks) or maintaining **per-core private Ready Queues**. | Standard across Linux, Windows, macOS. Private per-core queues eliminate global lock contention and preserve L1/L2 cache locality. |
+
+[[DIAGRAM:multiprocessor-scheduling]]
+
+[[CHECK:chk-u02-l14-1]]
+
+---
+
+## Processor Affinity vs. Load Balancing
+
+When a thread executes on Core `0`, its hot instructions and variables populate Core `0`'s **L1 and L2 caches**. Moving that thread to Core `3` leaves Core `3`'s cache **cold**, forcing expensive main-memory fetches.
+
+Therefore, SMP kernels prefer **Processor Affinity**—attempting to keep a thread running on the *same* core:
+- **Soft Affinity:** The OS *tries* to schedule the thread on its previous core, but will migrate it if another core is starving for work.
+- **Hard Affinity:** Explicit system calls (like Linux `sched_setaffinity()` / `taskset`) lock a process to an allowed bitmask of cores strictly.
+
+### Load Balancing Across Per-Core Queues
+With private per-core Ready Queues, Core `0` might have 5 runnable threads while Core `1` is idle. SMP schedulers use two balancing strategies:
+1. **Push Migration:** A periodic background monitor checks queue lengths across cores and **pushes** excess threads from overloaded cores to idle/light cores.
+2. **Pull Migration:** Whenever a core's Ready Queue becomes empty, that idle core actively **steals (pulls)** a waiting task from a busy core's queue (**Work Stealing**).
+
+### NUMA Awareness
+On large **Non-Uniform Memory Access (NUMA)** servers, CPU socket `0` accesses RAM banks physically wired to socket `0` much faster than remote RAM wired to socket `1`. A **NUMA-aware scheduler** places a thread on a core located in the **same NUMA node** holding its allocated memory pages.
+
+[[CHECK:chk-u02-l14-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 02)
+
+- Contrast **Common Ready Queue** (auto-balanced, high lock contention) vs. **Per-Core Private Queues** (scalable, high cache affinity, needs push/pull balancing).
+- Highlight the fundamental tension: **Load Balancing spreads work evenly, whereas Processor Affinity keeps work anchored to preserve warm CPU caches**.

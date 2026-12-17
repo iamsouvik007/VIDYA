@@ -1,0 +1,83 @@
+# Real-Time Scheduling — RM and EDF
+
+## Lesson Introduction & Objectives
+
+If a spreadsheet takes 50 ms extra to scroll, it is merely annoying. If an anti-lock braking controller or pacemaker misses its computation window by 50 ms, the result is catastrophic. **Real-Time Operating Systems (RTOS)** judge correctness not only by *logical output*, but strictly by **meeting deadlines on time**.
+
+By the end of this lesson, you will understand:
+- **Soft vs. Hard Real-Time** guarantees and **Interrupt / Dispatch Latency**.
+- Modeling **Periodic Real-Time Tasks** with execution time \(C_i\), deadline \(D_i\), and period \(P_i\).
+- How **Rate Monotonic (RM)** static scheduling and **Earliest Deadline First (EDF)** dynamic scheduling operate.
+- Worked proof showing why **EDF succeeds where RM misses a deadline**.
+
+---
+
+## Hard vs. Soft Real-Time & Periodic Task Model
+
+- **Soft Real-Time:** Critical tasks get priority over non-critical ones without hard mathematical guarantees (e.g., live video streaming, audio playback).
+- **Hard Real-Time:** Missing *even one* deadline constitutes system failure (e.g., avionics flight control, robotic surgery, automotive airbags). Minimizing **Interrupt Latency** and **Dispatch Latency** is mandatory.
+
+A periodic process repeats every period \(P\), requires CPU burst \(C\) each period, and must finish by deadline \(D\) (commonly \(C \le D = P\)). Total **CPU Utilization** across \(n\) tasks is:
+
+$$U = \sum_{i=1}^{n} \frac{C_i}{P_i}$$
+
+If \(U > 1.0\) (`100%`), *no* single-core scheduler can ever meet all deadlines.
+
+[[DIAGRAM:realtime-rm-edf]]
+
+---
+
+## Rate Monotonic (RM) Scheduling
+
+**Rule:** Assign **static (fixed) priorities** inversely proportional to each task's period \(P_i\):
+- **Shorter Period (`higher frequency`) = Higher Static Priority.**
+- Preemptive: whenever a shorter-period task becomes ready, it immediately preempts any longer-period task.
+
+### Liu & Layland Schedulability Bound
+RM is the **optimal *static-priority* scheduler**—if any static priority assignment can schedule a task set, RM can. Guaranteed schedulability holds whenever:
+
+$$U = \sum_{i=1}^{n} \frac{C_i}{P_i} \le n\left(2^{1/n} - 1\right)$$
+
+As \(n \to \infty\), this bound approaches \(\ln 2 \approx \mathbf{69.3\%}\) (`~82.8%` for \(n=2\)). Above that bound, RM *might* miss a deadline even though CPU utilization is below `100%`.
+
+---
+
+## Earliest Deadline First (EDF) Scheduling
+
+**Rule:** Assign priorities **dynamically** according to deadlines:
+- Whichever runnable task has the **earliest absolute deadline right now** gets highest priority.
+- Does not require fixed periods—handles **aperiodic** bursts naturally too.
+- **Theoretical Bound:** EDF can successfully schedule **100% CPU Utilization** (\(U \le 1.0\)) on a single core with zero deadline misses (assuming negligible context-switch overhead).
+
+---
+
+## Solved Comparison: RM Fails While EDF Succeeds
+
+Given two periodic tasks:
+- **`T1`**: Period \(P_1 = 50\), Burst \(C_1 = 25\) (\(U_1 = 25/50 = 0.50\))
+- **`T2`**: Period \(P_2 = 80\), Burst \(C_2 = 35\) (\(U_2 = 35/80 = 0.4375\))
+
+Total Utilization: \(U = 0.50 + 0.4375 = \mathbf{0.9375 \le 1.0}\) (`93.75%`), exceeding RM's \(n=2\) bound of `82.8%`.
+
+1. **Under RM (`T1` always higher priority than `T2`):**
+   - `[0..25]`: `T1` executes and finishes before deadline `50`.
+   - `[25..50]`: `T2` runs for `25` units (`10` units still left!).
+   - `[50..75]`: `T1` wakes at period `50` and **preempts `T2`**, running `[50..75]`.
+   - `[75..80]`: `T2` runs for only `5` more units -> total completed = `30 < 35`! **`T2` MISSES ITS DEADLINE at `t = 80`!**
+
+2. **Under EDF (Dynamically compare nearest deadline):**
+   - `[0..25]`: `T1` (deadline `50`) beats `T2` (deadline `80`) -> `T1` finishes at `25`.
+   - `[25..50]`: `T2` runs for `25` units (`10` remaining, deadline `80`).
+   - At `t = 50`, `T1` starts period #2 with new deadline **`100`**. Since `T2`'s deadline **`80 < 100`**, EDF **keeps `T2` running `[50..60]`**! `T2` finishes cleanly at `60 <= 80`.
+   - `[60..85]`: `T1` runs and finishes cleanly at `85 <= 100`. **Zero missed deadlines!**
+
+[[CHECK:chk-u02-l15-1]]
+
+[[CHECK:chk-u02-l15-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 02)
+
+- Write the **exact contrast**: **RM uses fixed/static priorities** (shorter period = higher priority, bound \(\approx 69.3\%\)), whereas **EDF uses dynamic priorities** (nearest deadline = highest priority, bound **`100%`**).
+- Walk through the **`P1=50, C1=25` and `P2=80, C2=35`** numerical trace—it is the single most common MAKAUT/GATE problem proving EDF's superiority up to `U = 1.0`.

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Crown, Sparkles } from 'lucide-react';
-import type { KnowledgeQuestUnit } from '../../data/knowledgeQuest';
+import type { KnowledgeQuestUnit } from '../../content/operating-systems/knowledgeQuest';
 import StarRating from './StarRating';
 import XPReward from './XPReward';
 

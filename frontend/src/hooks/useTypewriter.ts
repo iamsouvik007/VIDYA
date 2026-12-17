@@ -15,17 +15,17 @@ export function useTypewriter(
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
-    const currentPhrase = phrases[phraseIndex % phrases.length];
+    const currentPhrase = phrases[phraseIndex % phrases.length] ?? '';
 
     switch (phase) {
       case 'typing': {
-        if (displayText.length < currentPhrase.length) {
-          timer = setTimeout(() => {
-            setDisplayText(currentPhrase.slice(0, displayText.length + 1));
-          }, typingSpeed);
-        } else {
-          setPhase('holding');
-        }
+        timer = setTimeout(() => {
+          const next = currentPhrase.slice(0, displayText.length + 1);
+          setDisplayText(next);
+          if (next.length >= currentPhrase.length) {
+            setPhase('holding');
+          }
+        }, typingSpeed);
         break;
       }
       case 'holding': {
@@ -35,13 +35,13 @@ export function useTypewriter(
         break;
       }
       case 'deleting': {
-        if (displayText.length > 0) {
-          timer = setTimeout(() => {
-            setDisplayText(displayText.slice(0, -1));
-          }, deleteSpeed);
-        } else {
-          setPhase('pausing');
-        }
+        timer = setTimeout(() => {
+          const next = displayText.slice(0, -1);
+          setDisplayText(next);
+          if (next.length === 0) {
+            setPhase('pausing');
+          }
+        }, deleteSpeed);
         break;
       }
       case 'pausing': {

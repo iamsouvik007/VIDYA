@@ -1,0 +1,58 @@
+# Types of Schedulers and Scheduling Objectives
+
+## Lesson Introduction & Objectives
+
+Not every scheduling decision happens at the same speed or with the same goal. Admitting a new batch program into RAM takes place over seconds, selecting the next thread for Core 0 occurs every few milliseconds, and swapping idle tasks to SSD happens during memory pressure. Thus, operating systems divide scheduling into **Three Types of Schedulers**.
+
+By the end of this lesson, you will understand:
+- Exact roles and timescales of **Long-Term**, **Short-Term**, and **Medium-Term Schedulers**.
+- How **Degree of Multiprogramming** impacts CPU throughput vs. thrashing.
+- Core **Scheduling Objectives** across Batch, Interactive, and Real-Time systems.
+
+---
+
+## The Three Types of Schedulers
+
+[[DIAGRAM:scheduler-queues]]
+
+| Dimension | Long-Term Scheduler (Job Scheduler) | Short-Term Scheduler (CPU Scheduler) | Medium-Term Scheduler (Swapper) |
+|---|---|---|---|
+| **Core Function** | Selects processes from Job Pool (`New`) and loads them into RAM (`Ready`) | Selects *one* `Ready` process from RAM and allocates CPU core | Temporarily **swaps out** processes from RAM to disk (and swaps back in later) |
+| **Execution Frequency** | Infrequent (seconds to minutes) | **Very frequent** (~every 10–100 ms) | Medium (when RAM pressure fluctuates) |
+| **Speed Constraint** | Can execute complex mix logic | Must be **extremely fast** ($O(1)$ / minimal overhead) | Moderate |
+| **Primary Control** | Controls the **Degree of Multiprogramming** (number of resident processes) | Keeps CPU busy and responsive | Rebalances RAM & recovers from over-allocation / **Thrashing** |
+| **Presence in Modern Desktop OS** | Minimal / Absent in pure time-sharing OS (Linux/Windows load immediately) | Always present (essential) | Present (paging/swap daemons) |
+
+### Maintaining a Balanced Workload Mix
+A skilled Long-Term Scheduler balances:
+- **CPU-Bound Processes** (long compute bursts)
+- **I/O-Bound Processes** (short CPU bursts + heavy disk/network waits)
+
+If *all* resident processes are I/O-bound, the Ready Queue goes empty frequently and CPU sits idle. If *all* are CPU-bound, the I/O wait queues sit empty and interactive latency collapses.
+
+[[CHECK:chk-u02-l08-1]]
+
+---
+
+## Core Scheduling Objectives
+
+Different operating systems prioritize conflicting scheduling objectives depending on workload class:
+
+1. **Fairness:** Every process receives an equitable share of CPU time without indefinite **starvation**.
+2. **Policy Enforcement:** Honor priorities, SLAs, and organizational allocations cleanly.
+3. **Efficiency (Balance):** Keep CPU, RAM, and I/O devices busy in harmony.
+4. **System-Specific Goals:**
+   - **Batch Systems:** Maximize **Throughput** (jobs/hour) and minimize **Turnaround Time**.
+   - **Interactive Systems:** Minimize **Response Time** (snappy UI latency) and ensure predictability.
+   - **Real-Time Systems:** Meet **Hard Deadlines** strictly without missing timing tolerances.
+
+> **Why Short-Term Scheduler Overhead Matters:** If the Short-Term Scheduler executes every 100 ms and takes 10 ms to choose a process, \(10 / 100 = 10\%\) of total CPU capacity is lost before running a single instruction of user code!
+
+[[CHECK:chk-u02-l08-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 02)
+
+- Compare **Long-Term, Short-Term, and Medium-Term Schedulers** cleanly across frequency, speed constraint, RAM admission/swapping, and Degree of Multiprogramming.
+- Remember: **Medium-Term Scheduling introduces the `Suspend Ready` and `Suspend Blocked` states** learned in Lesson 02.

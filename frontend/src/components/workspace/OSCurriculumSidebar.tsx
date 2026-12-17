@@ -12,42 +12,42 @@ import {
   LayoutGrid,
   Play,
 } from 'lucide-react';
-import {
-  OSCurriculumManifest,
-  OSLessonDefinition,
-  OSModuleDefinition,
-} from '../../data/osCurriculum';
-import { evaluateModuleQuest } from '../../data/knowledgeQuest';
 import type {
-  QuizAttemptRecord,
+  OSCourseManifest,
+  OSLessonMeta,
+  OSUnitMeta,
+} from '../../content/operating-systems/types';
+import { evaluateModuleQuest } from '../../content/operating-systems/knowledgeQuest';
+import type {
+  LessonQuizRecord,
   QuestStageProgress,
 } from '../../services/learningProgress';
 import LessonStatusIndicator, { LessonNodeStatus } from './LessonStatusIndicator';
 import KnowledgeQuestSidebarItem from '../quest/KnowledgeQuestSidebarItem';
 
 interface OSCurriculumSidebarProps {
-  manifest: OSCurriculumManifest;
+  manifest: OSCourseManifest;
   activeLessonId: string;
   activeModuleId: string;
   activeQuestModuleId?: string | null;
   completedLessonIds: string[];
   bookmarkedLessonIds: string[];
-  quizAttempts: Record<string, QuizAttemptRecord>;
+  quizAttempts: Record<string, LessonQuizRecord>;
   questProgress?: Record<string, QuestStageProgress>;
-  onSelectLesson: (lesson: OSLessonDefinition, mod: OSModuleDefinition) => void;
-  onSelectKnowledgeQuest?: (mod: OSModuleDefinition) => void;
+  onSelectLesson: (lesson: OSLessonMeta, mod: OSUnitMeta) => void;
+  onSelectKnowledgeQuest?: (mod: OSUnitMeta) => void;
   onToggleBookmark: (lessonId: string) => void;
   mobileOpen?: boolean;
   onCloseMobile?: () => void;
 }
 
 interface CurriculumLessonProps {
-  lesson: OSLessonDefinition;
+  lesson: OSLessonMeta;
   status: LessonNodeStatus;
   isActive: boolean;
   isBookmarked: boolean;
   isLastInBranch: boolean;
-  quizRecord?: QuizAttemptRecord;
+  quizRecord?: LessonQuizRecord;
   onSelect: () => void;
   onToggleBookmark: () => void;
 }
@@ -114,7 +114,7 @@ function CurriculumLesson({
 
               {quizRecord && (
                 <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-sm bg-[#38BDF8]/10 border border-[#38BDF8]/25 text-[9.5px] text-[#7DD3FC] tabular-nums">
-                  Quiz {quizRecord.accuracy}%
+                  Quiz {quizRecord.bestAccuracy}%
                 </span>
               )}
             </span>
@@ -146,8 +146,8 @@ function CurriculumLesson({
 }
 
 interface CurriculumModuleProps {
-  moduleItem: OSModuleDefinition;
-  lessons: OSLessonDefinition[];
+  moduleItem: OSUnitMeta;
+  lessons: OSLessonMeta[];
   showQuestItem: boolean;
   isExpanded: boolean;
   isActiveModule: boolean;
@@ -156,11 +156,11 @@ interface CurriculumModuleProps {
   activeQuestModuleId?: string | null;
   completedLessonIds: string[];
   bookmarkedLessonIds: string[];
-  quizAttempts: Record<string, QuizAttemptRecord>;
+  quizAttempts: Record<string, LessonQuizRecord>;
   questProgress: Record<string, QuestStageProgress>;
   onToggleExpand: () => void;
-  onSelectLesson: (lesson: OSLessonDefinition, mod: OSModuleDefinition) => void;
-  onSelectKnowledgeQuest?: (mod: OSModuleDefinition) => void;
+  onSelectLesson: (lesson: OSLessonMeta, mod: OSUnitMeta) => void;
+  onSelectKnowledgeQuest?: (mod: OSUnitMeta) => void;
   onToggleBookmark: (lessonId: string) => void;
 }
 
@@ -238,7 +238,7 @@ function CurriculumModule({
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <span className="text-[10.5px] font-mono text-[#748483] font-medium leading-none">
-                {moduleItem.moduleNumber}
+                {moduleItem.unitNumber}
               </span>
               <span
                 className={`text-[10px] font-mono tabular-nums ${
@@ -332,8 +332,8 @@ export default function OSCurriculumSidebar({
     });
   };
 
-  const totalLessons = manifest.modules.reduce((acc, m) => acc + m.lessons.length, 0);
-  const completedCount = manifest.modules.reduce(
+  const totalLessons = manifest.units.reduce((acc, m) => acc + m.lessons.length, 0);
+  const completedCount = manifest.units.reduce(
     (acc, m) => acc + m.lessons.filter((l) => completedLessonIds.includes(l.id)).length,
     0
   );
@@ -341,7 +341,7 @@ export default function OSCurriculumSidebar({
 
   const trimmedQuery = searchQuery.trim().toLowerCase();
 
-  const filteredModules = manifest.modules
+  const filteredModules = manifest.units
     .map((mod) => {
       const matchingLessons = mod.lessons.filter(
         (lesson) =>
@@ -407,7 +407,7 @@ export default function OSCurriculumSidebar({
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-display font-bold text-[15px] text-[#F5F7F7] truncate">
-                {manifest.subjectTitle}
+                {manifest.title}
               </h2>
               <span className="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-[#20C9B7]/12 text-[#36E0CC] border border-[rgba(32,201,183,0.32)] text-[10px] font-mono font-bold">
                 {manifest.subjectCode}

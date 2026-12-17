@@ -1,0 +1,68 @@
+# Process Control Block (PCB)
+
+## Lesson Introduction & Objectives
+
+When the CPU pauses Process A to run Process B, how does the kernel know which instruction Process A was about to run next, what values sat in its registers, which files it had open, and how much memory it owns? Every byte of that metadata lives in a kernel data structure called the **Process Control Block (PCB)**.
+
+By the end of this lesson, you will understand:
+- Why the PCB is the kernel's **single representation of a process**.
+- All fields stored inside a PCB (and Linux's `struct task_struct`).
+- How PCBs link together across OS queues (`Ready`, `Waiting`, `Zombie`).
+
+---
+
+## What Is a Process Control Block (PCB)?
+
+A **Process Control Block (PCB)**—also called a **Task Control Block (TCB)**—is a kernel-resident data structure containing all metadata required by the Operating System to manage, schedule, protect, and resume a process.
+
+User programs **cannot directly inspect or modify** their own PCB; only kernel code executing in Kernel Mode (`Mode Bit = 0`) manipulates PCBs via controlled system calls.
+
+[[DIAGRAM:pcb-anatomy]]
+
+[[CHECK:chk-u02-l03-1]]
+
+---
+
+## Detailed Fields Inside a PCB
+
+| Field Group | Specific Fields Stored | Operational Purpose |
+|---|---|---|
+| **Process Identification** | `PID`, `PPID`, `UID`, `GID` | Uniquely identifies process, parent relationship, and security owner. |
+| **Process State** | `New`, `Ready`, `Running`, `Waiting`, `Terminated` | Determines which kernel scheduler queue currently holds this PCB. |
+| **Program Counter (PC)** | Address of next machine instruction | Guarantees execution resumes at the exact instruction after preemption. |
+| **CPU Registers** | General-purpose registers, Stack Pointer (`SP`), Status Flags (`EFLAGS`) | Saved upon interrupt/context switch so calculations do not corrupt. |
+| **CPU Scheduling Info** | Priority value, scheduler queue pointers, nice value, time slice remaining | Used by the Short-Term Scheduler to pick the next runnable process. |
+| **Memory Management Info** | Page table base pointer (`CR3`), segment descriptors, `base`/`limit` registers | Reconfigures the MMU hardware whenever this process runs on a CPU core. |
+| **Accounting Info** | User/Kernel CPU time consumed, elapsed wall-clock time, resource limits | Enforces quotas, billing, and fair-share scheduling (`top` / `ps`). |
+| **I/O Status Info** | Open File Descriptor Table (`stdin`, `stdout`, sockets), allocated I/O devices | Tracks pending disk/network buffers and cleans up resources upon `exit()`. |
+
+---
+
+## Real-World Example: Linux `task_struct`
+
+In the Linux kernel (`include/linux/sched.h`), each process or kernel thread corresponds to a `struct task_struct`:
+
+```c
+struct task_struct {
+    unsigned int       __state;      // TASK_RUNNING, TASK_INTERRUPTIBLE, etc.
+    pid_t              pid;          // Unique Thread/Process ID
+    pid_t              tgid;         // Thread Group ID (user-visible PID)
+    int                prio;         // Dynamic scheduling priority
+    struct mm_struct   *mm;          // Virtual memory & page tables
+    struct files_struct *files;      // Open file descriptor table
+    struct thread_struct thread;     // Architecture-specific saved registers
+    struct list_head   tasks;        // Doubly linked list into scheduler queues
+};
+```
+
+Rather than copying gigabytes of RAM when moving a process between `Ready` and `Waiting`, the OS simply **re-links the PCB pointer** from one queue to another—an \(O(1)\) pointer operation.
+
+[[CHECK:chk-u02-l03-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 02)
+
+- Describe the PCB as the **data-structure representation of a process inside kernel memory**.
+- List at least **6 concrete field categories** (PID, State, PC, Registers, Scheduling, Memory Pointers, Accounting, Open Files) for full exam credit.
+- Note that the **PCB stays in kernel memory** even briefly after `exit()` until the parent reaps the exit code (`wait()`), explaining the Zombie state.

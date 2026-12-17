@@ -1,0 +1,63 @@
+# Context Switching
+
+## Lesson Introduction & Objectives
+
+A single CPU core creates the illusion of simultaneous execution by rapidly alternating between processes hundreds of times per second. The exact kernel mechanism that suspends one process on a core and resumes another is called a **Context Switch**.
+
+By the end of this lesson, you will understand:
+- What constitutes a process's **hardware context**.
+- The exact **Save-then-Restore sequence** across two PCBs.
+- Why **Mode Switching** and **Context Switching** are distinct operations.
+- Direct and indirect performance costs (TLB shootdown, cold caches).
+
+---
+
+## What Is a Context Switch?
+
+**Context Switching** is the task of storing the architectural state (context) of the currently executing process into its **PCB**, switching memory-mapping registers if needed, and restoring the saved state of the next scheduled process from its **PCB** so execution resumes seamlessly.
+
+### What Gets Saved and Restored?
+- **CPU General Registers** (`RAX`, `RBX`, etc.) & **Floating-Point / SIMD State**
+- **Program Counter (`PC` / `RIP`)** and **Stack Pointer (`SP` / `RSP`)**
+- **Processor Status Word (`PSW` / `FLAGS`)**
+- **MMU Page-Table Pointer (`CR3` / `TTBR0`)** when switching between distinct processes
+
+[[DIAGRAM:context-switch-seq]]
+
+[[CHECK:chk-u02-l04-1]]
+
+---
+
+## Step-by-Step Context Switch Sequence
+
+Suppose **Process \(P_0\)** is currently `Running` when a timer interrupt triggers preemption in favor of **Process \(P_1\)**:
+
+1. **Interrupt / Trap Entry:** CPU hardware saves \(P_0\)'s minimal trap frame (`PC`, `FLAGS`), sets `Mode Bit = 0` (Kernel Mode), and jumps to the timer interrupt handler.
+2. **Save \(P_0\) Context:** Kernel pushes all remaining registers of \(P_0\) into **`PCB_0`** and changes \(P_0\)'s state from `Running` -> `Ready` (or `Waiting` if blocked).
+3. **Select Next Process:** Short-Term Scheduler picks **`P_1`** from the Ready Queue.
+4. **Update Address Space:** Kernel loads \(P_1\)'s page-table base address into the MMU (flushing stale TLB entries unless tagged via ASID/PCID).
+5. **Restore \(P_1\) Context:** Kernel pops saved registers and `SP` from **`PCB_1`**, flips `P_1` state -> `Running`, and executes a return-from-interrupt instruction restoring \(P_1\)'s `PC` and `Mode Bit = 1`.
+
+---
+
+## Context Switch Overhead & Mode Switch Comparison
+
+Context switching is **pure overhead**: during those microseconds, the CPU executes kernel bookkeeping instead of useful user application work.
+
+| Factor | Context Switch | Mode Switch (Syscall / Interrupt) |
+|---|---|---|
+| **Process Change?** | Yes — switches from Process \(A\) to Process \(B\). | Not necessarily — stays inside the *same* process. |
+| **Address Space (`CR3`) Reload?** | Yes (unless threads share address space). | No — page table pointer stays unchanged. |
+| **TLB & L1/L2 Cache Impact** | High **indirect cost**: cold caches & TLB misses after switching. | Minimal — same user working set remains warm. |
+| **Typical Cost** | ~1 to 10+ microseconds (+ cache warmup penalty). | ~50 to 300 nanoseconds. |
+
+> **Design Takeaway:** If your Round Robin time quantum is too tiny (e.g., 50 µs), the CPU wastes an unacceptable percentage of time performing context switches instead of finishing user jobs.
+
+[[CHECK:chk-u02-l04-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 02)
+
+- Always draw the two-timeline **Step-by-Step Context Switch Sequence diagram** showing \(P_0\) `Executing` -> `Save state into PCB0` -> idle/switch gap -> `Reload state from PCB1` -> \(P_1\) `Executing`.
+- Emphasize **two types of overhead**: **direct cost** (kernel register save/restore) and **indirect cost** (CPU cache + TLB pollution).

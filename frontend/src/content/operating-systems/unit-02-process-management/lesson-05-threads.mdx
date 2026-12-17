@@ -1,0 +1,70 @@
+# Threads and Their States
+
+## Lesson Introduction & Objectives
+
+Modern applications rarely perform just one linear action. A web browser simultaneously renders layout, decodes video, listens for keyboard events, and streams network chunks. Spawning separate heavyweight processes for each task wastes RAM and slows IPC—so modern kernels schedule smaller execution units called **Threads**.
+
+By the end of this lesson, you will understand:
+- What a **Thread** is and why it is called a **Lightweight Process (LWP)**.
+- Exactly which resources threads **share** vs. what each thread keeps **private**.
+- The core **Thread States** (`New`, `Runnable`, `Running`, `Blocked/Waiting`, `Terminated`).
+- The **4 classical benefits of multithreading**.
+
+---
+
+## What Is a Thread?
+
+A **Thread** is the basic unit of **CPU utilization** inside a process. It comprises:
+1. A **Thread ID (TID)**
+2. A private **Program Counter (PC)**
+3. A private **Register Set**
+4. A private **Call Stack** (for its own function frames and local variables)
+
+Every thread within the *same* process shares the **Code (Text) section**, **Data section (globals)**, **Heap**, and **OS resources (open files, sockets, signals)**.
+
+[[DIAGRAM:process-vs-thread]]
+
+### Shared vs. Private Resources Within One Process
+
+| Resource | Shared Across Threads? | Reason |
+|---|---|---|
+| **Text (Code) & Global Data** | **Shared** | All threads run routines from the same program binary and access shared structures. |
+| **Heap (`malloc` / objects)** | **Shared** | Any thread can allocate or access objects allocated on the process heap. |
+| **Open File Descriptors & Sockets** | **Shared** | One thread opening a file makes that FD valid for sibling threads. |
+| **Program Counter & CPU Registers** | **Private per thread** | Each thread traces its own execution path independently. |
+| **Execution Stack** | **Private per thread** | Concurrent function calls must not overwrite each other's local variables or return addresses. |
+
+[[CHECK:chk-u02-l05-1]]
+
+---
+
+## Various Thread States
+
+Threads progress through lifecycle states closely mirroring processes:
+
+- **New / Born:** Thread object/control block created, stack allocated, not yet eligible for execution.
+- **Ready (Runnable):** Thread is prepared to run and awaits CPU time slice assignment.
+- **Running:** Thread is currently executing instructions on a CPU core.
+- **Waiting / Blocked / Timed Waiting:** Thread suspended itself waiting for I/O, `pthread_join()`, lock acquisition (`mutex`), or `sleep()`.
+- **Terminated (Dead):** Thread finished its start function or was canceled cleanly.
+
+> **Fast Thread Context Switch:** Switching between two threads of the **same process** does *not* require reloading the page-table base (`CR3`) or flushing the TLB, making intra-process thread switching several times faster than inter-process switching.
+
+---
+
+## Four Core Benefits of Multithreading
+
+1. **Responsiveness:** An interactive UI thread stays responsive while background worker threads block on slow network calls or disk parsing.
+2. **Resource Sharing:** Threads share address space automatically without needing explicit `shmget()` shared memory segments or socket pipes.
+3. **Economy:** Creating a thread and switching between threads within a process consumes far less memory and CPU cycles than full `fork()` process creation.
+4. **Scalability (Multicore Parallelism):** On multicore processors, separate threads of the same application can run **truly in parallel** on distinct CPU cores, whereas a single-threaded process utilizes at most 1 core regardless of how many cores the chip has.
+
+[[CHECK:chk-u02-l05-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 02)
+
+- Write the exact textbook definition: *"A thread is a lightweight unit of CPU execution sharing code, data, and OS resources with peer threads in the same process while maintaining its own PC, registers, and stack."*
+- Always draw the **Single-Threaded vs. Multi-Threaded Process diagram** clearly labeling Shared vs. Private segments.
+- Memorize all **4 benefits**: **Responsiveness, Resource Sharing, Economy, Scalability**.

@@ -1,0 +1,59 @@
+# Paging Hardware, Protection and Sharing
+
+## Lesson Introduction & Objectives
+
+Storing the Page Table inside main RAM creates an immediate performance problem: every single user memory read would require **two** RAM accesses (first look up `PageTable[p]` in RAM, then read actual byte `[f | d]` in RAM)—cutting system memory speed in half! Hardware solves this bottleneck using an ultra-fast associative cache: the **Translation Lookaside Buffer (TLB)**.
+
+By the end of this lesson, you will understand:
+- How **PTBR** and the **Translation Lookaside Buffer (TLB)** accelerate translation.
+- Exact formula for **Effective Access Time (EAT)** with TLB hit ratios.
+- Hardware **Protection Bits** (`Valid/Invalid`, `R/W/X`) and **Page Sharing** (copy-on-write / shared libraries).
+- Disadvantages of basic flat paging and why **Multi-Level / Inverted Page Tables** exist.
+
+---
+
+## Hardware Support: PTBR & The TLB
+
+- **Page-Table Base Register (`PTBR`):** Special CPU register (`CR3` on x86) pointing to the starting physical address of the current process's Page Table. Switching processes merely swaps `PTBR`.
+- **Translation Lookaside Buffer (TLB):** Tiny, hyper-fast **associative (CAM) hardware cache** inside the MMU storing recently used `(Page # -> Frame #)` pairs. All entries are searched **in parallel in ~1 CPU cycle**.
+
+[[DIAGRAM:paging-tlb-protection]]
+
+### Address Lookup Flow & Effective Access Time (EAT)
+1. **TLB Hit (probability \(\alpha\)):** Frame number `f` found immediately in TLB -> total time \(= T_{\text{TLB}} + T_{\text{RAM}}\). (Often \(T_{\text{TLB}} \approx 0\) or 10 ns compared to 100 ns DRAM.)
+2. **TLB Miss (probability \(1 - \alpha\)):** Hardware walks Page Table in RAM (adds 1 extra memory read), updates TLB, then accesses target RAM -> total time \(= T_{\text{TLB}} + 2 \cdot T_{\text{RAM}}\).
+
+$$\text{EAT} = \alpha (T_{\text{TLB}} + T_{\text{RAM}}) + (1 - \alpha)(T_{\text{TLB}} + 2 \cdot T_{\text{RAM}})$$
+
+*Example:* If \(T_{\text{RAM}} = 100\text{ ns}\), \(T_{\text{TLB}} = 20\text{ ns}\), and Hit Ratio \(\alpha = 98\%\) (`0.98`):
+\(\text{EAT} = 0.98(120) + 0.02(220) = 117.6 + 4.4 = \mathbf{122\text{ ns}}\) (only `22%` overhead instead of `100%`!).
+
+[[CHECK:chk-u05-l06-1]]
+
+---
+
+## Memory Protection & Shared Pages
+
+Every **Page Table Entry (PTE)** carries protection flags checked automatically in parallel with translation:
+- **Valid / Invalid Bit:** `Valid (1)` means page belongs to legal logical space; `Invalid (0)` triggers immediate OS trap.
+- **Permission Bits (`R`, `W`, `X`, `U/S`):** Marks pages Read-Only (`code text`), Non-Executable (`stack/heap` defending buffer-overflow exploits), or Kernel-Only.
+
+### Shared Pages Across Processes
+If 40 users run `gcc` or share `libc.so`, their Page Tables simply map their own logical code pages to the **exact same physical RAM frames** marked **`Read-Only + Execute`**! Only private `Data/Stack` pages point to distinct frames—saving megabytes of DRAM!
+
+---
+
+## Disadvantages of Basic Paging
+
+1. **Page Table Memory Overhead:** A 32-bit `4 GB` process with `4 KB` pages needs \(2^{20} \approx 1\text{ Million}\) PTEs (`4 MB` **per process**!). A 64-bit flat page table is unimaginably huge—forcing **Hierarchical (4-Level) Page Tables**, **Hashed Page Tables**, or **Inverted Page Tables**.
+2. **Internal Fragmentation:** Partial last page stays unused inside its physical frame.
+3. **TLB Flush Cost on Context Switch:** Unless TLB entries include **ASIDs (Address Space Identifiers)**, switching processes flushes warm TLB entries!
+
+[[CHECK:chk-u05-l06-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 05)
+
+- Draw the **TLB + Page Table parallel lookup diagram** and derive **EAT** numerically (`hit` vs `miss` branches).
+- List **all three disadvantages of basic paging** cleanly: *large Page Table RAM footprint*, *internal fragmentation in last page*, and *extra memory access on TLB miss*.

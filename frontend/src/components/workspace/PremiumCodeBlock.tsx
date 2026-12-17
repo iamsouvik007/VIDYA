@@ -59,10 +59,10 @@ function highlightCodeLine(line: string, lang: string): React.ReactNode {
         token === 'RUNNING' || token === 'READY'
           ? 'text-[#34D399]'
           : token === 'ZOMBIE' || token === 'ORPHAN' || token === 'SIGKILL'
-          ? 'text-[#F87171]'
-          : token === 'KERNEL' || token === 'PCB' || token === 'TLB' || token === 'MMU'
-          ? 'text-[#C4B5FD]'
-          : 'text-[#5EEAD4]';
+            ? 'text-[#F87171]'
+            : token === 'KERNEL' || token === 'PCB' || token === 'TLB' || token === 'MMU'
+              ? 'text-[#C4B5FD]'
+              : 'text-[#5EEAD4]';
       parts.push(
         <span key={key++} className={`${stateTone} font-semibold`}>
           {token}

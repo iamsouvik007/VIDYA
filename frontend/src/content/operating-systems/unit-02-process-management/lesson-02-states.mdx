@@ -1,0 +1,62 @@
+# Process States and State Transition Diagram
+
+## Lesson Introduction & Objectives
+
+Dozens or hundreds of processes sit in RAM at once, yet a single CPU core can execute only one instruction stream at a time. To coordinate execution, waiting for slow disk/network I/O, and memory swapping, the OS tracks every process through discrete **Process States**.
+
+By the end of this lesson, you will understand:
+- Every state in the classical **5-State Process Model**.
+- Why **7-State Process Models** add `Suspend Ready` and `Suspend Blocked` states.
+- Exact triggers causing each **Process State Transition**.
+- Common misconceptions (such as why `Waiting` never jumps straight to `Running`).
+
+---
+
+## The 5-State Process Model
+
+As a process executes, its current activity determines its state:
+
+| State | Location | Meaning |
+|---|---|---|
+| **New** | Secondary Storage / Initialization | Process is being created; PCB is allocated, binary loading begins. |
+| **Ready** | Main Memory (RAM) — Ready Queue | All non-CPU resources are ready; waiting in line for CPU dispatch. |
+| **Running** | Assigned to a CPU Core | Instructions are actively being fetched and executed by the CPU. |
+| **Waiting (Blocked)** | Main Memory — Device/Event Queue | Cannot continue until an external event completes (disk read, mutex unlock, timer sleep). |
+| **Terminated (Exit)** | Reaping Phase | Execution finished (`exit()`) or killed; OS reclaims resources and exit code. |
+
+---
+
+## The 7-State Model (Swapped / Suspended States)
+
+When main memory (RAM) becomes overcommitted, the **Medium-Term Scheduler** swaps inactive processes out to disk swap space to free RAM frames for active processes:
+
+- **Ready Suspend (Swapped Ready):** The process is runnable, but its memory image was swapped out to disk. It must be swapped back into RAM (`Ready`) before the CPU dispatcher can select it.
+- **Blocked Suspend (Swapped Blocked):** A blocked process was swapped out to disk while still waiting for I/O. Once its I/O completes on disk/driver, it moves to **Ready Suspend** (still on disk) rather than entering RAM immediately.
+
+[[DIAGRAM:process-states-7]]
+
+[[CHECK:chk-u02-l02-1]]
+
+---
+
+## Valid Process State Transitions
+
+Every arrow in the transition diagram reflects a concrete kernel event:
+
+1. **New -> Ready (*Admitted*):** The **Long-Term Scheduler** grants admission into main memory.
+2. **Ready -> Running (*Dispatch*):** The **Short-Term Scheduler** allocates a CPU core to the highest-priority ready process.
+3. **Running -> Ready (*Preempt / Time Quantum Expired*):** Either a hardware timer interrupt fires (Round Robin slice ended) or a higher-priority process enters `Ready`.
+4. **Running -> Waiting (*I/O or Event Wait*):** Process issues a blocking syscall (`read()`, `wait()`, `sem_wait()`, `sleep()`). It voluntarily surrenders the CPU.
+5. **Waiting -> Ready (*I/O Completion / Wakeup*):** Disk DMA completes or mutex is released; interrupt handler wakes the process and places it into the **Ready Queue**.
+6. **Running -> Terminated (*Exit / Kill*):** Process reaches `return 0;` / `exit()` or triggers a fatal signal (`SIGSEGV`, `SIGKILL`).
+
+> **Critical Rule:** A process **never** transitions directly from `Waiting` -> `Running`. Even after I/O completes, it must enter the `Ready` queue first so the scheduler enforces fairness and priority order.
+
+[[CHECK:chk-u02-l02-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 02)
+
+- Draw the **7-state diagram** clearly if the question carries 5+ marks: label `Admitted`, `Dispatch`, `Time Slice / Preempt`, `I/O Wait`, `I/O Complete`, `Swap Out`, `Swap In`, and `Exit`.
+- Remember: **only one process per CPU core** can be in the `Running` state at any instant, whereas many processes may simultaneously occupy `Ready` or `Waiting`.

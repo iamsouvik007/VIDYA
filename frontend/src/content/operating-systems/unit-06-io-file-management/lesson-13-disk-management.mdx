@@ -1,0 +1,67 @@
+# Disk Reliability, Formatting, Boot Blocks and Bad Blocks
+
+## Lesson Introduction & Objectives
+
+From the moment a factory stamps blank magnetic platters until a drive serves critical databases years later—and survives worn sectors or failing drives—the OS manages low-level storage hygiene cleanly across **Formatting, Booting, Bad Blocks, and RAID Reliability**.
+
+By the end of this lesson, you will understand:
+- **Low-Level (Physical) Formatting** vs. **Partitioning** vs. **High-Level (Logical) Formatting**.
+- How the **Boot Block (`MBR / GPT`)** bootstraps the full OS kernel on power-on.
+- **Bad Block Handling** (**Sector Sparing / Forwarding** vs. **Sector Slipping**).
+- Core **Disk Reliability** metrics (**MTBF**, **RAID Mirroring & Parity**).
+
+---
+
+## 1. Disk Formatting Lifecycle
+
+A raw factory disk cannot store files until formatted across three steps:
+
+1. **Low-Level (Physical) Formatting:** Performed at the factory (typically invisible to OS later): divides tracks into fixed **Sectors** formatted with:
+   - **Header:** Sector number & metadata
+   - **Data Area:** Typically `512 B` or `4096 B`
+   - **Trailer:** **Error-Correcting Code (`ECC`)** detecting & repairing bit flips!
+2. **Partitioning:** Groups contiguous ranges of cylinders into logical volumes/partitions recorded in a partition table (**MBR** or modern **GPT**).
+3. **High-Level (Logical) Formatting (`mkfs` / `format`):** Writes empty OS file-system metadata structures onto a partition—creating the **Superblock**, empty **Root Directory (`/`)**, and initialized **Free-Space Bitmap / FAT**.
+
+---
+
+## 2. Boot Block & Bootstrapping
+
+When power turns on, RAM is **100% empty**—so how does the OS kernel start running?
+1. CPU loads a tiny, immutable **ROM Bootstrap Loader** (**BIOS / UEFI Firmware**).
+2. Firmware initializes chipset hardware and reads **Sector 0 (`Master Boot Record / MBR` or EFI System Partition)**—called the **Boot Block**—from the primary boot drive.
+3. The tiny Boot Block code (smart enough to locate the active OS partition's **Boot Partition / `GRUB`**) loads the **full OS kernel** into RAM and hands over execution!
+
+[[DIAGRAM:disk-geometry]]
+
+[[CHECK:chk-u06-l13-1]]
+
+---
+
+## 3. Bad Blocks Management
+
+Over years of spin-ups, magnetic surfaces develop permanently corrupted **Bad Blocks** whose ECC checks fail repeatedly:
+- **Software Approach (Old MS-DOS `chkdsk`):** Scan disk, allocate all dead blocks to a **special hidden Bad-Block File** so normal files never touch them.
+- **Hardware / Controller Approach (Modern SMART / SCSI / NVMe):** Disk ships with hidden **Spare Sectors**:
+  1. **Sector Sparing (Forwarding):** When logical sector `S` fails reliably, the controller transparently remaps `S -> spare #k` inside its internal defect table (`zero OS change`, slightly disrupts sequential track ordering).
+  2. **Sector Slipping:** Re-numbers every sector after dead sector `S` by `+1` down the track into a trailing spare—preserving sequential read smoothness!
+
+---
+
+## 4. Disk Reliability & RAID Overview
+
+- A single disk's **Mean Time To Failure (`MTTF`)** might exceed `1,000,000` hours, yet across a `1,000`-disk data center, a drive dies roughly **every 40 days**!
+- **RAID (Redundant Array of Independent Disks):** Boosts **Reliability** (*Mirroring / Parity* so losing 1 or 2 disks loses **zero bytes!**) and **Performance** (*Striping* blocks across drives in parallel):
+  - **RAID 0:** Striping only (*fastest, zero redundancy*).
+  - **RAID 1:** Mirroring (*100% duplicate copy, survives 1 drive death easily*).
+  - **RAID 5:** Block-level striping with **Distributed Parity** (*survives any 1 drive failure efficiently using `N - 1` capacity*).
+  - **RAID 6 / RAID 10:** Dual parity (survives 2 deaths) or Striped Mirrors (`1+0`).
+
+[[CHECK:chk-u06-l13-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 06)
+
+- Distinguish **Low-Level Formatting** (`Header + Data + ECC sectors` at factory) vs. **High-Level Formatting** (`writing Superblock, Root Dir, Bitmap`).
+- Explain **Boot Block -> MBR -> Full Kernel** startup cleanly, **Sector Sparing vs. Slipping** for Bad Blocks, and contrast **RAID 0 / 1 / 5** for Reliability!

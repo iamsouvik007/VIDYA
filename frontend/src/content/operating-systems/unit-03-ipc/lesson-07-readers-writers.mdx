@@ -1,0 +1,77 @@
+# Readers-Writers Problem
+
+## Lesson Introduction & Objectives
+
+In databases, caches, and configuration files, **multiple threads can safely read shared data simultaneously** without corrupting anything—conflicts occur only when at least one thread **modifies (writes)** the data. Solving this cleanly defines the classical **Readers-Writers Problem**.
+
+By the end of this lesson, you will understand:
+- Concurrent-read vs. exclusive-write invariants.
+- **First Readers-Writers Solution (Readers Priority)** using `rw_mutex`, `mutex`, and `read_count`.
+- Why Readers Priority risks **Writer Starvation**—and how **Second / Fair Solutions** prevent it.
+
+---
+
+## Rules of the Readers-Writers Problem
+
+1. **Multiple Readers Concurrently:** Any number of `Reader` processes may read the shared database simultaneously with zero interference.
+2. **Exclusive Writer:** When a `Writer` holds access, **no other Writer and zero Readers** may access the database simultaneously.
+
+[[DIAGRAM:readers-writers-sync]]
+
+[[CHECK:chk-u03-l07-1]]
+
+---
+
+## First Solution: Readers Priority (`rw_mutex` + `mutex`)
+
+Shared synchronization variables:
+- `semaphore mutex = 1;` — Protects updates to shared integer `read_count`.
+- `semaphore rw_mutex = 1;` — Shared lock enforcing mutual exclusion for **Writers** (and the *first/last* Reader).
+- `int read_count = 0;` — Tracks how many Readers are actively reading right now.
+
+```c
+// WRITER PROCESS                        // READER PROCESS
+while (true) {                           while (true) {
+    wait(&rw_mutex);                         wait(&mutex);
+                                             read_count++;
+    /* --- WRITE TO SHARED DATA --- */       if (read_count == 1) {
+                                                 wait(&rw_mutex); // 1st reader locks out writers!
+    signal(&rw_mutex);                       }
+}                                            signal(&mutex);
+
+                                             /* --- READ SHARED DATA (Concurrent!) --- */
+
+                                             wait(&mutex);
+                                             read_count--;
+                                             if (read_count == 0) {
+                                                 signal(&rw_mutex); // Last reader lets writers in!
+                                             }
+                                             signal(&mutex);
+                                         }
+```
+
+### Trace the Ingenious First/Last Reader Handoff
+- Suppose no one is reading (`read_count == 0`). **Reader 1** arrives, increments `read_count -> 1`, calls `wait(&rw_mutex)` and succeeds.
+- While Reader 1 reads, **Reader 2** and **Reader 3** arrive. They grab `mutex`, see `read_count == 2` and `3` (*not `1`!*), and skip `wait(&rw_mutex)`—entering immediately in parallel!
+- Meanwhile, a **Writer** calls `wait(&rw_mutex)` and **blocks**.
+- Only when **all three Readers finish** and `read_count` returns to `0` does the *final* Reader execute `signal(&rw_mutex)`, waking the Writer!
+
+---
+
+## Writer Starvation & Second Readers-Writers Solution
+
+### The Hidden Flaw: Writer Starvation
+In **Readers Priority**, if a steady stream of new Readers arrives overlapping old ones (`read_count` drops `3 -> 2 -> 3 -> 2`, never reaching `0`), waiting **Writers starve indefinitely**!
+
+### Fixes for Fair / Writers-Priority Access
+- **Second Readers-Writers Problem (Writers Priority):** Uses an extra semaphore (`readTry` / turnstile) so as soon as a **Writer is waiting**, new incoming Readers queue *behind* the Writer rather than barging ahead of it.
+- **Read-Write Locks (`pthread_rwlock_t`):** Standard POSIX/C++/Rust `RwLock` implementations often offer fair FIFO queuing (`PTHREAD_RWLOCK_PREFER_WRITER_NONRECURSIVE_NP`) to prevent starvation for both sides.
+
+[[CHECK:chk-u03-l07-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 03)
+
+- Write both the **Reader** and **Writer** semaphore pseudocode accurately—exam graders always verify the exact `if (read_count == 1) wait(rw_mutex)` and `if (read_count == 0) signal(rw_mutex)` blocks!
+- Clearly state why the First Solution causes **Writer Starvation** and how queuing incoming Readers behind waiting Writers resolves it.

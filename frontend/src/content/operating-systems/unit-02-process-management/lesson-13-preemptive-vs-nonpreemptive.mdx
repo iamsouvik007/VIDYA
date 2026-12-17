@@ -1,0 +1,54 @@
+# Preemptive vs Non-preemptive Scheduling
+
+## Lesson Introduction & Objectives
+
+Scheduling algorithms divide along one fundamental boundary: once a process receives a CPU core, can the kernel forcibly take it back before the process yields voluntarily? That single distinction separates **Preemptive** from **Non-Preemptive** scheduling.
+
+By the end of this lesson, you will understand:
+- The **4 architectural events** where CPU scheduling decisions occur.
+- Exact structural differences between **Preemptive** and **Non-Preemptive** schedulers.
+- Why **preemptive kernels** introduce race conditions on shared kernel structures.
+
+---
+
+## The Four Scheduling Decision Points
+
+CPU scheduling decisions may take place whenever a process experiences one of four state transitions:
+
+1. **Running -> Waiting:** Process issues a blocking syscall (`I/O read`, `wait()`, `sem_wait()`).
+2. **Running -> Ready:** Hardware timer expires or a higher-priority task wakes up (**Preemption**).
+3. **Waiting -> Ready:** I/O completes and an interrupt handler wakes a blocked process (**Preemption possible**).
+4. **Running -> Terminated:** Process calls `exit()` or crashes cleanly.
+
+| Scheduling Model | Triggers On Decisions | Voluntary Yield Only? |
+|---|---|---|
+| **Non-Preemptive (Cooperative)** | Decisions **1 and 4** only | **Yes** — keeps CPU until it finishes or blocks |
+| **Preemptive** | All four decisions (**1, 2, 3, and 4**) | **No** — OS timer or higher priority can interrupt mid-burst |
+
+[[DIAGRAM:preemptive-compare]]
+
+[[CHECK:chk-u02-l13-1]]
+
+---
+
+## Deep Comparison: Preemptive vs. Non-Preemptive
+
+| Dimension | Preemptive Scheduling | Non-Preemptive Scheduling |
+|---|---|---|
+| **Algorithms** | **SRTF**, **Round Robin**, Preemptive Priority, MLFQ | **FCFS**, **Non-Preemptive SJF**, Non-Preemptive Priority |
+| **Responsiveness** | **High** — urgent or short jobs interrupt long tasks quickly | **Poor** for interactive users during long compute bursts |
+| **Context Switch Overhead** | Higher — timer slices trigger extra saves/restores & cache misses | Low — switches occur only when jobs block or exit |
+| **Shared Data Safety** | Needs synchronization (mutexes/spinlocks) even inside kernel routines | Simpler — process keeps CPU undisturbed across steps |
+| **Starvation Risk** | Possible in Preemptive Priority / SRTF (needs **Aging**); none in RR | Possible in SJF / Priority; none in FCFS |
+| **Typical OS Domain** | Linux, Windows, macOS, Real-Time RTOS | Early batch monitors, simple cooperative embedded loops |
+
+> **Hidden Cost of Preemption:** Suppose Process `A` is midway through updating a shared queue when its timer slice expires, and Process `B` immediately reads that half-updated queue. Preemptive systems **must** protect shared state using synchronization primitives (covered in Unit 03). Similarly, modern Linux/RTOS kernels use **preemptible kernel locks** so even system calls don't freeze real-time responsiveness.
+
+[[CHECK:chk-u02-l13-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 02)
+
+- Begin your exam answer by listing the **4 State Transitions (#1-#4)** and explicitly stating that Non-Preemptive uses only **#1 and #4**, whereas Preemptive uses **all four**.
+- Memorize clear examples of each: **FCFS & SJF** (Non-Preemptive) vs. **SRTF & Round Robin** (Preemptive).

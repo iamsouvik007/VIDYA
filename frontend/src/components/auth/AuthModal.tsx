@@ -11,7 +11,8 @@ interface AuthModalProps {
 }
 
 export default function AuthModal({ isOpen, onClose, defaultMode = 'signup' }: AuthModalProps) {
-  const [mode, setMode] = useState<'signup' | 'login'>(defaultMode);
+  const [modeOverride, setModeOverride] = useState<'signup' | 'login' | null>(null);
+  const mode = modeOverride ?? defaultMode;
   const [role, setRole] = useState<'student' | 'educator'>('student');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -19,14 +20,15 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signup' }: A
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  useEffect(() => {
-    setMode(defaultMode);
-  }, [defaultMode]);
+  const handleClose = React.useCallback(() => {
+    setModeOverride(null);
+    onClose();
+  }, [onClose]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
-        onClose();
+        handleClose();
       }
     };
     if (isOpen) {
@@ -39,7 +41,7 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signup' }: A
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, handleClose]);
 
   if (!isOpen) return null;
 
@@ -58,7 +60,7 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signup' }: A
       });
       setTimeout(() => {
         setIsSubmitted(false);
-        onClose();
+        handleClose();
       }, 2200);
     }, 850);
   };
@@ -76,7 +78,7 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signup' }: A
       >
         <button
           type="button"
-          onClick={onClose}
+          onClick={handleClose}
           className="absolute top-4 right-4 p-1.5 rounded-lg text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#142021] transition-colors focus-visible:ring-2 focus-visible:ring-[#20C9B7] cursor-pointer"
           aria-label="Close dialog"
         >
@@ -116,23 +118,21 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signup' }: A
             <div className="grid grid-cols-2 p-1 rounded-xl bg-[#080D0E] border border-[rgba(150,190,185,0.14)]">
               <button
                 type="button"
-                onClick={() => setMode('signup')}
-                className={`py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
-                  mode === 'signup'
-                    ? 'bg-[#142021] text-[#36E0CC] shadow-sm border border-[rgba(32,201,183,0.28)]'
-                    : 'text-[#A3B1B0] hover:text-[#F5F7F7]'
-                }`}
+                onClick={() => setModeOverride('signup')}
+                className={`py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${mode === 'signup'
+                  ? 'bg-[#142021] text-[#36E0CC] shadow-sm border border-[rgba(32,201,183,0.28)]'
+                  : 'text-[#A3B1B0] hover:text-[#F5F7F7]'
+                  }`}
               >
                 Sign Up
               </button>
               <button
                 type="button"
-                onClick={() => setMode('login')}
-                className={`py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
-                  mode === 'login'
-                    ? 'bg-[#142021] text-[#36E0CC] shadow-sm border border-[rgba(32,201,183,0.28)]'
-                    : 'text-[#A3B1B0] hover:text-[#F5F7F7]'
-                }`}
+                onClick={() => setModeOverride('login')}
+                className={`py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${mode === 'login'
+                  ? 'bg-[#142021] text-[#36E0CC] shadow-sm border border-[rgba(32,201,183,0.28)]'
+                  : 'text-[#A3B1B0] hover:text-[#F5F7F7]'
+                  }`}
               >
                 Login
               </button>
@@ -147,11 +147,10 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signup' }: A
                   <button
                     type="button"
                     onClick={() => setRole('student')}
-                    className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
-                      role === 'student'
-                        ? 'border-[#20C9B7] bg-[#142021]'
-                        : 'border-[rgba(150,190,185,0.13)] bg-[#080D0E] text-[#A3B1B0] hover:border-[rgba(150,190,185,0.28)]'
-                    }`}
+                    className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${role === 'student'
+                      ? 'border-[#20C9B7] bg-[#142021]'
+                      : 'border-[rgba(150,190,185,0.13)] bg-[#080D0E] text-[#A3B1B0] hover:border-[rgba(150,190,185,0.28)]'
+                      }`}
                   >
                     <div className="text-xs font-semibold text-[#F5F7F7]">Student / Learner</div>
                     <div className="text-[10px] text-[#A3B1B0]">Master skills & interview</div>
@@ -159,11 +158,10 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signup' }: A
                   <button
                     type="button"
                     onClick={() => setRole('educator')}
-                    className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
-                      role === 'educator'
-                        ? 'border-[#20C9B7] bg-[#142021]'
-                        : 'border-[rgba(150,190,185,0.13)] bg-[#080D0E] text-[#A3B1B0] hover:border-[rgba(150,190,185,0.28)]'
-                    }`}
+                    className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${role === 'educator'
+                      ? 'border-[#20C9B7] bg-[#142021]'
+                      : 'border-[rgba(150,190,185,0.13)] bg-[#080D0E] text-[#A3B1B0] hover:border-[rgba(150,190,185,0.28)]'
+                      }`}
                   >
                     <div className="text-xs font-semibold text-[#F5F7F7]">Educator / Mentor</div>
                     <div className="text-[10px] text-[#A3B1B0]">Manage & grade cohorts</div>

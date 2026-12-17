@@ -1,6 +1,6 @@
 import React from 'react';
 import { Trophy, Lock, Check, Sparkles } from 'lucide-react';
-import type { EvaluatedQuestUnit } from '../../data/knowledgeQuest';
+import type { EvaluatedQuestUnit } from '../../content/operating-systems/knowledgeQuest';
 
 interface KnowledgeQuestSidebarItemProps {
   questSummary: EvaluatedQuestUnit;

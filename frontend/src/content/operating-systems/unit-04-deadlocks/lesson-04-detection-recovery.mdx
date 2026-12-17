@@ -1,0 +1,61 @@
+# Deadlock Detection and Recovery
+
+## Lesson Introduction & Objectives
+
+Many production systems—including relational databases and desktop kernels—refuse to incur the upfront overhead of Prevention or Avoidance. Instead, they allow allocations optimistically, periodically execute a **Deadlock Detection** algorithm to expose stuck cycles, and invoke **Deadlock Recovery** only on the rare occasion deadlock actually occurs.
+
+By the end of this lesson, you will understand:
+- **Wait-For Graph (WFG)** cycle detection for single-instance resources.
+- **Matrix-based Detection Algorithm** (`Request` vs. `Need`) for multi-instance resources.
+- How often detection should run (balancing cost vs. prolonged deadlock stall).
+- **Process Termination** and **Resource Preemption / Rollback** recovery techniques.
+
+---
+
+## 1. Deadlock Detection
+
+### Case A: Single Instance per Resource Type — Wait-For Graph
+Collapse all Resource nodes out of a Resource Allocation Graph so edges run directly between processes:
+- Edge **`P_i -> P_j`** exists if `P_i` is waiting for a resource currently held by `P_j`.
+- **Condition:** A deadlock exists **if and only if** the Wait-For Graph contains a **directed cycle**. Checking for cycles takes \(O(n^2)\) DFS edges.
+
+### Case B: Multiple Instances per Resource Type
+Analogous to Banker's Safety Algorithm, but instead of hypothetical future `Max`, we track **actual outstanding `Request[n][m]`**:
+1. Initialize `Work = Available`. Mark `Finish[i] = false` for any process currently holding non-zero allocations (`Allocation[i] != 0`), and `true` if `Allocation[i] == 0`.
+2. Find an unmarked process `i` such that **`Request[i] <= Work`**.
+3. If found, reclaim its resources (`Work += Allocation[i]`, `Finish[i] = true`) and loop.
+4. When no further process satisfies Step 2, **every process with `Finish[i] == false` is DEADLOCKED!**
+
+[[DIAGRAM:deadlock-detection-recovery]]
+
+[[CHECK:chk-u04-l04-1]]
+
+---
+
+## 2. Deadlock Recovery
+
+Once detection flags deadlocked processes, how does an operator or OS untangle them?
+
+### Option A: Process Termination
+1. **Abort ALL Deadlocked Processes:** Guaranteed to clear the deadlock cleanly at once, yet extremely costly—discarding potentially hours of partially completed work across innocent participants.
+2. **Abort One Process at a Time:** Terminate a victim, re-run the detection loop, and repeat until the deadlock breaks. Lower wasted work, higher detection overhead.
+
+### Criteria for Choosing a Victim Process
+- Process priority & how long it has computed vs. remaining time.
+- Count/types of resources held vs. needed to finish.
+- Interactive foreground vs. batch background process (avoid killing user UI!).
+
+### Option B: Resource Preemption
+Forcibly revoke resources from chosen victims until cycles clear—requiring **3 tough sub-problems**:
+1. **Selecting a Victim:** Pick the process causing minimum rollback loss.
+2. **Rollback:** Cannot merely resume a partially mutated thread—must roll victim back to a clean **checkpoint** (or restart cleanly).
+3. **Preventing Starvation:** Ensure the *same* victim process is not repeatedly picked forever (include **number of prior rollbacks** in victim selection cost!).
+
+[[CHECK:chk-u04-l04-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 04)
+
+- Contrast **Wait-For Graph** (single instance, \(O(n^2)\) cycle search) cleanly with **Multi-Instance Detection Matrix** (uses actual `Request[i]`, not theoretical `Need[i]`).
+- Memorize the **3 issues of Resource Preemption**: Victim Selection, Rollback to Safe Checkpoint, and Starvation Prevention via rollback count tracking.

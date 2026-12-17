@@ -1,0 +1,71 @@
+# Dining Philosophers Problem
+
+## Lesson Introduction & Objectives
+
+Proposed by **Edsger Dijkstra in 1965**, the **Dining Philosophers Problem** models a classic synchronization dilemma: **five processes competing circularly for multiple shared, non-shareable resources** (forks/chopsticks). One careless locking rule locks everyone into eternal starvation.
+
+By the end of this lesson, you will understand:
+- Setup of the **5-Philosopher, 5-Chopstick** circular model.
+- Why the naive `"pick left, then pick right"` semaphore code **deadlocks**.
+- **Three deadlock-free solutions**: Resource Limit (`<= 4`), Asymmetric Pickup, and Monitor State Control.
+
+---
+
+## The Problem & Naive Semaphore Trap
+
+Five philosophers sit around a circular table alternating between **Thinking** and **Eating**. Between every adjacent pair sits **one chopstick** (`chopstick[0..4]`, each initialized to binary semaphore `1`). To eat, philosopher `i` needs **both** left (`chopstick[i]`) and right (`chopstick[(i + 1) % 5]`).
+
+```c
+// DEADLOCK-PRONE NAIVE CODE for Philosopher i:
+while (true) {
+    wait(&chopstick[i]);             // Pick up LEFT chopstick
+    wait(&chopstick[(i + 1) % 5]);   // Pick up RIGHT chopstick
+    /* --- EAT --- */
+    signal(&chopstick[i]);           // Put down LEFT
+    signal(&chopstick[(i + 1) % 5]); // Put down RIGHT
+    /* --- THINK --- */
+}
+```
+
+### How Deadlock Strikes Instantly
+Suppose all 5 philosophers get hungry simultaneously and each executes `wait(&chopstick[i])`:
+- Now `chopstick[0..4]` are all `0` (held by Philosophers `0..4` respectively).
+- Every philosopher now executes `wait(&chopstick[(i+1)%5])` -> **each is waiting for their neighbor's held chopstick!**
+- No one can finish eating, no one ever executes `signal()`, and **all five starve forever (Deadlock)**.
+
+[[DIAGRAM:dining-philosophers]]
+
+[[CHECK:chk-u03-l08-1]]
+
+---
+
+## Three Deadlock-Free Solutions
+
+| Solution Strategy | Mechanism | Key Property |
+|---|---|---|
+| **1. Room Capacity Limit (`N - 1`)** | Enforce a semaphore `room = 4`: allow **at most 4 philosophers** at the table simultaneously. | Pigeonhole principle guarantees at least 1 philosopher acquires both neighboring chopsticks, eats, and frees resources! |
+| **2. Simultaneous Atomic Pickup** | Protect picking up *both* chopsticks inside a critical section (or **Monitor**: pick up only when *both* neighbors are `!= EATING`). | Breaks **Hold & Wait** (either take both immediately or none at all). |
+| **3. Asymmetric Ordering (Odd vs. Even)** | **Even** philosophers pick **Left -> Right**; **Odd** philosophers pick **Right -> Left**. | Breaks **Circular Wait** mathematically—adjacent neighbors never form a uniform cycle (`0 -> 1 -> 2 -> 3 -> 4 -> 0` is impossible)! |
+
+### Asymmetric Solution (Simplest Semaphore Fix)
+
+```c
+if (i % 2 == 0) {
+    wait(&chopstick[i]);           // Even picks Left first
+    wait(&chopstick[(i + 1) % 5]); // Then Right
+} else {
+    wait(&chopstick[(i + 1) % 5]); // Odd picks Right first
+    wait(&chopstick[i]);           // Then Left
+}
+```
+
+> **Deadlock-Free != Starvation-Free:** Caution! A solution can be completely **deadlock-free** (the whole table never freezes) and still suffer **starvation** if two fast neighbors repeatedly alternate eating while starving the philosopher trapped between them. Using a **Monitor with state tracking (`THINKING`, `HUNGRY`, `EATING`)** or fair queue prevents starvation too.
+
+[[CHECK:chk-u03-l08-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 03)
+
+- Explain **exactly how all 5 executing `wait(chopstick[i])` creates a Circular Wait deadlock** before presenting fixes.
+- List at least **2–3 fixes** (especially **Asymmetric Odd/Even** and **`N - 1` Room Limit / Monitor**) and distinguish **Deadlock-Free** vs. **Starvation-Free**.

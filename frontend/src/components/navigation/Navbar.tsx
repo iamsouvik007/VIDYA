@@ -91,21 +91,19 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
   };
 
   const navLinkClass = (isActive: boolean) =>
-    `px-3 lg:px-3.5 py-1.5 rounded-full text-[13px] font-medium border transition-all duration-200 ${
-      isActive
-        ? 'text-[#5EEAD4] bg-[#20C9B7]/[0.14] border-[#20C9B7]/35 shadow-[0_2px_10px_rgba(32,201,183,0.14)]'
-        : 'text-[#D4DFDE] border-transparent hover:text-white hover:bg-white/[0.06]'
+    `px-3 lg:px-3.5 py-1.5 rounded-full text-[13px] font-medium border transition-all duration-200 ${isActive
+      ? 'text-[#5EEAD4] bg-[#20C9B7]/[0.14] border-[#20C9B7]/35 shadow-[0_2px_10px_rgba(32,201,183,0.14)]'
+      : 'text-[#D4DFDE] border-transparent hover:text-white hover:bg-white/[0.06]'
     }`;
 
   return (
     <header className="fixed top-0 inset-x-0 z-40 pt-3 sm:pt-4 px-3 sm:px-6 pointer-events-none">
       {/* Dynamic Crystal-Clear Transparent Glass Floating Pill Navbar */}
       <div
-        className={`relative mx-auto pointer-events-auto rounded-full overflow-hidden border transition-[max-width,padding,border-color,box-shadow,background] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          scrolled
-            ? 'max-w-[94%] sm:max-w-[960px] px-4 sm:px-5 py-2 border-[rgba(150,190,185,0.22)] shadow-[inset_0_1px_0_rgba(255,255,255,0.20),inset_0_-1px_0_rgba(54,224,204,0.14),0_16px_42px_rgba(0,0,0,0.42)]'
-            : 'max-w-[1260px] px-4 sm:px-6 py-2.5 border-[rgba(150,190,185,0.14)] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),inset_0_-1px_0_rgba(32,201,183,0.08),0_8px_28px_rgba(0,0,0,0.24)]'
-        }`}
+        className={`relative mx-auto pointer-events-auto rounded-full overflow-hidden border transition-[max-width,padding,border-color,box-shadow,background] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${scrolled
+          ? 'max-w-[94%] sm:max-w-[960px] px-4 sm:px-5 py-2 border-[rgba(150,190,185,0.22)] shadow-[inset_0_1px_0_rgba(255,255,255,0.20),inset_0_-1px_0_rgba(54,224,204,0.14),0_16px_42px_rgba(0,0,0,0.42)]'
+          : 'max-w-[1260px] px-4 sm:px-6 py-2.5 border-[rgba(150,190,185,0.14)] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),inset_0_-1px_0_rgba(32,201,183,0.08),0_8px_28px_rgba(0,0,0,0.24)]'
+          }`}
         style={{
           background: scrolled
             ? 'rgba(8, 13, 14, 0.22)'
@@ -235,9 +233,8 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
       {mobileMenuOpen && (
         <div
           id="mobile-nav-drawer"
-          className={`md:hidden mt-2.5 mx-auto pointer-events-auto rounded-3xl border border-[rgba(150,190,185,0.2)] p-4 space-y-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_20px_50px_rgba(0,0,0,0.65)] animate-fadeIn transition-[max-width] duration-300 ${
-            scrolled ? 'max-w-[94%]' : 'max-w-full'
-          }`}
+          className={`md:hidden mt-2.5 mx-auto pointer-events-auto rounded-3xl border border-[rgba(150,190,185,0.2)] p-4 space-y-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_20px_50px_rgba(0,0,0,0.65)] animate-fadeIn transition-[max-width] duration-300 ${scrolled ? 'max-w-[94%]' : 'max-w-full'
+            }`}
           style={{
             background: 'rgba(8, 13, 14, 0.78)',
             backdropFilter: 'blur(8px) saturate(125%)',

@@ -1,0 +1,57 @@
+# Direct Memory Access (DMA)
+
+## Lesson Introduction & Objectives
+
+Reading a single `4 MB` block from disk using 1-byte programmed I/O or per-byte interrupts forces the CPU to trap **4 million times**, destroying throughput. **Direct Memory Access (DMA)** delegates the entire repetitive byte-copying loop to a specialized **DMA Controller**, freeing the CPU to compute uninterrupted until all 4 MB sit cleanly in RAM.
+
+By the end of this lesson, you will understand:
+- Why **Programmed I/O (PIO)** bottlenecks bulk transfers.
+- Registers inside a **DMA Controller (DMAC)**.
+- The **6-Step DMA Transfer Sequence** between CPU, DMAC, Disk Controller, and RAM.
+- **Burst Mode** vs. **Cycle Stealing Mode**.
+
+---
+
+## Architecture & Registers of a DMA Controller
+
+A **DMA Controller** has direct access to the system **Address Bus, Data Bus, and Control Bus** (`bus master` capability) and maintains four core registers:
+1. **Memory Address Register (`MAR`):** Destination/source starting address in main RAM.
+2. **Word / Byte Count Register:** Remaining number of bytes/words to transfer.
+3. **Control / Status Register:** Transfer direction (`Read` vs `Write`), bus mode, interrupt enable bit.
+4. **Device ID / Channel Select:** Identifies which peripheral controller holds the data.
+
+[[DIAGRAM:io-hardware-dma]]
+
+[[CHECK:chk-u06-l02-1]]
+
+---
+
+## Step-by-Step DMA Transfer Sequence (`Disk -> RAM`)
+
+1. **CPU Programs DMAC:** Device driver writes **destination RAM address**, **transfer byte count**, and **direction (`Disk -> RAM`)** into DMA Controller registers, then switches calling process to `Waiting`. CPU is now **100% free** for other processes!
+2. **DMA Requests Disk Controller:** DMAC tells disk controller to read sector(s) into the controller's internal FIFO buffer and verify checksums.
+3. **Direct Memory Write (No CPU!):** As disk controller outputs each word, DMAC takes temporary ownership of the memory bus, transfers bytes directly into RAM at `MAR`, increments `MAR`, and decrements `Count`.
+4. **Repeat Until `Count == 0`:** Words stream continuously between Disk Controller and RAM without executing a *single CPU instruction* per byte!
+5. **Single Completion Interrupt:** Only when `Count` hits `0` does DMAC assert **ONE single Interrupt (`IRQ`)** to the CPU!
+6. **OS Wakes Process:** Interrupt handler acknowledges DMA completion and moves the blocked process back into `Ready`.
+
+---
+
+## DMA Bus Arbitration Modes
+
+Since both **CPU** and **DMAC** share the memory bus, how do they avoid collisions?
+
+| DMA Mode | How Bus Control Works | Impact on CPU |
+|---|---|---|
+| **Burst (Block) Mode** | DMAC acquires bus once and retains exclusive control until the **entire block** finishes transferring. | Fastest raw I/O speed, yet **CPU stalls briefly** if it needs RAM during the burst (fine if working from L1/L2 cache). |
+| **Cycle Stealing Mode** | DMAC acquires bus to transfer **1 word/beat at a time**, immediately returning bus to CPU cleanly ("stealing" 1 memory cycle). | Negligible CPU latency impact; slightly slower max peripheral throughput. |
+| **Transparent Mode** | DMAC transfers data **only** during cycles when CPU is executing internal ALU/register instructions and not using the memory bus. | Zero CPU slowdown; most complex hardware timing. |
+
+[[CHECK:chk-u06-l02-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 06)
+
+- Always draw the **System Bus connecting CPU, RAM, DMAC, and Disk Controller**, highlighting that **1000-sector transfers produce ONLY ONE interrupt at completion** instead of millions!
+- Clearly contrast **Cycle Stealing** (1 word per stolen bus cycle) vs. **Burst Mode** (continuous full-block ownership).

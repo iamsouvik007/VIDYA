@@ -8,14 +8,14 @@ import {
   ServerOff,
 } from 'lucide-react';
 import VidyaRobotIcon from './VidyaRobotIcon';
-import { OSLessonDefinition } from '../../data/osCurriculum';
-import { OS_LESSON_REVISIONS } from '../../data/osRevisions';
+import type { OSLessonMeta } from '../../content/operating-systems/types';
+import { getRevisionForLesson } from '../../content/operating-systems/revisions';
 
 interface VidyaAssistantWidgetProps {
-  lesson: OSLessonDefinition;
+  lesson: OSLessonMeta;
   moduleTitle: string;
   markdownContent: string;
-  activeTab: 'notes' | 'quiz' | 'revision';
+  activeTab: 'theory' | 'quiz' | 'revision' | 'qa' | 'notes';
 }
 
 interface ChatMessageItem {
@@ -41,21 +41,24 @@ const SUGGESTED_PROMPTS = [
  */
 function buildContextGroundedNotice(
   query: string,
-  lesson: OSLessonDefinition,
+  lesson: OSLessonMeta,
   moduleTitle: string,
   markdownContent: string
 ): Omit<ChatMessageItem, 'id' | 'role'> {
-  const revision = OS_LESSON_REVISIONS[lesson.id];
+  const revision = getRevisionForLesson(lesson.id);
   const lowerQ = query.toLowerCase();
 
   let excerpt = '';
   if (lowerQ.includes('compare') && revision?.comparisons[0]) {
     const c = revision.comparisons[0];
-    excerpt = `${c.aspect}: ${c.leftTitle} (${c.leftDetail}) vs ${c.rightTitle} (${c.rightDetail})`;
-  } else if (lowerQ.includes('question') && revision?.quickRecall[0]) {
-    excerpt = `Practice Recall: "${revision.quickRecall[0].question}"`;
-  } else if (revision?.quickReview[0]) {
-    excerpt = revision.quickReview.slice(0, 2).join(' ');
+    const row = c.rows[0];
+    excerpt = row
+      ? `${c.title} (${row.aspect}): ${c.leftHeading} (${row.left}) vs ${c.rightHeading} (${row.right})`
+      : c.title;
+  } else if (lowerQ.includes('question') && revision?.activeRecall[0]) {
+    excerpt = `Practice Recall: "${revision.activeRecall[0].question}"`;
+  } else if (revision?.quickSummary[0]) {
+    excerpt = revision.quickSummary.slice(0, 2).join(' ');
   }
 
   const codeMatch = markdownContent.match(/```[^\n]*\n([\s\S]*?)```/);

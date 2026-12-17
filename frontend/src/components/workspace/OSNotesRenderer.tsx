@@ -1,12 +1,14 @@
 import React, { useState, useMemo } from 'react';
 import { BookOpen, Sparkles } from 'lucide-react';
-import {
-  OSLessonDefinition,
-  resolveOSNoteAssetUrl,
-} from '../../data/osCurriculum';
-import { OS_EXPLAINER_SCENES } from '../../data/conceptExplainerScenes';
-import OSVisualDiagram, { InteractiveGanttChart } from './OSVisualDiagrams';
-import AnimatedConceptPlayer from './AnimatedConceptPlayer';
+import type {
+  OSLessonMeta,
+  SimulatorId,
+  VisualComponentId,
+} from '../../content/operating-systems/types';
+import { findQuickCheckById } from '../../content/operating-systems/quickChecks';
+import { OSUnitDiagram } from './OSUnitDiagrams';
+import { SimulatorHost } from './simulators/SimulatorHost';
+import { InlineQuickCheck } from './InlineQuickCheck';
 import {
   LessonCallout,
   ConceptCard,
@@ -21,9 +23,11 @@ import ComparisonTable from './ComparisonTable';
 import LessonTableOfContents from './LessonTableOfContents';
 
 interface OSNotesRendererProps {
-  lesson: OSLessonDefinition;
+  lesson: OSLessonMeta;
   markdown: string;
   scrollContainerRef?: React.RefObject<HTMLElement | null>;
+  resolvedQuickCheckIds?: string[];
+  onResolveQuickCheck?: (checkId: string) => void;
 }
 
 type MdBlock =
@@ -32,12 +36,15 @@ type MdBlock =
   | { type: 'blockquote'; lines: string[] }
   | { type: 'code'; lang: string; code: string }
   | { type: 'math'; tex: string }
+  | { type: 'diagram'; diagramId: VisualComponentId }
+  | { type: 'simulator'; simulatorId: SimulatorId }
+  | { type: 'quickcheck'; checkId: string }
   | {
-      type: 'table';
-      headers: string[];
-      alignments: Array<'left' | 'right' | 'center'>;
-      rows: string[][];
-    }
+    type: 'table';
+    headers: string[];
+    alignments: Array<'left' | 'right' | 'center'>;
+    rows: string[][];
+  }
   | { type: 'list'; ordered: boolean; items: string[] }
   | { type: 'image'; alt: string; src: string; caption?: string }
   | { type: 'hr' };
@@ -56,12 +63,37 @@ const PITFALL_BOLD_PATTERN =
 const KERNEL_BOLD_PATTERN =
   /\b(kernel|pcb|mmu|tlb|syscall|system call|virtual memory|address space|process|thread|scheduler|context switch|interrupt|paging|descriptor|user mode|kernel mode)\b/i;
 
+function formatLatexMath(expr: string): string {
+  return expr
+    .replace(/\\text\{([^}]+)\}/g, '$1')
+    .replace(/\\lfloor/g, '⌊')
+    .replace(/\\rfloor/g, '⌋')
+    .replace(/\\langle/g, '⟨')
+    .replace(/\\rangle/g, '⟩')
+    .replace(/\\implies/g, '⇒')
+    .replace(/\\to/g, '→')
+    .replace(/\\le/g, '≤')
+    .replace(/\\ge/g, '≥')
+    .replace(/\\approx/g, '≈')
+    .replace(/\\times/g, '×')
+    .replace(/\\bmod/g, 'mod')
+    .replace(/\\sum/g, 'Σ')
+    .replace(/\\tau/g, 'τ')
+    .replace(/\\alpha/g, 'α')
+    .replace(/\\Delta/g, 'Δ')
+    .replace(/\\ln/g, 'ln')
+    .replace(/\\dots/g, '…')
+    .replace(/\\infty/g, '∞')
+    .replace(/\\,/g, ' ')
+    .trim();
+}
+
 /**
- * Safe inline formatter supporting **bold**, *italic*, `inline code`, [link](url)
+ * Safe inline formatter supporting **bold**, *italic*, `inline code`, \(math\), [link](url)
  * while preserving every character verbatim and adding purposeful semantic emphasis.
  */
 function renderInline(text: string): React.ReactNode[] {
-  const tokenRegex = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
+  const tokenRegex = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\\\([^)]+\\\)|\[[^\]]+\]\([^)]+\))/g;
   const parts: React.ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -73,13 +105,19 @@ function renderInline(text: string): React.ReactNode[] {
     }
     const token = match[0];
 
-    if (token.startsWith('**') && token.endsWith('**')) {
+    if (token.startsWith('\\(') && token.endsWith('\\)')) {
+      parts.push(
+        <span key={key++} className="font-mono text-[0.92em] font-semibold text-[#7DD3FC]">
+          {formatLatexMath(token.slice(2, -2))}
+        </span>
+      );
+    } else if (token.startsWith('**') && token.endsWith('**')) {
       const inner = token.slice(2, -2);
       const toneClass = PITFALL_BOLD_PATTERN.test(inner)
         ? 'text-[#FCA5A5]'
         : KERNEL_BOLD_PATTERN.test(inner)
-        ? 'text-[#C4B5FD]'
-        : 'text-[#F5F7F7]';
+          ? 'text-[#C4B5FD]'
+          : 'text-[#F5F7F7]';
       parts.push(
         <strong key={key++} className={`font-semibold ${toneClass}`}>
           {inner}
@@ -142,6 +180,21 @@ function parseMarkdownBlocks(raw: string): MdBlock[] {
     const trimmed = line.trim();
 
     if (!trimmed) {
+      i++;
+      continue;
+    }
+
+    const directiveMatch = trimmed.match(/^\[\[(DIAGRAM|SIM|CHECK):([a-z0-9-]+)\]\]$/i);
+    if (directiveMatch) {
+      const kind = directiveMatch[1].toUpperCase();
+      const targetId = directiveMatch[2];
+      if (kind === 'DIAGRAM') {
+        blocks.push({ type: 'diagram', diagramId: targetId as VisualComponentId });
+      } else if (kind === 'SIM') {
+        blocks.push({ type: 'simulator', simulatorId: targetId as SimulatorId });
+      } else if (kind === 'CHECK') {
+        blocks.push({ type: 'quickcheck', checkId: targetId });
+      }
       i++;
       continue;
     }
@@ -285,6 +338,7 @@ function parseMarkdownBlocks(raw: string): MdBlock[] {
         next.startsWith('>') ||
         next.startsWith('!') ||
         next.startsWith('|') ||
+        next.startsWith('[[') ||
         next === '\\[' ||
         next === '$$' ||
         /^---+$/.test(next) ||
@@ -374,14 +428,13 @@ function FigureImage({
   caption?: string;
 }) {
   const [failed, setFailed] = useState(false);
-  const resolvedSrc = resolveOSNoteAssetUrl(src);
 
   return (
     <figure className="my-7 rounded-2xl bg-[#0D1415] border border-[rgba(150,190,185,0.16)] overflow-hidden shadow-[0_14px_34px_rgba(0,0,0,0.28)]">
       {!failed ? (
         <div className="bg-[#090F10] p-3 sm:p-5 flex items-center justify-center">
           <img
-            src={resolvedSrc}
+            src={src}
             alt={alt}
             loading="lazy"
             onError={() => setFailed(true)}
@@ -453,6 +506,8 @@ export default function OSNotesRenderer({
   lesson,
   markdown,
   scrollContainerRef,
+  resolvedQuickCheckIds = [],
+  onResolveQuickCheck,
 }: OSNotesRendererProps) {
   const blocks = useMemo(() => parseMarkdownBlocks(markdown), [markdown]);
 
@@ -465,11 +520,6 @@ export default function OSNotesRenderer({
     [blocks]
   );
 
-  const diagramAfterIndex = useMemo(() => {
-    const firstH2Idx = blocks.findIndex((b) => b.type === 'heading' && b.level === 2);
-    return firstH2Idx >= 0 ? Math.min(firstH2Idx + 2, blocks.length - 1) : 1;
-  }, [blocks]);
-
   return (
     <div className="space-y-7">
       {/* Structured Overview + Core Concepts + Live Scrollspy Section Index */}
@@ -481,7 +531,7 @@ export default function OSNotesRenderer({
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[rgba(150,190,185,0.12)]">
             <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#20C9B7]">
               <BookOpen size={14} />
-              <span>Lesson Overview &amp; Core Concepts</span>
+              <span>Syllabus Scope &amp; Core Concepts</span>
             </div>
 
             <div className="flex flex-wrap gap-1.5">
@@ -506,23 +556,31 @@ export default function OSNotesRenderer({
         </section>
       )}
 
-      {/* Video-Alternative Interactive Animated Concept Explainer */}
-      {OS_EXPLAINER_SCENES[lesson.id] && (
-        <AnimatedConceptPlayer
-          key={lesson.id}
-          script={OS_EXPLAINER_SCENES[lesson.id]}
-          lessonNumber={lesson.lessonNumber}
-          lessonTitle={lesson.title}
-        />
-      )}
-
       {/* Main Long-Form Educational Article Canvas */}
       <article className="rounded-2xl bg-[#0D1415]/95 border border-[rgba(150,190,185,0.14)] px-5 py-6 sm:px-9 sm:py-8 lg:px-11 lg:py-10 space-y-2 shadow-[0_18px_50px_rgba(0,0,0,0.3)]">
         {blocks.map((block, idx) => {
-          const maybeDiagram =
-            lesson.diagramId && idx === diagramAfterIndex ? (
-              <OSVisualDiagram key={`diag-${lesson.id}`} diagramId={lesson.diagramId} />
-            ) : null;
+          const maybeDiagram = null;
+
+          if (block.type === 'diagram') {
+            return <OSUnitDiagram key={`diag-${idx}`} diagramId={block.diagramId} />;
+          }
+
+          if (block.type === 'simulator') {
+            return <SimulatorHost key={`sim-${idx}`} simulatorId={block.simulatorId} />;
+          }
+
+          if (block.type === 'quickcheck') {
+            const checkItem = findQuickCheckById(block.checkId);
+            if (!checkItem) return null;
+            return (
+              <InlineQuickCheck
+                key={`chk-${block.checkId}`}
+                item={checkItem}
+                resolved={resolvedQuickCheckIds.includes(block.checkId)}
+                onMarkResolved={onResolveQuickCheck}
+              />
+            );
+          }
 
           if (block.type === 'heading') {
             if (block.level === 1 && idx === 0) {
@@ -642,9 +700,8 @@ export default function OSNotesRenderer({
             return (
               <React.Fragment key={idx}>
                 <ListTag
-                  className={`my-4 pl-6 space-y-2.5 text-[16px] sm:text-[17px] text-[#D7E2E1] leading-[1.76] ${
-                    block.ordered ? 'list-decimal' : 'list-disc'
-                  } marker:text-[#20C9B7] marker:font-semibold`}
+                  className={`my-4 pl-6 space-y-2.5 text-[16px] sm:text-[17px] text-[#D7E2E1] leading-[1.76] ${block.ordered ? 'list-decimal' : 'list-disc'
+                    } marker:text-[#20C9B7] marker:font-semibold`}
                 >
                   {block.items.map((item, iIdx) => (
                     <li key={iIdx} className="pl-1.5">
@@ -696,15 +753,12 @@ export default function OSNotesRenderer({
             );
           }
 
-          // Paragraph (+ auto-mount interactive Gantt chart for Module 03 `Text timeline:` lines)
-          const timelineMatch = block.text.match(/^Text timeline:\s*`([^`]+)`/i);
-
+          // Paragraph (+ semantic callout triggers preserved cleanly)
           return (
             <React.Fragment key={idx}>
               <p className="py-2 text-[16px] sm:text-[17px] text-[#D7E2E1] leading-[1.78]">
                 {renderInline(block.text)}
               </p>
-              {timelineMatch && <InteractiveGanttChart timelineText={timelineMatch[1]} />}
               {maybeDiagram}
             </React.Fragment>
           );

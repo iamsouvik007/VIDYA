@@ -37,13 +37,12 @@ export default function ComparisonTable({
                 return (
                   <th
                     key={hIdx}
-                    className={`px-4 py-3.5 font-mono text-[12px] sm:text-[13px] font-bold uppercase tracking-wide whitespace-nowrap ${headerColor} ${
-                      alignments[hIdx] === 'right'
-                        ? 'text-right'
-                        : alignments[hIdx] === 'center'
+                    className={`px-4 py-3.5 font-mono text-[12px] sm:text-[13px] font-bold uppercase tracking-wide whitespace-nowrap ${headerColor} ${alignments[hIdx] === 'right'
+                      ? 'text-right'
+                      : alignments[hIdx] === 'center'
                         ? 'text-center'
                         : 'text-left'
-                    }`}
+                      }`}
                   >
                     {renderCell(head)}
                   </th>
@@ -56,9 +55,8 @@ export default function ComparisonTable({
             {rows.map((row, rIdx) => (
               <tr
                 key={rIdx}
-                className={`${
-                  rIdx % 2 === 0 ? 'bg-[#080D0E]' : 'bg-[#0B1213]/85'
-                } hover:bg-[#132021]/90 transition-colors`}
+                className={`${rIdx % 2 === 0 ? 'bg-[#080D0E]' : 'bg-[#0B1213]/85'
+                  } hover:bg-[#132021]/90 transition-colors`}
               >
                 {row.map((cell, cIdx) => {
                   const isNumericCell =
@@ -68,17 +66,15 @@ export default function ComparisonTable({
                   return (
                     <td
                       key={cIdx}
-                      className={`px-4 py-3 leading-[1.6] ${
-                        cIdx === 0 ? 'font-medium text-[#F1F6F5]' : 'text-[#D0DDDD]'
-                      } ${
-                        alignments[cIdx] === 'right'
+                      className={`px-4 py-3 leading-[1.6] ${cIdx === 0 ? 'font-medium text-[#F1F6F5]' : 'text-[#D0DDDD]'
+                        } ${alignments[cIdx] === 'right'
                           ? 'text-right font-mono tabular-nums'
                           : alignments[cIdx] === 'center'
-                          ? 'text-center'
-                          : isNumericCell
-                          ? 'font-mono tabular-nums'
-                          : 'text-left'
-                      }`}
+                            ? 'text-center'
+                            : isNumericCell
+                              ? 'font-mono tabular-nums'
+                              : 'text-left'
+                        }`}
                     >
                       {renderCell(cell)}
                     </td>

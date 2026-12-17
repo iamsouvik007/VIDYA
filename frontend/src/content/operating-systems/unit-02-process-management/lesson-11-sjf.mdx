@@ -1,0 +1,91 @@
+# SJF Scheduling
+
+## Lesson Introduction & Objectives
+
+Can we cure the Convoy Effect without complicated time slices? **Shortest Job First (SJF)** always awards the CPU to whichever available process requires the smallest next CPU burst—provably minimizing **Average Waiting Time** across any static job batch.
+
+By the end of this lesson, you will understand:
+- Both **Non-Preemptive SJF** and its preemptive sibling **SRTF (Shortest Remaining Time First)**.
+- Complete solved Gantt charts and metrics for both modes.
+- Why **Exponential Averaging** is required to predict future CPU bursts, and why **Starvation** can occur.
+
+---
+
+## Non-Preemptive SJF vs. Preemptive SJF (SRTF)
+
+1. **Non-Preemptive SJF:** When the CPU becomes free, pick the arrived process with the smallest `Burst Time`. Once running, it runs uninterrupted until completion.
+2. **Preemptive SJF — Shortest Remaining Time First (SRTF):** Whenever a *new* process arrives in the Ready Queue with a CPU burst strictly *smaller* than the remaining time of the currently executing process, the kernel **preempts** the running process immediately.
+
+[[DIAGRAM:preemptive-compare]]
+
+---
+
+## Solved Example: Same Workload in SJF vs. SRTF
+
+Compare both modes on four processes:
+
+| Process | `AT` | `BT` |
+|---|---|---|
+| `P1` | `0` | `7` |
+| `P2` | `2` | `4` |
+| `P3` | `4` | `1` |
+| `P4` | `5` | `4` |
+
+### Case A — Non-Preemptive SJF
+- `t = 0`: Only `P1` arrived -> runs uninterrupted `[0..7]`.
+- `t = 7`: `P2(4), P3(1), P4(4)` have all arrived -> `P3` shortest -> runs `[7..8]`.
+- `t = 8`: `P2` and `P4` tie (`BT=4`); FCFS tie-breaker runs `P2` `[8..12]`, then `P4` `[12..16]`.
+
+```
+|   P1   | P3 |  P2  |  P4  |
+0        7    8     12     16
+```
+
+- **TAT:** `P1=7, P2=10, P3=4, P4=11` -> **Avg TAT = `8.0 ms`**
+- **WT:** `P1=0, P2=6, P3=3, P4=7` -> **Avg WT = `4.0 ms`**
+
+### Case B — Preemptive SJF (SRTF)
+- `t = 0..2`: `P1` runs (rem=`5`). At `t=2`, `P2(BT=4 < 5)` arrives and **preempts `P1`**.
+- `t = 2..4`: `P2` runs (rem=`2`). At `t=4`, `P3(BT=1 < 2)` arrives and **preempts `P2`**.
+- `t = 4..5`: `P3` runs and finishes (`CT = 5`).
+- `t = 5`: Ready pool is `P2(rem=2), P4(4), P1(5)` -> `P2` runs `[5..7]` (`CT = 7`).
+- `t = 7`: `P4(4)` beats `P1(5)` -> `P4` runs `[7..11]` (`CT = 11`), then `P1` runs `[11..16]` (`CT = 16`).
+
+```
+| P1 | P2 | P3 | P2 |  P4  |   P1   |
+0    2    4    5    7     11       16
+```
+
+| Process | `CT` | `TAT` | `WT` | `RT` |
+|---|---|---|---|---|
+| `P1` | `16` | `16` | `9` | `0` |
+| `P2` | `7` | `5` | `1` | `0` |
+| `P3` | `5` | `1` | `0` | `0` |
+| `P4` | `11` | `6` | `2` | `2` |
+
+- **Avg TAT:** \((16 + 5 + 1 + 6) / 4 = \mathbf{7.0\text{ ms}}\) | **Avg WT:** \((9 + 1 + 0 + 2) / 4 = \mathbf{3.0\text{ ms}}\)
+
+[[CHECK:chk-u02-l11-1]]
+
+---
+
+## Burst Prediction & Starvation
+
+In real operating systems, the kernel **cannot know exact future CPU burst lengths** beforehand! Instead, it predicts the next burst \(\tau_{n+1}\) using **Exponential Averaging** of past measured bursts \(t_n\):
+
+$$\tau_{n+1} = \alpha\, t_n + (1 - \alpha)\, \tau_n \quad (0 \le \alpha \le 1)$$
+
+### Two Major Drawbacks of SJF / SRTF
+1. **Prediction Complexity:** True optimal SJF is practically impossible without prior workload profiling.
+2. **Starvation:** If short processes keep arriving indefinitely, a long CPU-bound process waits forever in the Ready Queue. (**Fix:** *Aging*, gradually boosting waiting jobs' effective priority.)
+
+[[SIM:sim-cpu-scheduling]]
+
+[[CHECK:chk-u02-l11-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 02)
+
+- **Provably Optimal Average Waiting Time:** Among all scheduling algorithms for a fixed batch of jobs, SJF/SRTF achieves the mathematical minimum average waiting time.
+- Remember the Exponential Averaging formula \(\tau_{n+1} = \alpha t_n + (1-\alpha)\tau_n\) (when \(\alpha=0.5\), recent and historical weights balance equally).

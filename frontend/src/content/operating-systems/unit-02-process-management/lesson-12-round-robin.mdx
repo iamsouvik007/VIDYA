@@ -1,0 +1,81 @@
+# Round Robin Scheduling
+
+## Lesson Introduction & Objectives
+
+Interactive desktops and multi-user servers cannot let one process monopolize a core until completion. **Round Robin (RR)** fixes interactive responsiveness by giving every ready process a tiny, fixed turn called a **Time Quantum (`q`)** before rotating fairly to the next process.
+
+By the end of this lesson, you will understand:
+- How **Circular Ready Queues** and hardware timer preemption implement Round Robin.
+- How to construct an accurate **Round Robin Gantt Chart** with variable arrival times.
+- How tuning the **Time Quantum `q`** trades off responsiveness against context-switch overhead.
+
+---
+
+## Mechanism & Tie-Breaking Rule
+
+- **Type:** Strictly **Preemptive** (preempts upon time-slice expiry).
+- **Time Quantum (`q`):** Typically **10 ms to 100 ms** on general-purpose systems.
+- **Circular Queue Protocol:**
+  1. Scheduler pops the head process `P` from the FIFO Ready Queue.
+  2. If `remaining(P) <= q`, `P` runs until completion (`CT`) and exits the queue.
+  3. If `remaining(P) > q`, a timer interrupt preempts `P` after `q` ms, decrements `remaining(P) -= q`, and pushes `P` to the **tail** of the Ready Queue.
+- **Crucial Tie-Break Rule:** When one process arrives *during* or *exactly at* the moment another finishes its time quantum, **new arrivals normally enter the Ready Queue tail before the preempted process is re-queued** (if already present before time `t`, they precede the rotated process).
+
+[[DIAGRAM:preemptive-compare]]
+
+---
+
+## Solved Numerical Example (`q = 4`)
+
+Schedule these 4 processes under **Round Robin with Time Quantum `q = 4`**:
+
+| Process | `AT` | `BT` |
+|---|---|---|
+| `P1` | `0` | `5` |
+| `P2` | `1` | `3` |
+| `P3` | `2` | `1` |
+| `P4` | `3` | `2` |
+
+### Queue & Gantt Trace
+- `t = 0`: Ready Queue = `[P1]`. `P1` runs `0..4` (`rem = 1`). Meanwhile `P2(@1)`, `P3(@2)`, `P4(@3)` arrive -> Queue becomes `[P2, P3, P4, P1]`.
+- `t = 4`: `P2` runs `4..7` (`BT=3 <= 4`, finishes `CT = 7`). Queue = `[P3, P4, P1]`.
+- `t = 7`: `P3` runs `7..8` (`BT=1 <= 4`, finishes `CT = 8`). Queue = `[P4, P1]`.
+- `t = 8`: `P4` runs `8..10` (`BT=2 <= 4`, finishes `CT = 10`). Queue = `[P1]`.
+- `t = 10`: `P1` runs `10..11` (`rem=1 <= 4`, finishes `CT = 11`).
+
+```
+|   P1   |  P2  | P3 | P4 | P1 |
+0        4      7    8   10   11
+```
+
+| Process | `AT` | `BT` | `CT` | `TAT` | `WT` | `RT` |
+|---|---|---|---|---|---|---|
+| `P1` | `0` | `5` | `11` | `11` | `6` | `0` |
+| `P2` | `1` | `3` | `7` | `6` | `3` | `3` |
+| `P3` | `2` | `1` | `8` | `6` | `5` | `5` |
+| `P4` | `3` | `2` | `10` | `7` | `5` | `5` |
+
+- **Avg TAT:** \(30 / 4 = \mathbf{7.50\text{ ms}}\) | **Avg WT:** \(19 / 4 = \mathbf{4.75\text{ ms}}\) | **Avg RT:** \(13 / 4 = \mathbf{3.25\text{ ms}}\)
+
+[[CHECK:chk-u02-l12-1]]
+
+---
+
+## Tuning the Time Quantum (`q`)
+
+Choosing `q` is a delicate engineering balance:
+
+- **If `q -> infinity`:** Processes always finish within their first slice -> Round Robin degenerates identically into **FCFS**!
+- **If `q -> 0` (very tiny):** Response feels instantaneous, yet **Context Switch Overhead** explodes—CPU spends more cycles saving/restoring PCBs than executing programs.
+- **Practical Rule of Thumb:** Choose `q` so that roughly **80% of CPU bursts finish within a single quantum**, keeping context switches under `~1–5%` of total CPU time.
+
+[[SIM:sim-cpu-scheduling]]
+
+[[CHECK:chk-u02-l12-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 02)
+
+- Always draw **BOTH** the Gantt Chart **AND** the step-by-step **Ready Queue snapshot** in university exams so evaluators see why a newly arrived job runs before or after a preempted job.
+- State the key properties clearly: **Zero starvation, excellent interactive Response Time, degenerates to FCFS as \(q \to \infty\)**.

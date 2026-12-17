@@ -1,0 +1,57 @@
+# Disk Scheduling — SCAN and C-SCAN
+
+## Lesson Introduction & Objectives
+
+How do we achieve near-SSTF seek efficiency while eliminating SSTF's risk of starving faraway outer tracks? Model the disk arm exactly like a **building elevator**: sweep continuously in one direction servicing every waiting request along the way until reaching the end, then reverse or reset cleanly!
+
+By the end of this lesson, you will understand:
+- How **SCAN (Elevator Algorithm)** and **C-SCAN (Circular SCAN)** operate.
+- Worked head-movement solutions on the **`98, 183, 37, 122, 14, 124, 65, 67`** (`Start = 53`) dataset.
+- Why **C-SCAN** delivers far more **uniform wait times** than plain SCAN, plus practical **LOOK / C-LOOK** variants.
+
+---
+
+## 1. SCAN (Elevator Algorithm)
+
+- **Rule:** Disk arm starts moving in **one chosen direction** (`toward 0` OR `toward 199`), servicing every pending request in path until it **hits the physical end boundary (`0` or `199`)**. At the boundary, it reverses direction and sweeps back servicing remaining requests!
+- **Key Property:** Zero starvation—every track is guaranteed to be visited within one full round-trip sweep.
+
+### Worked Trace (`Start = 53`, Initially Moving Toward `0`)
+1. Moving **down toward `0`**: services **`37`**, then **`14`**, then touches boundary **`0`**.
+2. Reverses **up toward `199`**: services **`65 -> 67 -> 98 -> 122 -> 124 -> 183`**.
+- **Path:** **`53 -> 37 -> 14 -> 0 -> 65 -> 67 -> 98 -> 122 -> 124 -> 183`**
+- **Total SCAN Movement:** \((53 - 0) + (183 - 0) = 53 + 183 = \mathbf{236\text{ cylinders}}\)!
+- *(Note: Had the arm moved initially **up toward `199`**: `53 -> 65 -> 67 -> 98 -> 122 -> 124 -> 183 -> 199 -> 37 -> 14`, totaling \((199-53) + (199-14) = 146 + 185 = \mathbf{331\text{ cylinders}}\). Always check the question's initial head direction!)*
+
+[[CHECK:chk-u06-l07-1]]
+
+---
+
+## 2. C-SCAN (Circular SCAN)
+
+### Subtle Bias Inside Plain SCAN
+In SCAN, after the arm reverses from `0`, outer tracks (`180`) just had to wait while the arm swept `183 -> 0 -> 183`, whereas freshly arrived requests right *behind* the arm (`at track 20` just visited) get served again almost immediately on the return bounce! Thus **middle/end tracks see uneven wait times**.
+
+### How C-SCAN Solves Bias
+- **Rule:** Arm sweeps in **one active direction only** (e.g., `toward 199`). Upon hitting `199`, it **immediately jumps back to `0` WITHOUT servicing any requests during the return trip**, then resumes sweeping upward!
+- Treats all cylinders like a continuous **circular loop** (`199` wraps around to `0`), providing **uniform waiting time** across every track!
+
+### Worked Trace (`Start = 53`, Moving Up Toward `199`)
+- **Path:** **`53 -> 65 -> 67 -> 98 -> 122 -> 124 -> 183 -> 199 -> 0 -> 14 -> 37`**
+- **Total Movement (including `199 -> 0` return flyback per Silberschatz convention):**
+  $$(199 - 53) + (199 - 0) + (37 - 0) = 146 + 199 + 37 = \mathbf{382\text{ cylinders}}$$
+  *(Without counting flyback seek if exam excludes return jump: `146 + 37 = 183 cylinders`.)*
+
+### Practical Optimization: LOOK & C-LOOK
+Going all the way to empty boundary `0` or `199` wastes travel when no request sits past `14` or `183`! **LOOK** and **C-LOOK** act identically to SCAN/C-SCAN except the arm reverses/jumps **immediately at the last request (`14` / `183`)** instead of hitting unused edges (`0` / `199`).
+
+[[SIM:sim-disk-scheduling]]
+
+[[CHECK:chk-u06-l07-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 06)
+
+- Compare all 4 algorithms cleanly: **FCFS (`640`, fair/slow)**, **SSTF (`236`, fast/starvation risk)**, **SCAN (`236` down / `331` up, elevator hits edge)**, **C-SCAN (`382` up w/ flyback, uniform wait across tracks)**.
+- Always state clearly in university answers whether **`199 -> 0`** return flyback distance is included (`382` standard textbook vs `183` seek-only)!

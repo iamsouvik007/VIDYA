@@ -1,0 +1,319 @@
+import React, { useMemo, useState } from 'react';
+import { Play, Plus, RotateCcw, Trash2, Cpu } from 'lucide-react';
+import {
+  simulateCpuScheduling,
+  type CpuProcessInput,
+  type CpuSchedulingAlgorithm,
+} from '../../../content/operating-systems/algorithms';
+
+const PRESETS: Record<string, { label: string; processes: CpuProcessInput[]; algo: CpuSchedulingAlgorithm; quantum: number }> = {
+  convoy: {
+    label: 'Convoy Effect (FCFS vs SJF)',
+    algo: 'fcfs',
+    quantum: 4,
+    processes: [
+      { id: 'P1', arrivalTime: 0, burstTime: 24 },
+      { id: 'P2', arrivalTime: 0, burstTime: 3 },
+      { id: 'P3', arrivalTime: 0, burstTime: 3 },
+    ],
+  },
+  srtf: {
+    label: 'SJF vs SRTF Benchmark',
+    algo: 'srtf',
+    quantum: 4,
+    processes: [
+      { id: 'P1', arrivalTime: 0, burstTime: 7 },
+      { id: 'P2', arrivalTime: 2, burstTime: 4 },
+      { id: 'P3', arrivalTime: 4, burstTime: 1 },
+      { id: 'P4', arrivalTime: 5, burstTime: 4 },
+    ],
+  },
+  rr: {
+    label: 'Round Robin (q=4)',
+    algo: 'rr',
+    quantum: 4,
+    processes: [
+      { id: 'P1', arrivalTime: 0, burstTime: 5 },
+      { id: 'P2', arrivalTime: 1, burstTime: 3 },
+      { id: 'P3', arrivalTime: 2, burstTime: 1 },
+      { id: 'P4', arrivalTime: 3, burstTime: 2 },
+    ],
+  },
+};
+
+const PALETTE: Record<string, string> = {
+  P1: '#20C9B7',
+  P2: '#38BDF8',
+  P3: '#A78BFA',
+  P4: '#34D399',
+  P5: '#F4A261',
+  P6: '#FB7185',
+  IDLE: '#334155',
+};
+
+function colorForPid(pid: string, index: number): string {
+  if (PALETTE[pid]) return PALETTE[pid];
+  const fallback = ['#20C9B7', '#38BDF8', '#A78BFA', '#34D399', '#F4A261', '#FB7185'];
+  return fallback[index % fallback.length];
+}
+
+export const CpuSchedulingSimulator: React.FC = () => {
+  const [algorithm, setAlgorithm] = useState<CpuSchedulingAlgorithm>('fcfs');
+  const [quantum, setQuantum] = useState<number>(4);
+  const [processes, setProcesses] = useState<CpuProcessInput[]>(PRESETS.srtf.processes);
+
+  const result = useMemo(
+    () => simulateCpuScheduling(processes, algorithm, quantum),
+    [processes, algorithm, quantum]
+  );
+
+  const handleUpdate = (idx: number, field: 'arrivalTime' | 'burstTime', raw: string) => {
+    const val = Math.max(field === 'burstTime' ? 1 : 0, Math.min(99, Number(raw) || 0));
+    setProcesses((prev) => prev.map((p, i) => (i === idx ? { ...p, [field]: val } : p)));
+  };
+
+  const handleAddProcess = () => {
+    if (processes.length >= 6) return;
+    setProcesses((prev) => [
+      ...prev,
+      { id: `P${prev.length + 1}`, arrivalTime: prev.length, burstTime: 3 },
+    ]);
+  };
+
+  const handleRemoveProcess = (idx: number) => {
+    if (processes.length <= 1) return;
+    setProcesses((prev) => prev.filter((_, i) => i !== idx));
+  };
+
+  const applyPreset = (key: keyof typeof PRESETS) => {
+    const p = PRESETS[key];
+    setAlgorithm(p.algo);
+    setQuantum(p.quantum);
+    setProcesses(p.processes.map((item) => ({ ...item })));
+  };
+
+  return (
+    <div className="my-6 rounded-2xl border border-[#20C9B7]/30 bg-[#0D1618]/90 p-5 shadow-lg">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#20C9B7]/15 text-[#36E0CC]">
+            <Cpu className="h-4 w-4" />
+          </div>
+          <div>
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#20C9B7]">
+              Interactive Simulator
+            </div>
+            <h4 className="font-display text-base font-bold text-[#F5F7F7]">
+              CPU Scheduling & Gantt Chart Analyzer
+            </h4>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          {Object.entries(PRESETS).map(([key, item]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => applyPreset(key)}
+              className="rounded-lg border border-white/10 bg-[#142021] px-2.5 py-1 text-xs text-[#A3B1B0] transition hover:border-[#20C9B7]/40 hover:text-[#F5F7F7]"
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Controls */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-1.5">
+          {(
+            [
+              ['fcfs', 'FCFS'],
+              ['sjf', 'SJF (Non-Preemptive)'],
+              ['srtf', 'SRTF (Preemptive)'],
+              ['rr', 'Round Robin'],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setAlgorithm(id)}
+              className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                algorithm === id
+                  ? 'bg-[#20C9B7] text-[#080D0E] shadow-sm'
+                  : 'border border-white/10 bg-[#142021] text-[#A3B1B0] hover:text-[#F5F7F7]'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {algorithm === 'rr' && (
+          <label className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#142021] px-3 py-1.5 text-xs text-[#A3B1B0]">
+            <span>Quantum q =</span>
+            <input
+              type="number"
+              min={1}
+              max={20}
+              value={quantum}
+              onChange={(e) => setQuantum(Math.max(1, Math.min(20, Number(e.target.value) || 1)))}
+              className="w-12 rounded bg-[#080D0E] px-1.5 py-0.5 text-center font-mono text-[#36E0CC] outline-none ring-1 ring-white/10 focus:ring-[#20C9B7]"
+            />
+          </label>
+        )}
+      </div>
+
+      {/* Editable Process Inputs */}
+      <div className="mt-4 overflow-x-auto">
+        <table className="w-full min-w-[460px] text-left text-xs">
+          <thead>
+            <tr className="border-b border-white/10 text-[#748483]">
+              <th className="py-2 pr-3">Process</th>
+              <th className="py-2 pr-3">Arrival Time (AT)</th>
+              <th className="py-2 pr-3">Burst Time (BT)</th>
+              <th className="py-2 pr-3">Completion (CT)</th>
+              <th className="py-2 pr-3">Turnaround (TAT)</th>
+              <th className="py-2 pr-3">Waiting (WT)</th>
+              <th className="py-2 pr-3">Response (RT)</th>
+              <th className="py-2 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-white/5 font-mono">
+            {result.processes.map((proc, idx) => (
+              <tr key={proc.id} className="text-[#F5F7F7]">
+                <td className="py-2 pr-3 font-semibold" style={{ color: colorForPid(proc.id, idx) }}>
+                  {proc.id}
+                </td>
+                <td className="py-2 pr-3">
+                  <input
+                    type="number"
+                    min={0}
+                    max={99}
+                    aria-label={`${proc.id} Arrival Time`}
+                    value={processes[idx]?.arrivalTime ?? proc.arrivalTime}
+                    onChange={(e) => handleUpdate(idx, 'arrivalTime', e.target.value)}
+                    className="w-16 rounded bg-[#142021] px-2 py-1 text-[#F5F7F7] outline-none ring-1 ring-white/10 focus:ring-[#20C9B7]"
+                  />
+                </td>
+                <td className="py-2 pr-3">
+                  <input
+                    type="number"
+                    min={1}
+                    max={99}
+                    aria-label={`${proc.id} Burst Time`}
+                    value={processes[idx]?.burstTime ?? proc.burstTime}
+                    onChange={(e) => handleUpdate(idx, 'burstTime', e.target.value)}
+                    className="w-16 rounded bg-[#142021] px-2 py-1 text-[#F5F7F7] outline-none ring-1 ring-white/10 focus:ring-[#20C9B7]"
+                  />
+                </td>
+                <td className="py-2 pr-3 text-[#A3B1B0]">{proc.completionTime}</td>
+                <td className="py-2 pr-3 text-[#38BDF8]">{proc.turnaroundTime}</td>
+                <td className="py-2 pr-3 text-[#34D399]">{proc.waitingTime}</td>
+                <td className="py-2 pr-3 text-[#A78BFA]">{proc.responseTime}</td>
+                <td className="py-2 text-right">
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveProcess(idx)}
+                    disabled={processes.length <= 1}
+                    aria-label={`Remove ${proc.id}`}
+                    className="rounded p-1 text-[#748483] transition hover:bg-white/5 hover:text-[#FB7185] disabled:opacity-30"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <div className="mt-2 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleAddProcess}
+            disabled={processes.length >= 6}
+            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-[#142021] px-2.5 py-1 text-xs text-[#A3B1B0] hover:border-[#20C9B7]/40 hover:text-[#F5F7F7] disabled:opacity-40"
+          >
+            <Plus className="h-3.5 w-3.5" /> Add Process
+          </button>
+          <button
+            type="button"
+            onClick={() => applyPreset('srtf')}
+            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-[#142021] px-2.5 py-1 text-xs text-[#A3B1B0] hover:text-[#F5F7F7]"
+          >
+            <RotateCcw className="h-3 w-3" /> Reset
+          </button>
+        </div>
+      </div>
+
+      {/* Live Gantt Chart */}
+      <div className="mt-5 rounded-xl border border-white/10 bg-[#080D0E] p-4">
+        <div className="mb-2 flex items-center justify-between text-xs text-[#A3B1B0]">
+          <span className="flex items-center gap-1.5 font-medium text-[#F5F7F7]">
+            <Play className="h-3.5 w-3.5 text-[#20C9B7]" /> Execution Gantt Timeline
+          </span>
+          <span className="font-mono">Total Span: {result.totalTime} units</span>
+        </div>
+
+        <div className="flex w-full overflow-x-auto pb-2">
+          <div className="flex min-w-full items-stretch">
+            {result.gantt.map((seg, idx) => {
+              const duration = seg.end - seg.start;
+              const pct = result.totalTime > 0 ? Math.max(7, (duration / result.totalTime) * 100) : 15;
+              const bg = colorForPid(seg.processId, idx);
+              return (
+                <div
+                  key={`${seg.processId}-${seg.start}-${idx}`}
+                  style={{ width: `${pct}%` }}
+                  className="flex flex-col"
+                >
+                  <div
+                    className="flex h-10 items-center justify-center border-r border-[#080D0E] px-1 text-xs font-bold text-[#080D0E] first:rounded-l-lg last:rounded-r-lg"
+                    style={{
+                      backgroundColor: seg.processId === 'IDLE' ? '#1E293B' : bg,
+                      color: seg.processId === 'IDLE' ? '#94A3B8' : '#080D0E',
+                    }}
+                  >
+                    {seg.processId}
+                  </div>
+                  <div className="mt-1 flex justify-between font-mono text-[10px] text-[#748483]">
+                    <span>{seg.start}</span>
+                    {idx === result.gantt.length - 1 && <span>{seg.end}</span>}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Metrics Summary */}
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="rounded-xl border border-white/10 bg-[#142021]/80 p-3">
+          <div className="text-[11px] text-[#748483]">Avg Turnaround</div>
+          <div className="mt-0.5 font-mono text-lg font-bold text-[#38BDF8]">
+            {result.avgTurnaroundTime}
+          </div>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-[#142021]/80 p-3">
+          <div className="text-[11px] text-[#748483]">Avg Waiting</div>
+          <div className="mt-0.5 font-mono text-lg font-bold text-[#34D399]">
+            {result.avgWaitingTime}
+          </div>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-[#142021]/80 p-3">
+          <div className="text-[11px] text-[#748483]">Avg Response</div>
+          <div className="mt-0.5 font-mono text-lg font-bold text-[#A78BFA]">
+            {result.avgResponseTime}
+          </div>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-[#142021]/80 p-3">
+          <div className="text-[11px] text-[#748483]">CPU Utilization</div>
+          <div className="mt-0.5 font-mono text-lg font-bold text-[#20C9B7]">
+            {result.cpuUtilizationPct}%
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

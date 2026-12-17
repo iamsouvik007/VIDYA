@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import type { QuestNodeState } from '../../data/knowledgeQuest';
+import type { QuestNodeState } from '../../content/operating-systems/knowledgeQuest';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 export interface ConnectorSegmentPoint {

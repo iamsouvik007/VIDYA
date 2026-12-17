@@ -1,0 +1,58 @@
+# Scheduling Criteria and Performance Metrics
+
+## Lesson Introduction & Objectives
+
+How do engineers compare two CPU scheduling algorithms objectively? "Fast" is vague—an algorithm that maximizes batch throughput might leave an interactive terminal feeling sluggish. To benchmark schedulers rigorously, operating systems define **five standard Scheduling Criteria** and exact timing formulas.
+
+By the end of this lesson, you will understand:
+- All **5 CPU Scheduling Criteria** and whether each should be maximized or minimized.
+- Exact mathematical definitions for **Completion Time (`CT`)**, **Turnaround Time (`TAT`)**, **Waiting Time (`WT`)**, and **Response Time (`RT`)**.
+- How to compute metrics cleanly from any Gantt chart—including via the live **CPU Scheduling Simulator** embedded below.
+
+---
+
+## Five Standard Scheduling Criteria
+
+| Criterion | Formal Definition | Optimization Goal | Primarily Critical For |
+|---|---|---|---|
+| **CPU Utilization** | Fraction of total time CPU performs useful execution (`0%`–`100%`; typically `40%`–`90%` on real systems) | **Maximize** | General-purpose servers & cloud nodes |
+| **Throughput** | Number of processes completed per unit time | **Maximize** | Batch & backend data pipelines |
+| **Turnaround Time (`TAT`)** | Total wall-clock elapsed time from submission (`Arrival`) to completion | **Minimize** | Batch jobs & compile tasks |
+| **Waiting Time (`WT`)** | Total time spent waiting purely inside the **Ready Queue** (excludes CPU execution & I/O) | **Minimize** | Overall scheduler efficiency |
+| **Response Time (`RT`)** | Time elapsed from submission (`Arrival`) until the **first CPU response** (start of execution) | **Minimize** | Interactive UI, shells, and web APIs |
+
+[[DIAGRAM:scheduler-queues]]
+
+---
+
+## Master Metric Formulas
+
+Memorize these three algebraic relationships—they apply universally to *every* scheduling algorithm (preemptive or non-preemptive):
+
+1. **Turnaround Time:**
+   $$\text{TAT} = \text{Completion Time (CT)} - \text{Arrival Time (AT)}$$
+2. **Waiting Time:**
+   $$\text{WT} = \text{Turnaround Time (TAT)} - \text{Burst Time (BT)}$$
+3. **Response Time:**
+   $$\text{RT} = \text{First CPU Start Time} - \text{Arrival Time (AT)}$$
+
+> **Crucial Exam Insight:** For any **non-preemptive** scheduler without I/O blocking, once a process starts on the CPU it runs straight to completion—meaning **`Response Time == Waiting Time`**. Once preemption enters (like SRTF or Round Robin), a process can start promptly (`low RT`) and still wait later between slices (`higher WT`).
+
+[[CHECK:chk-u02-l09-1]]
+
+---
+
+## Try the Interactive CPU Scheduling Simulator
+
+Adjust arrival times, burst durations, or switch between **FCFS**, **SJF**, **SRTF**, and **Round Robin** below to observe how **Gantt charts**, **Average TAT**, **Average WT**, and **Average RT** change dynamically.
+
+[[SIM:sim-cpu-scheduling]]
+
+[[CHECK:chk-u02-l09-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 02)
+
+- Always double-check **idle gaps**: if all ready processes have finished before the next arrival time, `CPU Utilization = (Total Burst Time / Last Completion Time) × 100%`.
+- Never confuse **Waiting Time** (`TAT - BT`, total Ready Queue delay) with **Response Time** (`First Start - AT`, initial lag before first output).

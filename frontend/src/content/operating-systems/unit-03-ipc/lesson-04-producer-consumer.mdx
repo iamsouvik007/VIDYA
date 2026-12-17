@@ -1,0 +1,62 @@
+# Producer-Consumer Problem
+
+## Lesson Introduction & Objectives
+
+Almost every concurrent software pipeline—from streaming media players to compiler queues and network packet buffers—boils down to the **Bounded-Buffer Producer-Consumer Problem**: one entity generates data items into a finite shared array, while another removes and processes them.
+
+By the end of this lesson, you will understand:
+- Setup of the **Bounded Circular Buffer** (`buffer[N]`, `in`, `out`, `count`).
+- Why unsynchronized `sleep()` and `wakeup()` suffer from the fatal **Lost Wakeup Problem**.
+- Exact coordination requirements before applying **Semaphores** or **Monitors**.
+
+---
+
+## Problem Formulation
+
+Two processes (or groups of threads) share a fixed-size buffer of capacity **`N` slots**:
+- **Producer:** Generates new items, waits if the buffer is **full** (`count == N`), inserts item at `buffer[in]`, advances `in = (in + 1) % N`, increments `count++`.
+- **Consumer:** Waits if the buffer is **empty** (`count == 0`), extracts item from `buffer[out]`, advances `out = (out + 1) % N`, decrements `count--`.
+
+### Three Synchronization Constraints
+1. **No Buffer Overflow:** Producer must block when `count == N`.
+2. **No Buffer Underflow:** Consumer must block when `count == 0`.
+3. **Buffer Integrity (Mutual Exclusion):** Producer and Consumer must never update `count` or shared pointers simultaneously.
+
+[[DIAGRAM:producer-consumer-sem]]
+
+[[CHECK:chk-u03-l04-1]]
+
+---
+
+## Naive Sleep/Wakeup and the Lost Wakeup Bug
+
+Busy-waiting (`while (count == N);`) burns CPU needlessly. A naive alternative puts processes to sleep via `sleep()` and wakes peers via `wakeup()`:
+
+```c
+// FLAWED Consumer                        // FLAWED Producer
+void consumer(void) {                     void producer(void) {
+    while (true) {                            while (true) {
+        if (count == 0) sleep();                  item = produce_item();
+        item = remove_item();                     if (count == N) sleep();
+        count--;                                  insert_item(item);
+        if (count == N - 1) wakeup(prod);         count++;
+    }                                             if (count == 1) wakeup(cons);
+}                                             }
+                                          }
+```
+
+### Tracing the Fatal **Lost Wakeup** Race (`count == 0`)
+1. Consumer checks `if (count == 0)` -> evaluates to **TRUE**. *(Before calling `sleep()`, Consumer is preempted!)*
+2. Producer runs: produces an item, inserts it into `buffer[0]`, increments `count` from `0 -> 1`.
+3. Producer sees `count == 1` -> calls **`wakeup(consumer)`**! Since Consumer is *not asleep yet*, **the wakeup signal vanishes into thin air**!
+4. Consumer resumes on line `sleep()` and **falls asleep permanently**, thinking `count == 0`.
+5. Eventually Producer fills all `N` slots, sees `count == N`, and calls `sleep()` too. **Both Producer and Consumer are deadlocked forever!**
+
+[[CHECK:chk-u03-l04-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 03)
+
+- Memorize why `sleep()`/`wakeup()` fails without an atomic counter: a **preemption window between reading `count == 0` and executing `sleep()`** discards the `wakeup()` signal forever (**Lost Wakeup Problem**).
+- Note that solving Producer-Consumer requires **two signals** (empty slots available + filled slots available) plus **mutual exclusion** around buffer indices—solved cleanly in the next lesson using **Semaphores**.

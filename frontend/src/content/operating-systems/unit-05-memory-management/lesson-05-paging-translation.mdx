@@ -1,0 +1,54 @@
+# Paging and Address Translation
+
+## Lesson Introduction & Objectives
+
+Contiguous allocation breaks down whenever processes expand or leave Swiss-cheese external holes in RAM. **Paging** revolutionizes memory management by separating a process's contiguous *logical* view from **non-contiguous physical RAM placement**, eliminating **External Fragmentation** completely.
+
+By the end of this lesson, you will understand:
+- Fixed-size **Pages** (logical) vs. **Frames** (physical) and how **Page Allocation** works.
+- Splitting a logical address into **Page Number (`p`)** and **Page Offset (`d`)**.
+- Complete binary and decimal **Address Translation** using the **Page Table**.
+
+---
+
+## Core Principle: Pages, Frames & Page Tables
+
+1. Break physical memory into fixed-size equal chunks called **Frames** (typically power-of-2 sizes like **4 KB** = \(2^{12}\) bytes).
+2. Break each process's logical address space into equal-sized chunks of the *exact same size* called **Pages**.
+3. Keep a **Free-Frame List** in kernel memory. To run an \(N\)-page process, allocate *any* \(N\) available frames anywhere in physical RAM—they do **not** need to be adjacent!
+4. Maintain a per-process **Page Table** mapping each logical page number `p` -> its assigned physical frame number `f`.
+
+> **Fragmentation Verdict:** **External Fragmentation = ZERO!** Any free frame fits any process page. However, if a process's total size is not an exact multiple of the page size, its *final* page suffers **Internal Fragmentation** (averaging half a page per process).
+
+[[DIAGRAM:paging-translation]]
+
+[[CHECK:chk-u05-l05-1]]
+
+---
+
+## Logical-to-Physical Address Splitting
+
+Every CPU-generated logical address of \(m\) bits is partitioned cleanly into two bitfields where Page Size \(= 2^n\) bytes:
+- **High-order `(m - n)` bits -> Page Number (`p`):** Indexes into the process's **Page Table** (`frame f = PageTable[p]`).
+- **Low-order `n` bits -> Page Offset (`d`):** Passed *unchanged* to specify the exact byte inside frame `f`.
+
+$$\text{Physical Address} = (f \times \text{Page Size}) + d \quad \text{(or bitwise: concatenate } f \parallel d\text{)}$$
+
+### Solved Numerical Translation Example
+Suppose:
+- Logical address space has **16-bit addresses** (`64 KB`), and **Page Size = 4 KB = \(2^{12}\) bytes** (`n = 12` offset bits, leaving `16 - 12 = 4` bits for `p` -> `16` pages).
+- Page Table shows `Page 2 -> Frame 6`.
+- CPU reads logical decimal address **`9000`** (`0x2328`):
+  1. **Page Number (`p`):** \(\lfloor 9000 / 4096 \rfloor = \mathbf{2}\) (top 4 bits `0010`).
+  2. **Page Offset (`d`):** \(9000 \bmod 4096 = \mathbf{808}\) (low 12 bits).
+  3. **Lookup:** `PageTable[2] = Frame 6`.
+  4. **Physical Address:** \((6 \times 4096) + 808 = 24576 + 808 = \mathbf{25384}\)!
+
+[[CHECK:chk-u05-l05-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 05)
+
+- Always emphasize: **Page Size ALWAYS equals Frame Size** (and is always a power of 2 so bit extraction replaces costly integer division!).
+- Show both **Integer arithmetic** (`p = L / S`, `d = L % S`, `P = f * S + d`) and **Bitwise concatenation** (`[p | d] -> [f | d]`) cleanly.

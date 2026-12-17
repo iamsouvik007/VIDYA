@@ -1,0 +1,66 @@
+# Memory Management and Address Mapping
+
+## Lesson Introduction & Objectives
+
+When multiple programs sit inside RAM concurrently, two programs might both assume they own address `0x1000`. If left unchecked, Process A could overwrite Process B's variables or the OS kernel itself! **Memory Management** isolates every process inside its own safe logical view and maps addresses into physical RAM frames dynamically.
+
+By the end of this lesson, you will understand:
+- Why **Memory Protection (`Base` and `Limit` registers)** starts in hardware.
+- The **3 Address Binding Stages**: Compile-Time, Load-Time, and Execution-Time.
+- The crucial difference between **Logical (Virtual) Address** and **Physical Address**.
+- How the **Memory-Management Unit (MMU)** translates addresses transparently at runtime.
+
+---
+
+## Address Binding Stages
+
+Instructions inside source code use symbolic names (`sum`), which compilers convert into numeric memory addresses across three possible binding times:
+
+| Binding Stage | When Physical Address Is Fixed | Key Property |
+|---|---|---|
+| **1. Compile Time** | Exact RAM location known at compilation | Generates **Absolute Code**; moving the program requires **recompilation** (used in tiny MS-DOS `.COM` / bare-metal microcontrollers). |
+| **2. Load Time** | Exact RAM address unknown at compile time | Compiler generates **Relocatable Code**; loader adds final starting address when loading into RAM. Moving in RAM still forces reloading. |
+| **3. Execution Time (Runtime)** | Process can move dynamically across RAM during execution! | Requires hardware **MMU** support; standard in Linux, Windows, macOS. |
+
+---
+
+## Logical Address vs. Physical Address
+
+- **Logical Address (Virtual Address):** Generated directly by the **CPU** during instruction execution (e.g., `0x0040`). All user code pointers hold logical addresses.
+- **Physical Address:** Seen by the **RAM memory controller** on the address bus (actual DRAM hardware location, e.g., `0x14040`).
+
+### Distinction by Binding Stage
+- Under **Compile-Time** and **Load-Time** binding, `Logical Address == Physical Address`.
+- Under **Execution-Time** binding, **`Logical Address != Physical Address`**—and the user process **never sees its real Physical Address**!
+
+[[DIAGRAM:logical-physical-map]]
+
+[[CHECK:chk-u05-l01-1]]
+
+---
+
+## Hardware Address Mapping: The MMU & Relocation Register
+
+The **Memory-Management Unit (MMU)** is a dedicated hardware circuit sitting directly between the CPU and physical RAM bus performing zero-latency address mapping on every instruction fetch and load/store.
+
+### Simple Dynamic Relocation Model (`Relocation` + `Limit` Registers)
+1. CPU issues logical address `L` (always checked `0 <= L < Limit`—if `L >= Limit`, MMU immediately raises a **Trap / Segmentation Fault**!).
+2. MMU adds the **Relocation Register (`Base`)** automatically:
+   $$\text{Physical Address} = \text{Logical Address} + \text{Relocation Register}$$
+
+*Example:* If `Relocation Register = 14000` and CPU reads `L = 346`:
+- Valid `346 < Limit`? Assuming `Limit = 4000`, Yes!
+- Physical RAM address sent on bus = `346 + 14000 = 14346`.
+
+### Dynamic Loading & Dynamic Linking
+- **Dynamic Loading:** Subroutines (like rarely used error handlers) stay on disk until first invoked—saving RAM without OS changes.
+- **Dynamic Linking (Shared Libraries: `.dll`, `.so`):** Standard libraries (`libc.so`) are loaded **once** in physical RAM and shared by dozens of processes via **stub** lookup at runtime rather than duplicating library code inside every binary.
+
+[[CHECK:chk-u05-l01-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 05)
+
+- Always contrast **Compile-time, Load-time, and Execution-time binding** clearly and state when `Logical == Physical` vs. `Logical != Physical`.
+- Draw the **MMU Dynamic Relocation diagram** showing BOTH the **`< Limit` bounds check (raising trap on violation)** AND `+ Relocation Register` addition!

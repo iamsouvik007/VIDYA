@@ -1,0 +1,55 @@
+# Directory Structure and File System Architecture
+
+## Lesson Introduction & Objectives
+
+Disks store millions of files across gigabytes or terabytes of blocks. Without logical folders (**Directories**) organizing names cleanly and a modular **File System Architecture** separating path lookups from hardware sector reads, finding a single document would be chaos.
+
+By the end of this lesson, you will understand:
+- Logical **Directory Operations** (`search`, `create`, `delete`, `list`, `rename`, `traverse`).
+- Evolution of **5 Directory Structures**: Single-Level, Two-Level, **Tree-Structured**, **Acyclic-Graph**, and **General Graph**.
+- **Hard Links vs. Symbolic (Soft) Links** (`aliasing` & garbage collection).
+- **Layered File System Architecture** (`Logical -> File-Org -> Basic FS -> I/O Control`).
+
+---
+
+## Logical Directory Structures
+
+| Structure | Organization | Key Pros & Cons |
+|---|---|---|
+| **1. Single-Level** | All users share **one flat directory**. | Simplest design, yet fails instantly due to **Naming Collisions** (two users cannot both name a file `notes.txt`!). |
+| **2. Two-Level** | Master File Directory (**MFD**) points to separate per-user **UFD** directories. | Isolates users cleanly (`/alice/notes.txt`, `/bob/notes.txt`), yet forbids sub-folder grouping inside a user's workspace. |
+| **3. Tree-Structured** | Arbitrary hierarchy of directories & subdirectories (**Absolute** paths `/usr/bin/gcc` vs. **Relative** paths `./src`). | Industry standard! Clean organization; **zero sharing** of subtrees without breaking strict tree invariants. |
+| **4. Acyclic-Graph** | Allows **shared subdirectories/files** via **Links** while forbidding cycles. | Enables team sharing! **Hard Links** point directly to the same `inode` (uses reference counter); **Symbolic Links** store target path strings (can become *dangling pointers* if original is deleted!). |
+| **5. General Graph** | Allows arbitrary cyclic directory links. | Risk of **infinite recursion during traversal** and **unreclaimed self-referencing islands** (`reference count > 0` forever unless running costly **Garbage Collection**!). |
+
+[[DIAGRAM:free-space-directory]]
+
+[[CHECK:chk-u06-l09-1]]
+
+---
+
+## Layered File System Structure
+
+A file system is organized as a modular vertical stack where each layer transforms high-level concepts closer to raw disk sectors:
+
+1. **Application Programs** (`open("/home/a.txt")`)
+2. **Logical File System:** Manages metadata, **File Control Blocks (`FCB` / UNIX `inode`)**, permissions, and directory path resolution.
+3. **File-Organization Module:** Translates **Logical Block numbers (`0..k`)** -> **Physical Disk Block addresses** using allocation tables and tracks free blocks.
+4. **Basic File System:** Issues generic hardware commands (*"read physical drive 1, block 512"*) and manages in-RAM **Buffer Cache**.
+5. **I/O Control (Device Drivers & Interrupt Handlers):** Generates exact controller bitstreams (`LBA`, DMA setup).
+6. **Hardware Devices** (HDD platters / NVMe NAND controller).
+
+### Core On-Disk & In-Memory Control Blocks
+- **Boot Control Block:** First sector(s) of a volume containing bootstrap code if OS resides here (`Superblock` sits right after).
+- **Volume Control Block (`Superblock` in UNIX / Master File Table in NTFS):** Stores block count, block size, free-block count, and free-inode table.
+- **Directory Structure:** Maps filenames -> `inode` numbers.
+- **File Control Block (`FCB` / `inode`):** Stores permissions, ownership, timestamps, size, and disk data-block pointers.
+
+[[CHECK:chk-u06-l09-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 06)
+
+- Trace all **5 Directory Structures** clearly, explaining the **Reference Count vs. Dangling Pointer** difference between **Hard Links** and **Symbolic Links**.
+- Sketch all **6 vertical layers** of File System Architecture and state the exact function of **`Superblock` vs. `FCB / inode`**.

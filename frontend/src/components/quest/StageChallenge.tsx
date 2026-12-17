@@ -5,7 +5,7 @@ import {
   computeQuestStars,
   type KnowledgeQuestUnit,
   type QuestStageDefinition,
-} from '../../data/knowledgeQuest';
+} from '../../content/operating-systems/knowledgeQuest';
 import ChallengeTask, {
   createInitialDraft,
   evaluateTaskDraft,
@@ -20,6 +20,7 @@ interface StageChallengeProps {
   unit: KnowledgeQuestUnit;
   stage: QuestStageDefinition;
   alreadyClaimedXpBefore: boolean;
+  alreadyClaimedCoinsBefore?: boolean;
   hasNextStage: boolean;
   onRecordResult: (
     stageId: string,
@@ -27,7 +28,8 @@ interface StageChallengeProps {
     stars: 0 | 1 | 2 | 3,
     passed: boolean,
     xpReward: number,
-    missedTopics: string[]
+    missedTopics: string[],
+    coinReward?: number
   ) => void;
   onUnlockAndNextStage?: () => void;
   onExitToMap: () => void;
@@ -98,7 +100,15 @@ export default function StageChallenge({
     );
 
     setStageCompleted(true);
-    onRecordResult(stage.id, accuracy, stars, passed, stage.xpReward, missedTopics);
+    onRecordResult(
+      stage.id,
+      accuracy,
+      stars,
+      passed,
+      stage.xpReward,
+      missedTopics,
+      stage.coinReward
+    );
   };
 
   const handleReplay = () => {

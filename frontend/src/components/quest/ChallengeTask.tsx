@@ -12,7 +12,7 @@ import type {
   QuestTask,
   QuestMatchingTask,
   QuestDiagramKey,
-} from '../../data/knowledgeQuest';
+} from '../../content/operating-systems/knowledgeQuest';
 
 export interface TaskAnswerSubmission {
   summaryLabel: string;

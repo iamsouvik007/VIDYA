@@ -4,19 +4,20 @@ import {
   Trophy,
   Zap,
   Star,
+  Coins,
   Flame,
   ArrowRight,
   Lock,
   BookOpen,
 } from 'lucide-react';
-import type { EvaluatedQuestUnit } from '../../data/knowledgeQuest';
-import type { OSLessonDefinition } from '../../data/osCurriculum';
+import type { EvaluatedQuestUnit } from '../../content/operating-systems/knowledgeQuest';
+import type { OSLessonMeta } from '../../content/operating-systems/types';
 
 interface QuestUnitHeaderProps {
   evaluatedUnit: EvaluatedQuestUnit;
   streakDays: number;
   onContinueQuest: () => void;
-  onJumpToLesson: (lesson: OSLessonDefinition) => void;
+  onJumpToLesson: (lesson: OSLessonMeta) => void;
 }
 
 export default function QuestUnitHeader({
@@ -34,6 +35,8 @@ export default function QuestUnitHeader({
     stagesPassedCount,
     totalXpEarned,
     totalXpPossible,
+    totalCoinsEarned,
+    totalCoinsPossible,
     totalStarsEarned,
     totalStarsPossible,
     rank,
@@ -101,6 +104,13 @@ export default function QuestUnitHeader({
               <Star size={13} className="text-[#F4A261] fill-[#F4A261]" />
               <span>
                 {totalStarsEarned} / {totalStarsPossible} Stars
+              </span>
+            </span>
+
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#080D0E]/75 border border-[rgba(244,162,97,0.28)] text-[#FDBA74] tabular-nums">
+              <Coins size={13} className="text-[#F4A261]" />
+              <span>
+                {totalCoinsEarned} / {totalCoinsPossible} Coins
               </span>
             </span>
 

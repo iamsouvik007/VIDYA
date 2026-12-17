@@ -1,5 +1,5 @@
 import React from 'react';
-import type { EvaluatedQuestStage } from '../../data/knowledgeQuest';
+import type { EvaluatedQuestStage } from '../../content/operating-systems/knowledgeQuest';
 import QuestConnector, { ConnectorSegmentPoint } from './QuestConnector';
 import QuestNode from './QuestNode';
 import QuestMascot from './QuestMascot';

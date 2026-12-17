@@ -1,0 +1,61 @@
+# Deadlock Prevention
+
+## Lesson Introduction & Objectives
+
+Four strategies exist for coping with deadlocks: **Ignore (`Ostrich Algorithm`)**, **Prevention**, **Avoidance**, and **Detection & Recovery**. **Deadlock Prevention** takes a proactive, structural approach: design system rules so that *at least one* of the four Coffman conditions can **never occur**.
+
+By the end of this lesson, you will understand:
+- Exactly how to violate each of the **4 Coffman Conditions**.
+- Practical feasibility, performance costs, and starvation risks of each prevention technique.
+- Why **Total Resource Ordering** (`breaking Circular Wait`) is the industry favorite.
+
+---
+
+## Attacking Each Coffman Condition
+
+[[DIAGRAM:deadlock-prevention-avoidance]]
+
+### 1. Breaking Mutual Exclusion
+- **Approach:** Share resources simultaneously wherever possible (e.g., **read-only files**, print spooling daemon queuing print jobs onto disk rather than letting programs directly lock the printer).
+- **Fundamental Limitation:** **Cannot be applied to intrinsically non-shareable hardware or mutex locks!** Two threads cannot write concurrently to the same memory lock or tape drive without corruption.
+
+### 2. Breaking Hold and Wait
+Ensure a process *never* holds one resource while waiting for another:
+- **Protocol A (All-or-Nothing Upfront):** Require every process to request and receive **all** resources before starting execution.
+- **Protocol B (Release Before Requesting):** Allow a process to request new resources *only* when it currently holds **zero** allocated resources (it must release existing locks first).
+- **Drawbacks:** Very **low resource utilization** (a process holds a tape drive idle for 2 hours though it only needs it in the last 5 minutes) and risk of **Starvation** if popular resources stay busy.
+
+[[CHECK:chk-u04-l02-1]]
+
+---
+
+### 3. Breaking No Preemption
+- **Approach:** If a process holding resources requests another resource that cannot be immediately allocated, **forcibly release all currently held resources**! The process restarts only once it can regain *both* old and new resources together.
+- **Alternative:** If `P1` waits on a resource held by waiting process `P2`, preempt `P2`'s resource and hand it to `P1`.
+- **Feasibility:** Works cleanly only for resources whose state is **easily saved and restored later** (like **CPU registers** during context switching or **RAM pages** swapped to disk). Virtually **impossible** for mutex locks or half-printed pages!
+
+### 4. Breaking Circular Wait (Most Practical!)
+- **Approach:** Impose a strict **total numerical ordering** \(F(R)\) across all resource types (e.g., `F(TapeDrive) = 1`, `F(Disk) = 5`, `F(Printer) = 12`). Enforce one rule:
+  > **Processes may request resources ONLY in strictly increasing order of enumeration:** to request `R_j`, you may only hold resources `R_i` with \(F(R_i) < F(R_j)\).
+- **Proof Deadlock Becomes Impossible:** Suppose a cycle existed: \(P_0\) holds \(R_0\) waiting for \(R_1\), \(P_1\) holds \(R_1\) waiting for \(R_2\), ..., \(P_k\) holds \(R_k\) waiting for \(R_0\). That implies \(F(R_0) < F(R_1) < \dots < F(R_k) < F(R_0)\) — i.e., \(F(R_0) < F(R_0)\), a mathematical contradiction!
+- **Real-World Adoption:** Linux kernel lock-ordering (`lockdep` validator) and database row-lock ordering (`always lock smaller Account ID before larger Account ID`) prevent distributed deadlocks every day using this exact rule!
+
+[[CHECK:chk-u04-l02-2]]
+
+---
+
+## Summary Comparison Table
+
+| Target Condition | Prevention Technique | Major Strength | Major Weakness |
+|---|---|---|---|
+| **Mutual Exclusion** | Read-only sharing / Spooling | Zero locking delays | Impossible for inherently mutex resources |
+| **Hold & Wait** | Request all upfront / release-first | Simple static enforcement | Low utilization & high starvation risk |
+| **No Preemption** | Forcible rollback on block | Works well for CPU/RAM | Fails for mutexes, transactions & printers |
+| **Circular Wait** | Strict ascending lock numbering | Mathematically airtight & practical | Needs developer lock hierarchy discipline |
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 04)
+
+- Explain **all 4 prevention strategies systematically** and remember the **proof by contradiction** \(F(R_0) < F(R_0)\) showing how ascending numbering forbids Circular Wait.
+- Contrast **Prevention** (*structural impossibility by breaking 1 Coffman rule*) vs. **Avoidance** (*dynamic checking via Banker's Algorithm before each allocation*).

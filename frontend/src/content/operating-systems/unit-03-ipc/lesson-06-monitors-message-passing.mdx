@@ -1,0 +1,69 @@
+# Event Counters, Monitors and Message Passing
+
+## Lesson Introduction & Objectives
+
+Semaphores are powerful yet notoriously error-prone: misplace a single `wait()` and `signal()`, and an application silently deadlocks or corrupts shared memory. To raise the abstraction level, OS designers created **Event Counters**, language-level **Monitors**, and distributed **Message Passing** channels.
+
+By the end of this lesson, you will understand:
+- How **Event Counters** (`read`, `advance`, `await`) eliminate mutual exclusion requirements for monotonic events.
+- Structure and semantics of a **Monitor** with **`condition` variables** (`wait()` / `signal()`).
+- **Hoare vs. Mesa** monitor signaling semantics.
+- **Direct vs. Indirect** and **Synchronous vs. Asynchronous Message Passing**.
+
+---
+
+## 1. Event Counters (Reed & Kanodia)
+
+An **Event Counter `E`** is an integer variable that starts at `0` and **only ever increases monotonically** (useful for tracking counts like total items produced vs. consumed without locks):
+
+1. **`read(E)`:** Returns the current value of `E`.
+2. **`advance(E)`:** Atomically increments `E` by `1` and wakes any threads waiting for that threshold.
+3. **`await(E, v)`:** Blocks the calling process until `E >= v`.
+
+In Producer-Consumer with `in` and `out` event counters (`N` slots), the Producer simply runs `await(out, seq - N + 1)` before writing slot `seq % N` and calling `advance(in)`—no explicit `mutex` required when single-producer/single-consumer write separate slots!
+
+---
+
+## 2. Monitors (High-Level Synchronization Construct)
+
+A **Monitor** is an object-oriented abstraction (`monitor` module in Concurrent Pascal / Java `synchronized` methods) encapsulating:
+- Private shared data fields (inaccessible directly from outside).
+- Public procedures operating on that data.
+- **Automatic Mutual Exclusion Guarantee:** The compiler ensures **at most ONE thread** can be active inside any monitor procedure at any instant!
+
+[[DIAGRAM:monitors-message-passing]]
+
+### Condition Variables Inside Monitors
+Because a thread holding the monitor lock may need to pause until a specific state holds (e.g., buffer not empty), monitors provide **Condition Variables** (`condition x;`):
+- **`x.wait()`:** The caller **releases the monitor entry lock** and blocks inside condition queue `x` until another thread executes `x.signal()`.
+- **`x.signal()`:** Resumes *one* thread waiting on queue `x` (unlike semaphore `signal()`, **if nobody is waiting on `x`, `x.signal()` does NOTHING—it has NO memory!**).
+
+| Semantics | What Happens Right After `P` Calls `x.signal()` Waking `Q`? | Implementation Rule |
+|---|---|---|
+| **Hoare Semantics** | Signaling thread `P` **yields immediately** and `Q` enters monitor right away (so `if (!ready)` check suffices). | Complex context handoff; rarely built natively. |
+| **Mesa Semantics** | Signaling thread `P` **continues running until exit**; `Q` re-enters the Ready/Entry queue later. | Used in **Java, POSIX pthreads (`pthread_cond_wait`)**, C++ (`std::condition_variable`). Always use **`while (!condition) wait()`**! |
+
+[[CHECK:chk-u03-l06-1]]
+
+---
+
+## 3. Message Passing
+
+In distributed systems or microkernels lacking shared RAM, processes communicate explicitly via **`send(destination, message)`** and **`receive(source, message)`**:
+
+1. **Naming:**
+   - **Direct Communication:** Process names peer explicitly (`send(P, msg)` / `receive(Q, msg)`). Symmetric or Asymmetric addressing.
+   - **Indirect Communication:** Messages flow through shared **Mailboxes / Ports (`A`)** (`send(A, msg)` / `receive(A, msg)`), enabling one-to-many or broker pipelines.
+2. **Synchronization (Blocking vs. Non-Blocking):**
+   - **Blocking `send` (Synchronous):** Sender pauses until receiver accepts message.
+   - **Non-blocking `send` (Asynchronous):** Sender drops message in kernel queue and continues immediately.
+   - When *both* `send` and `receive` are blocking -> **Rendezvous** (zero buffering needed!).
+
+[[CHECK:chk-u03-l06-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 03)
+
+- State the defining difference between a **Semaphore `signal()`** (*always increments counter; remembered even if queue empty*) and a **Monitor Condition `x.signal()`** (*no effect if queue empty; forgets immediately*).
+- Highlight **Mesa (`while` loop re-check)** vs. **Hoare (`if` transfer)** cleanly—a classic viva & written-exam question.

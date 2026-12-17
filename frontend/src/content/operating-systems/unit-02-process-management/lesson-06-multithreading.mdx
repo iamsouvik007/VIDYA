@@ -1,0 +1,61 @@
+# Thread Types and Multithreading
+
+## Lesson Introduction & Objectives
+
+Threads do not automatically require kernel awareness—some threading libraries manage everything purely inside user space, while OS kernels schedule others directly. Understanding **User-Level Threads**, **Kernel-Level Threads**, and the **3 Multithreading Mapping Models** explains how modern runtimes balance speed against true multicore parallelism.
+
+By the end of this lesson, you will understand:
+- Differences between **User-Level Threads (ULT)** and **Kernel-Level Threads (KLT)**.
+- How **Many-to-One**, **One-to-One**, and **Many-to-Many** multithreading models work.
+- Why blocking syscalls break Many-to-One execution unless kernel-supported.
+
+---
+
+## Types of Threads: User-Level vs. Kernel-Level
+
+| Feature | User-Level Threads (ULT) | Kernel-Level Threads (KLT) |
+|---|---|---|
+| **Managed By** | User-space runtime library (e.g., POSIX user libraries, Green Threads) | OS Kernel directly (`pthreads` on Linux, Windows Threads) |
+| **Kernel Awareness** | Kernel sees only *one* single-threaded process | Kernel schedules every thread independently in its thread table |
+| **Creation & Switch Speed** | Very fast — simple user function call, no trap (`Mode Bit` stays `1`) | Slower — requires System Call & Kernel Mode transition |
+| **Blocking Syscall Impact** | One thread making a blocking `read()` blocks the **entire process**! | Other threads of the same process keep running seamlessly |
+| **Multicore Parallelism** | Cannot run multiple threads simultaneously on multiple CPU cores | True parallel execution across multiple CPU cores |
+
+[[DIAGRAM:ult-vs-klt]]
+
+[[CHECK:chk-u02-l06-1]]
+
+---
+
+## Multithreading Models
+
+To run programs written with user threads on actual hardware, operating systems map **User Threads** onto **Kernel Threads** using one of three classical models:
+
+[[DIAGRAM:multithreading-models]]
+
+### 1. Many-to-One Model (\(N:1\))
+- Many user-level threads map onto **one** kernel thread.
+- **Advantage:** Thread management in user space is blazingly fast.
+- **Disadvantages:** Entire process stalls if any user thread executes a blocking syscall; **zero multicore parallelism** (kernel sees only 1 schedulable entity).
+- *Historical example:* Early Java Green Threads, GNU Portable Threads (`pth`).
+
+### 2. One-to-One Model (\(1:1\))
+- Each user-level thread maps directly to a dedicated **kernel thread**.
+- **Advantages:** Full concurrency even when one thread blocks on I/O; scales linearly across multiple CPU cores.
+- **Disadvantage:** Creating each user thread incurs kernel-thread allocation overhead, so OS limits maximum threads (`ulimit`).
+- *Real-world examples:* **Linux (`NPTL pthreads`), Windows Threads**.
+
+### 3. Many-to-Many Model (\(M:N\)) — & Two-Level Variant
+- Multiplexes \(M\) user threads onto a smaller or equal pool of \(N\) kernel threads (\(M \ge N\)).
+- **Advantages:** Developers can spawn thousands of lightweight user tasks (like goroutines/fibers) without exhausting kernel memory, while kernel threads utilize multiple CPU cores and avoid total blocking.
+- **Two-Level Hybrid:** Same as Many-to-Many, plus allows critical latency-sensitive threads to be pinned directly (`bound`) \(1:1\) to a kernel thread.
+- *Modern analogue:* **Go runtime scheduler (M:N goroutines onto OS threads)**.
+
+[[CHECK:chk-u02-l06-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 02)
+
+- Compare **ULT vs KLT** using a structured 5-row table focusing on **speed vs blocking vs multicore parallelism**.
+- Always sketch all three mapping diagrams (**Many-to-One, One-to-One, Many-to-Many**) showing the boundary line between **User Space** and **Kernel Space**.

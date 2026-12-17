@@ -1,0 +1,49 @@
+# Directory Implementation and File System Performance
+
+## Lesson Introduction & Objectives
+
+Having files indexed cleanly solves only half the speed puzzle: opening `/usr/include/stdio.h` still requires scanning directories for `'usr'`, `'include'`, and `'stdio.h'`—and reading/writing data hits disk platters unless the OS caches wisely in RAM!
+
+By the end of this lesson, you will understand:
+- **Linear List** vs. **Hash Table** directory implementations and time complexity trade-offs.
+- **File System Efficiency & Performance Techniques**: Disk Cache, **Unified Buffer Cache**, **Free-Behind**, and **Read-Ahead**.
+- Synchronous vs. Asynchronous metadata updates (**Synchronous Writes vs. Caching Recovery**).
+
+---
+
+## Directory Implementation Strategies
+
+How are `(filename -> inode / FCB pointer)` records stored physically inside a directory file?
+
+| Strategy | Lookup Complexity | Insert / Delete | Core Limitation & Fix |
+|---|---|---|---|
+| **1. Linear List** | **\(O(n)\) Sequential Scan** — must scan entries one-by-one verifying no duplicate name exists before creating too! | Slow insertion without duplicate scan; deletion leaves gaps (`mark unused` or `swap last entry`). | Simple to program, **unacceptably slow once a folder exceeds thousands of files!** (Can mitigate slightly with a software LRU directory cache or sorted B-trees like `ext4 HTree` / `NTFS B+ Tree`). |
+| **2. Hash Table** | **\(O(1)\) Average Lookup!** Linear list paired with a hash function mapping `hash(filename)` -> list index. | Fast exact lookup/insert, **cannot list sorted names naturally**. | **Hash Collisions** (resolved via chaining) + **Fixed Table Size** (unless using dynamically resizing **Extendible Hashing**!). |
+
+[[DIAGRAM:free-space-directory]]
+
+[[CHECK:chk-u06-l12-1]]
+
+---
+
+## Efficiency and Performance Optimizations
+
+Since physical disk accesses run **~100,000× slower than DRAM**, real-world file systems squeeze maximum throughput via four engineering techniques:
+
+1. **Combined `inode` + Name Placement & Allocation:** Place a file's `inode` close to its directory and initial data blocks (`Cylinder Groups / Block Groups` in UNIX FFS & `ext4`) so opening and reading need short disk seeks!
+2. **Buffer Cache & Page Cache — Unified Buffer Cache:**
+   - Historically kernels kept two separate caches: a **Buffer Cache** (for raw filesystem blocks) and a **Page Cache** (for `mmap()`/virtual memory)—causing **Double Caching** (the *same* file wasted twice as much RAM!).
+   - Modern Linux/BSD merge both into a **Unified Buffer Cache** so standard `read()`/`write()` and `mmap()` share identical physical RAM pages cleanly!
+3. **Sequential Optimization (`Free-Behind` & `Read-Ahead`):**
+   - **Read-Ahead (Prefetching):** When an app reads block `k`, `k+1`, the kernel predicts sequential playback and **asynchronously reads `k+2, k+3, k+4`** into cache *before* the app asks!
+   - **Free-Behind:** For massive sequential video/backup streams, immediately evict block `k` from cache once the app advances past it—because sequential scans rarely revisit old blocks (preventing cache pollution!).
+4. **Asynchronous Writes vs. Metadata Safety:** Buffer user writes lazily in RAM and flush in sorted elevator batches—yet write critical **directory/inode metadata carefully** (or via **Write-Ahead Journaling**) so sudden power loss never corrupts filesystem structure.
+
+[[CHECK:chk-u06-l12-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 06)
+
+- Contrast **Linear List (`O(n)`, simple, slow on big folders)** vs. **Hash Table (`O(1)`, fixed-size & collision chaining concerns)**.
+- Memorize the twin sequential streaming techniques: **Read-Ahead** (*prefetch upcoming blocks*) and **Free-Behind** (*immediately free consumed blocks from cache*), plus **Unified Buffer Cache** (prevents Double Caching).

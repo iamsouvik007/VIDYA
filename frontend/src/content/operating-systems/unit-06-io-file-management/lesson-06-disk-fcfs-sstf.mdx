@@ -1,0 +1,74 @@
+# Disk Scheduling — FCFS and SSTF
+
+## Lesson Introduction & Objectives
+
+Multiple processes constantly bombard the OS disk queue with I/O requests scattered across arbitrary cylinder numbers (`98`, `183`, `37`, `14`...). Servicing them in random arrival order makes the disk arm thrash wildly back and forth across platters. **Disk Scheduling Algorithms** reorder that queue to slash total arm seek distance!
+
+By the end of this lesson, you will understand:
+- Exact trace mechanics for **FCFS** and **SSTF (Shortest Seek Time First)** disk scheduling.
+- Complete worked numerical traces calculating **Total Head Movement (Cylinders)**.
+- Why **SSTF** dramatically outperforms FCFS yet introduces **Starvation** for extreme tracks.
+- Interactive track exploration via the live **Disk Scheduling Simulator**.
+
+---
+
+## Standard Benchmark Dataset (`Cylinders 0–199`)
+
+Throughout this lesson and Lesson 07, compare every policy using the classic benchmark:
+- **Total Disk Cylinders:** `0 .. 199` (`200` cylinders)
+- **Request Queue:** **`98, 183, 37, 122, 14, 124, 65, 67`**
+- **Initial Head Position:** **`53`**
+
+---
+
+## 1. First-Come, First-Served (FCFS)
+
+- **Rule:** Service disk requests strictly in FIFO arrival order—zero reordering.
+- **Pros:** **100% fair**—zero starvation possible!
+- **Cons:** Terrible seek performance; arm swings repeatedly from `183 -> 37 -> 122 -> 14 -> 124`.
+
+### Worked Trace (`Start = 53`)
+Path: **`53 -> 98 -> 183 -> 37 -> 122 -> 14 -> 124 -> 65 -> 67`**
+
+| Step | Movement | Distance Traveled |
+|---|---|---|
+| 1 | `53 -> 98` | `45` |
+| 2 | `98 -> 183` | `85` |
+| 3 | `183 -> 37` | `146` |
+| 4 | `37 -> 122` | `85` |
+| 5 | `122 -> 14` | `108` |
+| 6 | `14 -> 124` | `110` |
+| 7 | `124 -> 65` | `59` |
+| 8 | `65 -> 67` | `2` |
+
+- **Total FCFS Head Movement:** \(45 + 85 + 146 + 85 + 108 + 110 + 59 + 2 = \mathbf{640\text{ cylinders}}$!
+
+---
+
+## 2. Shortest Seek Time First (SSTF)
+
+- **Rule:** At each step, greedily choose the pending request **closest to the current head position** (`minimum |target - current|`). *(Disk counterpart of SJF CPU scheduling!)*
+- **Trace from `53`:**
+  - Nearest to `53`: **`65`** (`|65-53| = 12`)
+  - Nearest to `65`: **`67`** (`2`)
+  - Nearest to `67`: **`37`** (`30` vs `98` at `31`!)
+  - Nearest to `37`: **`14`** (`23`)
+  - Remaining (`98, 122, 124, 183`): sweeps up **`98`** (`84`) -> **`122`** (`24`) -> **`124`** (`2`) -> **`183`** (`59`).
+- **Path:** **`53 -> 65 -> 67 -> 37 -> 14 -> 98 -> 122 -> 124 -> 183`**
+- **Total SSTF Head Movement:** \(12 + 2 + 30 + 23 + 84 + 24 + 2 + 59 = \mathbf{236\text{ cylinders}}$ (`63%` reduction over FCFS!).
+
+[[CHECK:chk-u06-l06-1]]
+
+### Why SSTF Causes Starvation
+Suppose new requests continuously arrive clustered near middle tracks (`50–70`). Because `|60 - 55| < |183 - 55|`, SSTF greedily services every incoming middle request **forever**, leaving outlier requests at `14` or `183` **starving indefinitely**!
+
+[[SIM:sim-disk-scheduling]]
+
+[[CHECK:chk-u06-l06-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 06)
+
+- Always show BOTH the **step-by-step track trajectory diagram** AND explicit `|a - b|` summation in university exams!
+- Note the crisp parallel: **SSTF reduces average seek dramatically (`236` vs `640`), yet is NOT globally optimal and risks Starvation**—solved cleanly by **SCAN** & **C-SCAN** in Lesson 07.

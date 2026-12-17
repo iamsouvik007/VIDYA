@@ -4,7 +4,6 @@ import {
   BookOpen,
   ArrowRight,
   Flame,
-  Clock,
   CheckCircle2,
   Bookmark,
   Award,
@@ -22,49 +21,64 @@ import ActivityHeatmap from '../components/dashboard/ActivityHeatmap';
 import {
   ALL_OS_LESSONS,
   findOSLessonById,
-} from '../data/osCurriculum';
+} from '../content/operating-systems/course';
+import { getQuizQuestionsForLesson } from '../content/operating-systems/quizzes';
 import { useLearningProgress } from '../services/learningProgress';
+import { Coins, History } from 'lucide-react';
 
 export default function DashboardPage() {
   const {
-    progress,
+    state,
     totalLessons,
     completedCount,
     overallProgressPct,
     averageQuizAccuracy,
     revisedCount,
     streakDays,
-    moduleProgress,
+    unitProgress,
     estimatedMinutesStudied,
     xpPoints,
+    coinBalance,
+    coinTransactions,
+    questSummary,
     resetProgress,
   } = useLearningProgress();
 
-  const { lesson: activeLesson, module: activeModule } = findOSLessonById(progress.activeLessonId);
-  const activeLessonPct = progress.completedLessonIds.includes(activeLesson.id)
-    ? 100
-    : progress.lessonScrollProgress[activeLesson.id] ?? 0;
+  const { lesson: activeLesson, unit: activeModule } = findOSLessonById(state.lastLessonId);
+  const activeLessonPct = state.completedLessonIds.includes(activeLesson.id) ? 100 : 0;
 
   const nextRecommendedLesson =
-    ALL_OS_LESSONS.find((l) => !progress.completedLessonIds.includes(l.id)) ?? activeLesson;
+    ALL_OS_LESSONS.find((l) => !state.completedLessonIds.includes(l.id)) ?? activeLesson;
 
-  const recentCompleted = progress.completedLessonIds
+  const recentCompleted = state.completedLessonIds
     .slice(-3)
     .reverse()
     .map((id) => findOSLessonById(id));
 
-  const attemptedQuizEntries = Object.entries(progress.quizAttempts).map(([lessonId, record]) => ({
+  const attemptedQuizEntries = Object.entries(state.quizScores).map(([lessonId, record]) => ({
     lesson: findOSLessonById(lessonId).lesson,
     record,
   }));
 
-  const allMissedTopics = Array.from(
-    new Set(attemptedQuizEntries.flatMap((entry) => entry.record.missedTopics))
-  ).slice(0, 4);
+  const recentAttemptMistakeTags = state.quizHistory
+    .slice(0, 5)
+    .flatMap((attempt) => {
+      const qs = getQuizQuestionsForLesson(attempt.lessonId);
+      return attempt.missedQuestionIds
+        .map((id) => qs.find((q) => q.id === id)?.topicTag)
+        .filter((t): t is string => Boolean(t));
+    });
 
-  const bookmarkedItems = progress.bookmarkedLessonIds
+  const allMissedTopics = Array.from(new Set(recentAttemptMistakeTags)).slice(0, 4);
+
+  const bookmarkedItems = state.bookmarkedLessonIds
     .map((id) => findOSLessonById(id))
     .filter((entry, idx, arr) => arr.findIndex((a) => a.lesson.id === entry.lesson.id) === idx);
+
+  const activityByDate: Record<string, number> = {};
+  for (const [day, rec] of Object.entries(state.dailyActivity)) {
+    activityByDate[day] = rec.lessonsCompleted + rec.quizzesCompleted;
+  }
 
   const milestones = [
     {
@@ -74,22 +88,22 @@ export default function DashboardPage() {
       unlocked: completedCount >= 1,
     },
     {
-      id: 'mod1-master',
-      title: 'Foundations Unlocked',
-      detail: 'Complete all 5 lessons in Module 01',
-      unlocked: (moduleProgress[0]?.completed ?? 0) >= 5,
+      id: 'unit1-master',
+      title: 'Unit 01 Complete',
+      detail: 'Complete all 6 lessons in Introduction to OS',
+      unlocked: (unitProgress[0]?.completedCount ?? 0) >= (unitProgress[0]?.totalCount ?? 6),
     },
     {
       id: 'quiz-tested',
       title: 'Quiz Challenger',
       detail: 'Score 75%+ on any OS lesson quiz',
-      unlocked: attemptedQuizEntries.some((q) => q.record.accuracy >= 75),
+      unlocked: attemptedQuizEntries.some((q) => q.record.bestAccuracy >= 75),
     },
     {
-      id: 'revision-loop',
-      title: 'Memory Reinforcer',
-      detail: 'Mark 2+ lessons as Revised',
-      unlocked: revisedCount >= 2,
+      id: 'quest-explorer',
+      title: 'Quest Pathfinder',
+      detail: 'Clear 3+ Knowledge Quest stages across OS units',
+      unlocked: questSummary.stagesCompleted >= 3,
     },
   ];
   const unlockedMilestonesCount = milestones.filter((m) => m.unlocked).length;
@@ -187,14 +201,14 @@ export default function DashboardPage() {
 
           <div className="col-span-2 sm:col-span-1 rounded-2xl bg-[#0D1415] border border-[rgba(150,190,185,0.13)] p-4 space-y-2.5">
             <div className="flex items-center justify-between text-[#A3B1B0]">
-              <span className="text-[11px] font-mono uppercase tracking-wider">Study Time & XP</span>
-              <Clock size={15} className="text-[#38BDF8]" />
+              <span className="text-[11px] font-mono uppercase tracking-wider">XP &amp; Coin Wallet</span>
+              <Coins size={15} className="text-[#F4A261]" />
             </div>
             <div className="font-display text-2xl font-bold text-[#F5F7F7] tabular-nums">
-              {estimatedMinutesStudied} min
+              {coinBalance} <span className="text-xs font-mono text-[#F4A261]">Coins</span>
             </div>
             <div className="text-[11px] font-mono text-[#A78BFA] tabular-nums">
-              {xpPoints} Session XP
+              {xpPoints} XP · {questSummary.starsEarned}/{questSummary.totalStars} ★ · {estimatedMinutesStudied}m
             </div>
           </div>
         </section>
@@ -228,7 +242,7 @@ export default function DashboardPage() {
                   <Cpu size={12} />
                   <span>CONTINUE LEARNING · CS-301</span>
                 </span>
-                <span className="text-xs font-mono text-[#A3B1B0]">{activeModule.moduleNumber}</span>
+                <span className="text-xs font-mono text-[#A3B1B0]">{activeModule.unitNumber}</span>
               </div>
 
               <div>
@@ -246,9 +260,9 @@ export default function DashboardPage() {
                   <span className="text-[#A3B1B0]">
                     Status:{' '}
                     <strong className="text-[#F5F7F7]">
-                      {progress.completedLessonIds.includes(activeLesson.id)
+                      {state.completedLessonIds.includes(activeLesson.id)
                         ? 'Completed'
-                        : progress.openedLessonIds.includes(activeLesson.id)
+                        : state.lastLessonId === activeLesson.id
                         ? 'In Progress'
                         : 'Ready to Begin'}
                     </strong>
@@ -331,7 +345,7 @@ export default function DashboardPage() {
 
         {/* D. Weekly Activity Heatmap */}
         <section>
-          <ActivityHeatmap activityByDate={progress.activityByDate} daysCount={84} />
+          <ActivityHeatmap activityByDate={activityByDate} daysCount={84} />
         </section>
 
         {/* E. Subject-Wise Progress & Recent Completions */}
@@ -341,7 +355,7 @@ export default function DashboardPage() {
               <div className="flex items-center gap-2">
                 <Zap size={16} className="text-[#20C9B7]" />
                 <h3 className="font-display font-bold text-sm sm:text-base text-[#F5F7F7]">
-                  Operating Systems Curriculum Progress
+                  Operating Systems Curriculum Progress (MAKAUT 6 Units)
                 </h3>
               </div>
               <span className="text-xs font-mono text-[#20C9B7] font-semibold tabular-nums">
@@ -350,21 +364,21 @@ export default function DashboardPage() {
             </div>
 
             <div className="space-y-3.5">
-              {moduleProgress.map((mod) => (
-                <div key={mod.id} className="p-3.5 rounded-xl bg-[#101819] border border-[rgba(150,190,185,0.1)] space-y-2">
+              {unitProgress.map((mod) => (
+                <div key={mod.unitId} className="p-3.5 rounded-xl bg-[#101819] border border-[rgba(150,190,185,0.1)] space-y-2">
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="font-display font-bold text-[#F5F7F7]">
-                      <span className="font-mono text-[#20C9B7] mr-2">{mod.moduleNumber}</span>
+                      <span className="font-mono text-[#20C9B7] mr-2">{mod.unitNumber}</span>
                       {mod.title}
                     </span>
                     <span className="font-mono text-[#A3B1B0] tabular-nums shrink-0">
-                      {mod.completed} / {mod.total} ({mod.pct}%)
+                      {mod.completedCount} / {mod.totalCount} ({mod.percent}%)
                     </span>
                   </div>
                   <div className="w-full h-1.5 rounded-full bg-[#080D0E] overflow-hidden">
                     <div
                       className="h-full rounded-full bg-gradient-to-r from-[#0D9488] to-[#36E0CC] transition-all duration-500"
-                      style={{ width: `${mod.pct}%` }}
+                      style={{ width: `${mod.percent}%` }}
                     />
                   </div>
                 </div>
@@ -377,7 +391,7 @@ export default function DashboardPage() {
               <div className="flex items-center gap-2">
                 <CheckCircle2 size={16} className="text-[#34D399]" />
                 <h3 className="font-display font-bold text-sm sm:text-base text-[#F5F7F7]">
-                  Recent Completions & Quizzes
+                  Recent Completions &amp; Quizzes
                 </h3>
               </div>
               <span className="text-[11px] font-mono text-[#748483]">Latest</span>
@@ -392,7 +406,7 @@ export default function DashboardPage() {
               </div>
             ) : (
               <div className="space-y-2.5">
-                {recentCompleted.map(({ lesson, module }) => (
+                {recentCompleted.map(({ lesson, unit }) => (
                   <Link
                     key={lesson.id}
                     to={`/learn/operating-systems?lesson=${encodeURIComponent(lesson.id)}`}
@@ -402,7 +416,7 @@ export default function DashboardPage() {
                       <div className="text-xs font-semibold text-[#F5F7F7] truncate">
                         {lesson.lessonNumber}. {lesson.title}
                       </div>
-                      <div className="text-[10px] font-mono text-[#748483]">{module.moduleNumber}</div>
+                      <div className="text-[10px] font-mono text-[#748483]">{unit.unitNumber}</div>
                     </div>
                     <span className="text-[10px] font-mono text-[#34D399] font-semibold shrink-0 ml-2">
                       Completed
@@ -421,17 +435,58 @@ export default function DashboardPage() {
                         Quiz: {lesson.title}
                       </div>
                       <div className="text-[10px] font-mono text-[#748483]">
-                        Score {record.score} / {record.total}
+                        Best {record.bestScore} / {record.bestTotal} ({record.attemptsCount} runs)
                       </div>
                     </div>
                     <span className="text-xs font-mono font-bold text-[#38BDF8] tabular-nums ml-2">
-                      {record.accuracy}%
+                      {record.bestAccuracy}%
                     </span>
                   </Link>
                 ))}
               </div>
             )}
           </div>
+        </section>
+
+        {/* E2. Coin Wallet & Immutable Reward Ledger */}
+        <section className="rounded-2xl bg-[#0D1415] border border-[rgba(244,162,97,0.22)] p-5 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[rgba(150,190,185,0.11)]">
+            <div className="flex items-center gap-2">
+              <History size={16} className="text-[#F4A261]" />
+              <h3 className="font-display font-bold text-sm sm:text-base text-[#F5F7F7]">
+                Coin Wallet &amp; Transaction History
+              </h3>
+            </div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F4A261]/35 bg-[#F4A261]/10 px-3 py-1 text-xs font-mono font-bold text-[#FDBA74]">
+              <Coins size={12} className="text-[#F4A261]" />
+              {coinBalance} Coins Earned ({questSummary.stagesCompleted}/{questSummary.totalStages} Quests Cleared)
+            </span>
+          </div>
+
+          {coinTransactions.length === 0 ? (
+            <p className="text-xs text-[#748483]">
+              Clear Knowledge Quest stages or complete full curriculum units to earn unique, non-duplicable Coin rewards logged here.
+            </p>
+          ) : (
+            <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+              {coinTransactions.slice(0, 10).map((tx) => (
+                <div
+                  key={tx.txId}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#101819] px-3.5 py-2.5 text-xs"
+                >
+                  <div className="min-w-0">
+                    <div className="font-medium text-[#F5F7F7] truncate">{tx.reason}</div>
+                    <div className="text-[10.5px] font-mono text-[#748483]">
+                      {new Date(tx.timestamp).toLocaleString()}
+                    </div>
+                  </div>
+                  <span className="font-mono font-bold text-[#FDBA74] shrink-0">
+                    +{tx.amount} Coins
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
 
         {/* F. Bookmarks & Milestones */}
@@ -459,7 +514,7 @@ export default function DashboardPage() {
               </div>
             ) : (
               <div className="space-y-2">
-                {bookmarkedItems.map(({ lesson, module }) => (
+                {bookmarkedItems.map(({ lesson, unit }) => (
                   <Link
                     key={lesson.id}
                     to={`/learn/operating-systems?lesson=${encodeURIComponent(lesson.id)}`}
@@ -469,7 +524,7 @@ export default function DashboardPage() {
                       <div className="text-xs font-semibold text-[#F5F7F7] truncate">
                         {lesson.lessonNumber}. {lesson.title}
                       </div>
-                      <div className="text-[10px] font-mono text-[#748483]">{module.title}</div>
+                      <div className="text-[10px] font-mono text-[#748483]">{unit.title}</div>
                     </div>
                     <ArrowRight size={13} className="text-[#20C9B7] shrink-0" />
                   </Link>

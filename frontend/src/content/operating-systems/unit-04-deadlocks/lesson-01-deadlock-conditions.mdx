@@ -1,0 +1,63 @@
+# Introduction to Deadlocks and Necessary Conditions
+
+## Lesson Introduction & Objectives
+
+Imagine two cars entering a single-lane narrow bridge from opposite ends: neither can move forward until the other reverses, yet neither is programmed to reverse. Inside an Operating System, when concurrent processes indefinitely hold locks while waiting for resources held by one another, the system enters a **Deadlock**.
+
+By the end of this lesson, you will understand:
+- Formal definition of **Deadlock** and how it differs from **Starvation**.
+- All **4 Coffman Necessary & Sufficient Conditions** required for deadlock.
+- How **Resource Allocation Graphs (RAG)** model requests, assignments, and cycles.
+
+---
+
+## Deadlock vs. Starvation
+
+A set of blocked processes is in a **Deadlock** state when *every* process in the set is waiting for an event (typically freeing a mutex, printer, or memory block) that can be caused *only* by another waiting process in that exact same set.
+
+| Aspect | Deadlock | Starvation (Indefinite Blocking) |
+|---|---|---|
+| **Root Cause** | Circular mutual waiting on locked resources | Unfair scheduling or priority bias keeps delaying one process |
+| **Can It Resolve Automatically?** | **No** — zero involved processes can ever make progress without external intervention | **Yes** — if high-priority workload stops arriving (or via **Aging**) |
+| **Coffman Conditions Required?** | All **4 conditions** must hold simultaneously | Can occur even with 0 cyclic resource chains |
+
+---
+
+## The Four Necessary Conditions (Coffman Conditions, 1971)
+
+Deadlock can arise **if and only if** all four conditions hold simultaneously in a system:
+
+1. **Mutual Exclusion:** At least one resource must be held in a **non-shareable mode**—only one process can use that instance at a time (e.g., mutex lock, printer).
+2. **Hold and Wait:** A process currently holding at least one allocated resource is **waiting** to acquire additional resources currently held by other processes.
+3. **No Preemption:** Resources cannot be forcibly stripped from a holding process; they can be released *only* voluntarily after the holder completes its task.
+4. **Circular Wait:** There exists a closed chain of waiting processes \(\{P_0, P_1, \dots, P_n\}\) such that \(P_0\) waits for a resource held by \(P_1\), \(P_1\) waits for \(P_2\), ..., and \(P_n\) waits for a resource held by \(P_0\).
+
+> **Logical Relationship:** Notice that **Circular Wait mathematically implies Hold & Wait**. Breaking *any single one* of the four conditions makes deadlock impossible.
+
+[[CHECK:chk-u04-l01-1]]
+
+---
+
+## Resource Allocation Graph (RAG)
+
+A **Resource Allocation Graph** \(G = (V, E)\) visualizes deadlocks as a directed bipartite graph:
+- **Process Vertices (\(P_i\)):** Represented as circles.
+- **Resource Type Vertices (\(R_j\)):** Represented as rectangles containing dots equal to the number of available **instances**.
+- **Request Edge (\(P_i \to R_j\)):** \(P_i\) requested an instance of \(R_j\) and is currently waiting.
+- **Assignment Edge (\(R_j \to P_i\)):** An instance inside \(R_j\) is currently allocated to \(P_i\).
+
+[[DIAGRAM:deadlock-rag]]
+
+### Crucial Cycle vs. Deadlock Rules
+1. **If RAG contains NO cycle:** The system is **guaranteed NOT deadlocked**.
+2. **If RAG contains a cycle & each resource type has ONLY ONE instance:** A **Deadlock DEFINITELY exists** (cycle is both necessary and sufficient).
+3. **If RAG contains a cycle & resource types have MULTIPLE instances:** Deadlock **MAY OR MAY NOT** exist—because an independent process outside the cycle might finish and donate a free instance, breaking the wait!
+
+[[CHECK:chk-u04-l01-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 04)
+
+- State all **4 Coffman Conditions** explicitly with concise explanations and real OS examples.
+- Always distinguish **Single-Instance RAG (cycle \(\implies\) deadlock)** vs. **Multi-Instance RAG (cycle \(\implies\) *possible* deadlock, not guaranteed)**—a classic exam trick question!

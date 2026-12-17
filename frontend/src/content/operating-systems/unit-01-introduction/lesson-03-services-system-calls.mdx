@@ -1,0 +1,90 @@
+# OS Services and System Calls
+
+## Lesson Introduction & Objectives
+
+Applications rarely speak directly to SSD sectors or interrupt controllers. Instead, the OS exposes a structured menu of **Operating System Services**, and applications invoke **System Calls**—controlled software traps—to access them safely.
+
+By the end of this lesson, you will understand:
+- The user-facing and system-efficiency services an OS provides.
+- How **Dual-Mode Operation** (`Mode Bit = 0 / 1`) safeguards privileged instructions.
+- How a System Call (`read()`, `fork()`, `open()`) crosses from User Mode into Kernel Mode via a trap instruction.
+- The 5 standard System Call categories and parameter-passing mechanisms.
+
+---
+
+## Operating System Services
+
+Services offered by an OS serve two stakeholders: **application programmers/users** and **system integrity**.
+
+### User & Application Services
+1. **User Interface (UI):** Command-Line Interfaces (CLI like `bash`/`zsh`), GUI desktops, and touch interfaces.
+2. **Program Execution:** Loading executables into RAM, allocating resources, running code, and reporting normal or abnormal termination.
+3. **I/O Operations:** Hiding raw controller timings during keyboard, disk, display, and network operations.
+4. **File-System Manipulation:** Creating, deleting, reading, writing, searching directories, and enforcing permissions.
+5. **Communications:** Enabling cooperating processes to share data via **Shared Memory** or **Message Passing**.
+6. **Error Detection:** Continuously sensing CPU parity, memory faults, power drops, or illegal instructions and recovering cleanly.
+
+### System Efficiency & Governance Services
+7. **Resource Allocation:** Scheduling CPU bursts, main memory pages, and I/O channels fairly.
+8. **Accounting & Telemetry:** Recording CPU seconds, I/O volume, and resource consumption per user/process.
+9. **Protection & Security:** Authenticating users and isolating memory/files across security domains.
+
+[[CHECK:chk-u01-l03-1]]
+
+---
+
+## Dual-Mode Execution & System Calls
+
+Modern CPUs implement a hardware **Mode Bit**:
+- **User Mode (`Mode Bit = 1`):** Normal applications run here. Privileged operations (halting CPU, reprogramming page-table registers, configuring interrupt vectors) trigger a hardware **illegal instruction trap**.
+- **Kernel Mode (`Mode Bit = 0`):** The OS kernel executes here with unrestricted hardware access.
+
+### What Is a System Call?
+A **System Call** is the programmatic interface through which a user-mode program requests a privileged service from the OS kernel. Usually programmers call friendly C/POSIX wrappers (`printf()`, `fopen()`, `malloc()`), which internally invoke low-level system calls (`write()`, `open()`, `brk()`/`mmap()`).
+
+[[DIAGRAM:syscall-flow]]
+
+### Step-by-Step Working of a `read(fd, buf, count)` Call
+1. Application invokes `read(fd, buf, 1024)` via the C library (`libc`).
+2. `libc` places the syscall number (e.g., `SYS_read = 0` in Linux x86-64) and arguments into registers, then executes a hardware trap (`syscall` / `int 0x80`).
+3. Hardware switches **Mode Bit from `1` (User) -> `0` (Kernel)** and jumps to the kernel syscall dispatcher via the Interrupt Vector Table.
+4. Kernel validates `fd` permissions and checks that user pointer `buf` lies strictly inside writable user address space.
+5. Disk/VFS driver fulfills the request (blocking the process if disk I/O is pending) and copies bytes to `buf`.
+6. Kernel sets return byte count in register `RAX`, restores registers, flips **Mode Bit back to `1`**, and resumes user execution right after the trap instruction.
+
+---
+
+## Five Categories of System Calls
+
+| Category | Core Responsibility | UNIX / POSIX Examples | Windows Win32 Examples |
+|---|---|---|---|
+| **Process Control** | Create, terminate, wait, get/set attributes | `fork()`, `execve()`, `exit()`, `waitpid()` | `CreateProcess()`, `ExitProcess()` |
+| **File Management** | Create, delete, open, read, write, seek | `open()`, `read()`, `write()`, `close()` | `CreateFile()`, `ReadFile()`, `WriteFile()` |
+| **Device Management** | Request/release devices, ioctl config | `ioctl()`, `read()`, `write()` | `SetConsoleMode()`, `DeviceIoControl()` |
+| **Information Maintenance** | Time, date, OS version, PID lookup | `time()`, `getpid()`, `uname()` | `GetCurrentProcessId()`, `GetSystemTime()` |
+| **Communications** | Pipes, shared memory, sockets | `pipe()`, `shmget()`, `socket()`, `mmap()` | `CreatePipe()`, `MapViewOfFile()` |
+
+### Three Ways Parameters Pass to the Kernel
+1. **Registers:** Fastest, directly inside CPU general registers (e.g., x86-64 passes up to 6 arguments in `rdi, rsi, rdx, r10, r8, r9`).
+2. **Memory Block / Table:** Arguments placed into a RAM struct; address of the block passed in a single register (used by Linux `clone()` or legacy calls).
+3. **Stack Push:** User runtime pushes parameters onto the stack; OS pops them cleanly (requires user-stack address validation).
+
+[[CHECK:chk-u01-l03-2]]
+
+---
+
+## Common Misconceptions
+
+> **Avoid:** Thinking `printf("hello")` is itself a kernel system call. `printf()` is a **user-space standard C library function** that formats characters in a user buffer and periodically issues the underlying `write()` system call.
+
+---
+
+## University Exam & Interview Focus
+
+- **5-Mark Classic Question:** *"Explain dual-mode operation and trace step-by-step how a system call transfers control between User Space and Kernel Space."* Always include the **Trap / Software Interrupt**, **Mode Bit `1 -> 0 -> 1`**, and **Argument Validation**.
+
+## Lesson Summary & Key Takeaways
+
+- OS services cover user productivity (UI, program execution, I/O, files, communication, error handling) and system governance (allocation, accounting, security).
+- **System calls** form the strict gateway between unprivileged **User Mode** and privileged **Kernel Mode**.
+- System calls divide cleanly into **Process Control, File Management, Device Management, Information Maintenance, and Communications**.

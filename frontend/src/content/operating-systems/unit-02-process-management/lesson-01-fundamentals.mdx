@@ -1,0 +1,81 @@
+# Process Fundamentals and Process Relationships
+
+## Lesson Introduction & Objectives
+
+Double-click a compiled executable on disk, and it sits inert as bytes in storage. Launch it, and the Operating System brings it to life as an active **process** with its own private memory layout, registers, open file handles, and family relationships.
+
+By the end of this lesson, you will understand:
+- The precise distinction between a passive **program** and an active **process**.
+- The four classical segments of a process's **virtual address space**.
+- How processes spawn child processes (`fork()`, `CreateProcess()`) to form a **Process Tree**.
+- Core **Process Relationships** (`PID`, `PPID`, orphans, zombies, and process groups).
+
+---
+
+## Program vs. Process
+
+A **program** is a passive entity: an executable file stored on secondary storage (such as an ELF binary on Linux or `.exe` on Windows) containing compiled machine instructions and static initializers.
+
+A **process** is an active entity—a **program in execution**. It combines executable machine code with runtime state: a live **Program Counter (PC)** pointing to the next instruction, CPU register contents, open file descriptors, and an allocated virtual address space.
+
+> **Important Distinction:** Two users launching the same text editor (`vim` or `chrome`) load the *same* program file, yet the OS creates *two separate processes* with independent stacks, heaps, and PIDs. Even though their read-only **Text** pages may be shared in RAM, their mutable runtime state stays strictly isolated.
+
+### Anatomy of a Process Address Space
+
+| Memory Section | Contents | Growth Direction | Mutability |
+|---|---|---|---|
+| **Text (Code)** | Compiled machine instructions | Fixed at load | Read-only & Execute |
+| **Data** | Global & static variables (initialized `.data`, zeroed `.bss`) | Fixed | Read / Write |
+| **Heap** | Dynamically allocated memory (`malloc()`, `new`, objects) | Grows **upward** (toward higher addresses) | Read / Write |
+| **Stack** | Function call frames, local variables, return addresses | Grows **downward** (toward lower addresses) | Read / Write |
+
+[[DIAGRAM:pcb-anatomy]]
+
+[[CHECK:chk-u02-l01-1]]
+
+---
+
+## Process Relationships & Process Hierarchy
+
+Processes rarely exist in isolation. In UNIX-like operating systems, processes organize into a strict **Process Tree** rooted at `PID 1` (`init` or `systemd`).
+
+### How Creation Works in POSIX (`fork()` + `exec()`)
+
+```c
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/wait.h>
+
+int main(void) {
+    pid_t pid = fork();
+
+    if (pid == 0) {
+        // Child executes here: pid == 0
+        execlp("/bin/ls", "ls", "-l", NULL);
+    } else if (pid > 0) {
+        // Parent receives child's PID
+        wait(NULL); // Reap child exit status
+        printf("Child %d completed cleanly.\n", pid);
+    }
+    return 0;
+}
+```
+
+### Key Process Relationship Concepts
+
+1. **Parent Process (`PPID`) and Child Process (`PID`):** Every newly created process gets a unique numeric **Process ID (`PID`)** and records its creator as its **Parent PID (`PPID`)**.
+2. **Resource Sharing Modes:** Depending on the OS, a parent and child may share all resources, share a subset (e.g., inherited open file descriptors/sockets), or share zero resources.
+3. **Execution Options:** After spawning, parent and child can execute **concurrently** (as in background shell jobs `cmd &`), or the parent can block inside `wait()` until the child terminates.
+4. **Orphan Processes:** If a parent terminates before its child without calling `wait()`, the child becomes an **orphan** and is automatically adopted (`reparented`) by `init`/`systemd` (`PID 1`).
+5. **Zombie Processes:** When a child finishes execution (`exit()`), its memory is freed, yet its small **PCB entry** remains in the process table until its parent reads its exit status via `wait()`. While waiting to be reaped, the child is a **zombie (`Z` state)**.
+6. **Cooperating vs. Independent Processes:** Independent processes share no state and have deterministic execution; cooperating processes share memory or exchange messages and require synchronization.
+
+[[CHECK:chk-u02-l01-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 02)
+
+- **Standard Definition:** *A process is a program in execution; it is the fundamental unit of work in modern operating systems.*
+- Always draw all 4 address-space regions (**Text, Data, Heap, Stack**) showing Stack growing downward and Heap growing upward toward a shared unallocated hole.
+- Clearly distinguish **Orphan** (parent died first; adopted by `PID 1`) from **Zombie** (child exited first; awaiting parent `wait()`).

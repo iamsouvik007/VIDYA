@@ -57,42 +57,41 @@ export default function AITutorPreview() {
   const isInView = useInView(containerRef, { once: true, amount: 0.25 });
 
   const [topicIndex, setTopicIndex] = useState(0);
-  const [phase, setPhase] = useState<'idle' | 'thinking' | 'streaming' | 'done'>(
-    reducedMotion ? 'done' : 'idle'
-  );
+  const [phase, setPhase] = useState<'thinking' | 'streaming' | 'done'>('thinking');
   const [visibleWords, setVisibleWords] = useState<number>(0);
 
   const topic = TOPICS[topicIndex];
   const words = topic.answer.split(' ');
+  const activePhase = reducedMotion ? 'done' : phase;
 
   useEffect(() => {
-    if (!isInView) return;
-    if (reducedMotion) {
-      setPhase('done');
-      setVisibleWords(words.length);
-      return;
-    }
-
-    setPhase('thinking');
-    setVisibleWords(0);
+    if (!isInView || reducedMotion || phase !== 'thinking') return;
     const thinkTimer = window.setTimeout(() => setPhase('streaming'), 420);
     return () => window.clearTimeout(thinkTimer);
-  }, [isInView, topicIndex, reducedMotion, words.length]);
+  }, [isInView, phase, reducedMotion]);
 
   useEffect(() => {
-    if (phase !== 'streaming') return;
-    if (visibleWords >= words.length) {
-      setPhase('done');
-      return;
-    }
+    if (!isInView || reducedMotion || phase !== 'streaming') return;
     const stepTimer = window.setTimeout(() => {
-      setVisibleWords((prev) => Math.min(prev + 2, words.length));
+      setVisibleWords((prev) => {
+        const next = Math.min(prev + 2, words.length);
+        if (next >= words.length) {
+          setPhase('done');
+        }
+        return next;
+      });
     }, 40);
     return () => window.clearTimeout(stepTimer);
-  }, [phase, visibleWords, words.length]);
+  }, [isInView, phase, visibleWords, words.length, reducedMotion]);
+
+  const handleSelectTopic = (idx: number) => {
+    setTopicIndex(idx);
+    setVisibleWords(0);
+    setPhase(reducedMotion ? 'done' : 'thinking');
+  };
 
   const displayedAnswer =
-    phase === 'done' || reducedMotion ? topic.answer : words.slice(0, visibleWords).join(' ');
+    activePhase === 'done' ? topic.answer : words.slice(0, visibleWords).join(' ');
 
   return (
     <div ref={containerRef} className="flex flex-col justify-between h-full gap-5">
@@ -144,7 +143,7 @@ export default function AITutorPreview() {
                 type="button"
                 role="tab"
                 aria-selected={idx === topicIndex}
-                onClick={() => setTopicIndex(idx)}
+                onClick={() => handleSelectTopic(idx)}
                 className={`px-2.5 py-1 rounded-full text-[11px] font-mono font-medium transition-all cursor-pointer ${
                   idx === topicIndex
                     ? 'bg-[#20C9B7]/18 text-[#5EEAD4] border border-[#5EEAD4]/30'
@@ -166,7 +165,7 @@ export default function AITutorPreview() {
             </div>
             <button
               type="button"
-              onClick={() => setTopicIndex(topicIndex)}
+              onClick={() => handleSelectTopic(topicIndex)}
               className="p-1.5 rounded-lg text-[#839594] hover:text-[#5EEAD4] hover:bg-white/[0.06] transition-colors shrink-0 cursor-pointer"
               aria-label="Replay AI explanation"
             >
@@ -179,9 +178,9 @@ export default function AITutorPreview() {
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="inline-flex items-center gap-2 text-[#5EEAD4] font-semibold">
                 <Cpu size={13} />
-                <span>{phase === 'thinking' ? 'Mapping memory frames...' : 'Visual Mental Model'}</span>
+                <span>{activePhase === 'thinking' ? 'Mapping memory frames...' : 'Visual Mental Model'}</span>
               </span>
-              {phase === 'thinking' && !reducedMotion && (
+              {activePhase === 'thinking' && !reducedMotion && (
                 <div className="flex items-center gap-1" aria-hidden="true">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#5EEAD4] animate-bounce [animation-delay:0ms]" />
                   <span className="w-1.5 h-1.5 rounded-full bg-[#5EEAD4] animate-bounce [animation-delay:120ms]" />
@@ -192,7 +191,7 @@ export default function AITutorPreview() {
 
             <motion.div
               initial={false}
-              animate={{ opacity: phase === 'thinking' ? 0.35 : 1 }}
+              animate={{ opacity: activePhase === 'thinking' ? 0.35 : 1 }}
               transition={{ duration: 0.3 }}
               className="grid grid-cols-2 sm:grid-cols-4 gap-2.5"
             >
@@ -222,12 +221,12 @@ export default function AITutorPreview() {
 
             {/* Concise AI Synthesis Line */}
             <p className="text-[13px] sm:text-sm font-medium text-[#E5EEED] leading-relaxed min-h-[42px]">
-              {phase === 'thinking' ? (
+              {activePhase === 'thinking' ? (
                 <span className="text-[#839594] font-mono text-xs">Synthesizing MMU frame mapping...</span>
               ) : (
                 <>
                   {displayedAnswer}
-                  {phase === 'streaming' && !reducedMotion && (
+                  {activePhase === 'streaming' && !reducedMotion && (
                     <span
                       className="inline-block w-1.5 h-4 ml-1 align-middle bg-[#5EEAD4] animate-cursor-blink"
                       aria-hidden="true"

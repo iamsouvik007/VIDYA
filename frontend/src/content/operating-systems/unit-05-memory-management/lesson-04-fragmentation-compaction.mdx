@@ -1,0 +1,49 @@
+# Fragmentation and Compaction
+
+## Lesson Introduction & Objectives
+
+Even when total free RAM comfortably exceeds a new application's size, contiguous allocators frequently reject the launch with *"Insufficient Memory"*—because free space is fragmented into useless pieces either *inside* allocated blocks or *between* them.
+
+By the end of this lesson, you will understand:
+- Exact distinction between **Internal Fragmentation** and **External Fragmentation**.
+- Knuth's **50-Percent Rule** quantifying external fragmentation waste.
+- How **Memory Compaction** defragments RAM and why it demands **Execution-Time Binding**.
+
+---
+
+## Internal vs. External Fragmentation
+
+[[DIAGRAM:fragmentation-compaction]]
+
+| Feature | Internal Fragmentation | External Fragmentation |
+|---|---|---|
+| **Where Wasted Memory Lives** | **Inside** an already-allocated block/partition or final page | **Outside** allocated blocks, scattered across disconnected free holes |
+| **Root Cause** | Memory must be handed out in fixed-size chunks (fixed partitions, paging blocks) slightly larger than requested | Variable-sized allocations & deallocations create tiny non-contiguous holes |
+| **Can Another Process Use It?** | **No** — legally belongs to the owning partition/page | **Not contiguously** — individual hole is too small even if total sum is huge! |
+| **Typical Example** | Allocating a `10 KB` fixed block to a `7 KB` process -> **`3 KB` internal waste** | Free holes of `20 MB + 15 MB + 25 MB = 60 MB` total, yet a contiguous **`40 MB` job fails!** |
+| **Classic Cure** | Smaller fixed blocks or **Variable Partitioning** | **Compaction** or non-contiguous **Paging** |
+
+### Knuth's 50-Percent Rule
+Statistical analysis of **First-Fit** variable allocation reveals a striking invariant: given **`N` allocated blocks**, roughly **`0.5 × N` additional blocks** are lost purely to **external fragmentation**! That means roughly **one-third (`1/3`) of total memory becomes unusable** due to scattered holes!
+
+[[CHECK:chk-u05-l04-1]]
+
+---
+
+## Memory Compaction
+
+One direct cure for external fragmentation is **Memory Compaction**: shuffle all running user processes to one end of RAM so every fragmented free hole merges into **one giant contiguous free block** at the other end.
+
+### Strict Architectural Requirements & Costs
+1. **Requires Dynamic (Execution-Time) Binding:** If addresses were statically bound at Compile-Time or Load-Time, moving a process's physical bytes breaks every pointer inside it! Only hardware with a **Relocation Register / MMU** allows shifting processes mid-run.
+2. **Extremely High CPU & Bus Overhead:** Copying gigabytes of live RAM freezes memory bandwidth while halting or stalling threads whose pointers update—making periodic compaction far too slow for interactive OS kernels.
+3. **Why Non-Contiguous Allocation (Paging) Won:** Instead of forcing contiguous physical addresses and paying compaction costs, modern OS kernels break logical memory into fixed-size **Pages** mapped arbitrarily anywhere into RAM (**Lesson 05**), eliminating external fragmentation **100%**!
+
+[[CHECK:chk-u05-l04-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 05)
+
+- Always contrast **Internal (`inside allocated block`)** vs. **External (`between allocated blocks`)** with a clear numerical example (`e.g. 20+15+25=60 MB free holes failing a 40 MB contiguous request`).
+- State **why Compaction fails under Load-Time binding** (only Execution-Time relocation supports shifting running memory safely) and cite the **50-Percent Rule (`~1/3` memory unusable)**.

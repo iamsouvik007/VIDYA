@@ -23,17 +23,11 @@ export function useCountUp({
   const hasAnimatedRef = useRef(false);
 
   useEffect(() => {
-    if (!enabled) return;
-
-    if (prefersReduced) {
-      setValue(end);
-      hasAnimatedRef.current = true;
-      return;
-    }
+    if (!enabled || prefersReduced) return;
 
     if (hasAnimatedRef.current) {
-      setValue(end);
-      return;
+      const rafSync = requestAnimationFrame(() => setValue(end));
+      return () => cancelAnimationFrame(rafSync);
     }
 
     hasAnimatedRef.current = true;
@@ -61,5 +55,6 @@ export function useCountUp({
     };
   }, [enabled, end, duration, prefersReduced]);
 
-  return decimals > 0 ? value.toFixed(decimals) : Math.round(value).toString();
+  const resolved = prefersReduced ? end : value;
+  return decimals > 0 ? resolved.toFixed(decimals) : Math.round(resolved).toString();
 }

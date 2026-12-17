@@ -95,9 +95,8 @@ export default function LiquidGlassCard({
 
   return (
     <div
-      className={`group relative rounded-3xl border ${styles.border} ${styles.borderHover} ${styles.bg} ${styles.innerShadow} p-6 sm:p-8 flex flex-col justify-between overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.65)] transition-all duration-300 ${
-        hoverEffect ? 'hover:-translate-y-0.5 hover:shadow-[0_26px_60px_rgba(0,0,0,0.8)]' : ''
-      } ${className}`}
+      className={`group relative rounded-3xl border ${styles.border} ${styles.borderHover} ${styles.bg} ${styles.innerShadow} p-6 sm:p-8 flex flex-col justify-between overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.65)] transition-all duration-300 ${hoverEffect ? 'hover:-translate-y-0.5 hover:shadow-[0_26px_60px_rgba(0,0,0,0.8)]' : ''
+        } ${className}`}
     >
       <div
         className={`absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent ${styles.topHighlight} to-transparent pointer-events-none`}

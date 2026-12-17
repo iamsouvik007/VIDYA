@@ -1,0 +1,76 @@
+# FCFS Scheduling
+
+## Lesson Introduction & Objectives
+
+**First-Come, First-Served (FCFS)** is the simplest CPU scheduling algorithm: processes receive the CPU strictly in the order they enter the Ready Queue. Like standing in a single checkout line, there is zero starvation—yet one massive job up front can stall dozens of tiny requests behind it.
+
+By the end of this lesson, you will understand:
+- How **FIFO Ready Queues** drive non-preemptive FCFS execution.
+- How to solve **FCFS Gantt charts** and metric tables step by step.
+- Why the **Convoy Effect** degrades interactive performance under FCFS.
+
+---
+
+## Mechanism & Properties
+
+- **Type:** Strictly **Non-Preemptive** (once scheduled, a process keeps the CPU until its burst finishes or it blocks for I/O).
+- **Data Structure:** Simple **FIFO (First-In, First-Out) Queue**. Newly arriving PCBs append to the tail; the dispatcher pops from the head.
+- **Tie-Breaking Rule:** If two processes share identical `Arrival Time`, the lower Process ID (`P1` before `P2`) typically runs first.
+- **Starvation?** Impossible—every process eventually reaches the head of the queue.
+
+---
+
+## Worked Numerical Example (Variable Arrival Times)
+
+Schedule the following three processes using **FCFS** and compute `CT`, `TAT`, `WT`, and `RT`:
+
+| Process | Arrival Time (`AT`) | Burst Time (`BT`) |
+|---|---|---|
+| `P1` | `0` | `4` |
+| `P2` | `1` | `3` |
+| `P3` | `2` | `1` |
+
+### Step-by-Step Gantt Chart
+- `t = 0`: Only `P1` has arrived -> runs `0` to `4` (finishes at `4`).
+- `t = 4`: `P2` arrived at `1` and `P3` at `2`; `P2` arrived earlier -> runs `4` to `7`.
+- `t = 7`: `P3` runs `7` to `8`.
+
+```
+|   P1   |   P2   | P3 |
+0        4        7    8
+```
+
+### Complete Metrics Table
+
+| Process | `AT` | `BT` | `CT` | `TAT = CT - AT` | `WT = TAT - BT` | `RT = Start - AT` |
+|---|---|---|---|---|---|---|
+| `P1` | `0` | `4` | `4` | `4 - 0 = 4` | `4 - 4 = 0` | `0 - 0 = 0` |
+| `P2` | `1` | `3` | `7` | `7 - 1 = 6` | `6 - 3 = 3` | `4 - 1 = 3` |
+| `P3` | `2` | `1` | `8` | `8 - 2 = 6` | `6 - 1 = 5` | `7 - 2 = 5` |
+
+- **Average Turnaround Time:** \((4 + 6 + 6) / 3 = \mathbf{5.33\text{ ms}}\)
+- **Average Waiting Time:** \((0 + 3 + 5) / 3 = \mathbf{2.67\text{ ms}}\)
+
+[[CHECK:chk-u02-l10-1]]
+
+---
+
+## The Convoy Effect
+
+Suppose three processes arrive together at `t = 0`: `P1 (BT = 24)`, `P2 (BT = 3)`, `P3 (BT = 3)`.
+
+- **Order `P1 -> P2 -> P3`:** Gantt `[0..24..27..30]`. Waiting times: `0, 24, 27` -> **Average WT = `17.0 ms`**.
+- **Order `P2 -> P3 -> P1`:** Gantt `[0..3..6..30]`. Waiting times: `0, 3, 6` -> **Average WT = `3.0 ms`**.
+
+When many short I/O-bound processes pile up waiting behind **one long CPU-bound process**, both CPU utilization and I/O device utilization plummet. This phenomenon is called the **Convoy Effect**—the primary reason FCFS is unsuitable for interactive time-sharing OS kernels.
+
+[[SIM:sim-cpu-scheduling]]
+
+[[CHECK:chk-u02-l10-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 02)
+
+- FCFS is **simple, minimal overhead, and starvation-free**, yet suffers high average waiting time whenever burst lengths vary widely (**Convoy Effect**).
+- Use the simulator above with `[P1: 0,24], [P2: 0,3], [P3: 0,3]` vs `[P2: 0,3], [P3: 0,3], [P1: 0,24]` to demonstrate the Convoy Effect numerically.

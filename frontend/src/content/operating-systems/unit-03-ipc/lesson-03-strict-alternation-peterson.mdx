@@ -1,0 +1,81 @@
+# Strict Alternation and Peterson's Solution
+
+## Lesson Introduction & Objectives
+
+Before hardware manufacturers added `CAS` or kernel engineers built Semaphores, theorists asked: *can two processes achieve airtight Mutual Exclusion using ordinary shared memory variables alone?* First came flawed attempts like **Strict Alternation**, culminating in **Gary Peterson's elegant 2-process software algorithm (1981)**.
+
+By the end of this lesson, you will understand:
+- Why **Lock Variable** and **Strict Alternation (`turn`)** fail critical-section criteria.
+- Exact mechanics of **Peterson's Algorithm** combining `flag[2]` and `turn`.
+- Mathematical verification of **Mutual Exclusion**, **Progress**, and **Bounded Waiting** for Peterson's solution.
+
+---
+
+## Attempt 1: Strict Alternation (`turn` Variable)
+
+Two processes `P0` and `P1` take rigid alternating turns using a shared integer `turn` initialized to `0`:
+
+```c
+// Process P0:                           // Process P1:
+while (true) {                           while (true) {
+    while (turn != 0); /* spin */            while (turn != 1); /* spin */
+    critical_section();                      critical_section();
+    turn = 1;                                turn = 0;
+    remainder_section();                     remainder_section();
+}                                        }
+```
+
+### Critical Flaw: Violates Progress!
+Suppose `turn == 0`:
+1. `P0` enters its Critical Section, finishes quickly, sets `turn = 1`, and goes to sleep in a **long Remainder Section** (say, waiting 10 seconds for disk input).
+2. `P1` runs once, exits, resets `turn = 0`, and immediately finishes its Remainder Section wanting to enter **a second time**.
+3. Even though **`P0` is NOT in its Critical Section and does NOT want to enter**, `P1` is blocked at `while (turn != 1)` waiting for `P0` to grant it another turn!
+
+**Strict Alternation guarantees Mutual Exclusion, but violates Progress** whenever one process executes faster than the other.
+
+[[CHECK:chk-u03-l03-1]]
+
+---
+
+## Attempt 2: Peterson's Solution (1981)
+
+Peterson brilliantly combines two shared data structures between processes `Pi` (`i = 0 or 1`) and `Pj` (`j = 1 - i`):
+- `bool flag[2] = {false, false};` — *Intent:* `flag[i] == true` declares `Pi` **wants** to enter.
+- `int turn;` — *Politeness tie-breaker:* identifies whose turn it is if *both* want to enter simultaneously.
+
+```c
+// Executed by Process Pi (where j = 1 - i)
+do {
+    flag[i] = true;            // 1. Declare my interest
+    turn = j;                  // 2. Politely give the turn to the OTHER process
+    while (flag[j] && turn == j); // 3. Wait only if other wants in AND holds turn
+
+    /* --- CRITICAL SECTION --- */
+
+    flag[i] = false;           // 4. Exit: clear my interest
+    /* --- Remainder Section --- */
+} while (true);
+```
+
+[[DIAGRAM:peterson-trace]]
+
+---
+
+## Proving All Three Criteria for Peterson's Solution
+
+| Criterion | Proof Sketch |
+|---|---|
+| **1. Mutual Exclusion** | For both `P0` and `P1` to be inside CS simultaneously, both `flag[0] == true` and `flag[1] == true`, so both bypassed their `while` loops. Yet shared variable `turn` can hold **only `0` OR `1`** at that moment—never both! Whichever wrote `turn` **second** overwrote `turn`, trapping itself in `while`, guaranteeing only the earlier writer enters CS first. |
+| **2. Progress** | `Pi` blocks *only* if `flag[j] == true && turn == j`. If `Pj` is not interested (`flag[j] == false`), `Pi` enters immediately without waiting on `Pj`! If both arrive, `turn` deterministically selects one immediately. |
+| **3. Bounded Waiting** | Suppose `Pj` exits CS and executes `flag[j] = false`. Even if `Pj` immediately loops around and sets `flag[j] = true`, it **must set `turn = i`**. Now `turn == i` holds, breaking `Pi`'s wait loop (`turn == j` becomes false). Thus `Pi` waits at most **one single entry** by `Pj`. |
+
+> **Modern Architecture Note:** On modern out-of-order multicore CPUs, compiler/CPU store-buffering can reorder `flag[i] = true` after reading `flag[j]` unless separated by a **hardware memory barrier (`__sync_synchronize()`)**.
+
+[[CHECK:chk-u03-l03-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 03)
+
+- Contrast **Strict Alternation** (*violates Progress* because turn is tied even when peer is idle in remainder) cleanly with **Peterson's Algorithm** (*satisfies all 3 conditions* for 2 processes via `flag[i] = true; turn = j;`).
+- Walk through the `"Suppose both set flag=true"` overwrite proof on `turn`—it earns full marks on 5-mark correctness proofs.

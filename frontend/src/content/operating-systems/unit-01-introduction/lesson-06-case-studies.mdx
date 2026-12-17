@@ -1,0 +1,76 @@
+# UNIX and Windows Case Studies
+
+## Lesson Introduction & Objectives
+
+Having studied theoretical OS services, kernel architectures, and system calls, let us examine how two landmark production OS families—**UNIX** (and its POSIX/Linux descendants) and **Microsoft Windows (NT architecture)**—organize real components in practice.
+
+By the end of this lesson, you will be able to:
+- Describe the layered design, process model, and filesystem philosophy of **UNIX**.
+- Describe the **Windows NT** architecture: HAL, Microkernel core, Executive services, and Win32 subsystems.
+- Compare UNIX and Windows cleanly for architecture and university examinations.
+
+---
+
+## Case Study 1: UNIX Operating System
+
+Developed at Bell Labs (1969, Ken Thompson & Dennis Ritchie) in **C**, UNIX reshaped OS portability by cleanly decoupling core kernel logic from assembly boot stubs.
+
+### Key Architectural Layers
+1. **Hardware Layer:** CPU, RAM, disks, terminals.
+2. **UNIX Kernel (Monolithic):** Resides permanently in memory (`Ring 0`), split cleanly into two interfaces:
+   - **System Call Interface** facing user code above.
+   - **Device Drivers / Hardware Control** facing devices below.
+   Internal kernel subsystems cover **Process & Scheduling Control**, **Memory Management**, **Buffer Cache**, and **File/I-node Subsystem**.
+3. **System Utilities & Shells (`sh`, `bash`, `grep`, `gcc`):** User-space tools communicating strictly via POSIX system calls (`fork`, `exec`, `pipe`, `open`, `read`).
+
+### Guiding UNIX Design Principles
+- **Everything Is a File:** Regular files, directories, pipes, terminals (`/dev/tty`), sockets, and kernel stats (`/proc`) obey uniform `open/read/write/close` stream semantics.
+- **I-node Architecture:** Separates human filenames (in directory entries) from file metadata and block pointers (stored inside an **inode**).
+- **Composable Small Tools:** Small filters chained cleanly via pipelines (`cat log | grep ERROR | sort`) spawn child processes seamlessly with `fork() + exec()`.
+
+[[DIAGRAM:unix-vs-windows]]
+
+[[CHECK:chk-u01-l06-1]]
+
+---
+
+## Case Study 2: Windows Operating System (Windows NT Architecture)
+
+Modern Windows (Windows 10/11/Server) traces directly to Dave Cutler's **Windows NT** modular **Hybrid Kernel** designed for portability across x86, ARM64, and multiprocessor servers.
+
+### Core Windows Kernel-Mode Layers
+1. **Hardware Abstraction Layer (HAL):** Dynamic library (`hal.dll`) isolating motherboard, PIC/APIC, DMA, and timer register quirks so higher kernel modules port easily across hardware vendors.
+2. **Windows Kernel (Microkernel-like Core):** Handles low-level thread scheduling, multiprocessor synchronization, interrupt/exception dispatching, and power states (`DISPATCHER_HEADER`). Unlike strict microkernels, it shares Kernel address space with the Executive for speed.
+3. **Windows Executive:** Implements high-level OS managers strictly via unified **Object Manager** handles: **Virtual Memory Manager**, **Process & Thread Manager**, **I/O Manager**, **Cache Manager**, and **Plug & Play**.
+4. **Device Drivers & Win32k Windowing Subsystem:** Dynamically loaded `.sys` kernel modules plus kernel GDI acceleration.
+
+### Windows User-Mode Layer
+- **Environment Subsystems (`csrss.exe` / Win32 API):** Expose documented application APIs (`CreateProcess`, `CreateFile`) rather than letting apps call raw undocumented Native NT system calls (`NtCreateFile`) directly.
+- **System Support Services:** Session Manager (`smss.exe`), Local Security Authority (`lsass.exe`), and **Windows Registry** (hierarchical configuration database vs UNIX `/etc` text files).
+- **NTFS File System:** Uses transactional **Master File Table (MFT)** records, journaling, ACLs, and encryption.
+
+[[CHECK:chk-u01-l06-2]]
+
+---
+
+## Architectural Comparison: UNIX vs. Windows
+
+| Dimension | UNIX / POSIX Family | Microsoft Windows (NT Architecture) |
+|---|---|---|
+| **Kernel Model** | Classic Monolithic (modularized via LKMs in Linux) | Modular Hybrid Kernel (Microkernel Core + Executive) |
+| **API Exposure** | Direct POSIX System Calls (`fork`, `open`) | Documented Win32 API Subsystem (`CreateProcess`) over Native API |
+| **Process Creation** | `fork()` clone + `exec()` replace | Single atomic `CreateProcess()` API |
+| **Filesystem Paradigm** | Single rooted VFS tree `/` with **inodes** | Drive letters (`C:\`, `D:\`) + NTFS **Master File Table (MFT)** |
+| **Configuration Model** | Plain text files under `/etc` | Binary hierarchical **Windows Registry** |
+| **Hardware Isolation** | Architecture-specific `arch/` kernel subtrees | Dedicated **HAL (`hal.dll`)** layer |
+
+---
+
+## University Exam & Interview Focus
+
+- **MAKAUT Exam Pattern:** *"Compare UNIX and Windows operating system architectures with neat block diagrams."* Always emphasize **HAL + Executive + Object Manager + Win32 Subsystem + Registry** on the Windows side, and **Monolithic Kernel + Shell + Inodes + Everything-is-a-file + fork/exec** on the UNIX side.
+
+## Lesson Summary & Key Takeaways
+
+- **UNIX** favors simplicity, uniform file-descriptor streams, text config files, and `fork/exec` process composition atop a monolithic kernel.
+- **Windows NT** favors an object-oriented modular hybrid design (`HAL -> Kernel Core -> Executive -> Win32 Subsystem`) with `CreateProcess` and NTFS journaling.

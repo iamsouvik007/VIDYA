@@ -10,7 +10,7 @@ import {
   Check,
   Sparkles,
 } from 'lucide-react';
-import type { EvaluatedQuestStage, QuestStageRole } from '../../data/knowledgeQuest';
+import type { EvaluatedQuestStage, QuestStageRole } from '../../content/operating-systems/knowledgeQuest';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import StarRating from './StarRating';
 

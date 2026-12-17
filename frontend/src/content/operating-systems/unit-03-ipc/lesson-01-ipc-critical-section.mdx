@@ -1,0 +1,78 @@
+# IPC Fundamentals, Critical Sections and Race Conditions
+
+## Lesson Introduction & Objectives
+
+Modern software rarely runs as an isolated island. Browser renderer processes communicate with network managers, database workers update shared caches, and microservices pass messages across queues. Coordinating these **Cooperating Processes** safely requires **Inter-Process Communication (IPC)**—and solving the hazards of shared state.
+
+By the end of this lesson, you will understand:
+- **Independent vs. Cooperating Processes** and why processes share data.
+- The **Two Fundamental IPC Models**: Shared Memory vs. Message Passing.
+- How **Race Conditions** corrupt shared counters (`count++` / `count--`).
+- Anatomy of a **Critical Section** and the **3 Mandatory Correctness Requirements**.
+
+---
+
+## Cooperating Processes & Two IPC Models
+
+- **Independent Process:** Shares no mutable state with peer processes; deterministic regardless of external scheduling order.
+- **Cooperating Process:** Affects or is affected by other processes through shared memory, files, or IPC channels—enabling information sharing, speedup on multi-core chips, and modularity.
+
+| Model | Shared Memory IPC | Message Passing IPC |
+|---|---|---|
+| **Core Mechanism** | Two or more processes attach the **same physical RAM region** (`shmget()`, `mmap()`) into their virtual address spaces. | Processes exchange explicit messages via kernel mailboxes/pipes (`send()`, `receive()`). |
+| **Kernel Involvement** | Kernel only establishes the shared segment once; reads/writes run at **direct RAM speed**. | **Every `send`/`receive` enters the kernel** via a system call. |
+| **Speed & Overhead** | **Fastest** for large data transfers. | Higher overhead per byte; zero shared-memory race bugs if copied. |
+| **Synchronization Burden** | Application developers must explicitly guard shared structures. | Kernel handles buffer synchronization internally. |
+
+---
+
+## Race Conditions
+
+Suppose a Producer increments `counter++` while a Consumer simultaneously decrements `counter--` starting from `counter = 5`. Though written as one C line, the CPU compiles each update into **three separate machine steps**:
+
+```c
+// Thread A (Producer: counter++)       // Thread B (Consumer: counter--)
+register1 = counter;                     register2 = counter;
+register1 = register1 + 1;               register2 = register2 - 1;
+counter = register1;                     counter = register2;
+```
+
+### Interleaved Execution Leading to Lost Updates (`counter = 5`)
+1. `T_A` reads `counter` (`register1 = 5`). *(Timer preemption!)*
+2. `T_B` reads `counter` (`register2 = 5`), decrements (`register2 = 4`), writes `counter = 4`.
+3. `T_A` resumes and writes stale `register1 = 6` -> **`counter = 6`!**
+The decrement disappeared completely! If `T_A` wrote first and `T_B` wrote second, `counter = 4`. A situation where multiple processes read/write shared data and the final outcome depends on arbitrary **scheduling order** is called a **Race Condition**.
+
+[[DIAGRAM:critical-section-race]]
+
+[[CHECK:chk-u03-l01-1]]
+
+---
+
+## The Critical Section Problem
+
+A **Critical Section (CS)** is the segment of code in which a process accesses or modifies shared variables, tables, or files.
+
+```c
+do {
+    // 1. Entry Section: request permission to enter CS
+    /* <--- Critical Section (shared state accessed safely) ---> */
+    // 2. Exit Section: release permission / clear state
+    /* <--- Remainder Section (independent work) ---> */
+} while (true);
+```
+
+### Three Necessary Conditions for a Valid Solution
+
+1. **Mutual Exclusion:** If process \(P_i\) is executing inside its Critical Section, **no other process** may simultaneously execute in its Critical Section for that shared resource.
+2. **Progress:** If *no* process is in its Critical Section and some processes want to enter, only processes *not* running in their Remainder Section may participate in deciding who enters next—and this selection cannot be postponed indefinitely.
+3. **Bounded Waiting:** There must exist a finite upper bound on how many times other processes may enter their Critical Sections after \(P_i\) requests entry and before \(P_i\) is granted access (**prevents Starvation**).
+
+[[CHECK:chk-u03-l01-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 03)
+
+- Trace the **`counter++` / `counter--` 3-instruction assembly interleaving** word-for-word whenever asked to explain a Race Condition.
+- Memorize all **4 code segments** (`Entry`, `Critical`, `Exit`, `Remainder`) and all **3 conditions** (`Mutual Exclusion`, `Progress`, `Bounded Waiting`).

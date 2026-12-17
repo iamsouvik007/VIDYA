@@ -14,7 +14,7 @@ import {
   QUEST_CONFIG,
   type KnowledgeQuestUnit,
   type QuestStageDefinition,
-} from '../../data/knowledgeQuest';
+} from '../../content/operating-systems/knowledgeQuest';
 import StarRating from './StarRating';
 import XPReward from './XPReward';
 import MasteryTrial from './MasteryTrial';

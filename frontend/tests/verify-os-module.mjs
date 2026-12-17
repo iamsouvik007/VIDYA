@@ -1,0 +1,203 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createServer } from '../node_modules/vite/dist/node/index.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const frontendRoot = path.resolve(__dirname, '..');
+
+async function runTests() {
+  const vite = await createServer({
+    root: frontendRoot,
+    server: { middlewareMode: true },
+    appType: 'custom',
+    logLevel: 'silent',
+  });
+
+  try {
+    const courseMod = await vite.ssrLoadModule('/src/content/operating-systems/course.ts');
+    const algoMod = await vite.ssrLoadModule('/src/content/operating-systems/algorithms.ts');
+    const qcMod = await vite.ssrLoadModule('/src/content/operating-systems/quickChecks.ts');
+    const quizMod = await vite.ssrLoadModule('/src/content/operating-systems/quizzes.ts');
+    const revMod = await vite.ssrLoadModule('/src/content/operating-systems/revisions.ts');
+    const qaMod = await vite.ssrLoadModule('/src/content/operating-systems/examQa.ts');
+    const questMod = await vite.ssrLoadModule('/src/content/operating-systems/knowledgeQuest.ts');
+    const progMod = await vite.ssrLoadModule('/src/services/learningProgress.ts');
+
+    const { OS_COURSE, ALL_OS_LESSONS } = courseMod;
+
+    // 1. Syllabus & Structure Verification (MAKAUT 6 Units, 37 Hrs, 56 Lessons)
+    assert.equal(OS_COURSE.units.length, 6, 'Must have exactly 6 MAKAUT units');
+    const totalHours = OS_COURSE.units.reduce((s, u) => s + u.teachingHours, 0);
+    assert.equal(totalHours, 37, 'Total syllabus teaching hours must equal 37');
+    assert.equal(ALL_OS_LESSONS.length, 56, 'Must contain all 56 OS lessons');
+
+    const seenLessonIds = new Set();
+    for (const lesson of ALL_OS_LESSONS) {
+      assert.ok(!seenLessonIds.has(lesson.id), `Duplicate lesson ID: ${lesson.id}`);
+      seenLessonIds.add(lesson.id);
+
+      // Verify MDX file exists and directives match valid quickChecks
+      const mdxAbsPath = path.resolve(
+        frontendRoot,
+        'src/content/operating-systems',
+        lesson.mdxPath.replace(/^\.\//, '')
+      );
+      assert.ok(fs.existsSync(mdxAbsPath), `Missing MDX file: ${mdxAbsPath}`);
+      const mdxText = fs.readFileSync(mdxAbsPath, 'utf8');
+      assert.ok(mdxText.length > 500, `Lesson MDX too sparse: ${lesson.id}`);
+
+      const checkMatches = [...mdxText.matchAll(/\[\[CHECK:([a-z0-9-]+)\]\]/g)];
+      assert.ok(checkMatches.length >= 2, `Expected >=2 quick checks in ${lesson.id}`);
+      for (const m of checkMatches) {
+        assert.ok(qcMod.findQuickCheckById(m[1]), `Missing QuickCheck data for ${m[1]}`);
+      }
+
+      // Verify Quiz, Revision, and 5-Mark Exam Q&A coverage per lesson
+      const qs = quizMod.getQuizQuestionsForLesson(lesson.id);
+      assert.ok(qs.length >= 3, `Expected >=3 quiz items for ${lesson.id}, got ${qs.length}`);
+
+      const rev = revMod.getRevisionForLesson(lesson.id);
+      assert.equal(rev.lessonId, lesson.id, `Revision bundle mismatch for ${lesson.id}`);
+      assert.ok(rev.flashcards.length >= 2, `Expected >=2 flashcards for ${lesson.id}`);
+
+      const examQs = qaMod.getExamQaForLesson(lesson.id);
+      assert.ok(examQs.length >= 1, `Expected >=1 5-mark Q&A for ${lesson.id}`);
+    }
+
+    // 2. Knowledge Quest Integrity across all 6 units
+    assert.equal(questMod.KNOWLEDGE_QUEST_UNITS.length, 6, 'All 6 units must have Knowledge Quest maps');
+    for (const qUnit of questMod.KNOWLEDGE_QUEST_UNITS) {
+      assert.equal(qUnit.stages.length, 5, `Unit ${qUnit.unitId} must have 5 quest stages`);
+      assert.ok(qUnit.stages.every((st) => st.coinReward > 0 && st.xpReward > 0));
+    }
+
+    // 3. Algorithm Calculator Determinism & Accuracy
+    // 3a. CPU Scheduling (Convoy Effect + SJF + SRTF + RR)
+    const convoyHeavyFirst = algoMod.simulateCpuScheduling(
+      [
+        { id: 'P1', arrivalTime: 0, burstTime: 24 },
+        { id: 'P2', arrivalTime: 0, burstTime: 3 },
+        { id: 'P3', arrivalTime: 0, burstTime: 3 },
+      ],
+      'fcfs'
+    );
+    assert.equal(convoyHeavyFirst.avgWaitingTime, 17);
+
+    const srtfBench = algoMod.simulateCpuScheduling(
+      [
+        { id: 'P1', arrivalTime: 0, burstTime: 7 },
+        { id: 'P2', arrivalTime: 2, burstTime: 4 },
+        { id: 'P3', arrivalTime: 4, burstTime: 1 },
+        { id: 'P4', arrivalTime: 5, burstTime: 4 },
+      ],
+      'srtf'
+    );
+    assert.equal(srtfBench.avgWaitingTime, 3);
+
+    const rrBench = algoMod.simulateCpuScheduling(
+      [
+        { id: 'P1', arrivalTime: 0, burstTime: 5 },
+        { id: 'P2', arrivalTime: 1, burstTime: 3 },
+        { id: 'P3', arrivalTime: 2, burstTime: 1 },
+        { id: 'P4', arrivalTime: 3, burstTime: 2 },
+      ],
+      'rr',
+      4
+    );
+    assert.equal(rrBench.avgWaitingTime, 4.75);
+
+    // 3b. Banker's Algorithm
+    const bankerProcs = [
+      { id: 'P0', allocation: [0, 1, 0], max: [7, 5, 3] },
+      { id: 'P1', allocation: [2, 0, 0], max: [3, 2, 2] },
+      { id: 'P2', allocation: [3, 0, 2], max: [9, 0, 2] },
+      { id: 'P3', allocation: [2, 1, 1], max: [2, 2, 2] },
+      { id: 'P4', allocation: [0, 0, 2], max: [4, 3, 3] },
+    ];
+    const safeRes = algoMod.runBankersAlgorithm(bankerProcs, [3, 3, 2], {
+      processIndex: 1,
+      vector: [1, 0, 2],
+    });
+    assert.equal(safeRes.isSafe, true);
+    assert.deepEqual(safeRes.safeSequence, ['P1', 'P3', 'P4', 'P0', 'P2']);
+    assert.equal(safeRes.requestEvaluation?.granted, true);
+
+    const exceedNeed = algoMod.runBankersAlgorithm(bankerProcs, [3, 3, 2], {
+      processIndex: 1,
+      vector: [2, 0, 0],
+    });
+    assert.equal(exceedNeed.requestEvaluation?.granted, false);
+
+    // 3c. Page Replacement (20-Ref Benchmark + Belady's Anomaly)
+    const ref20 = [7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1];
+    assert.equal(algoMod.simulatePageReplacement(ref20, 3, 'fifo').pageFaults, 15);
+    assert.equal(algoMod.simulatePageReplacement(ref20, 3, 'lru').pageFaults, 12);
+    assert.equal(algoMod.simulatePageReplacement(ref20, 3, 'optimal').pageFaults, 9);
+
+    const beladyRef = [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5];
+    const f3 = algoMod.simulatePageReplacement(beladyRef, 3, 'fifo').pageFaults;
+    const f4 = algoMod.simulatePageReplacement(beladyRef, 4, 'fifo').pageFaults;
+    assert.equal(f3, 9);
+    assert.equal(f4, 10);
+    assert.ok(f4 > f3, "FIFO must exhibit Belady's anomaly (4 frames > 3 frames faults)");
+
+    // 3d. Disk Scheduling
+    const diskQueue = [98, 183, 37, 122, 14, 124, 65, 67];
+    assert.equal(algoMod.simulateDiskScheduling(diskQueue, 53, 199, 'up', 'fcfs').totalHeadMovement, 640);
+    assert.equal(algoMod.simulateDiskScheduling(diskQueue, 53, 199, 'up', 'sstf').totalHeadMovement, 236);
+    assert.equal(algoMod.simulateDiskScheduling(diskQueue, 53, 199, 'down', 'scan').totalHeadMovement, 236);
+    assert.equal(algoMod.simulateDiskScheduling(diskQueue, 53, 199, 'up', 'cscan').totalHeadMovement, 382);
+
+    // 4. Progress v1 -> v2 Migration Safety + Coin Deduplication
+    const migrated = progMod.migrateV1ToV2({
+      lastLessonId: 'what-is-an-os-legacy',
+      completedLessonIds: ['old-id-1', 'old-id-2', 'os-u01-l01'],
+      dailyActivity: { '2026-12-01': { lessonsCompleted: 2, quizzesCompleted: 1, minutesStudied: 25 } },
+      totalMinutesStudied: 120,
+    });
+    assert.equal(migrated.schemaVersion, 2);
+    assert.equal(migrated.migratedFromV1, true);
+    assert.equal(migrated.lastLessonId, null, 'Legacy invalid lessonId must NOT leak into v2');
+    assert.deepEqual(migrated.completedLessonIds, ['os-u01-l01'], 'Only valid canonical IDs survive migration');
+    assert.equal(migrated.totalMinutesStudied, 120);
+
+    // Coin ledger strict deduplication check
+    let walletState = progMod.createInitialProgressStateV2(false);
+    walletState = progMod.appendCoinTransactionSafely(walletState, {
+      sourceId: 'quest-stage-quest-u01-s01',
+      amount: 15,
+      category: 'quest-stage',
+      reason: 'Stage 01 clear',
+    });
+    assert.equal(walletState.coinBalance, 15);
+    assert.equal(walletState.coinTransactions.length, 1);
+
+    // Replay same sourceId must NOT award duplicate coins!
+    walletState = progMod.appendCoinTransactionSafely(walletState, {
+      sourceId: 'quest-stage-quest-u01-s01',
+      amount: 15,
+      category: 'quest-stage',
+      reason: 'Duplicate replay attempt',
+    });
+    assert.equal(walletState.coinBalance, 15, 'Duplicate coin award must be rejected cleanly');
+    assert.equal(walletState.coinTransactions.length, 1);
+
+    console.log('ALL_OS_MODULE_INTEGRITY_TESTS_PASSED', {
+      units: OS_COURSE.units.length,
+      hours: totalHours,
+      lessons: ALL_OS_LESSONS.length,
+      questStages: questMod.KNOWLEDGE_QUEST_UNITS.length * 5,
+      quizQuestions: quizMod.ALL_OS_QUIZ_QUESTIONS.length,
+      examQa: qaMod.ALL_OS_EXAM_QA.length,
+    });
+  } finally {
+    await vite.close();
+  }
+}
+
+runTests().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

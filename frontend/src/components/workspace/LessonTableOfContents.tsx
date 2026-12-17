@@ -85,11 +85,10 @@ export default function LessonTableOfContents({
               href={`#${sec.id}`}
               onClick={(e) => handleJump(e, sec.id)}
               aria-current={isCurrent ? 'location' : undefined}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs transition-all duration-150 motion-reduce:transition-none ${
-                isCurrent
-                  ? 'bg-[#142929] border-[rgba(32,201,183,0.45)] text-[#5EEAD4] shadow-[0_0_12px_rgba(32,201,183,0.14)] font-medium'
-                  : 'bg-[#080D0E] hover:bg-[#142021] border-[rgba(150,190,185,0.13)] hover:border-[rgba(32,201,183,0.3)] text-[#A3B1B0] hover:text-[#F5F7F7]'
-              }`}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs transition-all duration-150 motion-reduce:transition-none ${isCurrent
+                ? 'bg-[#142929] border-[rgba(32,201,183,0.45)] text-[#5EEAD4] shadow-[0_0_12px_rgba(32,201,183,0.14)] font-medium'
+                : 'bg-[#080D0E] hover:bg-[#142021] border-[rgba(150,190,185,0.13)] hover:border-[rgba(32,201,183,0.3)] text-[#A3B1B0] hover:text-[#F5F7F7]'
+                }`}
             >
               <Hash size={10.5} className={isCurrent ? 'text-[#20C9B7]' : 'text-[#515F5E]'} />
               <span>{sec.text}</span>

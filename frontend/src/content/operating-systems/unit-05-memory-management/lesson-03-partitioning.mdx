@@ -1,0 +1,60 @@
+# Fixed and Variable Partitioning
+
+## Lesson Introduction & Objectives
+
+Early operating systems managed contiguous RAM using two foundational partitioning philosophies: either slice memory rigidly upfront before any job starts (**Fixed Partitioning / MFT**), or carve exact-sized slices dynamically on demand (**Variable Partitioning / MVT**).
+
+By the end of this lesson, you will understand:
+- How **Fixed Partitioning (IBM OS/360 MFT)** operates (equal vs. unequal partition sizes).
+- How **Variable Partitioning (MVT)** improves space efficiency dynamically.
+- Why **Degree of Multiprogramming** and **Process Size Limits** differ fundamentally between the two.
+
+---
+
+## 1. Fixed (Static) Partitioning — MFT
+
+In **Multiprogramming with a Fixed Number of Tasks (MFT)**, main memory is partitioned at boot time into **`N` fixed-size blocks** (equal sizes or pre-configured unequal buckets like `2 MB, 4 MB, 8 MB, 16 MB`). When a partition is free, a waiting process is loaded inside.
+
+### Limitations of Fixed Partitioning
+1. **Strict Upper Limit on Degree of Multiprogramming:** With `8` fixed partitions, at most `8` processes can exist in RAM simultaneously—even if every process uses only `100 KB`!
+2. **Maximum Process Size Cap:** No process larger than the single *largest* partition can run at all (unless manually split using programmer-managed **Overlays**).
+3. **Heavy Internal Fragmentation:** Placing a `1.2 MB` task into a `4 MB` partition wastes `2.8 MB` trapped *inside* that partition—unavailable to any waiting job!
+4. **Equal vs. Unequal Tradeoff:** Unequal partitions curb waste slightly when paired with separate per-partition queues, yet can leave big partitions idle while small queues overflow.
+
+[[DIAGRAM:memory-partitioning]]
+
+[[CHECK:chk-u05-l03-1]]
+
+---
+
+## 2. Variable (Dynamic) Partitioning — MVT
+
+In **Multiprogramming with a Variable Number of Tasks (MVT)**, RAM starts as one massive available free block (excluding kernel space). Each incoming process is carved **precisely the exact byte size** it requires!
+
+### Advantages Over Fixed Partitioning
+- **Zero Internal Fragmentation:** A `3.1 MB` process receives exactly `3.1 MB`—zero wasted slack inside its allocated bounds.
+- **Dynamic Degree of Multiprogramming:** As long as free bytes remain, small processes keep entering RAM freely without an arbitrary fixed slot cap.
+
+### Weakness of Variable Partitioning
+- As processes come and go, free gaps shatter into dozens of small disconnected slices (**External Fragmentation**), requiring either **Hole Coalescing** (merging adjacent free holes upon termination) or expensive **Compaction** (Lesson 04).
+
+---
+
+## Side-by-Side Comparison
+
+| Dimension | Fixed Partitioning (MFT) | Variable Partitioning (MVT) |
+|---|---|---|
+| **Partition Boundaries** | Created statically at boot / OS startup | Created dynamically when each process loads |
+| **Degree of Multiprogramming** | Strictly capped by number of partitions `N` | Flexible — scales dynamically with remaining RAM |
+| **Internal Fragmentation** | **Severe** (slack inside oversized partitions) | **None** (exact requested size allocated) |
+| **External Fragmentation** | **None** (partition frames never shrink/scatter) | **Severe** over time as processes terminate randomly |
+| **OS Implementation Complexity** | **Simple** (fixed bitmask / array) | **Complex** (linked free lists, coalescing, compaction) |
+
+[[CHECK:chk-u05-l03-2]]
+
+---
+
+## Exam & Summary Notes (MAKAUT Unit 05)
+
+- Remember the crisp rule of thumb: **Fixed Partitioning suffers Internal Fragmentation; Variable Partitioning suffers External Fragmentation**.
+- Always explain both **Partition-Count limit on Multiprogramming** and **Max Process Size constraint** when analyzing Fixed Partitioning.
