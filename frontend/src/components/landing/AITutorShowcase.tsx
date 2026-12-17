@@ -54,34 +54,38 @@ export default function AITutorShowcase() {
   const active = AI_EXAMPLES.find((ex) => ex.id === selectedId) ?? AI_EXAMPLES[0];
 
   return (
-    <section className="py-20 sm:py-28 relative bg-[#070B14] border-t border-[#1E293B] overflow-hidden">
-      {/* Restrained Midnight Blue + Minimal Pink Radial Glow */}
+    <section
+      id="ai-tutor"
+      className="py-24 sm:py-32 relative bg-[#070B14] border-t border-[#1E293B] scroll-mt-28 overflow-x-clip"
+    >
+      {/* Restrained Teal + Minimal Pink Radial Glow */}
       <div
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[380px] rounded-full blur-[130px] opacity-20"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[380px] rounded-full blur-[130px] opacity-16 z-0"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(59, 130, 246, 0.45) 0%, rgba(244, 114, 182, 0.16) 52%, transparent 78%)',
+            'radial-gradient(ellipse at center, rgba(32, 201, 183, 0.34) 0%, rgba(244, 114, 182, 0.14) 52%, transparent 78%)',
         }}
         aria-hidden="true"
       />
 
-      <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      {/* Side Edge Vignette on Background Layer */}
+      <div className="lp-edge-vignette pointer-events-none absolute inset-0 z-[1]" aria-hidden="true" />
+
+      <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Editorial Context (5 cols) */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F172A] border border-[#1E293B] text-[11px] font-mono tracking-[0.14em] uppercase text-[#93C5FD]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F172A] border border-[#1E293B] text-[11px] font-mono tracking-[0.14em] uppercase text-[#80E8DA]">
               <Sparkles size={12} className="text-[#F472B6]" />
               <span>AI-POWERED LEARNING</span>
             </div>
 
             <h2
-              className="font-display font-bold text-[#F8FAFC] tracking-[-0.03em] leading-[1.08]"
-              style={{ fontSize: 'clamp(2rem, 3.3vw, 2.9rem)' }}
+              className="font-display font-bold text-[#F8FAFC] tracking-[-0.03em] leading-[1.06]"
+              style={{ fontSize: 'clamp(2.15rem, 3.6vw, 3.15rem)' }}
             >
               Ask technical questions.{' '}
-              <span className="bg-gradient-to-r from-[#60A5FA] to-[#93C5FD] bg-clip-text text-transparent">
-                Turn confusion into practice.
-              </span>
+              <span className="text-[#36E0CC]">Turn confusion into practice.</span>
             </h2>
 
             <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
@@ -103,7 +107,7 @@ export default function AITutorShowcase() {
                       onClick={() => setSelectedId(ex.id)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                         isCurrent
-                          ? 'bg-[#111C32] border-[#3B82F6]/60 text-[#F8FAFC]'
+                          ? 'bg-[#111C32] border-[#20C9B7]/60 text-[#F8FAFC]'
                           : 'bg-[#0F172A] border-[#1E293B] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#334155]'
                       }`}
                     >
@@ -124,7 +128,7 @@ export default function AITutorShowcase() {
                   <span className="w-2 h-2 rounded-full bg-[#F472B6]" />
                   <span>VIDYA Concept Companion</span>
                   <span className="text-[#334155]">·</span>
-                  <span className="text-[#60A5FA]">{active.topicTag}</span>
+                  <span className="text-[#36E0CC]">{active.topicTag}</span>
                 </div>
                 <span className="px-2 py-0.5 rounded bg-[#0F172A] border border-[#1E293B] font-mono text-[10px] text-[#64748B]">
                   Demonstration Preview
@@ -136,7 +140,7 @@ export default function AITutorShowcase() {
                 {/* Student Prompt */}
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3">
-                    <div className="w-7 h-7 rounded-lg bg-[#111C32] border border-[#334155] flex items-center justify-center font-mono text-[10px] font-bold text-[#93C5FD] shrink-0">
+                    <div className="w-7 h-7 rounded-lg bg-[#111C32] border border-[#334155] flex items-center justify-center font-mono text-[10px] font-bold text-[#80E8DA] shrink-0">
                       YOU
                     </div>
                     <div className="space-y-1">
@@ -157,7 +161,7 @@ export default function AITutorShowcase() {
                       <Sparkles size={12} className="text-[#F472B6]" />
                       <span>VIDYA Explanation</span>
                     </div>
-                    <span className="font-mono text-[10px] text-[#60A5FA]">Verified Syllabus Mapping</span>
+                    <span className="font-mono text-[10px] text-[#36E0CC]">Verified Syllabus Mapping</span>
                   </div>
 
                   <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
@@ -167,7 +171,7 @@ export default function AITutorShowcase() {
                   {/* Suggested Practice Strip */}
                   <div className="pt-3 border-t border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2 text-[11px] text-[#94A3B8]">
-                      <Terminal size={13} className="text-[#60A5FA] shrink-0" />
+                      <Terminal size={13} className="text-[#36E0CC] shrink-0" />
                       <span>
                         <strong className="text-[#F8FAFC]">Next step:</strong> {active.keyTakeaway}
                       </span>
@@ -175,7 +179,7 @@ export default function AITutorShowcase() {
 
                     <Link
                       to={active.nextActionHref}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-xs font-semibold text-[#F8FAFC] transition-colors shrink-0 group"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#20C9B7] hover:bg-[#36E0CC] text-xs font-semibold text-[#080D0E] transition-colors shrink-0 group"
                     >
                       <Cpu size={12} />
                       <span>{active.nextActionLabel}</span>
@@ -190,7 +194,7 @@ export default function AITutorShowcase() {
                 {/* Footer Attribution Note */}
                 <div className="flex items-center justify-between text-[10.5px] font-mono text-[#64748B]">
                   <span className="inline-flex items-center gap-1.5">
-                    <Layers size={11} className="text-[#3B82F6]" />
+                    <Layers size={11} className="text-[#20C9B7]" />
                     <span>Static preview illustrating AI Tutor workflow; live OS simulators work today.</span>
                   </span>
                 </div>

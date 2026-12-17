@@ -1,4 +1,4 @@
-/* Scoped design tokens & animations strictly for the public Landing Page (.landing-page).
+/* Scoped design tokens, typography & animations strictly for the public Landing Page (.landing-page).
    Global :root, dashboard, workspace, and other routes remain completely untouched. */
 
 .landing-page {
@@ -10,9 +10,12 @@
   --lp-border: #1E293B;
   --lp-border-strong: #334155;
 
-  --lp-blue-500: #3B82F6;
-  --lp-blue-400: #60A5FA;
-  --lp-blue-300: #93C5FD;
+  --lp-teal-600: #0D9488;
+  --lp-teal-500: #20C9B7;
+  --lp-teal-400: #36E0CC;
+  --lp-teal-300: #80E8DA;
+  --lp-cyan-400: #22D3EE;
+  --lp-indigo-400: #818CF8;
 
   --lp-heading: #F8FAFC;
   --lp-body: #94A3B8;
@@ -21,14 +24,72 @@
   --lp-pink-400: #F472B6;
   --lp-pink-300: #F9A8D4;
 
+  --font-sans: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Sora', 'Space Grotesk', 'Inter', sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+
   background-color: var(--lp-bg-main);
   color: var(--lp-heading);
+  font-family: var(--font-sans);
+}
+
+.landing-page .font-display {
+  font-family: var(--font-display);
+}
+
+.landing-page .font-mono {
+  font-family: var(--font-mono);
 }
 
 /* Scoped focus ring for interactive elements inside the landing page */
 .landing-page :focus-visible {
-  outline: 2px solid #60A5FA;
+  outline: 2px solid #20C9B7;
   outline-offset: 2px;
+}
+
+/* Background-only edge vignette: darkens outer horizontal edges without dimming content cards */
+.landing-page .lp-edge-vignette {
+  background: linear-gradient(90deg,
+      #020617 0%,
+      rgba(2, 6, 23, 0.88) 5.5%,
+      rgba(7, 11, 20, 0.25) 10%,
+      rgba(7, 11, 20, 0) 14%,
+      rgba(7, 11, 20, 0) 86%,
+      rgba(7, 11, 20, 0.25) 90%,
+      rgba(2, 6, 23, 0.88) 94.5%,
+      #020617 100%);
+}
+
+/* Vercel-style gradual bottom dissolve for product interface showcases (upper UI remains crisp) */
+.landing-page .lp-fade-bottom-lg {
+  -webkit-mask-image: linear-gradient(to bottom,
+      #000 0%,
+      #000 58%,
+      rgba(0, 0, 0, 0.72) 78%,
+      rgba(0, 0, 0, 0.24) 92%,
+      transparent 100%);
+  mask-image: linear-gradient(to bottom,
+      #000 0%,
+      #000 58%,
+      rgba(0, 0, 0, 0.72) 78%,
+      rgba(0, 0, 0, 0.24) 92%,
+      transparent 100%);
+}
+
+/* Vercel-style gradual bottom dissolve for miniature feature card previews (preserves readability on mobile & desktop) */
+.landing-page .lp-fade-bottom-card {
+  -webkit-mask-image: linear-gradient(to bottom,
+      #000 0%,
+      #000 66%,
+      rgba(0, 0, 0, 0.78) 82%,
+      rgba(0, 0, 0, 0.28) 94%,
+      transparent 100%);
+  mask-image: linear-gradient(to bottom,
+      #000 0%,
+      #000 66%,
+      rgba(0, 0, 0, 0.78) 82%,
+      rgba(0, 0, 0, 0.28) 94%,
+      transparent 100%);
 }
 
 /* Scoped translucent surface utilities */
@@ -44,7 +105,7 @@
   background: rgba(17, 28, 50, 0.78);
   border: 1px solid #334155;
   box-shadow:
-    inset 0 1px 0 rgba(147, 197, 253, 0.12),
+    inset 0 1px 0 rgba(128, 232, 218, 0.12),
     0 24px 60px rgba(2, 6, 23, 0.65);
 }
 
@@ -60,61 +121,97 @@
   }
 }
 
-/* Travelling electric filament animations around the VIDYA wordmark */
-@keyframes lpFilamentTravel {
+/* Smooth electric current flowing along individual letter contours of V-I-D-Y-A */
+@keyframes lpGlyphCurrent {
   0% {
-    stroke-dashoffset: 680;
+    stroke-dashoffset: 168;
   }
+
   100% {
     stroke-dashoffset: 0;
   }
 }
 
-@keyframes lpFilamentReverse {
-  0% {
-    stroke-dashoffset: 0;
-  }
-  100% {
-    stroke-dashoffset: 520;
-  }
-}
+@keyframes lpGlyphEdgePulse {
 
-@keyframes lpSparkPulse {
   0%,
   100% {
-    opacity: 0.35;
-    transform: scale(0.9);
+    opacity: 0.42;
   }
+
   50% {
-    opacity: 0.95;
-    transform: scale(1.18);
+    opacity: 0.74;
+  }
+}
+
+/* Travelling electric packet along Learning Workflow track */
+@keyframes lpTrackSignal {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes lpNodeGlowPulse {
+
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
   }
 }
 
 @keyframes lpWaveBar {
+
   0%,
   100% {
     transform: scaleY(0.38);
   }
+
   50% {
     transform: scaleY(1);
   }
 }
 
-.landing-page .lp-filament-primary {
-  stroke-dasharray: 165 515;
-  animation: lpFilamentTravel 5.4s linear infinite;
+@keyframes lpStageBarFill {
+  0% {
+    transform: scaleX(0);
+  }
+
+  100% {
+    transform: scaleX(1);
+  }
 }
 
-.landing-page .lp-filament-secondary {
-  stroke-dasharray: 95 425;
-  animation: lpFilamentReverse 7.2s linear infinite;
+.landing-page .lp-stage-bar {
+  transform-origin: left center;
+  animation: lpStageBarFill 2.5s linear forwards;
 }
 
-.landing-page .lp-spark-node {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: lpSparkPulse 2.8s ease-in-out infinite;
+.landing-page .lp-glyph-current {
+  stroke-dasharray: 56 112;
+  animation: lpGlyphCurrent 6.2s linear infinite;
+}
+
+.landing-page .lp-glyph-edge-glow {
+  animation: lpGlyphEdgePulse 4s ease-in-out infinite;
+}
+
+.landing-page .lp-track-signal {
+  stroke-dasharray: 140 860;
+  animation: lpTrackSignal 3.8s linear infinite;
+}
+
+.landing-page .lp-node-pulse {
+  animation: lpNodeGlowPulse 2.8s ease-in-out infinite;
 }
 
 .landing-page .lp-wave-bar {
@@ -123,9 +220,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .landing-page .lp-filament-primary,
-  .landing-page .lp-filament-secondary,
-  .landing-page .lp-spark-node,
+
+  .landing-page .lp-stage-bar,
+  .landing-page .lp-glyph-current,
+  .landing-page .lp-glyph-edge-glow,
+  .landing-page .lp-track-signal,
+  .landing-page .lp-node-pulse,
   .landing-page .lp-wave-bar {
     animation: none !important;
   }

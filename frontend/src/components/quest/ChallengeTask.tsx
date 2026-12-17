@@ -122,7 +122,7 @@ function DiagramPromptGraphic({
             {[
               { id: 'apps', y: 8, w: 500, x: 50, title: 'User-Mode Applications', c: '#38BDF8' },
               { id: 'gate', y: 44, w: 360, x: 120, title: isHi('gate') ? '[ ? ] Highlighted Boundary' : 'Syscall Boundary', c: '#A78BFA' },
-              { id: 'kernel', y: 80, w: 500, x: 50, title: isHi('kernel') ? '[ ? ] Core Layer (Scheduler / MMU / VFS)' : 'Kernel Core', c: '#20C9B7' },
+              { id: 'kernel', y: 80, w: 500, x: 50, title: isHi('kernel') ? '[ ? ] Core Layer (Scheduler / MMU / VFS)' : 'Kernel Core', c: '#3B82F6' },
               { id: 'hw', y: 112, w: 500, x: 50, title: 'Physical Hardware (CPU · RAM · Storage)', c: '#34D399' },
             ].map((b) => (
               <g key={b.id}>
@@ -140,7 +140,7 @@ function DiagramPromptGraphic({
                   x={300}
                   y={b.y + 17}
                   textAnchor="middle"
-                  fill={isHi(b.id) ? '#FCD34D' : '#CBD8D7'}
+                  fill={isHi(b.id) ? '#FCD34D' : '#CBD5E1'}
                   fontSize={11.5}
                   fontWeight={isHi(b.id) ? 700 : 500}
                   fontFamily="JetBrains Mono, monospace"
@@ -157,7 +157,7 @@ function DiagramPromptGraphic({
             {[
               { id: 'stack', y: 8, title: isHi('stack') ? '[ ? ] Grows Downward ↓ on Calls' : 'Stack ↓', c: '#A78BFA' },
               { id: 'heap', y: 40, title: 'Heap ↑ (Dynamic Allocations)', c: '#38BDF8' },
-              { id: 'data', y: 72, title: 'Data & BSS (Globals)', c: '#20C9B7' },
+              { id: 'data', y: 72, title: 'Data & BSS (Globals)', c: '#3B82F6' },
               { id: 'text', y: 104, title: 'Text Segment (Machine Instructions)', c: '#34D399' },
             ].map((b) => (
               <g key={b.id}>
@@ -175,7 +175,7 @@ function DiagramPromptGraphic({
                   x={300}
                   y={b.y + 17}
                   textAnchor="middle"
-                  fill={isHi(b.id) ? '#FCD34D' : '#CBD8D7'}
+                  fill={isHi(b.id) ? '#FCD34D' : '#CBD5E1'}
                   fontSize={11.5}
                   fontWeight={isHi(b.id) ? 700 : 500}
                   fontFamily="JetBrains Mono, monospace"
@@ -189,7 +189,7 @@ function DiagramPromptGraphic({
 
         {diagramKey === 'process-states' && (
           <>
-            <line x1={120} y1={46} x2={480} y2={46} stroke="rgba(150,190,185,0.28)" strokeWidth={1.6} />
+            <line x1={120} y1={46} x2={480} y2={46} stroke="rgba(148,163,184,0.28)" strokeWidth={1.6} />
             <path d="M 355 64 C 355 96, 330 105, 300 105 C 260 105, 225 96, 225 64" fill="none" stroke="#F4A261" strokeWidth={1.6} strokeDasharray="4 3" />
             {[
               { id: 'new', x: 75, y: 46, t: 'NEW' },
@@ -206,14 +206,14 @@ function DiagramPromptGraphic({
                   height={36}
                   rx={9}
                   fill={isHi(n.id) ? 'rgba(244,162,97,0.22)' : '#0E1718'}
-                  stroke={isHi(n.id) ? '#F4A261' : '#20C9B7'}
+                  stroke={isHi(n.id) ? '#F4A261' : '#3B82F6'}
                   strokeWidth={isHi(n.id) ? 2.2 : 1.2}
                 />
                 <text
                   x={n.x}
                   y={n.y + 4}
                   textAnchor="middle"
-                  fill={isHi(n.id) ? '#FCD34D' : '#F5F7F7'}
+                  fill={isHi(n.id) ? '#FCD34D' : '#F8FAFC'}
                   fontSize={10.5}
                   fontWeight={700}
                   fontFamily="JetBrains Mono, monospace"
@@ -227,7 +227,7 @@ function DiagramPromptGraphic({
 
         {diagramKey === 'fork-exec' && (
           <>
-            <line x1={130} y1={68} x2={470} y2={68} stroke="rgba(150,190,185,0.28)" strokeWidth={1.6} />
+            <line x1={130} y1={68} x2={470} y2={68} stroke="rgba(148,163,184,0.28)" strokeWidth={1.6} />
             {[
               { id: 'parent', x: 85, y: 68, t: 'fork()' },
               { id: 'child', x: 230, y: 68, t: 'Child CoW' },
@@ -249,7 +249,7 @@ function DiagramPromptGraphic({
                   x={n.x}
                   y={n.y + 4}
                   textAnchor="middle"
-                  fill={isHi(n.id) ? '#FCD34D' : '#F5F7F7'}
+                  fill={isHi(n.id) ? '#FCD34D' : '#F8FAFC'}
                   fontSize={10.5}
                   fontWeight={700}
                   fontFamily="JetBrains Mono, monospace"
@@ -263,7 +263,7 @@ function DiagramPromptGraphic({
 
         {diagramKey === 'scheduler-queues' && (
           <>
-            <line x1={140} y1={52} x2={440} y2={52} stroke="rgba(150,190,185,0.28)" strokeWidth={1.6} />
+            <line x1={140} y1={52} x2={440} y2={52} stroke="rgba(148,163,184,0.28)" strokeWidth={1.6} />
             {[
               { id: 'lts', x: 85, y: 52, t: 'LTS Admit' },
               { id: 'ready', x: 245, y: 52, t: 'Ready Queue' },
@@ -278,14 +278,14 @@ function DiagramPromptGraphic({
                   height={36}
                   rx={9}
                   fill={isHi(n.id) ? 'rgba(244,162,97,0.22)' : '#0E1718'}
-                  stroke={isHi(n.id) ? '#F4A261' : '#20C9B7'}
+                  stroke={isHi(n.id) ? '#F4A261' : '#3B82F6'}
                   strokeWidth={isHi(n.id) ? 2.2 : 1.2}
                 />
                 <text
                   x={n.x}
                   y={n.y + 4}
                   textAnchor="middle"
-                  fill={isHi(n.id) ? '#FCD34D' : '#F5F7F7'}
+                  fill={isHi(n.id) ? '#FCD34D' : '#F8FAFC'}
                   fontSize={10.5}
                   fontWeight={700}
                   fontFamily="JetBrains Mono, monospace"
@@ -300,7 +300,7 @@ function DiagramPromptGraphic({
         {diagramKey === 'mlfq-queues' && (
           <>
             {[
-              { id: 'q0', y: 12, t: 'Q0 · Top Priority (Short Quantum q=2)', c: '#20C9B7' },
+              { id: 'q0', y: 12, t: 'Q0 · Top Priority (Short Quantum q=2)', c: '#3B82F6' },
               { id: 'q1', y: 50, t: 'Q1 · Medium Priority (q=4)', c: '#38BDF8' },
               { id: 'q2', y: 88, t: isHi('q2') ? '[ ? ] Q2 · Demoted CPU-Intensive Tier' : 'Q2 · Low Tier (q=8)', c: '#A78BFA' },
             ].map((q) => (
@@ -319,7 +319,7 @@ function DiagramPromptGraphic({
                   x={300}
                   y={q.y + 19}
                   textAnchor="middle"
-                  fill={isHi(q.id) ? '#FCD34D' : '#DCE7E6'}
+                  fill={isHi(q.id) ? '#FCD34D' : '#CBD5E1'}
                   fontSize={11}
                   fontWeight={700}
                   fontFamily="JetBrains Mono, monospace"
@@ -336,7 +336,7 @@ function DiagramPromptGraphic({
 }
 
 const MATCH_PAIR_COLORS = [
-  'bg-[#20C9B7]/16 border-[#20C9B7] text-[#5EEAD4]',
+  'bg-[#3B82F6]/16 border-[#3B82F6] text-[#93C5FD]',
   'bg-[#A78BFA]/16 border-[#A78BFA] text-[#C4B5FD]',
   'bg-[#38BDF8]/16 border-[#38BDF8] text-[#7DD3FC]',
 ];
@@ -382,8 +382,8 @@ function MatchingBoard({
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center gap-2 text-[11px] font-mono text-[#889B9A]">
-        <Link2 size={12.5} className="text-[#20C9B7]" />
+      <div className="flex items-center gap-2 text-[11px] font-mono text-[#94A3B8]">
+        <Link2 size={12.5} className="text-[#3B82F6]" />
         <span>Select a term on the left, then click its matching definition on the right.</span>
       </div>
 
@@ -408,10 +408,10 @@ function MatchingBoard({
                       ? 'bg-[#34D399]/14 border-[#34D399] text-[#6EE7B7]'
                       : 'bg-[#F87171]/12 border-[#F87171] text-[#FCA5A5]'
                     : isSelectedLeft
-                    ? 'bg-[#142929] border-[#36E0CC] text-[#F5F7F7] shadow-[0_0_16px_rgba(32,201,183,0.16)]'
+                    ? 'bg-[#111C32] border-[#60A5FA] text-[#F8FAFC] shadow-[0_0_16px_rgba(59,130,246,0.16)]'
                     : pairedRight
                     ? toneClass
-                    : 'bg-[#080D0E] border-[rgba(150,190,185,0.16)] text-[#DCE7E6] hover:border-[rgba(32,201,183,0.38)]'
+                    : 'bg-[#070B14] border-[rgba(148,163,184,0.16)] text-[#CBD5E1] hover:border-[rgba(59,130,246,0.38)]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -445,11 +445,11 @@ function MatchingBoard({
                 className={`w-full p-3.5 rounded-xl border text-left text-xs leading-relaxed transition-all cursor-pointer disabled:cursor-default ${
                   isLinked
                     ? linkedTone
-                    : 'bg-[#080D0E] border-[rgba(150,190,185,0.16)] text-[#CBD8D7] hover:bg-[#101819] hover:border-[rgba(32,201,183,0.38)]'
+                    : 'bg-[#070B14] border-[rgba(148,163,184,0.16)] text-[#CBD5E1] hover:bg-[#080D1A] hover:border-[rgba(59,130,246,0.38)]'
                 }`}
               >
                 <div className="flex items-start gap-2.5">
-                  <span className="px-1.5 py-0.5 rounded bg-[#142021] border border-white/[0.1] font-mono text-[10px] font-bold shrink-0">
+                  <span className="px-1.5 py-0.5 rounded bg-[#0F172A] border border-white/[0.1] font-mono text-[10px] font-bold shrink-0">
                     #{idx + 1}
                   </span>
                   <span>{rightText}</span>
@@ -517,7 +517,7 @@ export default function ChallengeTask({
         <span className="px-2.5 py-0.5 rounded-full bg-[#A78BFA]/14 border border-[rgba(167,139,250,0.34)] text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#C4B5FD]">
           {FORMAT_LABELS[task.format]}
         </span>
-        <span className="px-2.5 py-0.5 rounded-full bg-[#142021] border border-[rgba(150,190,185,0.16)] text-[10.5px] font-mono text-[#5EEAD4]">
+        <span className="px-2.5 py-0.5 rounded-full bg-[#0F172A] border border-[rgba(148,163,184,0.16)] text-[10.5px] font-mono text-[#93C5FD]">
           {task.topicTag}
         </span>
       </div>
@@ -529,7 +529,7 @@ export default function ChallengeTask({
             <Terminal size={12.5} />
             <span>Runtime Scenario</span>
           </div>
-          <p className="text-xs sm:text-sm text-[#DCE7E6] font-mono leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#CBD5E1] font-mono leading-relaxed">
             {task.scenarioContext}
           </p>
         </div>
@@ -544,14 +544,14 @@ export default function ChallengeTask({
       )}
 
       {/* Prompt Heading */}
-      <h4 className="font-display font-bold text-lg sm:text-xl text-[#F5F7F7] leading-snug">
+      <h4 className="font-display font-bold text-lg sm:text-xl text-[#F8FAFC] leading-snug">
         {task.prompt}
       </h4>
 
       {/* Interactive Format Body */}
       {task.format === 'ordering' ? (
         <div className="space-y-2.5">
-          <p className="text-xs font-mono text-[#748483]">
+          <p className="text-xs font-mono text-[#64748B]">
             Use Up / Down controls to arrange steps into exact operational order:
           </p>
           {draft.orderIndices.map((itemIdx, pos) => {
@@ -564,11 +564,11 @@ export default function ChallengeTask({
                     ? matchesPos
                       ? 'bg-[#34D399]/12 border-[#34D399]'
                       : 'bg-[#F87171]/12 border-[#F87171]'
-                    : 'bg-[#080D0E] border-[rgba(150,190,185,0.16)]'
+                    : 'bg-[#070B14] border-[rgba(148,163,184,0.16)]'
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-7 h-7 rounded-lg bg-[#142021] border border-[rgba(32,201,183,0.3)] flex items-center justify-center text-xs font-mono font-bold text-[#36E0CC] shrink-0 tabular-nums">
+                  <span className="w-7 h-7 rounded-lg bg-[#0F172A] border border-[rgba(59,130,246,0.3)] flex items-center justify-center text-xs font-mono font-bold text-[#60A5FA] shrink-0 tabular-nums">
                     {pos + 1}
                   </span>
                   <span className="text-xs sm:text-sm text-[#E5EEED] font-medium">
@@ -583,7 +583,7 @@ export default function ChallengeTask({
                       disabled={pos === 0}
                       onClick={() => handleMoveOrder(pos, -1)}
                       aria-label={`Move step ${pos + 1} up`}
-                      className="p-1.5 rounded-lg bg-[#142021] hover:bg-[#192728] disabled:opacity-30 border border-[rgba(150,190,185,0.16)] text-[#A3B1B0] hover:text-[#36E0CC] cursor-pointer disabled:cursor-not-allowed"
+                      className="p-1.5 rounded-lg bg-[#0F172A] hover:bg-[#17243B] disabled:opacity-30 border border-[rgba(148,163,184,0.16)] text-[#94A3B8] hover:text-[#60A5FA] cursor-pointer disabled:cursor-not-allowed"
                     >
                       <ArrowUp size={13} />
                     </button>
@@ -592,7 +592,7 @@ export default function ChallengeTask({
                       disabled={pos === draft.orderIndices.length - 1}
                       onClick={() => handleMoveOrder(pos, 1)}
                       aria-label={`Move step ${pos + 1} down`}
-                      className="p-1.5 rounded-lg bg-[#142021] hover:bg-[#192728] disabled:opacity-30 border border-[rgba(150,190,185,0.16)] text-[#A3B1B0] hover:text-[#36E0CC] cursor-pointer disabled:cursor-not-allowed"
+                      className="p-1.5 rounded-lg bg-[#0F172A] hover:bg-[#17243B] disabled:opacity-30 border border-[rgba(148,163,184,0.16)] text-[#94A3B8] hover:text-[#60A5FA] cursor-pointer disabled:cursor-not-allowed"
                     >
                       <ArrowDown size={13} />
                     </button>
@@ -625,18 +625,18 @@ export default function ChallengeTask({
                 : task.correctIndex === idx;
 
             let toneClass =
-              'bg-[#080D0E] border-[rgba(150,190,185,0.16)] text-[#DCE7E6] hover:bg-[#101819] hover:border-[rgba(32,201,183,0.38)]';
+              'bg-[#070B14] border-[rgba(148,163,184,0.16)] text-[#CBD5E1] hover:bg-[#080D1A] hover:border-[rgba(59,130,246,0.38)]';
             if (submitted) {
               if (isRightOpt) {
                 toneClass = 'bg-[#34D399]/14 border-[#34D399] text-[#6EE7B7]';
               } else if (isPicked) {
                 toneClass = 'bg-[#F87171]/12 border-[#F87171] text-[#FCA5A5]';
               } else {
-                toneClass = 'bg-[#080D0E]/60 border-[rgba(150,190,185,0.1)] text-[#748483]';
+                toneClass = 'bg-[#070B14]/60 border-[rgba(148,163,184,0.1)] text-[#64748B]';
               }
             } else if (isPicked) {
               toneClass =
-                'bg-[#142929] border-[#36E0CC] text-[#F5F7F7] shadow-[0_0_16px_rgba(32,201,183,0.14)]';
+                'bg-[#111C32] border-[#60A5FA] text-[#F8FAFC] shadow-[0_0_16px_rgba(59,130,246,0.14)]';
             }
 
             return (
@@ -651,7 +651,7 @@ export default function ChallengeTask({
                   {isPicked || (submitted && isRightOpt) ? (
                     <CheckCircle2
                       size={17}
-                      className={submitted && !isRightOpt ? 'text-[#FCA5A5]' : 'text-[#36E0CC] shrink-0'}
+                      className={submitted && !isRightOpt ? 'text-[#FCA5A5]' : 'text-[#60A5FA] shrink-0'}
                     />
                   ) : (
                     <Circle size={17} className="text-[#515F5E] shrink-0" />

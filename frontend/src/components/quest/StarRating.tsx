@@ -31,7 +31,7 @@ export default function StarRating({
             className={
               earned
                 ? 'text-[#F4A261] fill-[#F4A261] drop-shadow-[0_0_6px_rgba(244,162,97,0.55)]'
-                : 'text-[#314140] fill-[#101819]'
+                : 'text-[#1E293B] fill-[#080D1A]'
             }
           />
         );

@@ -5,11 +5,14 @@ import {
   Circle,
   Cpu,
   FileCode2,
+  FileText,
+  FolderOpen,
   GitBranch,
   GraduationCap,
   Mic,
   Sparkles,
   Terminal,
+  XCircle,
 } from 'lucide-react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
@@ -23,57 +26,153 @@ export type FeaturePreviewType =
   | 'assessments'
   | 'projects';
 
-export default function FeatureCardPreview({ type }: { type: FeaturePreviewType }) {
+interface FeatureCardPreviewProps {
+  type: FeaturePreviewType;
+  wide?: boolean;
+  previewBorderClass?: string;
+}
+
+export default function FeatureCardPreview({
+  type,
+  wide = false,
+  previewBorderClass = 'border-[#1E293B]',
+}: FeatureCardPreviewProps) {
   const reducedMotion = useReducedMotion();
-  const [codeLang, setCodeLang] = useState<'c' | 'sql'>('c');
+  const [codeLang, setCodeLang] = useState<'ts' | 'sql'>('ts');
   const [selectedQuizOption, setSelectedQuizOption] = useState<number>(1);
 
   if (type === 'structured-learning') {
     return (
-      <div className="rounded-xl bg-[#020617]/90 border border-[#1E293B] p-3.5 space-y-2.5 text-[11px]">
-        <div className="flex items-center justify-between border-b border-[#1E293B] pb-2">
-          <div className="font-mono text-[10px] text-[#93C5FD] font-semibold">
-            CS-301 · OPERATING SYSTEMS
-          </div>
-          <span className="font-mono text-[10px] text-[#64748B]">6 Units · 56 Lessons</span>
-        </div>
-
-        <div className="space-y-1.5">
-          {[
-            { label: '01. Process Control Block', done: true },
-            { label: '02. Context Switching Flow', done: true },
-            { label: '03. SJF & SRTF Scheduling', active: true },
-          ].map((item) => (
-            <div
-              key={item.label}
-              className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 border ${
-                item.active
-                  ? 'bg-[#111C32] border-[#3B82F6]/45 text-[#F8FAFC]'
-                  : 'bg-[#080D1A] border-[#1E293B] text-[#94A3B8]'
-              }`}
-            >
-              <span className="flex items-center gap-2 truncate">
-                {item.done ? (
-                  <CheckCircle2 size={12} className="text-[#60A5FA] shrink-0" />
-                ) : (
-                  <Circle size={12} className="text-[#3B82F6] shrink-0" />
-                )}
-                <span className="truncate">{item.label}</span>
+      <div
+        className={`rounded-t-xl border-t border-x ${previewBorderClass} bg-[#020617]/95 p-3.5 sm:p-4 text-[11px]`}
+      >
+        <div className={wide ? 'grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-stretch' : 'space-y-2.5'}>
+          {/* Compact Left OS Curriculum Tree */}
+          <div className={wide ? 'sm:col-span-6 space-y-2' : 'space-y-1.5'}>
+            <div className="flex items-center justify-between border-b border-[#1E293B] pb-2 font-mono text-[10px]">
+              <span className="inline-flex items-center gap-1.5 text-[#36E0CC] font-semibold">
+                <FolderOpen size={11} />
+                CS-301 · Unit 02
               </span>
-              {item.active && (
-                <span className="text-[9px] font-mono text-[#93C5FD] shrink-0">Active</span>
-              )}
+              <span className="text-[#64748B]">15 / 56 Done</span>
             </div>
-          ))}
+
+            <div className="space-y-1.5 pl-1 border-l border-[#1E293B]">
+              {[
+                { label: '01. Process Control Block (PCB)', done: true },
+                { label: '02. Context Switching Anatomy', done: true },
+                { label: '03. SJF & SRTF Scheduling', active: true },
+                { label: '04. Round Robin Time Quantum', done: false },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className={`flex items-center justify-between rounded-md px-2.5 py-1.5 border transition-colors ${
+                    item.active
+                      ? 'bg-[#111C32] border-[#20C9B7]/50 text-[#F8FAFC]'
+                      : 'bg-[#070B14] border-transparent text-[#94A3B8]'
+                  }`}
+                >
+                  <span className="flex items-center gap-2 truncate">
+                    {item.done ? (
+                      <CheckCircle2 size={11} className="text-[#36E0CC] shrink-0" />
+                    ) : (
+                      <Circle
+                        size={11}
+                        className={item.active ? 'text-[#80E8DA] shrink-0' : 'text-[#475569] shrink-0'}
+                      />
+                    )}
+                    <span className="truncate">{item.label}</span>
+                  </span>
+                  {item.active && (
+                    <span className="font-mono text-[9px] text-[#80E8DA] shrink-0">Active</span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: Inline Diagram + Gantt Preview */}
+          <div className="sm:col-span-6 rounded-lg bg-[#070B14] border border-[#1E293B] p-3 flex flex-col justify-between gap-2.5">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between font-mono text-[9.5px]">
+                <span className="text-[#94A3B8] uppercase">Inline Concept Visual</span>
+                <span className="text-[#36E0CC]">Diagram + Sim</span>
+              </div>
+
+              <div className="rounded-md bg-[#0F172A]/85 border border-[#1E293B] p-2.5 space-y-2">
+                <div className="text-[11px] font-medium text-[#F8FAFC]">
+                  Ready Queue → Dispatch Gantt
+                </div>
+                <div className="grid grid-cols-4 gap-1 font-mono text-[8.5px] text-center">
+                  <span className="py-1 rounded bg-[#0D9488]/25 border border-[#20C9B7]/35 text-[#80E8DA]">
+                    P1 (4ms)
+                  </span>
+                  <span className="py-1 rounded bg-[#20C9B7]/30 border border-[#36E0CC]/45 text-[#F8FAFC]">
+                    P2 (2ms)
+                  </span>
+                  <span className="py-1 rounded bg-[#0F766E]/30 border border-[#20C9B7]/35 text-[#80E8DA]">
+                    P3 (3ms)
+                  </span>
+                  <span className="py-1 rounded bg-[#111C32] border border-[#334155] text-[#CBD5E1]">
+                    Idle
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <div className="flex justify-between font-mono text-[9.5px] text-[#64748B]">
+                <span>Unit 02 Progress</span>
+                <span className="text-[#80E8DA]">68%</span>
+              </div>
+              <div className="h-1 rounded-full bg-[#0F172A] overflow-hidden">
+                <div className="h-full w-2/3 rounded-full bg-gradient-to-r from-[#0D9488] to-[#36E0CC]" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (type === 'ai-tutor') {
+    return (
+      <div
+        className={`rounded-t-xl border-t border-x ${previewBorderClass} bg-[#020617]/95 p-3.5 sm:p-4 space-y-3 text-[11px]`}
+      >
+        <div className="flex items-center justify-between gap-2 font-mono text-[9.5px]">
+          <span className="inline-flex items-center gap-1.5 text-[#818CF8]">
+            <Sparkles size={11} className="text-[#F472B6]" />
+            <span>AI CONCEPT MENTOR · PREVIEW</span>
+          </span>
+          <span className="text-[#64748B]">OS Unit 05 · Virtual Memory</span>
         </div>
 
-        <div className="pt-1 space-y-1">
-          <div className="flex justify-between font-mono text-[9.5px] text-[#64748B]">
-            <span>Unit 02 Progress</span>
-            <span className="text-[#93C5FD]">68%</span>
+        <div className="flex justify-end">
+          <div className="rounded-lg bg-[#111C32] border border-[#818CF8]/30 px-3 py-1.5 text-[#F8FAFC] max-w-[90%]">
+            Why does thrashing cause CPU utilization to drop sharply?
           </div>
-          <div className="h-1.5 rounded-full bg-[#0F172A] overflow-hidden">
-            <div className="h-full w-2/3 rounded-full bg-gradient-to-r from-[#2563EB] to-[#60A5FA]" />
+        </div>
+
+        <div className="rounded-lg bg-[#070B14] border border-[#1E293B] p-3 space-y-2">
+          <div className="flex items-center justify-between text-[9.5px] font-mono">
+            <span className="inline-flex items-center gap-1.5 text-[#F472B6]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F472B6]" />
+              VIDYA Explanation
+            </span>
+            <span className="text-[#818CF8]">Context: Lesson 08</span>
+          </div>
+          <p className="text-[11px] text-[#CBD5E1] leading-relaxed">
+            When working sets exceed physical frames, processes spend nearly every quantum swapping{' '}
+            <span className="text-[#5EEAD4]">pages to disk</span>, leaving the ready queue starved.
+          </p>
+          <div className="flex flex-wrap gap-1.5 pt-1 font-mono text-[9px] text-[#64748B]">
+            <span className="px-2 py-0.5 rounded bg-[#0F172A] border border-[#1E293B] text-[#5EEAD4]">
+              Working Set Window
+            </span>
+            <span className="px-2 py-0.5 rounded bg-[#0F172A] border border-[#1E293B]">
+              Planned Concept Aid
+            </span>
           </div>
         </div>
       </div>
@@ -82,51 +181,57 @@ export default function FeatureCardPreview({ type }: { type: FeaturePreviewType 
 
   if (type === 'coding-practice') {
     return (
-      <div className="rounded-xl bg-[#020617]/95 border border-[#1E293B] overflow-hidden text-[10.5px] font-mono">
+      <div
+        className={`rounded-t-xl border-t border-x ${previewBorderClass} bg-[#020617]/95 overflow-hidden text-[10.5px] font-mono`}
+      >
         <div className="flex items-center justify-between px-3 py-2 border-b border-[#1E293B] bg-[#070B14]">
           <div className="flex items-center gap-1.5">
             <button
               type="button"
-              onClick={() => setCodeLang('c')}
+              onClick={() => setCodeLang('ts')}
               className={`px-2 py-0.5 rounded text-[10px] transition-colors cursor-pointer ${
-                codeLang === 'c'
-                  ? 'bg-[#111C32] text-[#93C5FD] border border-[#3B82F6]/40'
+                codeLang === 'ts'
+                  ? 'bg-[#111C32] text-[#7DD3FC] border border-[#38BDF8]/40'
                   : 'text-[#64748B] hover:text-[#CBD5E1]'
               }`}
             >
-              scheduler.c
+              lruCache.ts
             </button>
             <button
               type="button"
               onClick={() => setCodeLang('sql')}
               className={`px-2 py-0.5 rounded text-[10px] transition-colors cursor-pointer ${
                 codeLang === 'sql'
-                  ? 'bg-[#111C32] text-[#93C5FD] border border-[#3B82F6]/40'
+                  ? 'bg-[#111C32] text-[#7DD3FC] border border-[#38BDF8]/40'
                   : 'text-[#64748B] hover:text-[#CBD5E1]'
               }`}
             >
-              query.sql
+              queries.sql
             </button>
           </div>
           <span className="text-[9px] text-[#64748B]">Preview</span>
         </div>
 
         <div className="p-3 space-y-1 text-[10.5px] leading-relaxed text-[#CBD5E1]">
-          {codeLang === 'c' ? (
+          {codeLang === 'ts' ? (
             <>
               <div>
                 <span className="text-[#64748B] mr-2.5">1</span>
-                <span className="text-[#60A5FA]">int</span>{' '}
-                <span className="text-[#F8FAFC]">turnaround</span>
-                <span className="text-[#94A3B8]">(ct, at) {'{'}</span>
+                <span className="text-[#38BDF8]">function</span>{' '}
+                <span className="text-[#F8FAFC]">evictLRU</span>
+                <span className="text-[#94A3B8]">(frames: Map) {'{'}</span>
               </div>
               <div>
                 <span className="text-[#64748B] mr-2.5">2</span>
-                <span className="pl-3 text-[#F472B6]">return</span>{' '}
-                <span className="text-[#93C5FD]">ct - at</span>;
+                <span className="pl-3 text-[#818CF8]">const</span> oldest = frames.keys().next().value;
               </div>
               <div>
                 <span className="text-[#64748B] mr-2.5">3</span>
+                <span className="pl-3 text-[#F472B6]">return</span>{' '}
+                <span className="text-[#7DD3FC]">frames.delete(oldest)</span>;
+              </div>
+              <div>
+                <span className="text-[#64748B] mr-2.5">4</span>
                 <span className="text-[#94A3B8]">{'}'}</span>
               </div>
             </>
@@ -134,63 +239,33 @@ export default function FeatureCardPreview({ type }: { type: FeaturePreviewType 
             <>
               <div>
                 <span className="text-[#64748B] mr-2.5">1</span>
-                <span className="text-[#60A5FA]">SELECT</span>{' '}
-                <span className="text-[#F8FAFC]">topic, score</span>
+                <span className="text-[#38BDF8]">SELECT</span>{' '}
+                <span className="text-[#F8FAFC]">unit_id, AVG(score)</span>
               </div>
               <div>
                 <span className="text-[#64748B] mr-2.5">2</span>
-                <span className="text-[#60A5FA]">FROM</span>{' '}
-                <span className="text-[#93C5FD]">assessments</span>
+                <span className="text-[#38BDF8]">FROM</span>{' '}
+                <span className="text-[#7DD3FC]">quiz_attempts</span>
               </div>
               <div>
                 <span className="text-[#64748B] mr-2.5">3</span>
-                <span className="text-[#F472B6]">ORDER BY</span>{' '}
-                <span className="text-[#94A3B8]">score DESC;</span>
+                <span className="text-[#F472B6]">GROUP BY</span>{' '}
+                <span className="text-[#94A3B8]">unit_id;</span>
+              </div>
+              <div>
+                <span className="text-[#64748B] mr-2.5">4</span>
+                <span className="text-[#64748B]">-- Indexed Scan Output</span>
               </div>
             </>
           )}
         </div>
 
         <div className="flex items-center justify-between px-3 py-1.5 border-t border-[#1E293B] bg-[#080D1A] text-[9.5px]">
-          <span className="flex items-center gap-1.5 text-[#93C5FD]">
+          <span className="flex items-center gap-1.5 text-[#7DD3FC]">
             <Terminal size={10} />
-            <span>AST checks queued · Sandbox lab</span>
+            <span>Sample tests: 4 / 4 assertions passed</span>
           </span>
-          <span className="text-[#64748B]">C / SQL</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (type === 'ai-tutor') {
-    return (
-      <div className="rounded-xl bg-[#020617]/90 border border-[#1E293B] p-3.5 space-y-2.5 text-[11px]">
-        <div className="flex justify-end">
-          <div className="rounded-lg rounded-br-xs bg-[#111C32] border border-[#334155] px-2.5 py-1.5 text-[#F8FAFC] max-w-[88%]">
-            Why does thrashing collapse CPU utilization?
-          </div>
-        </div>
-
-        <div className="rounded-lg bg-[#080D1A] border border-[#1E293B] p-2.5 space-y-1.5">
-          <div className="flex items-center justify-between text-[9.5px] font-mono">
-            <span className="inline-flex items-center gap-1 text-[#F472B6] font-semibold">
-              <Sparkles size={10} />
-              VIDYA AI Concept Aid
-            </span>
-            <span className="text-[#64748B]">Unit 05 · VM</span>
-          </div>
-          <p className="text-[11px] text-[#CBD5E1] leading-relaxed">
-            Processes spend more time swapping <code className="text-[#93C5FD]">pages</code> to disk than executing instructions, leaving the CPU idle waiting on disk I/O.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-1.5 text-[9.5px] font-mono text-[#60A5FA]">
-          <span className="px-2 py-0.5 rounded bg-[#111C32] border border-[#1E293B]">
-            Working Set Window Δ
-          </span>
-          <span className="px-2 py-0.5 rounded bg-[#111C32] border border-[#1E293B]">
-            Page Fault Frequency
-          </span>
+          <span className="text-[#64748B]">TS / SQL</span>
         </div>
       </div>
     );
@@ -199,25 +274,26 @@ export default function FeatureCardPreview({ type }: { type: FeaturePreviewType 
   if (type === 'interview-studio') {
     const heights = [38, 65, 92, 54, 84, 96, 48, 72, 60, 88, 42, 70];
     return (
-      <div className="rounded-xl bg-[#020617]/90 border border-[#1E293B] p-3.5 space-y-3 text-[11px]">
+      <div
+        className={`rounded-t-xl border-t border-x ${previewBorderClass} bg-[#020617]/95 p-3.5 space-y-2.5 text-[11px]`}
+      >
         <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#111C32] border border-[#334155] font-mono text-[9.5px] text-[#93C5FD]">
-            <Mic size={10} className="text-[#F472B6]" />
-            Concurrency · OS
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#111C32] border border-[#818CF8]/30 font-mono text-[9.5px] text-[#C7D2FE]">
+            <Mic size={10} className="text-[#818CF8]" />
+            Systems &amp; Concurrency
           </span>
-          <span className="font-mono text-[9.5px] text-[#64748B]">Mock Preview</span>
+          <span className="font-mono text-[9.5px] text-[#64748B]">Planned Preview</span>
         </div>
 
         <div className="font-medium text-[#F8FAFC] leading-snug">
-          &ldquo;How do monitors avoid lost wakeups compared to sleep &amp; wakeup?&rdquo;
+          &ldquo;How do monitors prevent lost wakeups compared to raw semaphores?&rdquo;
         </div>
 
-        {/* Audio Waveform Bars */}
-        <div className="flex items-end justify-between gap-1 h-9 px-2 py-1.5 rounded-lg bg-[#080D1A] border border-[#1E293B]">
+        <div className="flex items-end justify-between gap-1 h-8 px-2.5 py-1.5 rounded-lg bg-[#070B14] border border-[#1E293B]">
           {heights.map((h, idx) => (
             <span
               key={idx}
-              className={`w-1.5 rounded-full bg-gradient-to-t from-[#2563EB] to-[#93C5FD] ${
+              className={`w-1.5 rounded-full bg-gradient-to-t from-[#20C9B7] to-[#A5B4FC] ${
                 reducedMotion ? '' : 'lp-wave-bar'
               }`}
               style={{
@@ -229,12 +305,69 @@ export default function FeatureCardPreview({ type }: { type: FeaturePreviewType 
         </div>
 
         <div className="grid grid-cols-2 gap-2 font-mono text-[9.5px]">
-          <div className="px-2 py-1 rounded bg-[#080D1A] border border-[#1E293B] text-[#94A3B8]">
-            Clarity: <span className="text-[#60A5FA]">Sample</span>
+          <div className="px-2 py-1 rounded bg-[#070B14] border border-[#1E293B] text-[#94A3B8]">
+            Clarity: <span className="text-[#5EEAD4]">Rubric</span>
           </div>
-          <div className="px-2 py-1 rounded bg-[#080D1A] border border-[#1E293B] text-[#94A3B8]">
-            Depth: <span className="text-[#93C5FD]">Rubric</span>
+          <div className="px-2 py-1 rounded bg-[#070B14] border border-[#1E293B] text-[#94A3B8]">
+            Feedback: <span className="text-[#C7D2FE]">Planned</span>
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (type === 'roadmap-builder') {
+    return (
+      <div
+        className={`rounded-t-xl border-t border-x ${previewBorderClass} bg-[#020617]/95 p-3.5 space-y-2.5 text-[10.5px]`}
+      >
+        <div className="flex items-center justify-between font-mono text-[9.5px]">
+          <span className="flex items-center gap-1.5 text-[#67E8F9]">
+            <GitBranch size={11} />
+            Skill Dependency Graph
+          </span>
+          <span className="text-[#64748B]">Preview</span>
+        </div>
+
+        <svg viewBox="0 0 280 94" className="w-full h-24" aria-hidden="true">
+          <line x1="56" y1="47" x2="112" y2="27" stroke="#334155" strokeWidth="1.5" />
+          <line x1="56" y1="47" x2="112" y2="67" stroke="#22D3EE" strokeWidth="1.6" />
+          <line x1="170" y1="67" x2="218" y2="47" stroke="#20C9B7" strokeWidth="1.6" />
+          <line x1="170" y1="27" x2="218" y2="47" stroke="#334155" strokeWidth="1.5" />
+
+          <rect x="6" y="33" width="52" height="28" rx="6" fill="#0F172A" stroke="#334155" />
+          <text x="32" y="50" textAnchor="middle" fill="#CBD5E1" fontSize="9.5" fontFamily="monospace">
+            OS Core
+          </text>
+
+          <rect x="110" y="13" width="62" height="28" rx="6" fill="#0F172A" stroke="#334155" />
+          <text x="141" y="30" textAnchor="middle" fill="#94A3B8" fontSize="9.5" fontFamily="monospace">
+            IPC Sync
+          </text>
+
+          <rect
+            x="110"
+            y="53"
+            width="62"
+            height="28"
+            rx="6"
+            fill="#111C32"
+            stroke="#22D3EE"
+            strokeWidth="1.5"
+          />
+          <text x="141" y="70" textAnchor="middle" fill="#F8FAFC" fontSize="9.5" fontFamily="monospace">
+            Paging VM
+          </text>
+
+          <rect x="216" y="33" width="58" height="28" rx="6" fill="#0F172A" stroke="#20C9B7" />
+          <text x="245" y="50" textAnchor="middle" fill="#80E8DA" fontSize="9.5" fontFamily="monospace">
+            Disk I/O
+          </text>
+        </svg>
+
+        <div className="flex items-center justify-between font-mono text-[9.5px] text-[#94A3B8]">
+          <span>Next Unlocked Milestone:</span>
+          <span className="text-[#67E8F9]">Virtual Memory</span>
         </div>
       </div>
     );
@@ -242,37 +375,42 @@ export default function FeatureCardPreview({ type }: { type: FeaturePreviewType 
 
   if (type === 'resume-builder') {
     return (
-      <div className="rounded-xl bg-[#020617]/90 border border-[#1E293B] p-3.5 space-y-2.5 text-[10.5px]">
+      <div
+        className={`rounded-t-xl border-t border-x ${previewBorderClass} bg-[#020617]/95 p-3.5 space-y-2.5 text-[10.5px]`}
+      >
         <div className="flex items-center justify-between border-b border-[#1E293B] pb-2">
-          <div>
-            <div className="font-display font-bold text-xs text-[#F8FAFC]">
-              A. SHARMA · B.TECH CSE
+          <div className="flex items-center gap-2">
+            <FileText size={13} className="text-[#C4B5FD] shrink-0" />
+            <div>
+              <div className="font-display font-bold text-xs text-[#F8FAFC]">
+                R. ROY · B.TECH CSE
+              </div>
+              <div className="font-mono text-[9.5px] text-[#64748B]">Systems Engineering</div>
             </div>
-            <div className="font-mono text-[9.5px] text-[#64748B]">Systems &amp; Backend Track</div>
           </div>
-          <span className="px-2 py-0.5 rounded bg-[#111C32] border border-[#3B82F6]/35 font-mono text-[9px] text-[#93C5FD]">
-            ATS Export
+          <span className="px-2 py-0.5 rounded bg-[#A78BFA]/10 border border-[#A78BFA]/30 font-mono text-[9px] text-[#C4B5FD]">
+            Sample Layout
           </span>
         </div>
 
-        <div className="space-y-1.5">
-          <div className="font-mono text-[9px] uppercase tracking-wider text-[#60A5FA]">
-            Education &amp; Core Coursework
+        <div className="space-y-1">
+          <div className="font-mono text-[9px] uppercase tracking-wider text-[#A78BFA]">
+            Education &amp; Coursework
           </div>
-          <div className="rounded-lg bg-[#080D1A] border border-[#1E293B] px-2.5 py-1.5 text-[#CBD5E1]">
-            MAKAUT B.Tech CSE — Operating Systems, DBMS, Algorithms
+          <div className="rounded bg-[#070B14] border border-[#1E293B] px-2.5 py-1.5 text-[#CBD5E1]">
+            MAKAUT CSE — Operating Systems, DBMS, Algorithms
           </div>
         </div>
 
-        <div className="space-y-1.5">
-          <div className="font-mono text-[9px] uppercase tracking-wider text-[#60A5FA]">
-            Skills &amp; Project Impact
+        <div className="space-y-1">
+          <div className="font-mono text-[9px] uppercase tracking-wider text-[#A78BFA]">
+            Skills Summary
           </div>
           <div className="flex flex-wrap gap-1">
-            {['C / POSIX', 'SQL Indexing', 'React / TS', 'Linux'].map((skill) => (
+            {['C / POSIX', 'Process Sync', 'SQL', 'React / TS'].map((skill) => (
               <span
                 key={skill}
-                className="px-1.5 py-0.5 rounded bg-[#111C32] border border-[#1E293B] font-mono text-[9px] text-[#94A3B8]"
+                className="px-1.5 py-0.5 rounded bg-[#0F172A] border border-[#1E293B] font-mono text-[9px] text-[#CBD5E1]"
               >
                 {skill}
               </span>
@@ -283,75 +421,27 @@ export default function FeatureCardPreview({ type }: { type: FeaturePreviewType 
     );
   }
 
-  if (type === 'roadmap-builder') {
-    return (
-      <div className="rounded-xl bg-[#020617]/90 border border-[#1E293B] p-3.5 space-y-2.5 text-[10.5px]">
-        <div className="flex items-center justify-between font-mono text-[9.5px]">
-          <span className="flex items-center gap-1 text-[#93C5FD]">
-            <GitBranch size={11} />
-            Dependency Path
-          </span>
-          <span className="text-[#64748B]">Systems Graph</span>
-        </div>
-
-        <svg viewBox="0 0 280 96" className="w-full h-24" aria-hidden="true">
-          <line x1="56" y1="48" x2="114" y2="28" stroke="#334155" strokeWidth="1.5" />
-          <line x1="56" y1="48" x2="114" y2="68" stroke="#3B82F6" strokeWidth="1.6" />
-          <line x1="168" y1="68" x2="218" y2="48" stroke="#3B82F6" strokeWidth="1.6" />
-          <line x1="168" y1="28" x2="218" y2="48" stroke="#334155" strokeWidth="1.5" />
-
-          <rect x="8" y="34" width="54" height="28" rx="7" fill="#0F172A" stroke="#334155" />
-          <text x="35" y="51" textAnchor="middle" fill="#CBD5E1" fontSize="9.5" fontFamily="monospace">
-            OS Core
-          </text>
-
-          <rect x="112" y="14" width="60" height="28" rx="7" fill="#0F172A" stroke="#334155" />
-          <text x="142" y="31" textAnchor="middle" fill="#94A3B8" fontSize="9.5" fontFamily="monospace">
-            IPC Sync
-          </text>
-
-          <rect
-            x="112"
-            y="54"
-            width="60"
-            height="28"
-            rx="7"
-            fill="#111C32"
-            stroke="#60A5FA"
-            strokeWidth="1.6"
-          />
-          <text x="142" y="71" textAnchor="middle" fill="#F8FAFC" fontSize="9.5" fontFamily="monospace">
-            Memory VM
-          </text>
-
-          <rect x="216" y="34" width="56" height="28" rx="7" fill="#0F172A" stroke="#3B82F6" />
-          <text x="244" y="51" textAnchor="middle" fill="#93C5FD" fontSize="9.5" fontFamily="monospace">
-            Storage
-          </text>
-        </svg>
-
-        <div className="flex items-center justify-between font-mono text-[9.5px] text-[#94A3B8]">
-          <span>Current Milestone:</span>
-          <span className="text-[#60A5FA]">Paging &amp; Replacement</span>
-        </div>
-      </div>
-    );
-  }
-
   if (type === 'assessments') {
-    const options = ['Shortest Job First', 'FIFO Replacement', 'Round Robin'];
+    const options = [
+      { label: 'Shortest Job First', correct: false },
+      { label: 'FIFO Replacement', correct: true },
+      { label: 'Round Robin Quantum', correct: false },
+    ];
+
     return (
-      <div className="rounded-xl bg-[#020617]/90 border border-[#1E293B] p-3.5 space-y-2.5 text-[11px]">
+      <div
+        className={`rounded-t-xl border-t border-x ${previewBorderClass} bg-[#020617]/95 p-3.5 space-y-2.5 text-[11px]`}
+      >
         <div className="flex items-center justify-between font-mono text-[9.5px]">
-          <span className="inline-flex items-center gap-1 text-[#93C5FD]">
-            <GraduationCap size={11} />
-            Lesson Quiz · Q 3/5
+          <span className="inline-flex items-center gap-1.5 text-[#F9A8D4]">
+            <GraduationCap size={11} className="text-[#F472B6]" />
+            Unit 05 Quiz · Q 3/5
           </span>
-          <span className="text-[#64748B]">Immediate Feedback</span>
+          <span className="text-[#64748B]">Interactive Check</span>
         </div>
 
         <div className="font-medium text-[#F8FAFC] leading-snug">
-          Which page replacement policy can suffer Belady&apos;s Anomaly?
+          Which page replacement policy exhibits Belady&apos;s Anomaly?
         </div>
 
         <div className="space-y-1.5">
@@ -359,17 +449,24 @@ export default function FeatureCardPreview({ type }: { type: FeaturePreviewType 
             const isPicked = selectedQuizOption === idx;
             return (
               <button
-                key={opt}
+                key={opt.label}
                 type="button"
                 onClick={() => setSelectedQuizOption(idx)}
-                className={`w-full flex items-center justify-between rounded-lg px-2.5 py-1.5 text-left border transition-colors cursor-pointer ${
+                className={`w-full flex items-center justify-between rounded-md px-2.5 py-1.5 text-left border transition-colors cursor-pointer ${
                   isPicked
-                    ? 'bg-[#111C32] border-[#3B82F6]/60 text-[#F8FAFC]'
-                    : 'bg-[#080D1A] border-[#1E293B] text-[#94A3B8] hover:border-[#334155]'
+                    ? opt.correct
+                      ? 'bg-[#111C32] border-[#20C9B7]/55 text-[#F8FAFC]'
+                      : 'bg-[#1F1221] border-[#F472B6]/55 text-[#F8FAFC]'
+                    : 'bg-[#070B14] border-[#1E293B] text-[#94A3B8] hover:border-[#334155]'
                 }`}
               >
-                <span className="truncate">{opt}</span>
-                {isPicked && <Check size={11} className="text-[#60A5FA] shrink-0" />}
+                <span className="truncate">{opt.label}</span>
+                {isPicked &&
+                  (opt.correct ? (
+                    <Check size={11} className="text-[#36E0CC] shrink-0" />
+                  ) : (
+                    <XCircle size={11} className="text-[#F472B6] shrink-0" />
+                  ))}
               </button>
             );
           })}
@@ -380,13 +477,15 @@ export default function FeatureCardPreview({ type }: { type: FeaturePreviewType 
 
   // Projects card preview
   return (
-    <div className="rounded-xl bg-[#020617]/90 border border-[#1E293B] p-3.5 space-y-2.5 text-[11px]">
+    <div
+      className={`rounded-t-xl border-t border-x ${previewBorderClass} bg-[#020617]/95 p-3.5 space-y-2.5 text-[11px]`}
+    >
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#93C5FD]">
-          <FileCode2 size={11} />
-          <span>Custom UNIX Shell</span>
+        <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#80E8DA]">
+          <FileCode2 size={11} className="text-[#20C9B7]" />
+          <span>Custom UNIX Shell Build</span>
         </div>
-        <span className="px-2 py-0.5 rounded bg-[#111C32] border border-[#334155] font-mono text-[9px] text-[#CBD5E1]">
+        <span className="px-2 py-0.5 rounded bg-[#111C32] border border-[#20C9B7]/30 font-mono text-[9px] text-[#CBD5E1]">
           Milestone 2 / 4
         </span>
       </div>
@@ -399,10 +498,10 @@ export default function FeatureCardPreview({ type }: { type: FeaturePreviewType 
         ].map((item) => (
           <div
             key={item.task}
-            className="flex items-center gap-2 rounded-lg bg-[#080D1A] border border-[#1E293B] px-2.5 py-1.5 text-[#CBD5E1]"
+            className="flex items-center gap-2 rounded bg-[#070B14] border border-[#1E293B] px-2.5 py-1.5 text-[#CBD5E1]"
           >
             {item.done ? (
-              <CheckCircle2 size={11} className="text-[#60A5FA] shrink-0" />
+              <CheckCircle2 size={11} className="text-[#36E0CC] shrink-0" />
             ) : (
               <Cpu size={11} className="text-[#64748B] shrink-0" />
             )}

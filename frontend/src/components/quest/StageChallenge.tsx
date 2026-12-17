@@ -151,24 +151,24 @@ export default function StageChallenge({
   return (
     <div className="space-y-5">
       {/* Focused Challenge Top Control Strip */}
-      <div className="rounded-2xl bg-[#0D1415] border border-[rgba(32,201,183,0.24)] p-4 sm:p-5 space-y-3">
+      <div className="rounded-2xl bg-[#080D1A] border border-[rgba(59,130,246,0.24)] p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
             onClick={onExitToMap}
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-[#A3B1B0] hover:text-[#F5F7F7] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
           >
             <ArrowLeft size={14} />
             <span>Exit Stage</span>
           </button>
 
-          <div className="text-xs font-mono font-bold text-[#5EEAD4]">
+          <div className="text-xs font-mono font-bold text-[#93C5FD]">
             Stage {stage.stageNumber} · {stage.displayName}
           </div>
 
           <div className="flex items-center gap-2 text-xs font-mono">
             <XPReward xp={stage.xpReward} alreadyClaimed={alreadyClaimedXpBefore} />
-            <span className="px-2 py-0.5 rounded-full bg-[#142021] border border-[rgba(150,190,185,0.16)] text-[10.5px] text-[#A3B1B0] tabular-nums">
+            <span className="px-2 py-0.5 rounded-full bg-[#0F172A] border border-[rgba(148,163,184,0.16)] text-[10.5px] text-[#94A3B8] tabular-nums">
               {mistakeCount} {mistakeCount === 1 ? 'Mistake' : 'Mistakes'}
             </span>
           </div>
@@ -176,20 +176,20 @@ export default function StageChallenge({
 
         {/* Continuous Progress Track */}
         <div className="flex items-center gap-3">
-          <div className="flex-1 h-2 rounded-full bg-[#080D0E] border border-[rgba(150,190,185,0.12)] overflow-hidden">
+          <div className="flex-1 h-2 rounded-full bg-[#070B14] border border-[rgba(148,163,184,0.12)] overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] transition-all duration-300"
+              className="h-full rounded-full bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#60A5FA] transition-all duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>
-          <span className="text-[11px] font-mono text-[#889B9A] tabular-nums shrink-0">
+          <span className="text-[11px] font-mono text-[#94A3B8] tabular-nums shrink-0">
             Task {taskIdx + 1} / {stage.tasks.length}
           </span>
         </div>
       </div>
 
       {/* Main Centered Interactive Challenge Card */}
-      <div className="rounded-3xl bg-[#0D1415] border border-[rgba(150,190,185,0.16)] p-5 sm:p-8 shadow-[0_18px_48px_rgba(0,0,0,0.34)]">
+      <div className="rounded-3xl bg-[#080D1A] border border-[rgba(148,163,184,0.16)] p-5 sm:p-8 shadow-[0_18px_48px_rgba(0,0,0,0.34)]">
         <ChallengeTask
           task={currentTask}
           draft={draft}
@@ -198,15 +198,15 @@ export default function StageChallenge({
         />
 
         {!submitted ? (
-          <div className="mt-6 pt-4 border-t border-[rgba(150,190,185,0.1)] flex items-center justify-between gap-3">
-            <span className="text-[11px] font-mono text-[#748483]">
+          <div className="mt-6 pt-4 border-t border-[rgba(148,163,184,0.1)] flex items-center justify-between gap-3">
+            <span className="text-[11px] font-mono text-[#64748B]">
               Pass mark: {QUEST_CONFIG.passThresholdPct}% accuracy
             </span>
             <button
               type="button"
               disabled={!isDraftComplete(currentTask, draft)}
               onClick={handleCheck}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] text-[#080D0E] font-display font-bold text-xs sm:text-sm disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-all"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#60A5FA] text-[#070B14] font-display font-bold text-xs sm:text-sm disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-all"
             >
               <ShieldCheck size={15} />
               <span>Check Answer</span>

@@ -7,13 +7,16 @@ export function useTypewriter(
   typingSpeed = 65,
   holdDuration = 2400,
   deleteSpeed = 30,
-  pauseDuration = 400
+  pauseDuration = 400,
+  paused = false
 ) {
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [displayText, setDisplayText] = useState('');
   const [phase, setPhase] = useState<TypewriterPhase>('typing');
 
   useEffect(() => {
+    if (paused) return;
+
     let timer: ReturnType<typeof setTimeout>;
     const currentPhrase = phrases[phraseIndex % phrases.length] ?? '';
 
@@ -54,11 +57,21 @@ export function useTypewriter(
     }
 
     return () => clearTimeout(timer);
-  }, [displayText, phase, phraseIndex, phrases, typingSpeed, holdDuration, deleteSpeed, pauseDuration]);
+  }, [
+    displayText,
+    phase,
+    phraseIndex,
+    phrases,
+    typingSpeed,
+    holdDuration,
+    deleteSpeed,
+    pauseDuration,
+    paused,
+  ]);
 
   return {
     displayText,
-    currentPhrase: phrases[phraseIndex % phrases.length],
+    currentPhrase: phrases[phraseIndex % phrases.length] ?? '',
     phase,
   };
 }

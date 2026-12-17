@@ -47,12 +47,12 @@ export default function QuestNode({
 
   const surfaceClasses =
     state === 'perfect'
-      ? 'bg-gradient-to-br from-[#193C38] via-[#132928] to-[#231F36] border-[#F4A261] text-[#FCD34D] shadow-[0_0_28px_rgba(244,162,97,0.3),0_12px_28px_rgba(0,0,0,0.45)]'
+      ? 'bg-gradient-to-br from-[#1E293B] via-[#111C32] to-[#231F36] border-[#F4A261] text-[#FCD34D] shadow-[0_0_28px_rgba(244,162,97,0.3),0_12px_28px_rgba(0,0,0,0.45)]'
       : state === 'completed'
-      ? 'bg-gradient-to-br from-[#13382C] via-[#102624] to-[#0D191B] border-[#34D399] text-[#6EE7B7] shadow-[0_0_22px_rgba(52,211,153,0.22),0_10px_24px_rgba(0,0,0,0.4)]'
+      ? 'bg-gradient-to-br from-[#0F292E] via-[#0F172A] to-[#080D1A] border-[#34D399] text-[#6EE7B7] shadow-[0_0_22px_rgba(52,211,153,0.22),0_10px_24px_rgba(0,0,0,0.4)]'
       : state === 'current'
-      ? 'bg-gradient-to-br from-[#194240] via-[#12282B] to-[#1A1C33] border-[#36E0CC] text-[#5EEAD4] shadow-[0_0_32px_rgba(54,224,204,0.34),0_12px_28px_rgba(0,0,0,0.48)]'
-      : 'bg-[#0F1718] border-[rgba(150,190,185,0.2)] text-[#596968] shadow-[0_8px_20px_rgba(0,0,0,0.32)]';
+      ? 'bg-gradient-to-br from-[#1E3A8A] via-[#111C32] to-[#1E1B4B] border-[#60A5FA] text-[#93C5FD] shadow-[0_0_32px_rgba(96,165,250,0.34),0_12px_28px_rgba(0,0,0,0.48)]'
+      : 'bg-[#0F172A] border-[rgba(148,163,184,0.2)] text-[#64748B] shadow-[0_8px_20px_rgba(0,0,0,0.32)]';
 
   const accuracy = progress?.bestAccuracy ?? 0;
   const ringRadius = 46;
@@ -69,7 +69,7 @@ export default function QuestNode({
     >
       {/* Current Stage Callout Pill */}
       {state === 'current' && (
-        <span className="mb-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#36E0CC] text-[#080D0E] text-[10px] font-mono font-extrabold tracking-wider uppercase shadow-[0_4px_14px_rgba(54,224,204,0.45)]">
+        <span className="mb-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#60A5FA] text-[#070B14] text-[10px] font-mono font-extrabold tracking-wider uppercase shadow-[0_4px_14px_rgba(96,165,250,0.45)]">
           <Sparkles size={10} />
           <span>{isMastery ? 'MASTERY TRIAL' : 'NEXT UP'}</span>
         </span>
@@ -89,7 +89,7 @@ export default function QuestNode({
             aria-hidden="true"
             animate={{ scale: [1, 1.12, 1], opacity: [0.55, 0.15, 0.55] }}
             transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -inset-2.5 rounded-full border-2 border-[#36E0CC]/55 pointer-events-none"
+            className="absolute -inset-2.5 rounded-full border-2 border-[#60A5FA]/55 pointer-events-none"
           />
         )}
 
@@ -97,7 +97,7 @@ export default function QuestNode({
         {isSelected && (
           <span
             aria-hidden="true"
-            className="absolute -inset-2 rounded-full ring-2 ring-[#F5F7F7]/65 pointer-events-none"
+            className="absolute -inset-2 rounded-full ring-2 ring-[#F8FAFC]/65 pointer-events-none"
           />
         )}
 
@@ -148,7 +148,7 @@ export default function QuestNode({
 
           {/* Corner Check Badge on Completed Stages */}
           {(state === 'completed' || state === 'perfect') && (
-            <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#22C55E] border-2 border-[#080D0E] text-[#05120A] flex items-center justify-center shadow-md">
+            <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#22C55E] border-2 border-[#070B14] text-[#05120A] flex items-center justify-center shadow-md">
               <Check size={12} strokeWidth={3} />
             </span>
           )}
@@ -159,7 +159,7 @@ export default function QuestNode({
       <div className="mt-2.5 flex flex-col items-center text-center max-w-[165px]">
         <span
           className={`font-display font-bold text-xs sm:text-[13px] leading-tight ${
-            state === 'locked' ? 'text-[#748483]' : 'text-[#F5F7F7]'
+            state === 'locked' ? 'text-[#64748B]' : 'text-[#F8FAFC]'
           }`}
         >
           {stage.displayName}
@@ -176,7 +176,7 @@ export default function QuestNode({
         ) : (
           <span
             className={`mt-1 text-[10px] font-mono tabular-nums ${
-              state === 'current' ? 'text-[#36E0CC] font-bold' : 'text-[#5E706F]'
+              state === 'current' ? 'text-[#60A5FA] font-bold' : 'text-[#5E706F]'
             }`}
           >
             +{stage.xpReward} XP

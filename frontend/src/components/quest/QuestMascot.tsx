@@ -23,7 +23,7 @@ export default function QuestMascot({
   const reducedMotion = useReducedMotion();
 
   const accentHex =
-    mood === 'celebrate' ? '#34D399' : mood === 'locked' ? '#A78BFA' : '#36E0CC';
+    mood === 'celebrate' ? '#34D399' : mood === 'locked' ? '#A78BFA' : '#60A5FA';
 
   return (
     <div
@@ -44,7 +44,7 @@ export default function QuestMascot({
             ? undefined
             : { duration: mood === 'celebrate' ? 2.2 : 3.6, repeat: Infinity, ease: 'easeInOut' }
         }
-        className="shrink-0 drop-shadow-[0_10px_22px_rgba(32,201,183,0.22)]"
+        className="shrink-0 drop-shadow-[0_10px_22px_rgba(59,130,246,0.22)]"
       >
         <svg
           width="66"
@@ -65,7 +65,7 @@ export default function QuestMascot({
           <line x1="36" y1="51" x2="36" y2="62" stroke={accentHex} strokeWidth="1.4" />
 
           {/* Antenna Spark */}
-          <line x1="36" y1="8" x2="36" y2="15" stroke="#5EEAD4" strokeWidth="2" strokeLinecap="round" />
+          <line x1="36" y1="8" x2="36" y2="15" stroke="#93C5FD" strokeWidth="2" strokeLinecap="round" />
           <motion.circle
             cx="36"
             cy="7"
@@ -82,8 +82,8 @@ export default function QuestMascot({
             width="38"
             height="31"
             rx="12"
-            fill="#0D191B"
-            stroke="#5EEAD4"
+            fill="#080D1A"
+            stroke="#93C5FD"
             strokeWidth="2"
           />
 
@@ -109,8 +109,8 @@ export default function QuestMascot({
               <>
                 <circle cx="30" cy="28.5" r="2.7" fill={accentHex} />
                 <circle cx="42" cy="28.5" r="2.7" fill={accentHex} />
-                <circle cx="29.1" cy="27.6" r="0.85" fill="#F5F7F7" />
-                <circle cx="41.1" cy="27.6" r="0.85" fill="#F5F7F7" />
+                <circle cx="29.1" cy="27.6" r="0.85" fill="#F8FAFC" />
+                <circle cx="41.1" cy="27.6" r="0.85" fill="#F8FAFC" />
               </>
             )}
           </motion.g>
@@ -118,7 +118,7 @@ export default function QuestMascot({
           {/* Subtle Smile */}
           <path
             d={mood === 'locked' ? 'M31 40.5 Q36 39.5 41 40.5' : 'M30.5 39.5 C33 42, 39 42, 41.5 39.5'}
-            stroke="#5EEAD4"
+            stroke="#93C5FD"
             strokeWidth="1.8"
             strokeLinecap="round"
             fill="none"
@@ -138,11 +138,11 @@ export default function QuestMascot({
         </svg>
       </motion.div>
 
-      <div className="max-w-[230px] rounded-2xl bg-[#0D1618]/95 backdrop-blur-md border border-[rgba(32,201,183,0.28)] px-3.5 py-2.5 shadow-[0_12px_28px_rgba(0,0,0,0.35)]">
-        <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#20C9B7] mb-0.5">
+      <div className="max-w-[230px] rounded-2xl bg-[#0F172A]/95 backdrop-blur-md border border-[rgba(59,130,246,0.28)] px-3.5 py-2.5 shadow-[0_12px_28px_rgba(0,0,0,0.35)]">
+        <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#3B82F6] mb-0.5">
           Vidi · Study Companion
         </div>
-        <p className="text-xs text-[#DCE7E6] leading-snug">{message}</p>
+        <p className="text-xs text-[#CBD5E1] leading-snug">{message}</p>
       </div>
     </div>
   );

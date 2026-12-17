@@ -35,8 +35,8 @@ export default function QuestConnector({ segments, totalHeight }: QuestConnector
       <defs>
         <linearGradient id="vidya-quest-completed-grad" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stopColor="#34D399" />
-          <stop offset="50%" stopColor="#20C9B7" />
-          <stop offset="100%" stopColor="#36E0CC" />
+          <stop offset="50%" stopColor="#3B82F6" />
+          <stop offset="100%" stopColor="#60A5FA" />
         </linearGradient>
       </defs>
 
@@ -50,7 +50,7 @@ export default function QuestConnector({ segments, totalHeight }: QuestConnector
             <path
               d={d}
               fill="none"
-              stroke="rgba(150,190,185,0.16)"
+              stroke="rgba(148,163,184,0.16)"
               strokeWidth="4"
               strokeDasharray={seg.unlockedTarget ? undefined : '7 7'}
               strokeLinecap="round"
@@ -63,7 +63,7 @@ export default function QuestConnector({ segments, totalHeight }: QuestConnector
                 d={d}
                 fill="none"
                 stroke={
-                  seg.completed ? 'url(#vidya-quest-completed-grad)' : 'rgba(54, 224, 204, 0.55)'
+                  seg.completed ? 'url(#vidya-quest-completed-grad)' : 'rgba(96, 165, 250, 0.55)'
                 }
                 strokeWidth={seg.completed ? '4.5' : '3.5'}
                 strokeDasharray={seg.completed ? undefined : '6 6'}

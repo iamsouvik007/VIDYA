@@ -20,7 +20,7 @@ export default function MasteryTrial({
   alreadyClaimed,
 }: MasteryTrialProps) {
   return (
-    <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#143734] via-[#101C22] to-[#1D1631] border border-[rgba(52,211,153,0.48)] p-6 sm:p-8 text-center space-y-4 shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
+    <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#111C32] via-[#0F172A] to-[#1D1631] border border-[rgba(52,211,153,0.48)] p-6 sm:p-8 text-center space-y-4 shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 -top-12 h-40 opacity-50"
@@ -35,12 +35,12 @@ export default function MasteryTrial({
           <Crown size={30} />
         </div>
 
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#20C9B7]/16 border border-[rgba(32,201,183,0.4)] text-[10.5px] font-mono font-bold uppercase tracking-widest text-[#5EEAD4]">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#3B82F6]/16 border border-[rgba(59,130,246,0.4)] text-[10.5px] font-mono font-bold uppercase tracking-widest text-[#93C5FD]">
           <Sparkles size={11} />
           <span>{unit.unitNumber} · Mastery Trial Achieved</span>
         </span>
 
-        <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#F5F7F7]">
+        <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#F8FAFC]">
           {unit.questTitle} Completed
         </h3>
 
@@ -51,7 +51,7 @@ export default function MasteryTrial({
             alreadyClaimed={alreadyClaimed}
             size="md"
           />
-          <span className="px-3 py-1 rounded-full bg-[#080D0E]/80 border border-[rgba(52,211,153,0.35)] text-xs font-mono font-bold text-[#6EE7B7] tabular-nums">
+          <span className="px-3 py-1 rounded-full bg-[#070B14]/80 border border-[rgba(52,211,153,0.35)] text-xs font-mono font-bold text-[#6EE7B7] tabular-nums">
             {accuracy}% Accuracy
           </span>
         </div>

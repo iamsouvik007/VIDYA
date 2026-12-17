@@ -64,7 +64,7 @@ export default function AuthModal({
         spread: 60,
         origin: { y: 0.6 },
         colors: isLanding
-          ? ['#3B82F6', '#60A5FA', '#F472B6', '#F8FAFC']
+          ? ['#20C9B7', '#36E0CC', '#F472B6', '#F8FAFC']
           : ['#20C9B7', '#36E0CC', '#38BDF8', '#F5F7F7'],
       });
       setTimeout(() => {
@@ -94,7 +94,7 @@ export default function AuthModal({
           onClick={handleClose}
           className={`absolute top-4 right-4 p-1.5 rounded-lg transition-colors cursor-pointer ${
             isLanding
-              ? 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#1E293B] focus-visible:ring-2 focus-visible:ring-[#60A5FA]'
+              ? 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#1E293B] focus-visible:ring-2 focus-visible:ring-[#20C9B7]'
               : 'text-[#A3B1B0] hover:text-[#F5F7F7] hover:bg-[#142021] focus-visible:ring-2 focus-visible:ring-[#20C9B7]'
           }`}
           aria-label="Close dialog"
@@ -103,7 +103,7 @@ export default function AuthModal({
         </button>
 
         <div className="flex flex-col items-center text-center mb-6">
-          <VidyaLogo size={32} showWordmark={true} variant={isLanding ? 'blue' : 'teal'} />
+          <VidyaLogo size={32} showWordmark={true} variant="teal" />
           <h2 id="auth-modal-title" className="text-xl font-bold tracking-tight text-[#F5F7F7] mt-4 font-display">
             {isSubmitted
               ? 'Welcome to The Knowledge Galaxy!'
@@ -145,7 +145,7 @@ export default function AuthModal({
                 className={`py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
                   mode === 'signup'
                     ? isLanding
-                      ? 'bg-[#111C32] text-[#60A5FA] shadow-sm border border-[#3B82F6]/35'
+                      ? 'bg-[#111C32] text-[#36E0CC] shadow-sm border border-[#20C9B7]/35'
                       : 'bg-[#142021] text-[#36E0CC] shadow-sm border border-[rgba(32,201,183,0.28)]'
                     : 'text-[#94A3B8] hover:text-[#F8FAFC]'
                 }`}
@@ -158,7 +158,7 @@ export default function AuthModal({
                 className={`py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
                   mode === 'login'
                     ? isLanding
-                      ? 'bg-[#111C32] text-[#60A5FA] shadow-sm border border-[#3B82F6]/35'
+                      ? 'bg-[#111C32] text-[#36E0CC] shadow-sm border border-[#20C9B7]/35'
                       : 'bg-[#142021] text-[#36E0CC] shadow-sm border border-[rgba(32,201,183,0.28)]'
                     : 'text-[#94A3B8] hover:text-[#F8FAFC]'
                 }`}
@@ -179,7 +179,7 @@ export default function AuthModal({
                     className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                       role === 'student'
                         ? isLanding
-                          ? 'border-[#3B82F6] bg-[#111C32]'
+                          ? 'border-[#20C9B7] bg-[#111C32]'
                           : 'border-[#20C9B7] bg-[#142021]'
                         : isLanding
                           ? 'border-[#1E293B] bg-[#070B14] text-[#94A3B8] hover:border-[#334155]'
@@ -195,7 +195,7 @@ export default function AuthModal({
                     className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                       role === 'educator'
                         ? isLanding
-                          ? 'border-[#3B82F6] bg-[#111C32]'
+                          ? 'border-[#20C9B7] bg-[#111C32]'
                           : 'border-[#20C9B7] bg-[#142021]'
                         : isLanding
                           ? 'border-[#1E293B] bg-[#070B14] text-[#94A3B8] hover:border-[#334155]'
@@ -268,18 +268,14 @@ export default function AuthModal({
               disabled={isSubmitting}
               className={
                 isLanding
-                  ? 'w-full mt-2 py-3 px-4 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#60A5FA] hover:brightness-105 text-[#F8FAFC] shadow-[0_0_24px_rgba(59,130,246,0.3)] flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer'
+                  ? 'w-full mt-2 py-3 px-4 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] hover:brightness-105 text-[#080D0E] shadow-[0_0_24px_rgba(32,201,183,0.28)] flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer'
                   : 'w-full mt-2 py-3 px-4 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] hover:brightness-105 text-[#080D0E] shadow-[0_0_22px_rgba(32,201,183,0.26)] flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer'
               }
             >
               {isSubmitting ? (
                 <span className="flex items-center gap-2">
                   <span
-                    className={`w-4 h-4 border-2 rounded-full animate-spin ${
-                      isLanding
-                        ? 'border-white/30 border-t-white'
-                        : 'border-black/30 border-t-black'
-                    }`}
+                    className="w-4 h-4 border-2 rounded-full animate-spin border-black/30 border-t-black"
                   />
                   <span>Processing…</span>
                 </span>
@@ -320,14 +316,14 @@ export default function AuthModal({
                     spread: 60,
                     origin: { y: 0.6 },
                     colors: isLanding
-                      ? ['#3B82F6', '#60A5FA', '#F472B6', '#F8FAFC']
+                      ? ['#20C9B7', '#36E0CC', '#F472B6', '#F8FAFC']
                       : ['#20C9B7', '#36E0CC', '#38BDF8', '#F5F7F7'],
                   });
                 }, 700);
               }}
               className={`w-full py-2.5 px-4 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                 isLanding
-                  ? 'bg-[#070B14] border-[#1E293B] hover:bg-[#111C32] hover:border-[#3B82F6]/45 text-[#F8FAFC]'
+                  ? 'bg-[#070B14] border-[#1E293B] hover:bg-[#111C32] hover:border-[#20C9B7]/45 text-[#F8FAFC]'
                   : 'bg-[#080D0E] border-[rgba(150,190,185,0.15)] hover:bg-[#142021] hover:border-[rgba(32,201,183,0.3)] text-[#F5F7F7]'
               }`}
             >
