@@ -10,6 +10,13 @@ By the end of this lesson, you will understand:
 - **Hard Links vs. Symbolic (Soft) Links** (`aliasing` & garbage collection).
 - **Layered File System Architecture** (`Logical -> File-Org -> Basic FS -> I/O Control`).
 
+### Prerequisites & Why Hierarchical Directories & Layered FS Exist
+- **Prerequisites:** **Secondary Storage (`os-u06-l05`)** and **File Concepts & Access Methods (`os-u06-l08`)**.
+- **The Problem:** Raw hard drives expose millions of anonymous numbered blocks (`Block 0 .. N-1`). Without hierarchical naming directories, multiple users overwrite each other's files (`collision`); without layered file system abstractions, applications would calculate physical LBA offsets manually.
+
+### Basic Intuition
+Think of a university library: the **Directory Structure** is the card catalog mapping human names like `/cs/os/notes.pdf` to shelf catalog numbers (**inodes**). A **Hard Link** puts a second identical library card pointing to the *same* book (`ref_count = 2`), whereas a **Symbolic Link** is a Post-it note saying *"see `/cs/os/notes.pdf`"*—which breaks into a dangling pointer if the original moves!
+
 ---
 
 ## Logical Directory Structures
@@ -53,3 +60,10 @@ A file system is organized as a modular vertical stack where each layer transfor
 
 - Trace all **5 Directory Structures** clearly, explaining the **Reference Count vs. Dangling Pointer** difference between **Hard Links** and **Symbolic Links**.
 - Sketch all **6 vertical layers** of File System Architecture and state the exact function of **`Superblock` vs. `FCB / inode`**.
+
+### Common Misconceptions
+- **Misconception:** Deleting a file with 2 Hard Links frees its disk blocks immediately when `rm file1` runs. **Correction:** `rm` (`unlink`) only decrements the inode's link count from `2` to `1`—the actual data blocks remain safe and reachable via `file2` until the final link drops to `0` and no process keeps the fd open!
+- **Misconception:** Symbolic links share the exact same `inode` number as the target file. **Correction:** A symbolic link gets its **own small `inode`** storing the ASCII target path string, whereas Hard Links share the exact same `inode` number!
+
+### Related PYQ & Quick Revision
+- See the **Questions & Answers** tab for Unit 06 comparisons on **Single/Two-Level/Tree/Graph Directories**, **Hard vs. Soft Links**, and **Superblock / Inode structures**.

@@ -9,6 +9,13 @@ By the end of this lesson, you will understand:
 - Knuth's **50-Percent Rule** quantifying external fragmentation waste.
 - How **Memory Compaction** defragments RAM and why it demands **Execution-Time Binding**.
 
+### Prerequisites & Why Studying Fragmentation Matters
+- **Prerequisites:** **Contiguous Allocation (`os-u05-l02`)** and **Fixed vs. Variable Partitioning (`os-u05-l03`)**.
+- **The Problem:** Memory leaks aren't the only reason systems run out of RAM. Contiguous allocators strand massive amounts of memory in unusable slacks (`Internal`) or split holes (`External`), motivating OS designers to invent **Paging**.
+
+### Basic Intuition
+Imagine parking cars along an unmarked curb (**External Fragmentation**): five `1.5 m` gaps between parked cars add up to `7.5 m` of empty street, yet a single `4 m` sedan still cannot park anywhere without everyone reparking together (**Compaction**). Meanwhile, fixed painted bays (`5 m` each) waste `1 m` inside every bay holding a `4 m` car (**Internal Fragmentation**).
+
 ---
 
 ## Internal vs. External Fragmentation
@@ -47,3 +54,10 @@ One direct cure for external fragmentation is **Memory Compaction**: shuffle all
 
 - Always contrast **Internal (`inside allocated block`)** vs. **External (`between allocated blocks`)** with a clear numerical example (`e.g. 20+15+25=60 MB free holes failing a 40 MB contiguous request`).
 - State **why Compaction fails under Load-Time binding** (only Execution-Time relocation supports shifting running memory safely) and cite the **50-Percent Rule (`~1/3` memory unusable)**.
+
+### Common Misconceptions
+- **Misconception:** Paging eliminates *both* Internal and External Fragmentation. **Correction:** Paging eliminates **External Fragmentation** completely, yet still incurs small **Internal Fragmentation** in the final partially filled page of each segment/process (`~0.5 * PageSize` on average).
+- **Misconception:** Compaction can move Load-Time bound programs safely as long as we update their base address in the PCB. **Correction:** Load-Time programs hardcode physical pointers directly inside machine instructions; shifting them in RAM breaks jumps unless **Execution-Time relocation** is used.
+
+### Related PYQ & Quick Revision
+- Check the **Questions & Answers** tab for Unit 05 numericals and short answers on **Internal vs. External Fragmentation** and **Compaction**.

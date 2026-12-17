@@ -9,6 +9,13 @@ By the end of this lesson, you will understand:
 - How **Variable Partitioning (MVT)** improves space efficiency dynamically.
 - Why **Degree of Multiprogramming** and **Process Size Limits** differ fundamentally between the two.
 
+### Prerequisites & Why Partitioning Policies Evolved
+- **Prerequisites:** **Address Mapping (`os-u05-l01`)** and **Contiguous Memory Allocation (`os-u05-l02`)**.
+- **The Problem:** Running more than one program in RAM requires carving physical memory cleanly across jobs. Rigid boot-time partitions (`MFT`) are fast and simple to track, yet lock RAM into inflexible slabs; dynamic carving (`MVT`) adapts to process sizes, yet fragments free space over time.
+
+### Basic Intuition
+**Fixed Partitioning** is like printing restaurant dining rooms with permanent brick walls for 2, 4, or 8 guests: seating 1 person at an 8-seat table wastes 7 chairs inside the room (**Internal Fragmentation**). **Variable Partitioning** puts movable screens around each party (`exact fit`), leaving empty chairs scattered awkwardly along the corridor (**External Fragmentation**).
+
 ---
 
 ## 1. Fixed (Static) Partitioning — MFT
@@ -58,3 +65,10 @@ In **Multiprogramming with a Variable Number of Tasks (MVT)**, RAM starts as one
 
 - Remember the crisp rule of thumb: **Fixed Partitioning suffers Internal Fragmentation; Variable Partitioning suffers External Fragmentation**.
 - Always explain both **Partition-Count limit on Multiprogramming** and **Max Process Size constraint** when analyzing Fixed Partitioning.
+
+### Common Misconceptions
+- **Misconception:** Variable Partitioning eliminates all fragmentation problems forever. **Correction:** While it achieves zero **Internal Fragmentation**, repeated arrivals and departures break RAM into unusable slivers (**External Fragmentation**).
+- **Misconception:** Unequal fixed partitions avoid wasted RAM inside allocated slots. **Correction:** If a `1.5 MB` process lands in an available `8 MB` partition (or `2 MB` queue is full), internal waste still occurs inside that partition.
+
+### Related PYQ & Quick Revision
+- Open the **Questions & Answers** tab for Unit 05 questions comparing **Fixed Partitioning (MFT) vs. Variable Partitioning (MVT)** and partition allocation strategies.

@@ -108,6 +108,7 @@ export default function OSNotesRenderer({
               key={idx}
               block={block}
               index={idx}
+              lessonId={lesson.id}
               resolvedQuickCheckIds={resolvedQuickCheckIds}
               onResolveQuickCheck={onResolveQuickCheck}
             />

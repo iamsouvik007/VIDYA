@@ -9,6 +9,10 @@ By the end of this lesson, you will understand:
 - Complete solved Gantt charts and metrics for both modes.
 - Why **Exponential Averaging** is required to predict future CPU bursts, and why **Starvation** can occur.
 
+### Prerequisites & Engineering Motivation
+- **Prerequisite:** Lesson 10 (FCFS Scheduling & Convoy Effect).
+- **Why Does SJF Exist?** If one long job (`24 ms`) sits ahead of two short jobs (`3 ms`), running the short jobs first drops Total Waiting Time dramatically—turning **Shortest Job First** into the mathematically optimal minimum average waiting time scheduler for a fixed job set.
+
 ---
 
 ## Non-Preemptive SJF vs. Preemptive SJF (SRTF)
@@ -82,6 +86,10 @@ $$\tau_{n+1} = \alpha\, t_n + (1 - \alpha)\, \tau_n \quad (0 \le \alpha \le 1)$$
 [[SIM:sim-cpu-scheduling]]
 
 [[CHECK:chk-u02-l11-2]]
+
+### Common Misconceptions & Practical Caveat
+- **Misconception:** *"SJF checks total initial `BT` on new arrivals under SRTF."* **Correction:** Under **SRTF**, the kernel compares the arriving job's burst strictly against the running job's **remaining** time (`rem`), NOT its original full `BT`!
+- **Related PYQ:** Check **Questions & Answers** for MAKAUT 2022–23 Q4 (`Compare SJF and SRTF`) & Q7 (`SRTF vs RR Numerical`).
 
 ---
 

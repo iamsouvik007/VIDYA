@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Layers, RotateCcw } from 'lucide-react';
+import { Layers, RotateCcw, StepForward } from 'lucide-react';
 import {
   simulatePageReplacement,
   type PageReplacementAlgorithm,
@@ -18,10 +18,19 @@ const PRESETS = [
   },
 ];
 
-export const PageReplacementSimulator: React.FC = () => {
-  const [algorithm, setAlgorithm] = useState<PageReplacementAlgorithm>('lru');
+function getDefaultPageAlgorithm(lessonId?: string): PageReplacementAlgorithm {
+  if (lessonId === 'os-u05-l09') return 'fifo';
+  if (lessonId === 'os-u05-l10') return 'lru';
+  return 'lru';
+}
+
+export const PageReplacementSimulator: React.FC<{ lessonId?: string }> = ({ lessonId }) => {
+  const [algorithm, setAlgorithm] = useState<PageReplacementAlgorithm>(() =>
+    getDefaultPageAlgorithm(lessonId)
+  );
   const [frameCount, setFrameCount] = useState<number>(3);
   const [refInput, setRefInput] = useState<string>(PRESETS[0].refs);
+  const [inspectStepIdx, setInspectStepIdx] = useState<number | null>(null);
 
   const parsedRefs = useMemo(
     () =>
@@ -178,8 +187,43 @@ export const PageReplacementSimulator: React.FC = () => {
         </table>
       </div>
 
+      {/* Totals + Step Inspection */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#0A1112] px-3.5 py-2.5 text-xs">
+        <div className="text-[#CBD8D7]">
+          <strong className="font-mono text-[10.5px] uppercase tracking-wider text-[#38BDF8]">
+            Decision Note:{' '}
+          </strong>
+          {result.steps.length > 0
+            ? (result.steps[
+                inspectStepIdx !== null && inspectStepIdx < result.steps.length
+                  ? inspectStepIdx
+                  : result.steps.length - 1
+              ]?.note ?? 'Enter page references above.')
+            : 'Enter valid page references.'}
+        </div>
+        {result.steps.length > 0 && (
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() =>
+                setInspectStepIdx((cur) =>
+                  cur === null || cur + 1 >= result.steps.length ? 0 : cur + 1
+                )
+              }
+              className="inline-flex items-center gap-1 rounded-lg border border-[#38BDF8]/35 bg-[#142021] px-2.5 py-1 text-[11px] text-[#7DD3FC] hover:bg-[#192728] cursor-pointer"
+            >
+              <StepForward className="h-3 w-3" />
+              <span>
+                Step {inspectStepIdx === null ? result.steps.length : inspectStepIdx + 1}/
+                {result.steps.length}
+              </span>
+            </button>
+          </div>
+        )}
+      </div>
+
       {/* Totals */}
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="rounded-xl border border-white/10 bg-[#142021]/80 p-3">
           <div className="text-[11px] text-[#748483]">Page Faults (F)</div>
           <div className="mt-0.5 font-mono text-lg font-bold text-[#FB7185]">

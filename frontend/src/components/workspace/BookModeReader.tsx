@@ -436,6 +436,7 @@ export const BookModeReader: React.FC<BookModeReaderProps> = ({
                     key={`${clampedPage}-blk-${idx}`}
                     block={block}
                     index={clampedPage === 1 ? idx : idx + 1}
+                    lessonId={lesson.id}
                     resolvedQuickCheckIds={resolvedQuickCheckIds}
                     onResolveQuickCheck={onResolveQuickCheck}
                     onExpandVisual={(vis) => setExpandedVisual(vis)}
@@ -541,7 +542,7 @@ export const BookModeReader: React.FC<BookModeReaderProps> = ({
             {expandedVisual.type === 'diagram' ? (
               <OSUnitDiagram diagramId={expandedVisual.diagramId} />
             ) : (
-              <SimulatorHost simulatorId={expandedVisual.simulatorId} />
+              <SimulatorHost simulatorId={expandedVisual.simulatorId} lessonId={lesson.id} />
             )}
           </div>
         </div>

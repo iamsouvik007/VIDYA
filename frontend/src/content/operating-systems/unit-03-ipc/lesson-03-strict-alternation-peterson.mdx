@@ -9,6 +9,10 @@ By the end of this lesson, you will understand:
 - Exact mechanics of **Peterson's Algorithm** combining `flag[2]` and `turn`.
 - Mathematical verification of **Mutual Exclusion**, **Progress**, and **Bounded Waiting** for Peterson's solution.
 
+### Prerequisites & Why Software Locks Existed
+- **Prerequisite:** Unit 03 Lesson 01 (Critical Section M-P-B conditions).
+- **Engineering Context:** Single-core systems could disable interrupts inside the kernel, yet *multi-core* hardware needed user-space mutual exclusion *without* trusting special CPU instructions—motivating Dekker (1965) and Peterson (1981).
+
 ---
 
 ## Attempt 1: Strict Alternation (`turn` Variable)
@@ -59,6 +63,8 @@ do {
 
 [[DIAGRAM:peterson-trace]]
 
+[[SIM:sim-peterson]]
+
 ---
 
 ## Proving All Three Criteria for Peterson's Solution
@@ -72,6 +78,10 @@ do {
 > **Modern Architecture Note:** On modern out-of-order multicore CPUs, compiler/CPU store-buffering can reorder `flag[i] = true` after reading `flag[j]` unless separated by a **hardware memory barrier (`__sync_synchronize()`)**.
 
 [[CHECK:chk-u03-l03-2]]
+
+### Common Misconception
+- **Misconception:** *"Setting `turn = i` instead of `turn = j` would let `Pi` enter even faster."* **Correction:** If `Pi` keeps `turn = i` selfishly while `Pj` does the same, two concurrent callers break Mutual Exclusion! Yielding priority politely (`turn = j`) ensures only the *first* caller wins on simultaneous entry.
+- **Related PYQ:** Practice MAKAUT 2025–26 Q6 / 2022–23 Q5 (`OS-PYQ-U03-006`) in **Questions & Answers**.
 
 ---
 

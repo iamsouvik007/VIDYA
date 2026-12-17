@@ -503,6 +503,7 @@ export function getSectionHeadingAccent(text: string): {
 interface MarkdownBlockViewProps {
   block: MdBlock;
   index: number;
+  lessonId?: string;
   resolvedQuickCheckIds?: string[];
   onResolveQuickCheck?: (checkId: string) => void;
   onExpandVisual?: (block: Extract<MdBlock, { type: 'diagram' | 'simulator' }>) => void;
@@ -512,6 +513,7 @@ interface MarkdownBlockViewProps {
 export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
   block,
   index,
+  lessonId,
   resolvedQuickCheckIds = [],
   onResolveQuickCheck,
   onExpandVisual,
@@ -552,7 +554,7 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
             </button>
           </div>
         )}
-        <SimulatorHost simulatorId={block.simulatorId} />
+        <SimulatorHost simulatorId={block.simulatorId} lessonId={lessonId} />
       </div>
     );
   }

@@ -9,6 +9,13 @@ By the end of this lesson, you will understand:
 - **Logical Block Addressing (LBA)** abstracting physical 3D coordinates into a 1D array.
 - The **3 Components of Disk Access Time** and why **Seek Time** dominates scheduling.
 
+### Prerequisites & Why Physical Disk Geometry Matters
+- **Prerequisites:** **I/O Hardware (`os-u06-l01`)** and **DMA (`os-u06-l02`)**.
+- **The Problem:** Unlike electronic RAM where every address responds in equal nanoseconds, reading disk sectors requires physically accelerating an aluminum arm across rotating magnetic platters—making adjacent sector reads 100× faster than random backward-and-forward seeks.
+
+### Basic Intuition
+Picture a multi-stack vinyl record player with four stacked records (**Platters**, 8 playing **Surfaces**) locked onto one spindle and read by one comb of eight linked needles moving together. Moving the comb to groove ring #40 (**Seek Time**) aligns all eight needles simultaneously on **Cylinder 40**, after which waiting for the song mark to spin underneath (**Rotational Latency**) lets data play cleanly!
+
 ---
 
 ## Physical Disk Architecture
@@ -51,3 +58,10 @@ $$\text{Total Access Time} = \text{Seek Time} + \text{Rotational Latency} + \tex
 
 - Memorize the **5 physical structures (`Platter -> Surface -> Track -> Sector` + `Cylinder`)** and show how **Average Rotational Latency = \(\frac{1}{2} \times \frac{60}{\text{RPM}}\) seconds**!
 - Always justify **Disk Scheduling Algorithms** by proving **Seek Time** dwarfs Transfer Time by ~100×.
+
+### Common Misconceptions
+- **Misconception:** Accessing two tracks on the same **Cylinder** requires moving the disk arm between platters. **Correction:** All read-write heads are bolted rigidly to one arm assembly, so switching between surfaces inside the same cylinder is a purely electronic signal with **zero Seek Time**.
+- **Misconception:** Solid-State Drives (`SSDs / NVMe`) need `SSTF`/`SCAN` arm optimization just like HDDs. **Correction:** Flash chips have zero rotating platters or mechanical seek arms—reordering requests extensively adds pointless CPU delay, so modern NVMe drives use near-FIFO (`none` / `kyber`) multi-queues!
+
+### Related PYQ & Quick Revision
+- Check the **Questions & Answers** tab for Unit 06 questions defining **Seek Time, Rotational Latency, Cylinders, Sectors**, and **Disk Access Time numericals**.

@@ -9,6 +9,10 @@ By the end of this lesson, you will understand:
 - Why the naive `"pick left, then pick right"` semaphore code **deadlocks**.
 - **Three deadlock-free solutions**: Resource Limit (`<= 4`), Asymmetric Pickup, and Monitor State Control.
 
+### Prerequisites & Engineering Motivation
+- **Prerequisite:** Unit 03 Lesson 05 (Semaphores) and Lesson 06 (Monitors).
+- **Why This Benchmark Exists:** Real OS threads often need *multiple locks* simultaneously (e.g., transferring money from Account A to Account B or locking two filesystem directories). Dining Philosophers exposes how simple lock-one-by-one code deadlocks—and teaches atomic pair locking, ordered hierarchies, and Monitor state invariants.
+
 ---
 
 ## The Problem & Naive Semaphore Trap
@@ -34,6 +38,8 @@ Suppose all 5 philosophers get hungry simultaneously and each executes `wait(&ch
 - No one can finish eating, no one ever executes `signal()`, and **all five starve forever (Deadlock)**.
 
 [[DIAGRAM:dining-philosophers]]
+
+[[SIM:sim-dining-philosophers]]
 
 [[CHECK:chk-u03-l08-1]]
 
@@ -62,6 +68,9 @@ if (i % 2 == 0) {
 > **Deadlock-Free != Starvation-Free:** Caution! A solution can be completely **deadlock-free** (the whole table never freezes) and still suffer **starvation** if two fast neighbors repeatedly alternate eating while starving the philosopher trapped between them. Using a **Monitor with state tracking (`THINKING`, `HUNGRY`, `EATING`)** or fair queue prevents starvation too.
 
 [[CHECK:chk-u03-l08-2]]
+
+### Related PYQ & Exam Focus
+- Practice the full **10-Mark MAKAUT 2025–26 Q10(b) Monitor Code** and WBUT Semaphore alternatives directly inside **Questions & Answers** (`OS-PYQ-U03-012`).
 
 ---
 

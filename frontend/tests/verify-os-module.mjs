@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from '../node_modules/vite/dist/node/index.js';
 
+const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const frontendRoot = path.resolve(__dirname, '..');
 
@@ -245,7 +247,119 @@ async function runTests() {
         }
         if (bucket === 'desktop') totalDesktopPages += result.pages.length;
       }
+
+      // Check MDX [[SIM:...]] vs course.ts simulatorId alignment
+      const simMatches = [...md.matchAll(/\[\[SIM:([a-z0-9-]+)\]\]/g)].map((m) => m[1]);
+      if (lesson.simulatorId) {
+        assert.ok(
+          simMatches.includes(lesson.simulatorId),
+          `${lesson.id} defines simulatorId=${lesson.simulatorId} in course.ts but MDX omits [[SIM:${lesson.simulatorId}]]`
+        );
+      }
+      assert.ok(
+        lesson.estimatedMinutes >= 6 && lesson.estimatedMinutes <= 18,
+        `${lesson.id} estimatedMinutes out of bounds: ${lesson.estimatedMinutes}`
+      );
     }
+
+    // 8. Lesson-Aware Simulator Defaults, Stepper Visualizations, & SSR Checks
+    const React = require('../node_modules/react/index.js');
+    const rdsMod = require('../node_modules/react-dom/server.node.js');
+    const simHostMod = await vite.ssrLoadModule('/src/components/workspace/simulators/SimulatorHost.tsx');
+    const capsuleMod = await vite.ssrLoadModule('/src/components/workspace/LearningModeCapsule.tsx');
+    const myNotesMod = await vite.ssrLoadModule('/src/components/workspace/MyNotesView.tsx');
+    const notesRendererMod = await vite.ssrLoadModule('/src/components/workspace/OSNotesRenderer.tsx');
+    const bookReaderMod = await vite.ssrLoadModule('/src/components/workspace/BookModeReader.tsx');
+
+    const renderHtml = (Comp, props) => rdsMod.renderToStaticMarkup(React.createElement(Comp, props));
+
+    // Verify lesson-aware CPU scheduling defaults: SJF for l11, RR for l12, Priority for l14
+    const sjfHtml = renderHtml(simHostMod.SimulatorHost, {
+      simulatorId: 'sim-cpu-scheduling',
+      lessonId: 'os-u02-l11',
+    });
+    assert.ok(
+      sjfHtml.includes('Non-preemptive Shortest Job First') &&
+        sjfHtml.includes('bg-[#20C9B7] text-[#080D0E] shadow-sm">SJF</button>'),
+      'SJF lesson must default CPU simulator to SJF'
+    );
+
+    const rrHtml = renderHtml(simHostMod.SimulatorHost, {
+      simulatorId: 'sim-cpu-scheduling',
+      lessonId: 'os-u02-l12',
+    });
+    assert.ok(
+      rrHtml.includes('Preemptive Round Robin') &&
+        rrHtml.includes('Quantum q =') &&
+        rrHtml.includes('bg-[#20C9B7] text-[#080D0E] shadow-sm">Round Robin</button>'),
+      'RR lesson must default CPU simulator to Round Robin'
+    );
+
+    // Verify page replacement & disk scheduling lesson-aware defaults
+    const lruHtml = renderHtml(simHostMod.SimulatorHost, {
+      simulatorId: 'sim-page-replacement',
+      lessonId: 'os-u05-l10',
+    });
+    assert.ok(lruHtml.includes('LRU'), 'Unit 5 Lesson 10 must default Page Replacement simulator to LRU');
+
+    const scanHtml = renderHtml(simHostMod.SimulatorHost, {
+      simulatorId: 'sim-disk-scheduling',
+      lessonId: 'os-u06-l07',
+    });
+    assert.ok(scanHtml.includes('SCAN'), 'Unit 6 Lesson 07 must default Disk simulator to SCAN');
+
+    // Verify interactive concept simulators render cleanly
+    const expectedSimCopy = {
+      'sim-process-states': '5-State Process Transition',
+      'sim-peterson': 'Adversarial Interleaving Stepper',
+      'sim-producer-consumer': 'Bounded-Buffer Producer-Consumer',
+      'sim-dining-philosophers': 'Dining Philosophers Monitor',
+    };
+    for (const [stepperId, expectedText] of Object.entries(expectedSimCopy)) {
+      const html = renderHtml(simHostMod.SimulatorHost, { simulatorId: stepperId, lessonId: 'os-u02-l02' });
+      assert.ok(html.includes(expectedText), `Concept simulator ${stepperId} missing "${expectedText}"`);
+      assert.ok(html.includes('Play') || html.includes('Reset'), `Concept simulator ${stepperId} missing interactive controls`);
+    }
+
+    // Verify LearningModeCapsule, MyNotesView, OSNotesRenderer, BookModeReader SSR without throwing
+    const capsuleHtml = renderHtml(capsuleMod.LearningModeCapsule, {
+      activeTab: 'theory',
+      onSelectTab: () => {},
+      quizCount: 5,
+      qaCount: 3,
+      unitNumber: 'Unit 01',
+      onOpenQuest: () => {},
+    });
+    assert.ok(capsuleHtml.includes('Theory') && capsuleHtml.includes('My Notes'), 'LearningModeCapsule missing mode labels');
+
+    const notesHtml = renderHtml(myNotesMod.MyNotesView, {
+      lesson: ALL_OS_LESSONS[0],
+      unit: OS_COURSE.units[0],
+    });
+    assert.ok(notesHtml.includes('Search notes') && notesHtml.includes('Stored locally'), 'MyNotesView missing search/localStorage indicator');
+
+    const processStatesLesson = ALL_OS_LESSONS.find((l) => l.id === 'os-u02-l02');
+    assert.ok(processStatesLesson, 'Missing os-u02-l02 lesson');
+    const sampleMd = await courseMod.loadOSLessonMarkdown(processStatesLesson);
+    const theoryHtml = renderHtml(notesRendererMod.default, {
+      lesson: processStatesLesson,
+      markdown: sampleMd,
+    });
+    assert.ok(theoryHtml.includes('Process States'), 'OSNotesRenderer failed on os-u02-l02');
+
+    const bookHtml = renderHtml(bookReaderMod.BookModeReader, {
+      unit: OS_COURSE.units[1],
+      lesson: processStatesLesson,
+      markdown: sampleMd,
+      isCompleted: false,
+      resolvedQuickCheckIds: [],
+      onResolveQuickCheck: () => {},
+      onUpdateReadingProgress: () => {},
+      onToggleComplete: () => {},
+      onExit: () => {},
+      hasNextLesson: true,
+    });
+    assert.ok(bookHtml.includes('Page 1') || bookHtml.includes('1 /'), 'BookModeReader failed to render page indicator');
 
     console.log('ALL_OS_MODULE_INTEGRITY_TESTS_PASSED', {
       units: OS_COURSE.units.length,

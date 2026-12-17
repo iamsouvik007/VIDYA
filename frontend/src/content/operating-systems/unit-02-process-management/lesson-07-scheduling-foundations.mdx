@@ -10,6 +10,14 @@ By the end of this lesson, you will understand:
 - How **Job Queue**, **Ready Queue**, and **Device (Waiting) Queues** organize PCBs.
 - The exact role of the **Dispatcher** and **Dispatch Latency**.
 
+### Prerequisites & Engineering Motivation
+- **Prerequisite:** Unit 02 Lesson 02 (Process States) and Lesson 03 (PCB).
+- **Why Does This Exist?** Disk drives operate millions of times slower than CPU ALUs. Without multiprogrammed scheduling queues transferring control cleanly during I/O waits, CPU utilization would collapse below 5%.
+
+### Formal Distinction: Scheduler vs. Dispatcher
+- **Scheduler (Policy Brain):** Selects *which* Ready PCB runs next according to a scheduling objective (Throughput, Fairness, or Response Time).
+- **Dispatcher (Execution Muscle):** Performs the mechanical switch—updating kernel queues, saving/loading CPU registers, flipping hardware `Mode Bit 0 -> 1`, and jumping to the new `Program Counter`.
+
 ---
 
 ## The CPU–I/O Burst Cycle
@@ -53,6 +61,12 @@ Once the Short-Term Scheduler picks *which* ready process runs next, the **Dispa
 3. **Jumping to the exact location** (`Program Counter`) in the newly selected program to restart execution.
 
 **Dispatch Latency:** The exact time elapsed between halting one process and executing the very first instruction of the newly dispatched process. Keeping dispatch latency low is critical for real-time and interactive responsiveness.
+
+### Kernel Context: Step-by-Step Dispatch Flow
+1. Hardware timer or blocking syscall pauses the active thread in Kernel Mode (`Mode Bit = 0`).
+2. Current PCB moves into either the tail of the **Ready Queue** (if preempted) or a **Device Queue** (if awaiting I/O).
+3. **Short-Term Scheduler** selects the highest-priority PCB at the front of the Ready Queue.
+4. **Dispatcher** restores registers + page-table base (`CR3`), resets `Mode Bit = 1`, and jumps to the restored `PC` (incurring **Dispatch Latency**).
 
 [[CHECK:chk-u02-l07-2]]
 

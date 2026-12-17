@@ -10,6 +10,13 @@ By the end of this lesson, you will understand:
 - The **6-Step DMA Transfer Sequence** between CPU, DMAC, Disk Controller, and RAM.
 - **Burst Mode** vs. **Cycle Stealing Mode**.
 
+### Prerequisites & Why DMA Exists
+- **Prerequisites:** **I/O Hardware & Interrupts (`os-u06-l01`)** and **Logical/Physical Memory (`os-u05-l01`)**.
+- **The Problem:** Even under Interrupt-Driven I/O, moving 1 GB of disk blocks byte-by-byte forces the CPU to copy every word through its own registers—burning `100%` of a CPU core just acting as a glorified courier. **DMA** hands bus ownership directly to a dedicated transfer chip so the CPU runs useful code uninterrupted.
+
+### Basic Intuition
+Instead of a CEO personally carrying 1,000 boxes from a delivery truck into a warehouse one box at a time (**Programmed I/O**), the CEO signs **one shipping slip** specifying origin, warehouse aisle (`MAR`), and box count (`Count`) to a logistics robot (**DMA Controller**), goes back to strategy work, and receives **one single chime** when all 1,000 boxes are shelved.
+
 ---
 
 ## Architecture & Registers of a DMA Controller
@@ -55,3 +62,10 @@ Since both **CPU** and **DMAC** share the memory bus, how do they avoid collisio
 
 - Always draw the **System Bus connecting CPU, RAM, DMAC, and Disk Controller**, highlighting that **1000-sector transfers produce ONLY ONE interrupt at completion** instead of millions!
 - Clearly contrast **Cycle Stealing** (1 word per stolen bus cycle) vs. **Burst Mode** (continuous full-block ownership).
+
+### Common Misconceptions
+- **Misconception:** DMA runs completely without CPU involvement from start to finish. **Correction:** The CPU still **initializes DMA registers** (destination physical address, byte count, direction) at the start and handles the **single completion IRQ** at the end.
+- **Misconception:** DMA operates purely on user Virtual Addresses. **Correction:** Traditional DMAC hardware places physical addresses directly on the system bus (or passes through an **IOMMU**), requiring pinned physical pages so user buffers are not paged out mid-transfer.
+
+### Related PYQ & Quick Revision
+- Check the **Questions & Answers** tab for Unit 06 questions explaining **DMA working steps, DMAC registers, and Cycle Stealing vs. Burst Mode**.

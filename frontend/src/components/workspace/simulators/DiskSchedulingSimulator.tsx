@@ -7,8 +7,16 @@ import {
 
 const DEFAULT_REQUESTS = '98, 183, 37, 122, 14, 124, 65, 67';
 
-export const DiskSchedulingSimulator: React.FC = () => {
-  const [algorithm, setAlgorithm] = useState<DiskSchedulingAlgorithm>('sstf');
+function getDefaultDiskAlgorithm(lessonId?: string): DiskSchedulingAlgorithm {
+  if (lessonId === 'os-u06-l06') return 'sstf';
+  if (lessonId === 'os-u06-l07') return 'scan';
+  return 'sstf';
+}
+
+export const DiskSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lessonId }) => {
+  const [algorithm, setAlgorithm] = useState<DiskSchedulingAlgorithm>(() =>
+    getDefaultDiskAlgorithm(lessonId)
+  );
   const [initialHead, setInitialHead] = useState<number>(53);
   const [maxCylinder, setMaxCylinder] = useState<number>(199);
   const [direction, setDirection] = useState<'up' | 'down'>('down');

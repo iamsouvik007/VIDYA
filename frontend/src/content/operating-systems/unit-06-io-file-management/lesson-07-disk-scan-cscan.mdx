@@ -9,6 +9,12 @@ By the end of this lesson, you will understand:
 - Worked head-movement solutions on the **`98, 183, 37, 122, 14, 124, 65, 67`** (`Start = 53`) dataset.
 - Why **C-SCAN** delivers far more **uniform wait times** than plain SCAN, plus practical **LOOK / C-LOOK** variants.
 
+### Prerequisites & Engineering Intuition
+- **Prerequisite:** Lesson 06 (FCFS & SSTF Seeking + SSTF Starvation).
+- **Why Elevator Sweeps Work:** Unlike greedy SSTF that keeps reversing around clustered middle requests, SCAN and C-SCAN sweep deterministically across cylinders—bounding worst-case wait time for every cylinder (`zero starvation`).
+
+[[DIAGRAM:disk-scheduling-arms]]
+
 ---
 
 ## 1. SCAN (Elevator Algorithm)
@@ -46,6 +52,10 @@ In SCAN, after the arm reverses from `0`, outer tracks (`180`) just had to wait 
 Going all the way to empty boundary `0` or `199` wastes travel when no request sits past `14` or `183`! **LOOK** and **C-LOOK** act identically to SCAN/C-SCAN except the arm reverses/jumps **immediately at the last request (`14` / `183`)** instead of hitting unused edges (`0` / `199`).
 
 [[SIM:sim-disk-scheduling]]
+
+### Common Misconception & PYQ Link
+- **Misconception:** *"LOOK moves to `0` or `199` like SCAN just without servicing on the return trip."* **Correction:** **C-SCAN** wraps `199 -> 0` touching boundaries; **LOOK / C-LOOK** turn or wrap **strictly at the outermost pending request (`14` / `183`)** without touching empty `0` or `199`!
+- **Related PYQ:** Solve the complete 6-algorithm MAKAUT 2023–24 Q10 benchmark (`421 / 273 / 275 / 387 / 251 / 317`) inside **Questions & Answers** (`OS-PYQ-U06-018`).
 
 [[CHECK:chk-u06-l07-2]]
 

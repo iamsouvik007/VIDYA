@@ -71,10 +71,45 @@ function colorForPid(pid: string, index: number): string {
   return fallback[index % fallback.length];
 }
 
-export const CpuSchedulingSimulator: React.FC = () => {
-  const [algorithm, setAlgorithm] = useState<CpuSchedulingAlgorithm>('fcfs');
-  const [quantum, setQuantum] = useState<number>(4);
-  const [processes, setProcesses] = useState<CpuProcessInput[]>(PRESETS.srtf.processes);
+function getDefaultsForCpuLesson(lessonId?: string): {
+  algo: CpuSchedulingAlgorithm;
+  presetKey: keyof typeof PRESETS;
+} {
+  switch (lessonId) {
+    case 'os-u02-l10':
+      return { algo: 'fcfs', presetKey: 'convoy' };
+    case 'os-u02-l11':
+      return { algo: 'sjf', presetKey: 'srtf' };
+    case 'os-u02-l12':
+      return { algo: 'rr', presetKey: 'rr' };
+    case 'os-u02-l13':
+      return { algo: 'srtf', presetKey: 'srtf' };
+    case 'os-u02-l14':
+    case 'os-u02-l15':
+      return { algo: 'priority', presetKey: 'priority' };
+    default:
+      return { algo: 'fcfs', presetKey: 'srtf' };
+  }
+}
+
+const ALGO_BEHAVIOR_NOTE: Record<CpuSchedulingAlgorithm, string> = {
+  fcfs: 'Non-preemptive FIFO: Processes execute strictly in arrival order until burst completion—simple, zero starvation, yet susceptible to Convoy Effect if a long job arrives first.',
+  sjf: 'Non-preemptive Shortest Job First: Whenever the CPU becomes free, selects the arrived job with smallest total burst time and runs it without interruption.',
+  srtf: 'Preemptive Shortest Remaining Time First: Interrupts the running process immediately whenever a newly arriving job has strictly shorter remaining burst time.',
+  rr: 'Preemptive Round Robin: Runs each process for at most Quantum q units, appends new arrivals up to that time, and re-queues unfinished jobs at the tail.',
+  priority:
+    'Non-preemptive Priority: Selects the lowest priority number (highest urgency) among arrived processes and runs to burst completion.',
+  priority_preemptive:
+    'Preemptive Priority: Immediately preempts the active process if a higher-urgency job (lower priority number) arrives in the Ready Queue.',
+};
+
+export const CpuSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lessonId }) => {
+  const initialDefaults = useMemo(() => getDefaultsForCpuLesson(lessonId), [lessonId]);
+  const [algorithm, setAlgorithm] = useState<CpuSchedulingAlgorithm>(initialDefaults.algo);
+  const [quantum, setQuantum] = useState<number>(PRESETS[initialDefaults.presetKey].quantum);
+  const [processes, setProcesses] = useState<CpuProcessInput[]>(
+    PRESETS[initialDefaults.presetKey].processes
+  );
   const [visibleSteps, setVisibleSteps] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -442,6 +477,14 @@ export const CpuSchedulingSimulator: React.FC = () => {
             {result.cpuUtilizationPct}%
           </div>
         </div>
+      </div>
+
+      {/* Algorithm Preemption & Execution Summary */}
+      <div className="mt-3 rounded-xl border border-[rgba(32,201,183,0.2)] bg-[#0A1112] px-3.5 py-2.5 text-xs text-[#CBD8D7]">
+        <strong className="font-mono text-[10.5px] uppercase tracking-wider text-[#36E0CC]">
+          Active Scheduling Behavior:{' '}
+        </strong>
+        {ALGO_BEHAVIOR_NOTE[algorithm]}
       </div>
     </div>
   );

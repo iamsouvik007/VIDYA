@@ -9,6 +9,10 @@ By the end of this lesson, you will understand:
 - Why unsynchronized `sleep()` and `wakeup()` suffer from the fatal **Lost Wakeup Problem**.
 - Exact coordination requirements before applying **Semaphores** or **Monitors**.
 
+### Prerequisites & Engineering Intuition
+- **Prerequisite:** Unit 02 Lesson 01 (Cooperating Processes) and Unit 03 Lesson 01 (Race Conditions).
+- **Why Does Bounded Buffering Exist?** Imagine a chef (`Producer`) plating dishes onto a 4-slot serving counter (`buffer[4]`) while a server (`Consumer`) picks them up. If the counter is full, the chef must pause; if empty, the server must wait—AND both must avoid bumping hands on the same counter slot index!
+
 ---
 
 ## Problem Formulation
@@ -23,6 +27,8 @@ Two processes (or groups of threads) share a fixed-size buffer of capacity **`N`
 3. **Buffer Integrity (Mutual Exclusion):** Producer and Consumer must never update `count` or shared pointers simultaneously.
 
 [[DIAGRAM:producer-consumer-sem]]
+
+[[SIM:sim-producer-consumer]]
 
 [[CHECK:chk-u03-l04-1]]
 
@@ -53,6 +59,10 @@ void consumer(void) {                     void producer(void) {
 5. Eventually Producer fills all `N` slots, sees `count == N`, and calls `sleep()` too. **Both Producer and Consumer are deadlocked forever!**
 
 [[CHECK:chk-u03-l04-2]]
+
+### Common Misconception & PYQ Link
+- **Misconception:** *"Using `busy-waiting` solves Producer-Consumer safely."* **Correction:** Busy-waiting wastes 100% CPU cores AND breaks when `Consumer` holds lower scheduling priority than `Producer` on single-core CPUs. Semaphores (`Lesson 05`) cure both Lost Wakeup and spin waste simultaneously.
+- **Related PYQ:** Check **Questions & Answers** -> MAKAUT 2023–24 Q1(vii) / WBUT 2016–2019 (`OS-PYQ-U03-009`).
 
 ---
 

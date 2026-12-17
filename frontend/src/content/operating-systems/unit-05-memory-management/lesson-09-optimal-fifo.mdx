@@ -10,6 +10,12 @@ By the end of this lesson, you will understand:
 - How **Optimal (OPT / Belady's MIN)** achieves the mathematical lower bound on page faults.
 - Interactive frame-by-frame simulation via the **Page Replacement Simulator**.
 
+### Prerequisites & Engineering Intuition
+- **Prerequisite:** Unit 05 Lesson 07 (Demand Paging) and Lesson 08 (Page Fault Servicing).
+- **Why Replacement Policy Matters:** Servicing one disk swap page fault costs ~`5–10 ms`, roughly **100,000x slower** than a `100 ns` RAM hit! Even lowering the page fault ratio from `25%` to `15%` slashes Effective Access Time exponentially.
+
+[[DIAGRAM:virtual-memory-flow]]
+
 ---
 
 ## 1. First-In, First-Out (FIFO) Page Replacement
@@ -59,6 +65,10 @@ Try **`1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5`** in the simulator below:
 - **Why Isn't Optimal Used in Real OS Kernels?** It requires **clairvoyant knowledge of future memory references**! Instead, researchers use Optimal purely as a **theoretical baseline benchmark** to judge how close practical algorithms (`LRU`, `Clock`) get to perfection.
 
 [[SIM:sim-page-replacement]]
+
+### Common Misconceptions
+- **Misconception:** *"Buying more RAM always guarantees fewer Page Faults under every algorithm."* **Correction:** **FIFO** violates intuition via Belady's Anomaly (`9` faults at 3 frames -> `10` faults at 4 frames on `1,2,3,4,1,2,5,1,2,3,4,5`)! Stack algorithms (`Optimal`, `LRU`) never exhibit this anomaly.
+- **Related PYQ:** Practice MAKAUT 2025–26 Q9(a) 10-Mark FIFO vs. LRU numerical inside **Questions & Answers** (`OS-PYQ-U05-014`).
 
 [[CHECK:chk-u05-l09-2]]
 

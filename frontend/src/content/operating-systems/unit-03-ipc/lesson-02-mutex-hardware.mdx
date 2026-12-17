@@ -9,6 +9,13 @@ By the end of this lesson, you will understand:
 - **Test-and-Set Lock (`TestAndSet`)** atomic hardware instructions.
 - **Compare-and-Swap (`CompareAndSwap` / `CAS`)** instructions and bounded-waiting spinlocks.
 
+### Prerequisites & Why Hardware Synchronization Exists
+- **Prerequisites:** **IPC Fundamentals, Critical Sections & Race Conditions (`os-u03-l01`)**.
+- **The Problem:** Plain loads and stores are split across memory bus cycles, letting two CPU cores read `lock == false` simultaneously before either writes `true`. Hardware architects expose single-instruction **Read-Modify-Write (`RMW`)** memory bus locks so synchronization primitives remain race-free on SMP multi-core machines.
+
+### Basic Intuition
+Think of a one-person keybox bolted to a wall: rather than asking Core 0 to peek (`load`) and then grab the key (`store`) in two slow steps—letting Core 1 snatch it in between—**Test-and-Set** and **CAS** work like a spring-loaded vending slot that atomically checks "empty?" and snaps shut in one unbreakable hardware motion.
+
 ---
 
 ## Approach 1: Disabling Interrupts (Single-Core Only)
@@ -87,3 +94,10 @@ lock = 0;
 
 - Write the **atomic definition + C pseudocode + Mutual Exclusion loop** for both `TestAndSet` and `CompareAndSwap`.
 - Explicitly note the **Bounded Waiting gap** of basic `TestAndSet`/`CAS` spinlocks and **Priority Inversion / Busy-Wait waste** as key limitations.
+
+### Common Misconceptions
+- **Misconception:** Any C `while (lock); lock = true;` loop provides mutual exclusion if compiled with `-O2`. **Correction:** Separate load and store instructions are non-atomic and fail under race conditions unless implemented via true atomic CPU instructions (`LOCK XCHG` / `LOCK CMPXCHG` / `LDREX/STREX`).
+- **Misconception:** Hardware spinlocks are always faster than sleeping mutexes/semaphores. **Correction:** If a thread holds a lock across slow I/O or for milliseconds, spinning wastes millions of CPU cycles and can trigger live-lock / priority inversion on single-core CPUs.
+
+### Related PYQ & Quick Revision
+- Check the **Questions & Answers** tab in Unit 03 for questions comparing **software vs. hardware critical-section solutions**, **Test-and-Set**, and **busy waiting**.

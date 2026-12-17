@@ -188,10 +188,7 @@ export default function WorkspacePage() {
   const persistedReading = state.readingProgress[activeLesson.id];
   const currentScrollPct = liveScrollByLesson[activeLesson.id] ?? 0;
   const highestReadPct = Math.max(persistedReading?.scrollPct ?? 0, currentScrollPct);
-
-  const wordCount = markdown ? markdown.trim().split(/\s+/).length : 0;
-  const computedReadMinutes =
-    wordCount > 0 ? Math.max(1, Math.ceil(wordCount / 200)) : activeLesson.estimatedMinutes;
+  const canonicalReadMinutes = activeLesson.estimatedMinutes;
 
   const lessonQuestionsCount = getQuizQuestionsForLesson(activeLesson.id).length;
   const lessonExamQaCount = getPyqsForLesson(activeLesson.id).length;
@@ -305,7 +302,7 @@ export default function WorkspacePage() {
                         <>
                           <span className="text-[#515F5E]">|</span>
                           <span className="tabular-nums text-[#36E0CC]">
-                            {highestReadPct}% read
+                            Scroll: {currentScrollPct}% · Highest: {highestReadPct}%
                             {persistedReading && persistedReading.totalBookPages > 1
                               ? ` · Book p.${persistedReading.highestBookPage}/${persistedReading.totalBookPages}`
                               : ''}
@@ -328,9 +325,10 @@ export default function WorkspacePage() {
                               onFocus={() => setBookTooltipOpen(true)}
                               onBlur={() => setBookTooltipOpen(false)}
                               aria-label="Read in Book Mode"
-                              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[rgba(32,201,183,0.34)] bg-[#142021] text-[#36E0CC] transition hover:border-[#36E0CC] hover:bg-[#192728] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#20C9B7] disabled:opacity-40 cursor-pointer"
+                              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[rgba(32,201,183,0.34)] bg-[#142021] px-2.5 text-xs font-medium text-[#36E0CC] transition hover:border-[#36E0CC] hover:bg-[#192728] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#20C9B7] disabled:opacity-40 cursor-pointer"
                             >
                               <BookOpen size={15} />
+                              <span className="hidden md:inline">Book</span>
                             </button>
                             {bookTooltipOpen && (
                               <div
@@ -444,14 +442,14 @@ export default function WorkspacePage() {
                           <span className="px-2.5 py-0.5 rounded-md bg-[#142021] text-[#36E0CC] border border-[rgba(32,201,183,0.28)]">
                             {OS_COURSE.subjectCode} · MAKAUT 2023–24
                           </span>
-                          <span className="tabular-nums">~{computedReadMinutes} min read</span>
+                          <span className="tabular-nums">~{canonicalReadMinutes} min read</span>
                           <span className="text-[#515F5E]">·</span>
                           <span className="tabular-nums">
                             {activeLesson.coreConcepts.length} concepts
                           </span>
                           <span className="text-[#515F5E]">·</span>
                           <span className="tabular-nums text-[#5EEAD4]">
-                            {highestReadPct}% highest read
+                            Highest read: {highestReadPct}%
                           </span>
                           <span className="text-[#515F5E]">·</span>
                           <span className="inline-flex items-center gap-1 text-[#FDBA74]">

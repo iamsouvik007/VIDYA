@@ -9,6 +9,12 @@ By the end of this lesson, you will understand:
 - **Second Chance (Clock)** algorithm approximating LRU cheaply via a single **Reference (`R`) bit**.
 - **Not Recently Used (NRU)** 4-class classification using both **`R` (Referenced)** and **`M` (Modified/Dirty)** bits.
 
+### Prerequisites & Engineering Intuition
+- **Prerequisite:** Lesson 08 (Reference `R` & Dirty `M` PTE bits) and Lesson 09 (FIFO & Belady's Anomaly).
+- **Why Approximation Replaced True LRU:** Updating hardware timestamps or doubly linked frame lists on *every single CPU instruction* slows down L1 caches and adds silicon area. **Clock (Second Chance)** and **NRU** achieve near-LRU accuracy using just 1–2 single-bit flags updated lazily by the MMU!
+
+[[DIAGRAM:page-replacement-clock]]
+
 ---
 
 ## 1. Least Recently Used (LRU)
@@ -56,6 +62,10 @@ Periodically (every clock tick ~20 ms), the OS clears **`R = 0`** across all pag
 | **Class 3** | `R = 1, M = 1` | Referenced recently, dirty | **Worst victim** — keep in RAM! |
 
 [[SIM:sim-page-replacement]]
+
+### Common Misconceptions
+- **Misconception:** *"On a Page Hit under LRU, the frame contents don't change, so LRU eviction priority stays the same."* **Correction:** A Page Hit MUST immediately update that page's recency timestamp to "Most Recently Used"—forgetting this critical step ruins hand-traced exam solutions!
+- **Related PYQ:** Practice MAKAUT 2025–26 Q9(a) & Second-Chance / NRU comparisons inside **Questions & Answers** (`OS-PYQ-U05-014`, `OS-PYQ-U05-015`).
 
 [[CHECK:chk-u05-l10-2]]
 

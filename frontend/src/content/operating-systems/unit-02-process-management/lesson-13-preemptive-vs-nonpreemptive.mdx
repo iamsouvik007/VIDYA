@@ -9,6 +9,10 @@ By the end of this lesson, you will understand:
 - Exact structural differences between **Preemptive** and **Non-Preemptive** schedulers.
 - Why **preemptive kernels** introduce race conditions on shared kernel structures.
 
+### Prerequisites & Engineering Motivation
+- **Prerequisite:** Lesson 02 (Process States) and Lessons 10–12 (FCFS, SJF, Round Robin).
+- **Why Preemption Matters:** Cooperative (non-preemptive) OSes like Windows 3.1 froze the entire screen if one buggy app entered `while(1) {}` without calling yield. Preemptive kernels bind hardware timer interrupts (`every 1–10 ms`) to reclaim the CPU safely regardless of buggy user code.
+
 ---
 
 ## The Four Scheduling Decision Points
@@ -43,6 +47,8 @@ CPU scheduling decisions may take place whenever a process experiences one of fo
 | **Typical OS Domain** | Linux, Windows, macOS, Real-Time RTOS | Early batch monitors, simple cooperative embedded loops |
 
 > **Hidden Cost of Preemption:** Suppose Process `A` is midway through updating a shared queue when its timer slice expires, and Process `B` immediately reads that half-updated queue. Preemptive systems **must** protect shared state using synchronization primitives (covered in Unit 03). Similarly, modern Linux/RTOS kernels use **preemptible kernel locks** so even system calls don't freeze real-time responsiveness.
+
+[[SIM:sim-cpu-scheduling]]
 
 [[CHECK:chk-u02-l13-2]]
 

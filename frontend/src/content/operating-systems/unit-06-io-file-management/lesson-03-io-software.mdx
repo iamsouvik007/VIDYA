@@ -9,6 +9,13 @@ By the end of this lesson, you will understand:
 - **Buffering Strategies** (**Unbuffered**, **Single**, **Double**, and **Circular Buffering**).
 - The **4 Layers of I/O Software** and every responsibility of **Device-Independent I/O Software**.
 
+### Prerequisites & Why Layered I/O Software Exists
+- **Prerequisites:** **I/O Hardware (`os-u06-l01`)** and **OS Services & Layered Structures (`os-u01-l03`, `os-u01-l04`)**.
+- **The Problem:** Imagine rewriting your C application every time a customer switches from a Seagate SATA HDD to a Samsung NVMe SSD or a USB thumb drive. Layering hides hardware quirks behind uniform OS abstractions (`read()`, `write()`) while keeping performance high via kernel buffering and spooling.
+
+### Basic Intuition
+Think of ordering a package online (**User Library**) via a universal checkout form (**Device-Independent OS**): you never tell the delivery van which highway gear to shift (**Device Driver**) or watch traffic lights (**Interrupt Handler**). Each layer translates high-level intent downward cleanly.
+
 ---
 
 ## Five Core Goals of I/O Software
@@ -51,3 +58,10 @@ Why does the OS place a **Kernel Buffer** between fast RAM and slow devices inst
 
 - Memorize the **4-Layer Vertical Stack** (`Interrupt Handlers` at bottom -> `Device Drivers` -> `Device-Independent Software` -> `User-Space Libraries & Spoolers` at top).
 - Explain **Double Buffering (Ping-Pong)** cleanly: avoids stalling the device while user code parses the previous buffer.
+
+### Common Misconceptions
+- **Misconception:** Spooling is only a synonym for Kernel Buffering. **Correction:** **Buffering** smooths speed mismatches in RAM for *any* stream, whereas **Spooling** queues entire independent jobs onto **disk** sequentially for slow non-sharable devices like shared network printers.
+- **Misconception:** Device-Independent I/O directly manipulates controller pins. **Correction:** Only **Device Drivers** and **Interrupt Handlers** know controller-specific registers; the Device-Independent layer interacts solely through standardized driver interfaces.
+
+### Related PYQ & Quick Revision
+- See the **Questions & Answers** tab for Unit 06 questions on **Goals of I/O Software, Buffering vs. Spooling, and the 4 I/O Software Layers**.

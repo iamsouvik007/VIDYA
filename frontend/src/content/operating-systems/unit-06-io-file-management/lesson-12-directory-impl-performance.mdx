@@ -9,6 +9,13 @@ By the end of this lesson, you will understand:
 - **File System Efficiency & Performance Techniques**: Disk Cache, **Unified Buffer Cache**, **Free-Behind**, and **Read-Ahead**.
 - Synchronous vs. Asynchronous metadata updates (**Synchronous Writes vs. Caching Recovery**).
 
+### Prerequisites & Why Directory Indexing & Caching Matter
+- **Prerequisites:** **Directories & File Systems (`os-u06-l09`)** and **Free-Space Management (`os-u06-l11`)**.
+- **The Problem:** Even fast contiguous/indexed allocation slows to a crawl if opening a file inside a `50,000`-file directory performs an \(O(n)\) linear scan on spinning disks—or if every `read()` bypasses DRAM or caches the same file blocks twice across Virtual Memory and File I/O.
+
+### Basic Intuition
+Think of a busy warehouse: **Hash Table directories** jump straight to aisle `H("notes.txt")` instead of walking every shelf row (**Linear List**). Meanwhile, **Read-Ahead** brings the next crate onto the loading dock before the worker finishes unpacking the first, while **Free-Behind** recycles empty packing carts immediately!
+
 ---
 
 ## Directory Implementation Strategies
@@ -47,3 +54,10 @@ Since physical disk accesses run **~100,000× slower than DRAM**, real-world fil
 
 - Contrast **Linear List (`O(n)`, simple, slow on big folders)** vs. **Hash Table (`O(1)`, fixed-size & collision chaining concerns)**.
 - Memorize the twin sequential streaming techniques: **Read-Ahead** (*prefetch upcoming blocks*) and **Free-Behind** (*immediately free consumed blocks from cache*), plus **Unified Buffer Cache** (prevents Double Caching).
+
+### Common Misconceptions
+- **Misconception:** Hash Table directories automatically replace B-Trees and sort `ls` output alphabetically. **Correction:** Hash tables only give fast \(O(1)\) exact key lookups—sorting still requires sorting entries in user space (`ls`), and chaining/fixed bucket sizes require extendible hashing or B-Trees (`ext4 HTree`).
+- **Misconception:** `Free-Behind` deletes data from the hard disk after reading it. **Correction:** `Free-Behind` only evicts already-consumed pages from the **in-RAM page cache** so long sequential scans (`tar`, streaming video) don't flush hot random files out of memory!
+
+### Related PYQ & Quick Revision
+- Check the **Questions & Answers** tab for Unit 06 questions on **Directory Implementation (Linear List vs. Hash Table)** and **File System Caching & Performance**.

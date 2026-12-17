@@ -10,6 +10,13 @@ By the end of this lesson, you will understand:
 - The crucial difference between **Logical (Virtual) Address** and **Physical Address**.
 - How the **Memory-Management Unit (MMU)** translates addresses transparently at runtime.
 
+### Prerequisites & Why Address Mapping Exists
+- **Prerequisites:** **OS Protection & Dual-Mode Operation (`os-u01-l03` / `os-u01-l04`)** and **Context Switching (`os-u02-l04`)**.
+- **The Problem:** Compiled binaries embed jump targets and array offsets before knowing where RAM is free at runtime. Without hardware **MMU address translation** and bounds checks (`Base` + `Limit`), launching two programs compiled for address `0x1000` would collide catastrophically or overwrite kernel data.
+
+### Basic Intuition
+Think of an apartment building: every resident refers internally to rooms as **"Room 1, Room 2"** inside their own suite (**Logical Address**), while the building directory (**MMU**) adds their apartment floor offset (**Base Register `400`**) to get physical location **`401, 402`**, stopping any guest from wandering past the apartment's door (**Limit Register**).
+
 ---
 
 ## Address Binding Stages
@@ -64,3 +71,10 @@ The **Memory-Management Unit (MMU)** is a dedicated hardware circuit sitting dir
 
 - Always contrast **Compile-time, Load-time, and Execution-time binding** clearly and state when `Logical == Physical` vs. `Logical != Physical`.
 - Draw the **MMU Dynamic Relocation diagram** showing BOTH the **`< Limit` bounds check (raising trap on violation)** AND `+ Relocation Register` addition!
+
+### Common Misconceptions
+- **Misconception:** Programs manipulate real RAM chips directly using `C` pointer addresses like `0x7ffd4010`. **Correction:** Every user-space pointer is a **Logical (Virtual) Address** translated by the MMU (`Execution-Time Binding`).
+- **Misconception:** Operating systems verify memory bounds in software on every pointer dereference. **Correction:** Bounds checking runs in **MMU hardware** on every clock cycle; software checks would slow execution by orders of magnitude.
+
+### Related PYQ & Quick Revision
+- See the **Questions & Answers** tab for Unit 05 questions distinguishing **Logical vs. Physical Addresses**, **Address Binding Times**, and **MMU Relocation & Protection**.

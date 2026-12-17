@@ -9,6 +9,13 @@ By the end of this lesson, you will understand:
 - Splitting a logical address into **Page Number (`p`)** and **Page Offset (`d`)**.
 - Complete binary and decimal **Address Translation** using the **Page Table**.
 
+### Prerequisites & Why Non-Contiguous Paging Exists
+- **Prerequisites:** **Address Mapping (`os-u05-l01`)** and **Fragmentation & Compaction (`os-u05-l04`)**.
+- **The Problem:** Contiguous memory allocation forces an entire process into one unbroken slab of RAM—causing external fragmentation and costly compaction. **Paging** lets a program occupy scattered physical frames while preserving a spotless contiguous virtual address space.
+
+### Basic Intuition
+Think of a 12-page essay printed onto 12 identical loose index cards (**Pages**) dropped into whichever empty binders slots (**Frames**) happen to be open anywhere on a shelf—slots `#7, #2, #19, #4`. Using an index sheet (**Page Table**), a reader walks sequentially through Page 0, Page 1, Page 2 without needing consecutive physical slots!
+
 ---
 
 ## Core Principle: Pages, Frames & Page Tables
@@ -52,3 +59,10 @@ Suppose:
 
 - Always emphasize: **Page Size ALWAYS equals Frame Size** (and is always a power of 2 so bit extraction replaces costly integer division!).
 - Show both **Integer arithmetic** (`p = L / S`, `d = L % S`, `P = f * S + d`) and **Bitwise concatenation** (`[p | d] -> [f | d]`) cleanly.
+
+### Common Misconceptions
+- **Misconception:** Paging makes memory access faster because logical addresses become shorter. **Correction:** Without a **TLB cache** (Lesson 06), plain paging requires **two physical RAM lookups** per instruction memory reference (one for the Page Table Entry, one for the target byte).
+- **Misconception:** Smaller pages (`512 B`) are strictly better than larger pages (`4 KB` or `2 MB`). **Correction:** Tiny pages reduce final-page internal waste, yet blow up the **Page Table size** dramatically (`more PTEs per process`).
+
+### Related PYQ & Quick Revision
+- Use the **Questions & Answers** tab for Unit 05 numericals solving **Page Table size**, **Logical-to-Physical address translation**, and **Internal Fragmentation in Paging**.

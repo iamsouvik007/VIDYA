@@ -10,6 +10,13 @@ By the end of this lesson, you will understand:
 - Why **Mode Switching** and **Context Switching** are distinct operations.
 - Direct and indirect performance costs (TLB shootdown, cold caches).
 
+### Prerequisites & Why Context Switching Exists
+- **Prerequisites:** **Process States (`os-u02-l02`)** and **Process Control Block (`os-u02-l03`)**.
+- **The Problem:** Every process believes it owns the CPU registers and instruction pointer continuously. Without saving and restoring architectural state cleanly into the PCB, resuming a preempted program would overwrite `PC`, corrupt stack frames (`SP`), and jump into random instructions.
+
+### Basic Intuition
+Think of a single chef cooking five dishes on one stove: switching from Soup to Pasta requires pausing the timer, writing down the exact step in the Soup recipe, clearing the prep board, reading the Pasta bookmark, and resuming cooking. Moving bowls around does not cook either dish—it is **pure switching overhead**, yet indispensable for responsiveness.
+
 ---
 
 ## What Is a Context Switch?
@@ -61,3 +68,10 @@ Context switching is **pure overhead**: during those microseconds, the CPU execu
 
 - Always draw the two-timeline **Step-by-Step Context Switch Sequence diagram** showing \(P_0\) `Executing` -> `Save state into PCB0` -> idle/switch gap -> `Reload state from PCB1` -> \(P_1\) `Executing`.
 - Emphasize **two types of overhead**: **direct cost** (kernel register save/restore) and **indirect cost** (CPU cache + TLB pollution).
+
+### Common Misconceptions
+- **Misconception:** Calling a system call like `read()` or `getpid()` always triggers a full process context switch. **Correction:** Entering the kernel from user space is only a fast **mode switch**; a context switch only occurs if the scheduler replaces the current process on the core.
+- **Misconception:** Switching between two threads of the *same* process has the same cost as switching between two different processes. **Correction:** Sibling threads share page tables (`CR3`), avoiding TLB invalidation and keeping virtual-to-physical mappings warm.
+
+### Related PYQ & Quick Revision
+- Check the **Questions & Answers** tab for Unit 02 questions on **Context Switching steps, PCB state saving, and context-switch overhead** (e.g., *Why is context switching treated as pure overhead?*).

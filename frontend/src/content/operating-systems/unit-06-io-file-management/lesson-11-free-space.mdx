@@ -9,6 +9,13 @@ By the end of this lesson, you will understand:
 - **Linked Free List** traversal vs. **Grouping** optimization.
 - **Counting (Extent-Based Free Lists)** used in modern filesystems (`ext4`, `NTFS`, `XFS`).
 
+### Prerequisites & Why Free-Space Management Exists
+- **Prerequisites:** **Directory & FS Structure (`os-u06-l09`)** and **File Allocation Methods (`os-u06-l10`)**.
+- **The Problem:** Scanning 100 million files just to ask *"which disk blocks are empty right now?"* would take minutes on every `write()`. The file system must maintain an inverse index of unoccupied space so block allocation and `unlink()` reclamation execute in microseconds.
+
+### Basic Intuition
+Imagine a giant 5,000-seat stadium: **Bit Vector** keeps one grid sheet checking `1` (empty) or `0` (taken) for every seat so you can instantly spot an empty row of 10 adjacent seats; **Linked List** writes the next empty seat number on the underside of each empty chair; **Counting** simply writes *"Seats 101–250 all empty!"* on a notepad.
+
 ---
 
 ## 1. Bit Vector (Bitmap)
@@ -65,3 +72,10 @@ Notice that contiguous blocks are frequently allocated and freed together in lar
 
 - Compare all **4 Free-Space structures** (`Bit Vector`, `Linked List`, `Grouping`, `Counting`) cleanly.
 - Remember the **Bitmap Block Number formula** (`bitsPerWord * zeroWords + firstSetBitOffset`) and calculate Bitmap byte footprint for sample disk sizes (`DiskSize / BlockSize / 8 bytes`).
+
+### Common Misconceptions
+- **Misconception:** Linked Free Lists waste additional RAM or reserved blocks on disk. **Correction:** Linked Free Lists store next-pointers *inside the unused free data blocks themselves*, needing only a single head pointer in the Superblock—at the steep cost of slow sequential disk I/O when allocating clusters.
+- **Misconception:** In a Bit Vector, setting `bit = 1` always means *Allocated* across every OS textbook. **Correction:** Classic Silberschatz Operating System Concepts defines `1 = Free` and `0 = Allocated` (while some Linux tools print `1 = Used`); state your convention explicitly in exams!
+
+### Related PYQ & Quick Revision
+- Open the **Questions & Answers** tab for Unit 06 questions comparing **Bit Vector, Linked List, Grouping, and Counting** free-space methods and bitmap sizing numericals.

@@ -9,6 +9,13 @@ By the end of this lesson, you will understand:
 - **Top-Half vs. Bottom-Half** split interrupt architecture preventing system lockups.
 - Exact anatomy, loading, and responsibilities of a **Device Driver**.
 
+### Prerequisites & Why Split Interrupt Handling Exists
+- **Prerequisites:** **I/O Hardware (`os-u06-l01`)** and **Layered I/O Software (`os-u06-l03`)**.
+- **The Problem:** Interrupt handlers preempt normal execution while blocking other IRQs—so if an ISR takes milliseconds parsing network headers inside a locked interrupt context, timers miss ticks and mice freeze. Splitting **Top-Half** vs. **Bottom-Half** keeps interrupt latency down to microseconds.
+
+### Basic Intuition
+Think of an emergency dispatcher (**Top-Half ISR**): when a call arrives, the dispatcher answers immediately, notes the street address on a ticket, says *"stay calm, help is dispatched"*, and hangs up within 5 seconds so the phone line is clear for the next 911 call—leaving paramedics (**Bottom-Half**) to perform the full medical work concurrently.
+
 ---
 
 ## Interrupt Handlers (Interrupt Service Routines)
@@ -52,3 +59,10 @@ Because thousands of hardware vendors build incompatible controllers, the OS ker
 
 - Clearly explain **Top-Half vs. Bottom-Half** ISR splitting—it demonstrates modern Linux/Windows understanding in university exams.
 - Summarize why drivers execute in **Kernel Space** (direct MMIO/DMA access + interrupts) and present a uniform `block_device_operations` / `file_operations` interface upward.
+
+### Common Misconceptions
+- **Misconception:** Software system calls (`Traps`) and hardware peripheral alerts (`Interrupts`) come from the same wire. **Correction:** **Hardware interrupts** are asynchronous external electrical signals on `IRQ` lines; **Traps/Exceptions** are synchronous software/CPU instructions (`syscall`, divide-by-zero, page fault) inside the current thread.
+- **Misconception:** A Device Driver can block cleanly using `sleep()` inside the Top-Half ISR. **Correction:** Top-Half ISRs execute in interrupt context (not inside any user process!), so sleeping there panics the kernel—blocking waits must happen in process context or threaded bottom halves.
+
+### Related PYQ & Quick Revision
+- Open the **Questions & Answers** tab for Unit 06 questions distinguishing **Interrupts vs. Traps**, **Interrupt Handler Goals**, and **Device Driver roles**.

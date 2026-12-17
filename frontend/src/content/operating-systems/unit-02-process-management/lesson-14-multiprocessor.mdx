@@ -10,6 +10,10 @@ By the end of this lesson, you will understand:
 - **Push Migration** vs. **Pull Migration** load balancing.
 - How **NUMA (Non-Uniform Memory Access)** influences thread & memory placement.
 
+### Prerequisites & Engineering Motivation
+- **Prerequisite:** Lesson 08 (Schedulers) and Lesson 13 (Preemptive Synchronization).
+- **Why Multi-Core Scheduling Differs:** On a single CPU core, maximizing throughput means keeping 1 pipeline busy. Across 8–128 cores, moving a thread recklessly between cores invalidates warm L1/L2 cache lines (**cache cold penalty**), whereas locking threads permanently onto one core causes severe queue imbalance!
+
 ---
 
 ## AMP vs. SMP Scheduling Architectures
@@ -40,6 +44,11 @@ With private per-core Ready Queues, Core `0` might have 5 runnable threads while
 
 ### NUMA Awareness
 On large **Non-Uniform Memory Access (NUMA)** servers, CPU socket `0` accesses RAM banks physically wired to socket `0` much faster than remote RAM wired to socket `1`. A **NUMA-aware scheduler** places a thread on a core located in the **same NUMA node** holding its allocated memory pages.
+
+### Concrete Example & Interactive Comparison
+Consider an 8-core server where 6 compiler jobs sit on Core `0` while Core `1` is idle. **Pull Migration (Work Stealing)** lets Core `1` immediately pull one waiting `READY` compiler thread off Core `0`, while **Soft Affinity** tries afterward to keep that thread on Core `1` so its instruction & data caches stay hot.
+
+[[SIM:sim-cpu-scheduling]]
 
 [[CHECK:chk-u02-l14-2]]
 

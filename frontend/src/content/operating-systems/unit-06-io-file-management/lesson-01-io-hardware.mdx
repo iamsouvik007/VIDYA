@@ -10,6 +10,13 @@ By the end of this lesson, you will understand:
 - **Port-Mapped (Programmed) I/O** vs. **Memory-Mapped I/O**.
 - How **Polling (Busy Waiting)** vs. **Interrupt-Driven I/O** coordinate CPU communication.
 
+### Prerequisites & Why I/O Hardware Abstraction Exists
+- **Prerequisites:** **OS Services & System Calls (`os-u01-l03`)** and **Process States (`os-u02-l02`)**.
+- **The Problem:** CPUs run at billions of operations per second over memory buses, whereas disks, keyboards, and network adapters operate across messy electrical protocols thousands of times slower. Without **Device Controllers**, **MMIO/Port interfaces**, and **IRQs**, the OS would have to bit-bang every peripheral wire directly.
+
+### Basic Intuition
+A **Device Controller** acts like a restaurant kitchen manager standing behind a pass-through window (**four controller registers**): the CPU writes an order note in the **Control Register**, checks the **Status Register** light (or waits for the kitchen bell—an **IRQ interrupt**—instead of peeking endlessly via **Polling**), and picks up finished plates from **Data-In**.
+
 ---
 
 ## Classification of I/O Devices
@@ -69,3 +76,10 @@ write_data_reg(next_byte);
 
 - Name all **4 controller registers** (`Data-In`, `Data-Out`, `Status`, `Control`) and clearly distinguish **Port-Mapped I/O (`in/out`)** vs. **Memory-Mapped I/O (standard addresses)**.
 - Always mention the **Interrupt Storm problem** during bulk disk transfers to motivate **Direct Memory Access (DMA)**.
+
+### Common Misconceptions
+- **Misconception:** Polling is always inferior to Interrupt-Driven I/O. **Correction:** For ultra-fast microsecond NVMe queues or 100 Gbps NICs, entering an interrupt handler costs more CPU time than spinning briefly—which is why modern Linux uses **hybrid NAPI/io_uring polling** under heavy load.
+- **Misconception:** Memory-Mapped I/O stores peripheral data permanently inside physical DRAM sticks. **Correction:** MMIO simply reserves physical *address ranges* on the bus that hardware routes directly to the device controller rather than DRAM!
+
+### Related PYQ & Quick Revision
+- Open the **Questions & Answers** tab for Unit 06 questions comparing **Polling vs. Interrupts**, **Memory-Mapped vs. Port-Mapped I/O**, and **Device Controller registers**.

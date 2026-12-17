@@ -55,7 +55,11 @@ export type SimulatorId =
   | 'sim-cpu-scheduling'
   | 'sim-bankers-algorithm'
   | 'sim-page-replacement'
-  | 'sim-disk-scheduling';
+  | 'sim-disk-scheduling'
+  | 'sim-process-states'
+  | 'sim-peterson'
+  | 'sim-producer-consumer'
+  | 'sim-dining-philosophers';
 
 export interface OSLessonMeta {
   id: string;

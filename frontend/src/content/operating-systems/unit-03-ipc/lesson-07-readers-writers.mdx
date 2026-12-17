@@ -9,6 +9,10 @@ By the end of this lesson, you will understand:
 - **First Readers-Writers Solution (Readers Priority)** using `rw_mutex`, `mutex`, and `read_count`.
 - Why Readers Priority risks **Writer Starvation**—and how **Second / Fair Solutions** prevent it.
 
+### Prerequisites & Engineering Motivation
+- **Prerequisite:** Unit 03 Lesson 05 (Binary & Counting Semaphores).
+- **Why Ordinary Mutexes Fall Short Here:** Putting a single binary `mutex` around a read-mostly database forces 10 concurrent Readers to line up one by one—destroying parallel read scalability even though two simultaneous `READ` operations never conflict!
+
 ---
 
 ## Rules of the Readers-Writers Problem
@@ -66,6 +70,11 @@ In **Readers Priority**, if a steady stream of new Readers arrives overlapping o
 ### Fixes for Fair / Writers-Priority Access
 - **Second Readers-Writers Problem (Writers Priority):** Uses an extra semaphore (`readTry` / turnstile) so as soon as a **Writer is waiting**, new incoming Readers queue *behind* the Writer rather than barging ahead of it.
 - **Read-Write Locks (`pthread_rwlock_t`):** Standard POSIX/C++/Rust `RwLock` implementations often offer fair FIFO queuing (`PTHREAD_RWLOCK_PREFER_WRITER_NONRECURSIVE_NP`) to prevent starvation for both sides.
+
+### Fair Turnstile Pattern (Queueing Readers Behind Writers)
+Adding one entrance turnstile semaphore (`semaphore turnstile = 1`) wrapped around both Readers (`wait(turnstile); ... signal(turnstile);` right around first-entry check) and Writers ensures incoming trailing Readers wait orderly behind an already waiting Writer, guaranteeing zero Writer starvation while keeping Reader parallelism high once allowed in!
+
+- **Related PYQ:** Check **Questions & Answers** -> MAKAUT 2025–26 Q1(xi) / WBUT 2015–2019 (`OS-PYQ-U03-010`).
 
 [[CHECK:chk-u03-l07-2]]
 

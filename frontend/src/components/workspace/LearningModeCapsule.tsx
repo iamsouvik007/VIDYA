@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
-  BookOpen,
   ClipboardCheck,
+  FileText,
   GraduationCap,
   Layers,
   NotebookPen,
@@ -41,7 +41,7 @@ export const LearningModeCapsule: React.FC<LearningModeCapsuleProps> = ({
   const [hoveredId, setHoveredId] = useState<WorkspaceTab | null>(null);
 
   const modes: ModeItem[] = [
-    { id: 'theory', label: 'Theory', icon: BookOpen },
+    { id: 'theory', label: 'Theory', icon: FileText },
     { id: 'quiz', label: 'Quiz', icon: ClipboardCheck, count: quizCount },
     { id: 'revision', label: 'Revision', icon: Layers },
     { id: 'qa', label: 'Questions & Answers', icon: GraduationCap, count: qaCount },

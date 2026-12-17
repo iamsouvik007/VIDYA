@@ -9,6 +9,13 @@ By the end of this lesson, you will understand:
 - How **Degree of Multiprogramming** impacts CPU throughput vs. thrashing.
 - Core **Scheduling Objectives** across Batch, Interactive, and Real-Time systems.
 
+### Prerequisites & Why Three Schedulers Exist
+- **Prerequisites:** **Process States (`os-u02-l02`)** and **Process Scheduling Fundamentals (`os-u02-l07`)**.
+- **The Problem:** If an OS loads every submitted program into RAM indiscriminately, memory fills up and disk paging collapses performance (**thrashing**). Conversely, running complex admission heuristics on every 10 ms CPU tick wastes processor cycles. Splitting decisions across seconds (`Long-Term`), RAM balance (`Medium-Term`), and milliseconds (`Short-Term`) optimizes both stability and speed.
+
+### Basic Intuition
+Think of an emergency hospital: the **Long-Term Scheduler** is admissions controlling how many patients enter inpatient beds (`Degree of Multiprogramming`), the **Medium-Term Scheduler** moves stable resting patients temporarily to an overflow lounge (`Swap out`) when beds fill up, and the **Short-Term Scheduler** is the attending doctor deciding who gets examined in the next 5 minutes (`CPU core`).
+
 ---
 
 ## The Three Types of Schedulers
@@ -56,3 +63,10 @@ Different operating systems prioritize conflicting scheduling objectives dependi
 
 - Compare **Long-Term, Short-Term, and Medium-Term Schedulers** cleanly across frequency, speed constraint, RAM admission/swapping, and Degree of Multiprogramming.
 - Remember: **Medium-Term Scheduling introduces the `Suspend Ready` and `Suspend Blocked` states** learned in Lesson 02.
+
+### Common Misconceptions
+- **Misconception:** Increasing the Degree of Multiprogramming always increases CPU utilization and throughput. **Correction:** Beyond a knee point, processes lack enough physical RAM frames and begin **thrashing**, causing CPU utilization to drop sharply.
+- **Misconception:** Every modern OS runs an explicit batch-style Long-Term Scheduler. **Correction:** Time-sharing desktop OSs like Linux and Windows normally admit interactive processes directly to `Ready`, relying instead on memory paging and cgroup limits.
+
+### Related PYQ & Quick Revision
+- See the **Questions & Answers** tab for MAKAUT Unit 02 questions comparing **Long-Term, Short-Term, and Medium-Term Schedulers** and **CPU-bound vs. I/O-bound mix**.

@@ -9,6 +9,12 @@ By the end of this lesson, you will understand:
 - How to solve **FCFS Gantt charts** and metric tables step by step.
 - Why the **Convoy Effect** degrades interactive performance under FCFS.
 
+### Prerequisites & Why FCFS Exists
+- **Prerequisite:** Lesson 07 (Ready Queues & Dispatcher) and Lesson 09 (TAT, WT, RT formulas).
+- **Basic Intuition:** FCFS operates like a single supermarket checkout queue—strict arrival fairness with minimal queue-management overhead (just append to tail, pop from head). Because preemption never happens mid-burst, kernel switching overhead stays near zero.
+
+[[DIAGRAM:scheduler-queues]]
+
 ---
 
 ## Mechanism & Properties
@@ -67,6 +73,13 @@ When many short I/O-bound processes pile up waiting behind **one long CPU-bound 
 [[SIM:sim-cpu-scheduling]]
 
 [[CHECK:chk-u02-l10-2]]
+
+### Common Misconceptions About FCFS
+- **Misconception:** *"Waiting Time is always 0 for the first job."* **Correction:** If the very first job arrives at `AT = 3` instead of `0`, CPU stays `IDLE` from `0..3`, and `WT` is still `0`—never confuse idle CPU wait with process waiting time!
+- **Misconception:** *"FCFS favors short interactive jobs because they finish fast."* **Correction:** Short jobs only finish fast *if* they arrive ahead of long CPU-heavy jobs; otherwise they wait behind the Convoy Effect!
+
+### Related PYQs
+- Practice **Questions & Answers** -> Unit 02 scheduling comparison & numerical bank (`OS-PYQ-U02-013`, `OS-PYQ-U02-014`, `OS-PYQ-U02-017`).
 
 ---
 

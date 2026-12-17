@@ -9,6 +9,13 @@ By the end of this lesson, you will understand:
 - Exact mathematical definitions for **Completion Time (`CT`)**, **Turnaround Time (`TAT`)**, **Waiting Time (`WT`)**, and **Response Time (`RT`)**.
 - How to compute metrics cleanly from any Gantt chart—including via the live **CPU Scheduling Simulator** embedded below.
 
+### Prerequisites & Why Formal Metrics Exist
+- **Prerequisites:** **Process Scheduling Fundamentals (`os-u02-l07`)** and **Schedulers (`os-u02-l08`)**.
+- **The Problem:** Total execution time of a program (`Burst Time`) depends on hardware speed, whereas scheduler quality shows up in queuing delays (`WT`), end-to-end completion (`TAT`), and time to first output (`RT`). Separating these criteria lets engineers compare schedulers objectively across batch and interactive workloads.
+
+### Basic Intuition
+At a coffee counter, **Burst Time** is how long it takes the barista to brew your drink, **Response Time** is how long before the barista calls your order the first time, **Waiting Time** is total minutes spent standing idle while others get served, and **Turnaround Time** is total time from walking through the door (`AT`) to walking out with coffee (`CT`).
+
 ---
 
 ## Five Standard Scheduling Criteria
@@ -52,7 +59,27 @@ Adjust arrival times, burst durations, or switch between **FCFS**, **SJF**, **SR
 
 ---
 
+## Worked Numerical Walkthrough
+
+Suppose two processes arrive with **Round Robin (`q = 2`)**:
+
+| Process | Arrival (`AT`) | Burst (`BT`) | First Start | Completion (`CT`) | `TAT = CT - AT` | `WT = TAT - BT` | `RT = First Start - AT` |
+|---|---|---|---|---|---|---|---|
+| **`P1`** | `0` | `5` | `0` | `9` | `9 - 0 = 9` | `9 - 5 = 4` | `0 - 0 = 0` |
+| **`P2`** | `1` | `4` | `2` | `8` | `8 - 1 = 7` | `7 - 4 = 3` | `2 - 1 = 1` |
+
+Notice **`P1`** starts immediately (`RT = 0`), yet accumulates `WT = 4` while **`P2`** takes two time slices between `[2..4]` and `[6..8]`. That is why preemptive schedulers yield low **Response Time** even when **Waiting Time** is non-zero.
+
+---
+
 ## Exam & Summary Notes (MAKAUT Unit 02)
 
 - Always double-check **idle gaps**: if all ready processes have finished before the next arrival time, `CPU Utilization = (Total Burst Time / Last Completion Time) × 100%`.
 - Never confuse **Waiting Time** (`TAT - BT`, total Ready Queue delay) with **Response Time** (`First Start - AT`, initial lag before first output).
+
+### Common Misconceptions
+- **Misconception:** `Waiting Time` and `Response Time` are always identical. **Correction:** They are only equal in non-preemptive CPU-only schedules; in Round Robin or SRTF, `RT <= WT` almost always holds.
+- **Misconception:** Throughput equals CPU Utilization. **Correction:** Completing 1 giant 10-second job gives 100% CPU Utilization yet tiny Throughput (`0.1 jobs/s`), whereas finishing 100 tiny jobs in 10 seconds gives high Throughput (`10 jobs/s`).
+
+### Related PYQ & Quick Revision
+- Use the **Questions & Answers** tab for Unit 02 definitions and numericals calculating **Average Turnaround Time**, **Average Waiting Time**, and **CPU Utilization**.
