@@ -4,7 +4,7 @@ import {
   OS_COURSE,
 } from '../content/operating-systems/course';
 import { evaluateTotalQuestStats } from '../content/operating-systems/knowledgeQuest';
-import type { OSLessonMeta, PersonalNote } from '../content/operating-systems/types';
+import type { OSLessonMeta, PersonalNote, PYQStudyStatus } from '../content/operating-systems/types';
 
 export const PROGRESS_STORAGE_KEY_V2 = 'vidya_os_learning_progress_v2';
 export const LEGACY_PROGRESS_STORAGE_KEY_V1 = 'vidya_os_learning_progress_v1';
@@ -80,6 +80,7 @@ export interface LearningProgressStateV2 {
   quickCheckResolvedIds: string[];
   studiedQuestionIds: string[];
   bookmarkedQuestionIds: string[];
+  pyqStatuses: Record<string, PYQStudyStatus>;
   quizHistory: QuizAttempt[];
   quizScores: Record<string, LessonQuizRecord>;
   flashcardReviews: Record<string, FlashcardReviewState>;
@@ -111,6 +112,7 @@ export function createInitialProgressStateV2(migratedFromV1 = false): LearningPr
     quickCheckResolvedIds: [],
     studiedQuestionIds: [],
     bookmarkedQuestionIds: [],
+    pyqStatuses: {},
     quizHistory: [],
     quizScores: {},
     flashcardReviews: {},
@@ -241,6 +243,10 @@ function readProgressState(): LearningProgressStateV2 {
         bookmarkedQuestionIds: Array.isArray(parsed.bookmarkedQuestionIds)
           ? parsed.bookmarkedQuestionIds
           : [],
+        pyqStatuses:
+          parsed.pyqStatuses && typeof parsed.pyqStatuses === 'object'
+            ? parsed.pyqStatuses
+            : {},
         quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
         quizScores: parsed.quizScores && typeof parsed.quizScores === 'object' ? parsed.quizScores : {},
         flashcardReviews:
@@ -479,6 +485,28 @@ export function useLearningProgress() {
           bookmarkedQuestionIds: exists
             ? prev.bookmarkedQuestionIds.filter((id) => id !== questionId)
             : [...prev.bookmarkedQuestionIds, questionId],
+        };
+      });
+    },
+    [updateState]
+  );
+
+  const setPyqStudyStatus = useCallback(
+    (questionId: string, status: PYQStudyStatus) => {
+      updateState((prev) => {
+        const studied = new Set(prev.studiedQuestionIds);
+        if (status === 'studied' || status === 'mastered') {
+          studied.add(questionId);
+        } else if (status === 'unsolved') {
+          studied.delete(questionId);
+        }
+        return {
+          ...prev,
+          pyqStatuses: {
+            ...prev.pyqStatuses,
+            [questionId]: status,
+          },
+          studiedQuestionIds: Array.from(studied),
         };
       });
     },
@@ -729,6 +757,7 @@ export function useLearningProgress() {
     markQuickCheckResolved,
     toggleExamQuestionStudied,
     toggleExamQuestionBookmarked,
+    setPyqStudyStatus,
     recordFlashcardReview,
     recordQuizAttempt,
     recordQuestStageAttempt,

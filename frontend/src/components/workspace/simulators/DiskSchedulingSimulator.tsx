@@ -73,6 +73,8 @@ export const DiskSchedulingSimulator: React.FC = () => {
               ['sstf', 'SSTF'],
               ['scan', 'SCAN (Elevator)'],
               ['cscan', 'C-SCAN'],
+              ['look', 'LOOK'],
+              ['clook', 'C-LOOK'],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -115,7 +117,7 @@ export const DiskSchedulingSimulator: React.FC = () => {
               className="w-14 rounded bg-[#080D0E] px-1.5 py-0.5 text-center font-mono text-[#F5F7F7]"
             />
           </label>
-          {(algorithm === 'scan' || algorithm === 'cscan') && (
+          {(algorithm === 'scan' || algorithm === 'cscan' || algorithm === 'look' || algorithm === 'clook') && (
             <select
               value={direction}
               onChange={(e) => setDirection(e.target.value as 'up' | 'down')}

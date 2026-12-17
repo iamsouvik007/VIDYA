@@ -617,7 +617,7 @@ export function simulatePageReplacement(
 
 // ---------- DISK SCHEDULING ALGORITHMS ----------
 
-export type DiskSchedulingAlgorithm = 'fcfs' | 'sstf' | 'scan' | 'cscan';
+export type DiskSchedulingAlgorithm = 'fcfs' | 'sstf' | 'scan' | 'cscan' | 'look' | 'clook';
 
 export interface DiskSegment {
   from: number;
@@ -686,6 +686,22 @@ export function simulateDiskScheduling(
       }
       sequence.push(...lower);
     }
+  } else if (algorithm === 'look') {
+    const lower = cleanReqs.filter((r) => r < start).sort((a, b) => b - a);
+    const upper = cleanReqs.filter((r) => r >= start).sort((a, b) => a - b);
+    if (direction === 'down') {
+      sequence.push(...lower, ...upper);
+    } else {
+      sequence.push(...upper, ...lower);
+    }
+  } else if (algorithm === 'clook') {
+    const lower = cleanReqs.filter((r) => r < start).sort((a, b) => a - b);
+    const upper = cleanReqs.filter((r) => r >= start).sort((a, b) => a - b);
+    if (direction === 'up') {
+      sequence.push(...upper, ...lower);
+    } else {
+      sequence.push(...[...lower].reverse(), ...[...upper].reverse());
+    }
   } else {
     // C-SCAN
     const lower = cleanReqs.filter((r) => r < start).sort((a, b) => a - b);
@@ -729,5 +745,98 @@ export function simulateDiskScheduling(
     totalHeadMovement,
     avgSeekDistance:
       cleanReqs.length > 0 ? Number((totalHeadMovement / cleanReqs.length).toFixed(2)) : 0,
+  };
+}
+
+// ---------- CONTIGUOUS MEMORY ALLOCATION (FIRST / BEST / WORST FIT) ----------
+
+export type MemoryFitStrategy = 'first-fit' | 'best-fit' | 'worst-fit';
+
+export interface MemoryAllocationStep {
+  processLabel: string;
+  requestedSize: number;
+  allocatedPartitionIndex: number | null;
+  originalPartitionSize: number | null;
+  remainingHoleAfter: number | null;
+  allocated: boolean;
+}
+
+export interface MemoryAllocationResult {
+  strategy: MemoryFitStrategy;
+  steps: MemoryAllocationStep[];
+  remainingPartitions: number[];
+  allocatedCount: number;
+  unallocatedCount: number;
+  totalUsed: number;
+  totalCapacity: number;
+}
+
+export function simulateMemoryAllocation(
+  partitions: number[],
+  requests: number[],
+  strategy: MemoryFitStrategy
+): MemoryAllocationResult {
+  const original = partitions.map((p) => Math.max(0, Math.floor(p)));
+  const free = [...original];
+  const steps: MemoryAllocationStep[] = [];
+  let allocatedCount = 0;
+  let totalUsed = 0;
+
+  requests.forEach((req, pIdx) => {
+    const size = Math.max(1, Math.floor(req));
+    let chosenIdx = -1;
+
+    if (strategy === 'first-fit') {
+      chosenIdx = free.findIndex((hole) => hole >= size);
+    } else if (strategy === 'best-fit') {
+      let bestSize = Number.POSITIVE_INFINITY;
+      for (let i = 0; i < free.length; i++) {
+        if (free[i] >= size && free[i] < bestSize) {
+          bestSize = free[i];
+          chosenIdx = i;
+        }
+      }
+    } else {
+      let worstSize = -1;
+      for (let i = 0; i < free.length; i++) {
+        if (free[i] >= size && free[i] > worstSize) {
+          worstSize = free[i];
+          chosenIdx = i;
+        }
+      }
+    }
+
+    if (chosenIdx !== -1) {
+      free[chosenIdx] -= size;
+      allocatedCount += 1;
+      totalUsed += size;
+      steps.push({
+        processLabel: `P${pIdx + 1}`,
+        requestedSize: size,
+        allocatedPartitionIndex: chosenIdx,
+        originalPartitionSize: original[chosenIdx],
+        remainingHoleAfter: free[chosenIdx],
+        allocated: true,
+      });
+    } else {
+      steps.push({
+        processLabel: `P${pIdx + 1}`,
+        requestedSize: size,
+        allocatedPartitionIndex: null,
+        originalPartitionSize: null,
+        remainingHoleAfter: null,
+        allocated: false,
+      });
+    }
+  });
+
+  return {
+    strategy,
+    steps,
+    remainingPartitions: free,
+    allocatedCount,
+    unallocatedCount: requests.length - allocatedCount,
+    totalUsed,
+    totalCapacity: original.reduce((s, v) => s + v, 0),
   };
 }

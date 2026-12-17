@@ -31,7 +31,7 @@ import {
   loadOSLessonMarkdown,
 } from '../content/operating-systems/course';
 import { getQuizQuestionsForLesson } from '../content/operating-systems/quizzes';
-import { getExamQaForLesson } from '../content/operating-systems/examQa';
+import { getPyqsForLesson } from '../content/operating-systems/pyq';
 import type { OSLessonMeta, OSUnitMeta } from '../content/operating-systems/types';
 import { useLearningProgress } from '../services/learningProgress';
 
@@ -62,8 +62,8 @@ export default function WorkspacePage() {
     toggleBookmark,
     markRevised,
     markQuickCheckResolved,
-    toggleExamQuestionStudied,
     toggleExamQuestionBookmarked,
+    setPyqStudyStatus,
     recordFlashcardReview,
     recordQuizAttempt,
     recordQuestStageAttempt,
@@ -180,7 +180,7 @@ export default function WorkspacePage() {
     wordCount > 0 ? Math.max(1, Math.ceil(wordCount / 200)) : activeLesson.estimatedMinutes;
 
   const lessonQuestionsCount = getQuizQuestionsForLesson(activeLesson.id).length;
-  const lessonExamQaCount = getExamQaForLesson(activeLesson.id).length;
+  const lessonExamQaCount = getPyqsForLesson(activeLesson.id).length;
   const previousQuizRecord = state.quizScores[activeLesson.id];
 
   return (
@@ -546,16 +546,20 @@ export default function WorkspacePage() {
                     />
                   )}
 
-                  {/* Tab 4: 5-Mark University Questions & Model Answers */}
+                  {/* Tab 4: MAKAUT / WBUT PYQ & Syllabus Questions & Answers */}
                   {activeTab === 'qa' && (
                     <ExamQaView
                       key={`qa-${activeLesson.id}`}
                       lesson={activeLesson}
                       unit={activeUnit}
-                      studiedQuestionIds={state.studiedQuestionIds}
+                      pyqStatuses={state.pyqStatuses}
                       bookmarkedQuestionIds={state.bookmarkedQuestionIds}
-                      onToggleStudied={toggleExamQuestionStudied}
+                      onChangeStatus={setPyqStudyStatus}
                       onToggleBookmark={toggleExamQuestionBookmarked}
+                      onJumpToLesson={(targetLessonId) => {
+                        setSearchParams({ lesson: targetLessonId, tab: 'qa' });
+                        mainScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
                     />
                   )}
 

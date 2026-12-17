@@ -624,6 +624,124 @@ const DIAGRAMS: Record<VisualComponentId, DiagramSpec> = {
       </svg>
     ),
   },
+  'booting-sequence': {
+    title: 'Computer System Booting Sequence (Power-On to User Shell)',
+    caption: 'Sequential bootstrap chain from ROM/UEFI POST through Boot Loader to OS Kernel and login shell.',
+    accent: '#38BDF8',
+    render: () => (
+      <svg viewBox="0 0 680 140" className="w-full">
+        <ArrowDefs />
+        <SvgBox x={14} y={32} w={118} h={74} title="1. Power & BIOS" sub="POST + ROM Check" stroke="#F4A261" />
+        <line x1={132} y1={69} x2={152} y2={69} stroke="#20C9B7" strokeWidth={2} markerEnd="url(#arr-teal)" />
+        <SvgBox x={152} y={32} w={118} h={74} title="2. MBR / EFI" sub="Locate Boot Sector" stroke="#38BDF8" />
+        <line x1={270} y1={69} x2={290} y2={69} stroke="#20C9B7" strokeWidth={2} markerEnd="url(#arr-teal)" />
+        <SvgBox x={290} y={32} w={118} h={74} title="3. Bootloader" sub="GRUB / Windows Boot" stroke="#A78BFA" />
+        <line x1={408} y1={69} x2={428} y2={69} stroke="#20C9B7" strokeWidth={2} markerEnd="url(#arr-teal)" />
+        <SvgBox x={428} y={32} w={118} h={74} title="4. OS Kernel" sub="Drivers + init/systemd" stroke="#20C9B7" fill="#132A2C" />
+        <line x1={546} y1={69} x2={566} y2={69} stroke="#20C9B7" strokeWidth={2} markerEnd="url(#arr-teal)" />
+        <SvgBox x={566} y={32} w={100} h={74} title="5. Shell" sub="User Login" stroke="#34D399" />
+      </svg>
+    ),
+  },
+  'distributed-os-arch': {
+    title: 'Distributed vs. Network Operating System',
+    caption: 'Loosely coupled autonomous nodes (own CPU + local memory) interconnected over a high-speed network.',
+    accent: '#20C9B7',
+    render: () => (
+      <svg viewBox="0 0 650 185" className="w-full">
+        <ArrowDefs />
+        <SvgBox x={30} y={18} w={165} h={64} title="Node A" sub="CPU_A + Local RAM_A" stroke="#38BDF8" />
+        <SvgBox x={242} y={18} w={165} h={64} title="Node B" sub="CPU_B + Local RAM_B" stroke="#A78BFA" />
+        <SvgBox x={455} y={18} w={165} h={64} title="Node C" sub="CPU_C + Local RAM_C" stroke="#20C9B7" />
+        <line x1={112} y1={82} x2={112} y2={114} stroke="#20C9B7" strokeWidth={1.8} />
+        <line x1={325} y1={82} x2={325} y2={114} stroke="#20C9B7" strokeWidth={1.8} />
+        <line x1={537} y1={82} x2={537} y2={114} stroke="#20C9B7" strokeWidth={1.8} />
+        <SvgBox x={70} y={114} w={510} h={50} title="Communication Network + Message Passing / Single System Image" sub="Heartbeat Link/Site Failure Detection | Transparency | Load Sharing" stroke="#20C9B7" fill="#132A2C" />
+      </svg>
+    ),
+  },
+  'fork-process-states': {
+    title: 'UNIX fork(), Orphan & Zombie Process Lifecycle',
+    caption: 'fork() clones PCB; exit before wait() leaves Zombie (Z); parent dying first leaves Orphan adopted by init/PID 1.',
+    accent: '#34D399',
+    render: () => (
+      <svg viewBox="0 0 660 175" className="w-full">
+        <ArrowDefs />
+        <SvgBox x={20} y={56} w={155} h={64} title="Parent Process" sub="fork() -> returns childPID" stroke="#38BDF8" />
+        <line x1={175} y1={72} x2={228} y2={42} stroke="#20C9B7" strokeWidth={1.8} markerEnd="url(#arr-teal)" />
+        <line x1={175} y1={104} x2={228} y2={132} stroke="#F4A261" strokeWidth={1.8} markerEnd="url(#arr-amber)" />
+        <SvgBox x={228} y={16} w={195} h={56} title="Child exits before wait()" sub="State Z (Zombie): PCB kept" stroke="#FB7185" />
+        <SvgBox x={228} y={102} w={195} h={56} title="Parent dies before Child" sub="Orphan: Reparented to PID 1" stroke="#F4A261" />
+        <line x1={423} y1={44} x2={468} y2={44} stroke="#20C9B7" strokeWidth={1.8} markerEnd="url(#arr-teal)" />
+        <line x1={423} y1={130} x2={468} y2={130} stroke="#20C9B7" strokeWidth={1.8} markerEnd="url(#arr-teal)" />
+        <SvgBox x={468} y={16} w={172} h={56} title="wait() / Reaped" sub="Exit status read, PCB freed" stroke="#34D399" />
+        <SvgBox x={468} y={102} w={172} h={56} title="init / systemd (PID 1)" sub="Reaps Orphan cleanly" stroke="#20C9B7" />
+      </svg>
+    ),
+  },
+  'mlfq-queues': {
+    title: 'Multilevel Feedback Queue (MLFQ) Scheduler',
+    caption: 'Processes enter highest-priority short-quantum queue Q0 and demote on quantum expiry; aging prevents starvation.',
+    accent: '#A78BFA',
+    render: () => (
+      <svg viewBox="0 0 650 185" className="w-full">
+        <ArrowDefs />
+        <SvgBox x={24} y={18} w={395} h={42} title="Q0 (Highest Priority): RR, Quantum q = 8 ms" sub="Interactive / I/O-bound bursts finish quickly here" stroke="#34D399" fill="#132A2C" />
+        <line x1={220} y1={60} x2={220} y2={74} stroke="#F4A261" strokeWidth={1.6} markerEnd="url(#arr-amber)" />
+        <SvgBox x={24} y={74} w={395} h={42} title="Q1 (Medium Priority): RR, Quantum q = 16 ms" sub="If Q0 quantum expires -> demote here" stroke="#38BDF8" />
+        <line x1={220} y1={116} x2={220} y2={130} stroke="#F4A261" strokeWidth={1.6} markerEnd="url(#arr-amber)" />
+        <SvgBox x={24} y={130} w={395} h={42} title="Q2 (Lowest Priority): FCFS Batch Queue" sub="CPU-bound long jobs | Aging promotes starved jobs up" stroke="#A78BFA" />
+        <SvgBox x={450} y={32} w={178} h={124} title="CPU Dispatch Rule" sub="Q1 runs iff Q0 empty; Q2 runs iff Q0 & Q1 empty" stroke="#20C9B7" />
+        <line x1={419} y1={39} x2={450} y2={62} stroke="#20C9B7" strokeWidth={1.6} markerEnd="url(#arr-teal)" />
+        <line x1={419} y1={95} x2={450} y2={95} stroke="#20C9B7" strokeWidth={1.6} markerEnd="url(#arr-teal)" />
+        <line x1={419} y1={151} x2={450} y2={125} stroke="#20C9B7" strokeWidth={1.6} markerEnd="url(#arr-teal)" />
+      </svg>
+    ),
+  },
+  'segmentation-hardware': {
+    title: 'Pure Segmentation Address Translation (Without Paging)',
+    caption: 'Logical address (s, d) checks d < limit[s] in Segment Table; Physical Address = base[s] + d (else Trap).',
+    accent: '#38BDF8',
+    render: () => (
+      <svg viewBox="0 0 660 175" className="w-full">
+        <ArrowDefs />
+        <SvgBox x={18} y={54} w={135} h={66} title="Logical Address" sub="Segment s | Offset d" stroke="#38BDF8" />
+        <line x1={153} y1={72} x2={198} y2={48} stroke="#20C9B7" strokeWidth={1.6} markerEnd="url(#arr-teal)" />
+        <line x1={153} y1={102} x2={375} y2={102} stroke="#F4A261" strokeWidth={1.6} markerEnd="url(#arr-amber)" />
+        <SvgBox x={198} y={18} w={155} h={60} title="Segment Table" sub="limit[s] | base[s]" stroke="#A78BFA" />
+        <line x1={353} y1={48} x2={375} y2={76} stroke="#20C9B7" strokeWidth={1.6} markerEnd="url(#arr-teal)" />
+        <SvgBox x={375} y={48} w={132} h={74} title="Bounds Check" sub="d < limit[s] ? (+ base)" stroke="#20C9B7" fill="#132A2C" />
+        <line x1={507} y1={68} x2={536} y2={52} stroke="#20C9B7" strokeWidth={1.6} markerEnd="url(#arr-teal)" />
+        <line x1={507} y1={102} x2={536} y2={124} stroke="#FB7185" strokeWidth={1.6} markerEnd="url(#arr-rose)" />
+        <SvgBox x={536} y={20} w={110} h={52} title="Physical Addr" sub="base[s] + d" stroke="#34D399" />
+        <SvgBox x={536} y={96} w={110} h={52} title="Trap" sub="Seg Fault" stroke="#FB7185" />
+      </svg>
+    ),
+  },
+  'page-replacement-clock': {
+    title: 'Second-Chance (Clock) & NRU Page Classification',
+    caption: 'Clock sweeps circular frame list checking R bit; NRU classifies pages into 4 buckets using (R, M) hardware bits.',
+    accent: '#20C9B7',
+    render: () => (
+      <svg viewBox="0 0 650 175" className="w-full">
+        <ArrowDefs />
+        <SvgBox x={20} y={20} w={295} h={135} title="Clock / Second-Chance Algorithm" sub="R = 1 -> clear R = 0 & advance hand | R = 0 -> Evict page" stroke="#20C9B7" fill="#132A2C" />
+        <SvgBox x={335} y={20} w={295} h={135} title="NRU Four Classes (Lowest Evicted)" sub="C0:(0,0) | C1:(0,1) | C2:(1,0) | C3:(1,1)" stroke="#A78BFA" />
+      </svg>
+    ),
+  },
+  'disk-scheduling-arms': {
+    title: 'Disk Scheduling Head-Movement Patterns',
+    caption: 'FCFS (arrival order), SSTF (nearest cylinder), SCAN (sweep to boundary), C-SCAN (circular jump), LOOK/C-LOOK (turn at last request).',
+    accent: '#38BDF8',
+    render: () => (
+      <svg viewBox="0 0 670 170" className="w-full">
+        <SvgBox x={16} y={20} w={202} h={128} title="FCFS & SSTF" sub="FCFS: no starvation | SSTF: min local seek" stroke="#38BDF8" />
+        <SvgBox x={234} y={20} w={202} h={128} title="SCAN & C-SCAN" sub="Sweep to 0 / MaxTrack; C-SCAN uniform wait" stroke="#20C9B7" fill="#132A2C" />
+        <SvgBox x={452} y={20} w={202} h={128} title="LOOK & C-LOOK" sub="Reverses/jumps at outermost request (no 0/Max waste)" stroke="#A78BFA" />
+      </svg>
+    ),
+  },
 };
 
 export const OSUnitDiagram: React.FC<{ diagramId: VisualComponentId }> = ({ diagramId }) => {

@@ -6,6 +6,8 @@ export type VisualComponentId =
   | 'os-structures-compare'
   | 'virtual-machine-arch'
   | 'unix-vs-windows'
+  | 'booting-sequence'
+  | 'distributed-os-arch'
   // Unit 2
   | 'process-states-7'
   | 'pcb-anatomy'
@@ -17,6 +19,8 @@ export type VisualComponentId =
   | 'preemptive-compare'
   | 'multiprocessor-scheduling'
   | 'realtime-rm-edf'
+  | 'fork-process-states'
+  | 'mlfq-queues'
   // Unit 3
   | 'critical-section-race'
   | 'peterson-trace'
@@ -37,12 +41,15 @@ export type VisualComponentId =
   | 'paging-tlb-protection'
   | 'virtual-memory-flow'
   | 'working-set-thrashing'
+  | 'segmentation-hardware'
+  | 'page-replacement-clock'
   // Unit 6
   | 'io-hardware-dma'
   | 'io-software-stack'
   | 'disk-geometry'
   | 'file-allocation-methods'
-  | 'free-space-directory';
+  | 'free-space-directory'
+  | 'disk-scheduling-arms';
 
 export type SimulatorId =
   | 'sim-cpu-scheduling'
@@ -193,4 +200,106 @@ export interface PersonalNote {
   content: string;
   createdAt: string;
   updatedAt: string;
+}
+
+// ---------- PYQ MASTER BANK TYPES ----------
+
+export type PYQQuestionGroup = 'A' | 'B' | 'C';
+
+export type PYQQuestionType =
+  | 'fill_blank'
+  | 'mcq'
+  | 'short_answer'
+  | 'five_mark'
+  | 'long_answer'
+  | 'numerical'
+  | 'programming'
+  | 'diagram'
+  | 'multi_part';
+
+export type PYQStudyStatus = 'unsolved' | 'studied' | 'needs_revision' | 'mastered';
+
+export interface ExamReference {
+  university: 'MAKAUT' | 'WBUT' | 'VIDYA';
+  year?: string;
+  session?: string;
+  branch?: string;
+  questionNumber?: string;
+  rawLabel: string;
+}
+
+export interface PYQComparisonTable {
+  headers: string[];
+  rows: string[][];
+}
+
+export interface PYQAnswerSection {
+  heading: string;
+  badge?: string;
+  paragraphs?: string[];
+  numberedPoints?: string[];
+  bullets?: string[];
+}
+
+export interface PYQStructuredAnswer {
+  directAnswer?: string;
+  definition: string;
+  sections?: PYQAnswerSection[];
+  explanation: string[];
+  steps?: string[];
+  formulas?: string[];
+  table?: PYQComparisonTable;
+  codeBlock?: { lang: string; code: string };
+  numericalWorking?: {
+    givenData: string[];
+    required: string;
+    formulaOrAlgorithm: string;
+    calculations: string[];
+    finalAnswer: string;
+    verification: string;
+  };
+  subparts?: Array<{
+    label: string;
+    marks?: number;
+    definition?: string;
+    sections?: PYQAnswerSection[];
+    content: string[];
+    table?: PYQComparisonTable;
+    codeBlock?: { lang: string; code: string };
+  }>;
+  advantages?: string[];
+  disadvantages?: string[];
+  applications?: string[];
+  memoryTrick?: string;
+  examTip?: string;
+  keyPoints: string[];
+  commonMistakes?: string[];
+  conclusion: string;
+}
+
+export interface CanonicalPYQ {
+  id: string;
+  courseId: string;
+  unitId: string;
+  topicId: string;
+  topicTitle: string;
+  lessonId: string;
+  crossLinkedLessonIds?: string[];
+  question: string;
+  originalWording?: string;
+  group?: PYQQuestionGroup;
+  type: PYQQuestionType;
+  marks?: number;
+  isPYQ: boolean;
+  examReferences: ExamReference[];
+  isRepeated: boolean;
+  requiresVerification?: boolean;
+  verificationNote?: string;
+  missingSourceData?: boolean;
+  diagramId?: VisualComponentId;
+  simulatorPreset?: {
+    simulatorId: SimulatorId;
+    label: string;
+  };
+  answer: PYQStructuredAnswer;
 }

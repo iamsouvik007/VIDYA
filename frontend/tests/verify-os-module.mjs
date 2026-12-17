@@ -22,6 +22,7 @@ async function runTests() {
     const quizMod = await vite.ssrLoadModule('/src/content/operating-systems/quizzes.ts');
     const revMod = await vite.ssrLoadModule('/src/content/operating-systems/revisions.ts');
     const qaMod = await vite.ssrLoadModule('/src/content/operating-systems/examQa.ts');
+    const pyqMod = await vite.ssrLoadModule('/src/content/operating-systems/pyq/index.ts');
     const questMod = await vite.ssrLoadModule('/src/content/operating-systems/knowledgeQuest.ts');
     const progMod = await vite.ssrLoadModule('/src/services/learningProgress.ts');
 
@@ -184,6 +185,32 @@ async function runTests() {
     assert.equal(walletState.coinBalance, 15, 'Duplicate coin award must be rejected cleanly');
     assert.equal(walletState.coinTransactions.length, 1);
 
+    // 5. Complete PYQ Master Bank Validation & Exact Numerical PYQ Cross-Checks
+    const pyqReport = pyqMod.validateOsPyqBank();
+    assert.equal(pyqReport.valid, true, `PYQ Validation Errors: ${pyqReport.errors.join('; ')}`);
+
+    // Verify 2025-26 Q5 Contiguous Fit (100K,600K,200K,300K,400K for 312K,217K,95K,426K)
+    const ffQ5 = algoMod.simulateMemoryAllocation([100, 600, 200, 300, 400], [312, 217, 95, 426], 'first-fit');
+    const bfQ5 = algoMod.simulateMemoryAllocation([100, 600, 200, 300, 400], [312, 217, 95, 426], 'best-fit');
+    const wfQ5 = algoMod.simulateMemoryAllocation([100, 600, 200, 300, 400], [312, 217, 95, 426], 'worst-fit');
+    assert.equal(ffQ5.allocatedCount, 3);
+    assert.equal(bfQ5.allocatedCount, 4);
+    assert.equal(wfQ5.allocatedCount, 3);
+
+    // Verify 2025-26 Q9(a) Page Replacement
+    const pr2025 = [1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6];
+    assert.equal(algoMod.simulatePageReplacement(pr2025, 3, 'fifo').pageFaults, 16);
+    assert.equal(algoMod.simulatePageReplacement(pr2025, 3, 'lru').pageFaults, 15);
+
+    // Verify 2023-24 Q10 Disk Scheduling (FCFS/SSTF/SCAN/C-SCAN/LOOK/C-LOOK)
+    const q10 = [23, 89, 132, 42, 187];
+    assert.equal(algoMod.simulateDiskScheduling(q10, 100, 199, 'up', 'fcfs').totalHeadMovement, 421);
+    assert.equal(algoMod.simulateDiskScheduling(q10, 100, 199, 'up', 'sstf').totalHeadMovement, 273);
+    assert.equal(algoMod.simulateDiskScheduling(q10, 100, 199, 'up', 'scan').totalHeadMovement, 275);
+    assert.equal(algoMod.simulateDiskScheduling(q10, 100, 199, 'up', 'cscan').totalHeadMovement, 387);
+    assert.equal(algoMod.simulateDiskScheduling(q10, 100, 199, 'up', 'look').totalHeadMovement, 251);
+    assert.equal(algoMod.simulateDiskScheduling(q10, 100, 199, 'up', 'clook').totalHeadMovement, 317);
+
     console.log('ALL_OS_MODULE_INTEGRITY_TESTS_PASSED', {
       units: OS_COURSE.units.length,
       hours: totalHours,
@@ -191,6 +218,7 @@ async function runTests() {
       questStages: questMod.KNOWLEDGE_QUEST_UNITS.length * 5,
       quizQuestions: quizMod.ALL_OS_QUIZ_QUESTIONS.length,
       examQa: qaMod.ALL_OS_EXAM_QA.length,
+      pyqStats: pyqReport.stats,
     });
   } finally {
     await vite.close();
