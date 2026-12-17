@@ -749,7 +749,7 @@ export const OSUnitDiagram: React.FC<{ diagramId: VisualComponentId }> = ({ diag
   if (!spec) return null;
 
   return (
-    <figure className="my-6 overflow-hidden rounded-2xl border border-white/10 bg-[#0D1415]/95 shadow-lg">
+    <figure className="my-6 w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0D1415]/95 shadow-lg">
       <div className="flex items-center justify-between border-b border-white/10 bg-[#101819] px-4 py-2.5">
         <div className="flex items-center gap-2">
           <Layers className="h-4 w-4" style={{ color: spec.accent }} />
@@ -761,8 +761,8 @@ export const OSUnitDiagram: React.FC<{ diagramId: VisualComponentId }> = ({ diag
           Diagram
         </span>
       </div>
-      <div className="p-4">{spec.render()}</div>
-      <figcaption className="border-t border-white/5 bg-[#0A1011] px-4 py-2 text-xs text-[#A3B1B0]">
+      <div className="p-3 sm:p-5 lg:p-6">{spec.render()}</div>
+      <figcaption className="border-t border-white/5 bg-[#0A1011] px-4 py-2.5 text-xs text-[#A3B1B0]">
         {spec.caption}
       </figcaption>
     </figure>

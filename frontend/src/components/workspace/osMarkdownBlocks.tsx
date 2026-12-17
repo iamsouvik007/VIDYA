@@ -523,7 +523,7 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
 
   if (block.type === 'diagram') {
     return (
-      <div className="relative">
+      <div className="relative w-full">
         {bookMode && onExpandVisual && (
           <div className="flex justify-end -mb-3 relative z-10">
             <button
@@ -542,7 +542,7 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
 
   if (block.type === 'simulator') {
     return (
-      <div className="relative">
+      <div className="relative w-full">
         {bookMode && onExpandVisual && (
           <div className="flex justify-end -mb-3 relative z-10">
             <button
@@ -563,11 +563,13 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
     const checkItem = findQuickCheckById(block.checkId);
     if (!checkItem) return null;
     return (
-      <InlineQuickCheck
-        item={checkItem}
-        resolved={resolvedQuickCheckIds.includes(block.checkId)}
-        onMarkResolved={onResolveQuickCheck}
-      />
+      <div className={bookMode ? 'w-full' : 'max-w-[920px]'}>
+        <InlineQuickCheck
+          item={checkItem}
+          resolved={resolvedQuickCheckIds.includes(block.checkId)}
+          onMarkResolved={onResolveQuickCheck}
+        />
+      </div>
     );
   }
 
@@ -624,15 +626,27 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
   }
 
   if (block.type === 'blockquote') {
-    return <SemanticQuoteBlock lines={block.lines} />;
+    return (
+      <div className={bookMode ? 'w-full' : 'max-w-[920px]'}>
+        <SemanticQuoteBlock lines={block.lines} />
+      </div>
+    );
   }
 
   if (block.type === 'code') {
-    return <PremiumCodeBlock lang={block.lang} code={block.code} />;
+    return (
+      <div className="w-full">
+        <PremiumCodeBlock lang={block.lang} code={block.code} />
+      </div>
+    );
   }
 
   if (block.type === 'math') {
-    return <MathEquationCard tex={block.tex} />;
+    return (
+      <div className={bookMode ? 'w-full' : 'max-w-[920px]'}>
+        <MathEquationCard tex={block.tex} />
+      </div>
+    );
   }
 
   if (block.type === 'image') {
@@ -641,7 +655,7 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
 
   if (block.type === 'table') {
     return (
-      <div>
+      <div className="w-full">
         {block.continuationLabel && (
           <div className="mb-1 font-mono text-[10px] uppercase tracking-wider text-[#889B9A]">
             {block.continuationLabel}
@@ -662,7 +676,7 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
     return (
       <ListTag
         start={block.ordered ? block.startIndex : undefined}
-        className={`my-3.5 pl-6 space-y-2 text-[15.5px] sm:text-[16.5px] text-[#D7E2E1] leading-[1.74] ${
+        className={`my-3.5 ${bookMode ? '' : 'max-w-[900px]'} pl-6 space-y-2 text-[15.5px] sm:text-[16.5px] text-[#D7E2E1] leading-[1.74] ${
           block.ordered ? 'list-decimal' : 'list-disc'
         } marker:text-[#20C9B7] marker:font-semibold`}
       >
@@ -676,27 +690,41 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
   }
 
   if (/^\*\*Remember:\*\*/i.test(block.text)) {
-    return <ConceptCard>{renderInline(block.text)}</ConceptCard>;
+    return (
+      <div className={bookMode ? 'w-full' : 'max-w-[920px]'}>
+        <ConceptCard>{renderInline(block.text)}</ConceptCard>
+      </div>
+    );
   }
 
   if (/^\*\*(?:Key takeaway|Takeaway):\*\*/i.test(block.text)) {
-    return <TakeawayCard>{renderInline(block.text)}</TakeawayCard>;
+    return (
+      <div className={bookMode ? 'w-full' : 'max-w-[920px]'}>
+        <TakeawayCard>{renderInline(block.text)}</TakeawayCard>
+      </div>
+    );
   }
 
   if (/^\*\*(?:Common mistake|Warning|Pitfall|Avoid):\*\*/i.test(block.text)) {
-    return <WarningCallout>{renderInline(block.text)}</WarningCallout>;
+    return (
+      <div className={bookMode ? 'w-full' : 'max-w-[920px]'}>
+        <WarningCallout>{renderInline(block.text)}</WarningCallout>
+      </div>
+    );
   }
 
   if (/^\*\*In short:\*\*/i.test(block.text)) {
     return (
-      <LessonCallout variant="takeaway" title="In Short">
-        {renderInline(block.text)}
-      </LessonCallout>
+      <div className={bookMode ? 'w-full' : 'max-w-[920px]'}>
+        <LessonCallout variant="takeaway" title="In Short">
+          {renderInline(block.text)}
+        </LessonCallout>
+      </div>
     );
   }
 
   return (
-    <p className="py-1.5 text-[15.5px] sm:text-[16.5px] text-[#D7E2E1] leading-[1.76]">
+    <p className={`py-1.5 ${bookMode ? '' : 'max-w-[900px]'} text-[15.5px] sm:text-[16.5px] text-[#D7E2E1] leading-[1.76]`}>
       {renderInline(block.text)}
     </p>
   );

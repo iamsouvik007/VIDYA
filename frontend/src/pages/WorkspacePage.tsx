@@ -278,7 +278,7 @@ export default function WorkspacePage() {
             <main
               ref={mainScrollRef}
               onScroll={handleNotesScroll}
-              className="flex-1 overflow-y-auto bg-[#080D0E]"
+              className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden bg-[#080D0E]"
             >
               {/* Sticky Workspace Sub-Bar: Reading Progress + Top-Right Icon Mode Capsule + Separate Quest Action */}
               {!isQuestMode && (
@@ -292,7 +292,7 @@ export default function WorkspacePage() {
                     </div>
                   )}
 
-                  <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
+                  <div className="mx-auto flex w-full max-w-[1360px] flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
                     {/* Left: Context + Progress Readout */}
                     <div className="flex min-w-0 items-center gap-3 text-[11px] font-mono text-[#889B9A]">
                       <span className="truncate font-semibold text-[#CBD8D7]">
@@ -369,12 +369,12 @@ export default function WorkspacePage() {
                 </div>
               )}
 
-              <div className="p-4 sm:p-6 lg:p-8 pb-24">
+              <div className="px-4 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-7 pb-24">
                 <div
-                  className={`mx-auto space-y-6 ${
+                  className={`mx-auto w-full space-y-6 ${
                     activeTab === 'theory' && !isQuestMode
-                      ? 'max-w-[1160px]'
-                      : 'max-w-[980px]'
+                      ? 'max-w-[1360px]'
+                      : 'max-w-[1040px]'
                   }`}
                 >
                   {activeQuestUnit ? (

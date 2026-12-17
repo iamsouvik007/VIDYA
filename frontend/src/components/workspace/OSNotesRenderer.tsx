@@ -100,9 +100,9 @@ export default function OSNotesRenderer({
         </div>
       )}
 
-      {/* Two-Column Textbook Reading Layout (Desktop xl+: Readable ~760px Article + Sticky Right TOC Rail) */}
-      <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_240px] xl:gap-7 xl:items-start">
-        <article className="min-w-0 rounded-2xl bg-[#0D1415]/95 border border-[rgba(150,190,185,0.14)] px-5 py-6 sm:px-9 sm:py-8 lg:px-10 lg:py-9 space-y-2 shadow-[0_18px_50px_rgba(0,0,0,0.3)]">
+      {/* Two-Column Textbook Reading Layout (Desktop xl+: Wide Interactive Canvas + Sticky Right TOC Rail) */}
+      <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_230px] 2xl:grid-cols-[minmax(0,1fr)_248px] xl:gap-6 xl:items-start">
+        <article className="min-w-0 rounded-2xl bg-[#0D1415]/95 border border-[rgba(150,190,185,0.14)] px-4 py-5 sm:px-8 sm:py-8 lg:px-10 lg:py-9 space-y-2 shadow-[0_18px_50px_rgba(0,0,0,0.3)]">
           {blocks.map((block, idx) => (
             <MarkdownBlockView
               key={idx}
