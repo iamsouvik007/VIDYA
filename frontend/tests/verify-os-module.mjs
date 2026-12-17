@@ -23,6 +23,8 @@ async function runTests() {
     const revMod = await vite.ssrLoadModule('/src/content/operating-systems/revisions.ts');
     const qaMod = await vite.ssrLoadModule('/src/content/operating-systems/examQa.ts');
     const pyqMod = await vite.ssrLoadModule('/src/content/operating-systems/pyq/index.ts');
+    const mdBlocksMod = await vite.ssrLoadModule('/src/components/workspace/osMarkdownBlocks.tsx');
+    const bookPagMod = await vite.ssrLoadModule('/src/components/workspace/bookPagination.ts');
     const questMod = await vite.ssrLoadModule('/src/content/operating-systems/knowledgeQuest.ts');
     const progMod = await vite.ssrLoadModule('/src/services/learningProgress.ts');
 
@@ -211,10 +213,45 @@ async function runTests() {
     assert.equal(algoMod.simulateDiskScheduling(q10, 100, 199, 'up', 'look').totalHeadMovement, 251);
     assert.equal(algoMod.simulateDiskScheduling(q10, 100, 199, 'up', 'clook').totalHeadMovement, 317);
 
+    // 6. Priority Scheduling Verification (Non-Preemptive & Preemptive)
+    const prioSet = [
+      { id: 'P1', arrivalTime: 0, burstTime: 6, priority: 3 },
+      { id: 'P2', arrivalTime: 1, burstTime: 4, priority: 1 },
+      { id: 'P3', arrivalTime: 2, burstTime: 5, priority: 2 },
+    ];
+    const prioNp = algoMod.simulateCpuScheduling(prioSet, 'priority');
+    assert.equal(prioNp.totalTime, 15);
+    assert.equal(prioNp.gantt[0].processId, 'P1');
+    const prioPre = algoMod.simulateCpuScheduling(prioSet, 'priority_preemptive');
+    assert.equal(prioPre.totalTime, 15);
+    assert.equal(prioPre.gantt[1].processId, 'P2', 'Preemptive Priority must preempt P1 at t=1 for P2(prio=1)');
+
+    // 7. Book Mode Semantic Pagination Verification across all 56 OS lessons
+    let totalDesktopPages = 0;
+    for (const lesson of ALL_OS_LESSONS) {
+      const md = await courseMod.loadOSLessonMarkdown(lesson);
+      const blocks = mdBlocksMod.parseMarkdownBlocks(md);
+      for (const bucket of ['desktop', 'tablet', 'mobile']) {
+        const result = bookPagMod.paginateLessonBlocks(blocks, lesson.title, bucket);
+        assert.ok(result.pages.length >= 1, `${lesson.id} (${bucket}) produced 0 pages`);
+        for (const page of result.pages) {
+          assert.ok(page.blocks.length >= 1, `${lesson.id} page ${page.pageNumber} is empty`);
+          const lastBlock = page.blocks[page.blocks.length - 1];
+          assert.notEqual(
+            lastBlock.type,
+            'heading',
+            `${lesson.id} (${bucket}) page ${page.pageNumber} has orphaned trailing heading: ${lastBlock.text}`
+          );
+        }
+        if (bucket === 'desktop') totalDesktopPages += result.pages.length;
+      }
+    }
+
     console.log('ALL_OS_MODULE_INTEGRITY_TESTS_PASSED', {
       units: OS_COURSE.units.length,
       hours: totalHours,
       lessons: ALL_OS_LESSONS.length,
+      bookDesktopPagesTotal: totalDesktopPages,
       questStages: questMod.KNOWLEDGE_QUEST_UNITS.length * 5,
       quizQuestions: quizMod.ALL_OS_QUIZ_QUESTIONS.length,
       examQa: qaMod.ALL_OS_EXAM_QA.length,

@@ -33,6 +33,17 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
   const [copied, setCopied] = useState(false);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const autosaveTimerRef = useRef<number | null>(null);
+  const latestDraftRef = useRef<{
+    noteId?: string;
+    title: string;
+    content: string;
+    dirty: boolean;
+  }>({
+    noteId: activeNote?.noteId,
+    title,
+    content,
+    dirty: false,
+  });
 
   // Sync draft only when user explicitly selects another lesson or switches notes
   const selectNote = (noteId: string | null) => {
@@ -43,22 +54,45 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
       if (target) {
         setTitle(target.title);
         setContent(target.content);
+        latestDraftRef.current = {
+          noteId: target.noteId,
+          title: target.title,
+          content: target.content,
+          dirty: false,
+        };
         setSaveLabel(`Loaded saved note (${new Date(target.updatedAt).toLocaleTimeString()})`);
         return;
       }
     }
-    setTitle(`${lesson.lessonNumber}. ${lesson.title} — New Note`);
+    const blankTitle = `${lesson.lessonNumber}. ${lesson.title} — New Note`;
+    setTitle(blankTitle);
     setContent('');
+    latestDraftRef.current = {
+      noteId: undefined,
+      title: blankTitle,
+      content: '',
+      dirty: false,
+    };
     setSaveLabel('');
   };
 
   useEffect(() => {
+    const flushRef = latestDraftRef;
     return () => {
       if (autosaveTimerRef.current) {
         window.clearTimeout(autosaveTimerRef.current);
       }
+      const pending = flushRef.current;
+      if (pending.dirty && (pending.content.trim() || pending.title.trim())) {
+        upsertNote({
+          noteId: pending.noteId,
+          title: pending.title,
+          content: pending.content,
+        });
+        pending.dirty = false;
+      }
     };
-  }, []);
+  }, [upsertNote]);
 
   const persistDraft = (nextTitle: string, nextContent: string, forceNew = false) => {
     if (!nextContent.trim() && !nextTitle.trim()) return;
@@ -68,10 +102,22 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
       content: nextContent,
     });
     setSelectedNoteId(saved.noteId);
+    latestDraftRef.current = {
+      noteId: saved.noteId,
+      title: saved.title,
+      content: saved.content,
+      dirty: false,
+    };
     setSaveLabel(`Saved at ${new Date(saved.updatedAt).toLocaleTimeString()}`);
   };
 
   const scheduleAutosave = (nextTitle: string, nextContent: string) => {
+    latestDraftRef.current = {
+      noteId: activeNote?.noteId,
+      title: nextTitle,
+      content: nextContent,
+      dirty: true,
+    };
     if (autosaveTimerRef.current) window.clearTimeout(autosaveTimerRef.current);
     setSaveLabel('Saving...');
     autosaveTimerRef.current = window.setTimeout(() => {

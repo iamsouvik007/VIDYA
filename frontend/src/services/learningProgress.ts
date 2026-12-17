@@ -70,6 +70,14 @@ export interface DailyActivityRecord {
   minutesStudied: number;
 }
 
+export interface LessonReadingProgress {
+  scrollPct: number;
+  bookPage: number;
+  highestBookPage: number;
+  totalBookPages: number;
+  lastMode?: 'scroll' | 'book';
+}
+
 export interface LearningProgressStateV2 {
   schemaVersion: 2;
   migratedFromV1: boolean;
@@ -81,6 +89,7 @@ export interface LearningProgressStateV2 {
   studiedQuestionIds: string[];
   bookmarkedQuestionIds: string[];
   pyqStatuses: Record<string, PYQStudyStatus>;
+  readingProgress: Record<string, LessonReadingProgress>;
   quizHistory: QuizAttempt[];
   quizScores: Record<string, LessonQuizRecord>;
   flashcardReviews: Record<string, FlashcardReviewState>;
@@ -113,6 +122,7 @@ export function createInitialProgressStateV2(migratedFromV1 = false): LearningPr
     studiedQuestionIds: [],
     bookmarkedQuestionIds: [],
     pyqStatuses: {},
+    readingProgress: {},
     quizHistory: [],
     quizScores: {},
     flashcardReviews: {},
@@ -246,6 +256,10 @@ function readProgressState(): LearningProgressStateV2 {
         pyqStatuses:
           parsed.pyqStatuses && typeof parsed.pyqStatuses === 'object'
             ? parsed.pyqStatuses
+            : {},
+        readingProgress:
+          parsed.readingProgress && typeof parsed.readingProgress === 'object'
+            ? parsed.readingProgress
             : {},
         quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
         quizScores: parsed.quizScores && typeof parsed.quizScores === 'object' ? parsed.quizScores : {},
@@ -513,6 +527,76 @@ export function useLearningProgress() {
     [updateState]
   );
 
+  /**
+   * Tracks scroll reading %, current book page, and highest book page reached WITHOUT
+   * falsely auto-completing the lesson.
+   */
+  const updateLessonReadingProgress = useCallback(
+    (
+      lessonId: string,
+      patch: {
+        scrollPct?: number;
+        bookPage?: number;
+        totalBookPages?: number;
+        lastMode?: 'scroll' | 'book';
+      }
+    ) => {
+      updateState((prev) => {
+        const existing = prev.readingProgress[lessonId] ?? {
+          scrollPct: 0,
+          bookPage: 1,
+          highestBookPage: 1,
+          totalBookPages: 1,
+          lastMode: 'scroll' as const,
+        };
+        const nextTotal = Math.max(
+          1,
+          patch.totalBookPages ?? existing.totalBookPages ?? 1
+        );
+        const nextBookPage = Math.max(
+          1,
+          Math.min(nextTotal, patch.bookPage ?? existing.bookPage ?? 1)
+        );
+        const nextHighestBookPage = Math.max(
+          existing.highestBookPage ?? 1,
+          nextBookPage
+        );
+        const bookRatioPct =
+          nextTotal > 1 ? Math.round((nextHighestBookPage / nextTotal) * 100) : 0;
+        const nextScrollPct = Math.min(
+          100,
+          Math.max(existing.scrollPct ?? 0, patch.scrollPct ?? 0, bookRatioPct)
+        );
+        const nextMode = patch.lastMode ?? existing.lastMode;
+
+        if (
+          existing.scrollPct === nextScrollPct &&
+          existing.bookPage === nextBookPage &&
+          existing.highestBookPage === nextHighestBookPage &&
+          existing.totalBookPages === nextTotal &&
+          existing.lastMode === nextMode
+        ) {
+          return prev;
+        }
+
+        return {
+          ...prev,
+          readingProgress: {
+            ...prev.readingProgress,
+            [lessonId]: {
+              scrollPct: nextScrollPct,
+              bookPage: nextBookPage,
+              highestBookPage: nextHighestBookPage,
+              totalBookPages: nextTotal,
+              lastMode: nextMode,
+            },
+          },
+        };
+      });
+    },
+    [updateState]
+  );
+
   const recordFlashcardReview = useCallback(
     (cardId: string, status: 'known' | 'needs-revision') => {
       updateState((prev) => {
@@ -758,6 +842,7 @@ export function useLearningProgress() {
     toggleExamQuestionStudied,
     toggleExamQuestionBookmarked,
     setPyqStudyStatus,
+    updateLessonReadingProgress,
     recordFlashcardReview,
     recordQuizAttempt,
     recordQuestStageAttempt,

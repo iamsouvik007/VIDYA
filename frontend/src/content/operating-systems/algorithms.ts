@@ -1,11 +1,18 @@
 // Deterministic, testable Operating Systems algorithm engines for interactive simulators.
 
-export type CpuSchedulingAlgorithm = 'fcfs' | 'sjf' | 'srtf' | 'rr';
+export type CpuSchedulingAlgorithm =
+  | 'fcfs'
+  | 'sjf'
+  | 'srtf'
+  | 'rr'
+  | 'priority'
+  | 'priority_preemptive';
 
 export interface CpuProcessInput {
   id: string;
   arrivalTime: number;
   burstTime: number;
+  priority?: number;
 }
 
 export interface GanttSegment {
@@ -18,6 +25,7 @@ export interface CpuProcessResult {
   id: string;
   arrivalTime: number;
   burstTime: number;
+  priority: number;
   completionTime: number;
   turnaroundTime: number;
   waitingTime: number;
@@ -62,6 +70,7 @@ export function simulateCpuScheduling(
       id: p.id.trim() || `P${idx + 1}`,
       arrivalTime: Math.floor(p.arrivalTime),
       burstTime: Math.floor(p.burstTime),
+      priority: Number.isFinite(p.priority) ? Math.floor(p.priority!) : 1,
       order: idx,
     }));
 
@@ -171,6 +180,73 @@ export function simulateCpuScheduling(
         finished += 1;
       }
     }
+  } else if (algorithm === 'priority') {
+    const done = new Array<boolean>(cleanInputs.length).fill(false);
+    let finished = 0;
+    let t = 0;
+    while (finished < cleanInputs.length) {
+      const ready = cleanInputs
+        .map((_, i) => i)
+        .filter((i) => !done[i] && cleanInputs[i].arrivalTime <= t);
+      if (ready.length === 0) {
+        const nextArrival = Math.min(
+          ...cleanInputs.filter((_, i) => !done[i]).map((p) => p.arrivalTime)
+        );
+        gantt.push({ processId: 'IDLE', start: t, end: nextArrival });
+        t = nextArrival;
+        continue;
+      }
+      ready.sort((a, b) => {
+        if (cleanInputs[a].priority !== cleanInputs[b].priority) {
+          return cleanInputs[a].priority - cleanInputs[b].priority; // Lower number = higher priority
+        }
+        if (cleanInputs[a].arrivalTime !== cleanInputs[b].arrivalTime) {
+          return cleanInputs[a].arrivalTime - cleanInputs[b].arrivalTime;
+        }
+        return cleanInputs[a].order - cleanInputs[b].order;
+      });
+      const chosen = ready[0];
+      firstStart[chosen] = t;
+      t += cleanInputs[chosen].burstTime;
+      completion[chosen] = t;
+      done[chosen] = true;
+      finished += 1;
+      gantt.push({ processId: cleanInputs[chosen].id, start: firstStart[chosen], end: t });
+    }
+  } else if (algorithm === 'priority_preemptive') {
+    let finished = 0;
+    let t = 0;
+    while (finished < cleanInputs.length) {
+      const ready = cleanInputs
+        .map((_, i) => i)
+        .filter((i) => remaining[i] > 0 && cleanInputs[i].arrivalTime <= t);
+      if (ready.length === 0) {
+        const nextArrival = Math.min(
+          ...cleanInputs.filter((_, i) => remaining[i] > 0).map((p) => p.arrivalTime)
+        );
+        gantt.push({ processId: 'IDLE', start: t, end: nextArrival });
+        t = nextArrival;
+        continue;
+      }
+      ready.sort((a, b) => {
+        if (cleanInputs[a].priority !== cleanInputs[b].priority) {
+          return cleanInputs[a].priority - cleanInputs[b].priority;
+        }
+        if (cleanInputs[a].arrivalTime !== cleanInputs[b].arrivalTime) {
+          return cleanInputs[a].arrivalTime - cleanInputs[b].arrivalTime;
+        }
+        return cleanInputs[a].order - cleanInputs[b].order;
+      });
+      const chosen = ready[0];
+      if (firstStart[chosen] === -1) firstStart[chosen] = t;
+      gantt.push({ processId: cleanInputs[chosen].id, start: t, end: t + 1 });
+      remaining[chosen] -= 1;
+      t += 1;
+      if (remaining[chosen] === 0) {
+        completion[chosen] = t;
+        finished += 1;
+      }
+    }
   } else {
     // Round Robin
     const byArrival = cleanInputs
@@ -234,6 +310,7 @@ export function simulateCpuScheduling(
       id: p.id,
       arrivalTime: p.arrivalTime,
       burstTime: p.burstTime,
+      priority: p.priority,
       completionTime: ct,
       turnaroundTime: tat,
       waitingTime: wt,
