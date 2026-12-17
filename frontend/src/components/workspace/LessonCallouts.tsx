@@ -29,55 +29,49 @@ const CALLOUT_THEMES: Record<CalloutVariant, VariantTheme> = {
   concept: {
     label: 'Core Concept',
     accentHex: '#20C9B7',
-    badgeClass: 'bg-[#20C9B7]/14 text-[#5EEAD4] border-[rgba(32,201,183,0.32)]',
-    surfaceClass:
-      'bg-gradient-to-br from-[#20C9B7]/[0.08] via-[#0D1415] to-[#0B1213] border-y border-r border-y-[rgba(32,201,183,0.18)] border-r-[rgba(32,201,183,0.18)] hover:border-y-[rgba(32,201,183,0.32)]',
-    borderLeftClass: 'border-l-[3px] border-l-[#20C9B7]',
+    badgeClass: 'text-[#5EEAD4]',
+    surfaceClass: 'bg-[#090C0D] border border-white/[0.07] hover:border-white/[0.12]',
+    borderLeftClass: 'border-l-2 border-l-[#20C9B7]',
     Icon: Lightbulb,
   },
   takeaway: {
     label: 'Key Takeaway',
     accentHex: '#34D399',
-    badgeClass: 'bg-[#34D399]/14 text-[#6EE7B7] border-[rgba(52,211,153,0.32)]',
-    surfaceClass:
-      'bg-gradient-to-br from-[#34D399]/[0.08] via-[#0D1415] to-[#0B1213] border-y border-r border-y-[rgba(52,211,153,0.18)] border-r-[rgba(52,211,153,0.18)] hover:border-y-[rgba(52,211,153,0.32)]',
-    borderLeftClass: 'border-l-[3px] border-l-[#34D399]',
+    badgeClass: 'text-[#6EE7B7]',
+    surfaceClass: 'bg-[#090C0D] border border-white/[0.07] hover:border-white/[0.12]',
+    borderLeftClass: 'border-l-2 border-l-[#34D399]',
     Icon: CheckCircle2,
   },
   warning: {
     label: 'Common Mistake',
     accentHex: '#F87171',
-    badgeClass: 'bg-[#F87171]/14 text-[#FCA5A5] border-[rgba(248,113,113,0.32)]',
-    surfaceClass:
-      'bg-gradient-to-br from-[#F87171]/[0.08] via-[#0D1415] to-[#130D0E] border-y border-r border-y-[rgba(248,113,113,0.2)] border-r-[rgba(248,113,113,0.2)] hover:border-y-[rgba(248,113,113,0.34)]',
-    borderLeftClass: 'border-l-[3px] border-l-[#F87171]',
+    badgeClass: 'text-[#FCA5A5]',
+    surfaceClass: 'bg-[#090C0D] border border-white/[0.07] hover:border-white/[0.12]',
+    borderLeftClass: 'border-l-2 border-l-[#F87171]',
     Icon: AlertTriangle,
   },
   technical: {
     label: 'Technical Insight',
     accentHex: '#A78BFA',
-    badgeClass: 'bg-[#A78BFA]/14 text-[#C4B5FD] border-[rgba(167,139,250,0.32)]',
-    surfaceClass:
-      'bg-gradient-to-br from-[#A78BFA]/[0.08] via-[#0D1415] to-[#100E16] border-y border-r border-y-[rgba(167,139,250,0.2)] border-r-[rgba(167,139,250,0.2)] hover:border-y-[rgba(167,139,250,0.34)]',
-    borderLeftClass: 'border-l-[3px] border-l-[#A78BFA]',
+    badgeClass: 'text-[#C4B5FD]',
+    surfaceClass: 'bg-[#090C0D] border border-white/[0.07] hover:border-white/[0.12]',
+    borderLeftClass: 'border-l-2 border-l-[#A78BFA]',
     Icon: Cpu,
   },
   interview: {
     label: 'Interview Tip',
     accentHex: '#38BDF8',
-    badgeClass: 'bg-[#38BDF8]/14 text-[#7DD3FC] border-[rgba(56,189,248,0.32)]',
-    surfaceClass:
-      'bg-gradient-to-br from-[#38BDF8]/[0.08] via-[#0D1415] to-[#0B1218] border-y border-r border-y-[rgba(56,189,248,0.2)] border-r-[rgba(56,189,248,0.2)] hover:border-y-[rgba(56,189,248,0.34)]',
-    borderLeftClass: 'border-l-[3px] border-l-[#38BDF8]',
+    badgeClass: 'text-[#7DD3FC]',
+    surfaceClass: 'bg-[#090C0D] border border-white/[0.07] hover:border-white/[0.12]',
+    borderLeftClass: 'border-l-2 border-l-[#38BDF8]',
     Icon: GraduationCap,
   },
   example: {
     label: 'Real-World Example',
     accentHex: '#F4A261',
-    badgeClass: 'bg-[#F4A261]/14 text-[#FCD34D] border-[rgba(244,162,97,0.34)]',
-    surfaceClass:
-      'bg-gradient-to-br from-[#F4A261]/[0.08] via-[#0D1415] to-[#15110C] border-y border-r border-y-[rgba(244,162,97,0.2)] border-r-[rgba(244,162,97,0.2)] hover:border-y-[rgba(244,162,97,0.34)]',
-    borderLeftClass: 'border-l-[3px] border-l-[#F4A261]',
+    badgeClass: 'text-[#FCD34D]',
+    surfaceClass: 'bg-[#090C0D] border border-white/[0.07] hover:border-white/[0.12]',
+    borderLeftClass: 'border-l-2 border-l-[#F4A261]',
     Icon: Sparkles,
   },
 };
@@ -89,8 +83,8 @@ export interface LessonCalloutProps {
 }
 
 /**
- * Colour-coded semantic callout box engineered for effortless visual scanning
- * without sacrificing reading calm on Midnight Teal dark surfaces.
+ * Clean minimal callout block engineered for focused visual scanning
+ * on uniform deep-black surfaces.
  */
 export function LessonCallout({ variant, title, children }: LessonCalloutProps) {
   const theme = CALLOUT_THEMES[variant];
@@ -99,17 +93,17 @@ export function LessonCallout({ variant, title, children }: LessonCalloutProps) 
   return (
     <aside
       aria-label={title ?? theme.label}
-      className={`my-6 rounded-xl p-4 sm:p-5 ${theme.surfaceClass} ${theme.borderLeftClass} shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-colors duration-200 motion-reduce:transition-none`}
+      className={`my-5 rounded-xl p-4 sm:p-4.5 ${theme.surfaceClass} ${theme.borderLeftClass} transition-colors duration-150 motion-reduce:transition-none`}
     >
-      <div className="flex items-center gap-2 mb-2.5">
+      <div className="flex items-center gap-1.5 mb-2">
         <span
-          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[10.5px] font-mono font-bold uppercase tracking-wider ${theme.badgeClass}`}
+          className={`inline-flex items-center gap-1.5 text-[11px] font-mono font-medium uppercase tracking-wider ${theme.badgeClass}`}
         >
           <Icon size={12.5} />
           <span>{title ?? theme.label}</span>
         </span>
       </div>
-      <div className="space-y-2 text-[15px] sm:text-[16px] text-[#E3ECEB] leading-[1.72]">
+      <div className="space-y-2 text-[15px] sm:text-[15.5px] text-[#D7E2E1] leading-[1.72]">
         {children}
       </div>
     </aside>

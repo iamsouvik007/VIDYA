@@ -48,7 +48,7 @@ export const PageReplacementSimulator: React.FC<{ lessonId?: string }> = ({ less
   );
 
   return (
-    <div className="my-6 rounded-2xl border border-[#38BDF8]/30 bg-[#0D1618]/90 p-5 shadow-lg">
+    <div className="my-5 rounded-xl border border-white/[0.08] bg-[#080B0C] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#38BDF8]/15 text-[#38BDF8]">

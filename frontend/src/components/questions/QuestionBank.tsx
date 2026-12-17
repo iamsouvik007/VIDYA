@@ -118,31 +118,31 @@ export const QuestionBank: React.FC<QuestionBankProps> = ({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-[#20C9B7]/25 bg-[#101819]/90 p-5">
+      <div className="rounded-xl border border-white/[0.08] bg-[#080B0C] p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#20C9B7]/35 bg-[#20C9B7]/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#36E0CC]">
-              <GraduationCap className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-1.5 rounded-md border border-[#20C9B7]/25 bg-[#20C9B7]/10 px-2 py-0.5 text-[10.5px] font-mono font-medium uppercase tracking-wider text-[#36E0CC]">
+              <GraduationCap className="h-3 w-3" />
               <span>MAKAUT &amp; WBUT Master PYQ Bank · {unit.unitNumber}</span>
             </div>
-            <h2 className="mt-2 font-display text-xl font-bold text-[#F5F7F7]">
+            <h2 className="mt-2 font-display text-lg font-medium text-[#F5F7F7]">
               Questions &amp; Exam Answers — {lesson.title}
             </h2>
-            <p className="mt-1 text-xs text-[#A3B1B0]">
+            <p className="mt-1 text-xs text-[#8E9F9E]">
               All canonical PYQs &amp; syllabus practice answers mapped to this topic, preserving exam years, marks, and repetition records.
             </p>
           </div>
 
           <div className="flex flex-wrap gap-2.5">
-            <div className="rounded-xl border border-white/10 bg-[#142021] px-3.5 py-2 text-right">
-              <div className="text-[10.5px] text-[#748483]">Scope Pool</div>
-              <div className="font-mono text-sm font-bold text-[#36E0CC]">
+            <div className="rounded-lg border border-white/[0.08] bg-[#050606] px-3 py-1.5 text-right">
+              <div className="text-[10px] text-[#6B7A79]">Scope Pool</div>
+              <div className="font-mono text-xs font-medium text-[#36E0CC]">
                 {pool.length} Qs ({repeatedCount} Repeated)
               </div>
             </div>
-            <div className="rounded-xl border border-white/10 bg-[#142021] px-3.5 py-2 text-right">
-              <div className="text-[10.5px] text-[#748483]">Studied / Mastered</div>
-              <div className="font-mono text-sm font-bold text-[#34D399]">
+            <div className="rounded-lg border border-white/[0.08] bg-[#050606] px-3 py-1.5 text-right">
+              <div className="text-[10px] text-[#6B7A79]">Studied / Mastered</div>
+              <div className="font-mono text-xs font-medium text-[#34D399]">
                 {studiedOrMasteredCount} / {pool.length}
               </div>
             </div>

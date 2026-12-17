@@ -283,35 +283,35 @@ export const BookModeReader: React.FC<BookModeReaderProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={`Book Mode: ${lesson.title}`}
-      className="fixed inset-0 z-50 flex flex-col bg-[#080D0E] text-[#F5F7F7] antialiased"
+      className="fixed inset-0 z-50 flex flex-col bg-[#050606] text-[#F5F7F7] antialiased"
     >
       {/* Compact Book Mode Top Toolbar */}
-      <header className="relative z-20 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-[rgba(150,190,185,0.14)] bg-[#0D1415]/95 px-3 sm:px-6 backdrop-blur-md">
+      <header className="relative z-20 flex h-13 shrink-0 items-center justify-between gap-3 border-b border-white/[0.06] bg-[#050606]/95 px-3 sm:px-6 backdrop-blur-md">
         <div className="flex min-w-0 items-center gap-2.5">
           <button
             type="button"
             onClick={() => void handleExitBookMode()}
             aria-label="Exit Book Mode"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[rgba(150,190,185,0.2)] bg-[#142021] px-3 py-1.5 text-xs font-display font-bold text-[#F5F7F7] hover:border-[#20C9B7] hover:text-[#36E0CC] transition-colors cursor-pointer shrink-0"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#0A0D0E] px-2.5 text-xs font-medium text-[#E2ECEB] hover:border-[#20C9B7]/45 hover:text-[#36E0CC] transition-colors cursor-pointer shrink-0"
           >
             <X size={14} />
             <span className="hidden sm:inline">Exit Book Mode</span>
           </button>
 
-          <div className="min-w-0 border-l border-[rgba(150,190,185,0.14)] pl-3">
-            <div className="truncate font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#20C9B7]">
+          <div className="min-w-0 border-l border-white/[0.07] pl-3">
+            <div className="truncate font-mono text-[10.5px] font-normal uppercase tracking-wider text-[#20C9B7]">
               {unit.unitNumber} · Lesson {lesson.lessonNumber}
             </div>
-            <div className="truncate font-display text-xs sm:text-sm font-bold text-[#F5F7F7]">
+            <div className="truncate font-display text-xs sm:text-sm font-medium text-[#F5F7F7]">
               {lesson.title}
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           <span
             aria-live="polite"
-            className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[rgba(32,201,183,0.28)] bg-[#142021] px-3 py-1 font-mono text-[11px] text-[#5EEAD4] tabular-nums"
+            className="hidden md:inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#0A0D0E] px-2.5 font-mono text-[11px] font-normal text-[#8E9F9E] tabular-nums"
           >
             Page {paddedPage} / {paddedTotal} · {readPct}% read
           </span>
@@ -322,10 +322,10 @@ export const BookModeReader: React.FC<BookModeReaderProps> = ({
               onClick={() => setTocOpen((v) => !v)}
               aria-expanded={tocOpen}
               aria-label="Toggle chapter contents"
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+              className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors cursor-pointer ${
                 tocOpen
-                  ? 'border-[#20C9B7] bg-[#142929] text-[#5EEAD4]'
-                  : 'border-[rgba(150,190,185,0.18)] bg-[#101819] text-[#A3B1B0] hover:text-[#F5F7F7]'
+                  ? 'border-[#20C9B7]/40 bg-[#20C9B7]/12 text-[#36E0CC]'
+                  : 'border-white/[0.08] bg-[#0A0D0E] text-[#8E9F9E] hover:text-[#F5F7F7]'
               }`}
             >
               <ListChecks size={14} />
@@ -338,7 +338,7 @@ export const BookModeReader: React.FC<BookModeReaderProps> = ({
             onClick={() => void toggleFullscreen()}
             aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter browser fullscreen'}
             title={isFullscreen ? 'Exit fullscreen' : 'Enter browser fullscreen'}
-            className="rounded-xl border border-[rgba(150,190,185,0.18)] bg-[#101819] p-2 text-[#A3B1B0] hover:border-[#20C9B7]/45 hover:text-[#F5F7F7] transition-colors cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-[#0A0D0E] text-[#8E9F9E] hover:border-white/[0.16] hover:text-[#F5F7F7] transition-colors cursor-pointer"
           >
             {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
           </button>
@@ -346,7 +346,7 @@ export const BookModeReader: React.FC<BookModeReaderProps> = ({
 
         {/* Optional Internal Book Table of Contents Popover */}
         {tocOpen && (
-          <div className="absolute right-3 top-16 z-30 w-80 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[rgba(32,201,183,0.3)] bg-[#0D1415]/98 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-md">
+          <div className="absolute right-3 top-15 z-30 w-80 max-w-[calc(100vw-1.5rem)] rounded-xl border border-white/[0.1] bg-[#0A0D0E]/98 p-4 shadow-2xl backdrop-blur-md">
             <div className="flex items-center justify-between border-b border-[rgba(150,190,185,0.14)] pb-2.5">
               <span className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#20C9B7]">
                 <BookOpen size={13} />
@@ -411,7 +411,7 @@ export const BookModeReader: React.FC<BookModeReaderProps> = ({
                 ease: [0.22, 1, 0.36, 1],
               }}
               onAnimationComplete={() => setIsTurning(false)}
-              className="relative min-h-[calc(100vh-12.5rem)] rounded-2xl border border-[rgba(150,190,185,0.16)] bg-gradient-to-br from-[#0F1718] via-[#0D1415] to-[#0A1011] px-5 py-6 sm:px-10 sm:py-8 shadow-[0_24px_64px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.05)]"
+              className="relative min-h-[calc(100vh-12.5rem)] rounded-xl border border-white/[0.08] bg-[#080B0C] px-5 py-6 sm:px-10 sm:py-8"
             >
               {/* Subtle Spine / Binding Highlight Line on Left Edge */}
               <div
@@ -450,7 +450,7 @@ export const BookModeReader: React.FC<BookModeReaderProps> = ({
       </div>
 
       {/* Bottom Book Navigation Footer */}
-      <footer className="relative z-20 shrink-0 border-t border-[rgba(150,190,185,0.14)] bg-[#0D1415]/95 backdrop-blur-md">
+      <footer className="relative z-20 shrink-0 border-t border-white/[0.06] bg-[#050606]/95 backdrop-blur-md">
         <div className="h-[2.5px] w-full bg-[#101819]">
           <div
             className="h-full bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] transition-all duration-200 motion-reduce:transition-none"

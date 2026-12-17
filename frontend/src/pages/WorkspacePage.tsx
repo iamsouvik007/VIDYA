@@ -7,7 +7,6 @@ import {
   Bookmark,
   BookOpen,
   CheckCircle2,
-  Coins,
   Maximize2,
   Minimize2,
   Trophy,
@@ -57,7 +56,6 @@ export default function WorkspacePage() {
   const {
     state,
     streakDays,
-    coinBalance,
     touchLesson,
     toggleComplete,
     toggleBookmark,
@@ -90,6 +88,41 @@ export default function WorkspacePage() {
   const [mdxCache, setMdxCache] = useState<Record<string, CachedNoteEntry>>({});
   const [liveScrollByLesson, setLiveScrollByLesson] = useState<Record<string, number>>({});
   const mainScrollRef = useRef<HTMLElement>(null);
+  const pointerGlowRef = useRef<HTMLDivElement>(null);
+  const glowFrameRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (glowFrameRef.current !== null) {
+        window.cancelAnimationFrame(glowFrameRef.current);
+      }
+    };
+  }, []);
+
+  const handleWorkspacePointerMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (!pointerGlowRef.current || typeof window === 'undefined') return;
+    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isFinePointer || prefersReduced) return;
+
+    const x = e.clientX;
+    const y = e.clientY;
+    if (glowFrameRef.current !== null) {
+      window.cancelAnimationFrame(glowFrameRef.current);
+    }
+    glowFrameRef.current = window.requestAnimationFrame(() => {
+      if (!pointerGlowRef.current) return;
+      pointerGlowRef.current.style.setProperty('--glow-x', `${x}px`);
+      pointerGlowRef.current.style.setProperty('--glow-y', `${y}px`);
+      pointerGlowRef.current.style.opacity = '1';
+    });
+  };
+
+  const handleWorkspacePointerLeave = () => {
+    if (pointerGlowRef.current) {
+      pointerGlowRef.current.style.opacity = '0';
+    }
+  };
 
   const currentNoteEntry = mdxCache[activeLesson.id];
   const mdxLoading = !currentNoteEntry;
@@ -188,7 +221,6 @@ export default function WorkspacePage() {
   const persistedReading = state.readingProgress[activeLesson.id];
   const currentScrollPct = liveScrollByLesson[activeLesson.id] ?? 0;
   const highestReadPct = Math.max(persistedReading?.scrollPct ?? 0, currentScrollPct);
-  const canonicalReadMinutes = activeLesson.estimatedMinutes;
 
   const lessonQuestionsCount = getQuizQuestionsForLesson(activeLesson.id).length;
   const lessonExamQaCount = getPyqsForLesson(activeLesson.id).length;
@@ -197,7 +229,7 @@ export default function WorkspacePage() {
   const isBookActive = bookMode && !isQuestMode && activeTab === 'theory' && !mdxLoading && !mdxError;
 
   return (
-    <div className="h-screen bg-[#080D0E] text-[#F5F7F7] flex flex-col overflow-hidden antialiased selection:bg-[#20C9B7]/25 selection:text-[#36E0CC]">
+    <div className="h-screen bg-[#050606] text-[#F5F7F7] flex flex-col overflow-hidden antialiased selection:bg-[#20C9B7]/25 selection:text-[#36E0CC]">
       {isBookActive && (
         <BookModeReader
           key={`book-${activeLesson.id}`}
@@ -278,43 +310,56 @@ export default function WorkspacePage() {
             <main
               ref={mainScrollRef}
               onScroll={handleNotesScroll}
-              className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden bg-[#080D0E]"
+              onMouseMove={handleWorkspacePointerMove}
+              onMouseLeave={handleWorkspacePointerLeave}
+              className="relative flex-1 min-w-0 overflow-y-auto overflow-x-hidden bg-[#050606]"
             >
-              {/* Sticky Workspace Sub-Bar: Reading Progress + Top-Right Icon Mode Capsule + Separate Quest Action */}
+              {/* Subtle Pointer-Follow Ambient Glow on Desktop (Touch-Disabled, Zero Rerenders) */}
+              <div
+                ref={pointerGlowRef}
+                aria-hidden="true"
+                className="pointer-events-none fixed inset-0 z-0 opacity-0 transition-opacity duration-500 motion-reduce:hidden"
+                style={{
+                  background:
+                    'radial-gradient(620px circle at var(--glow-x, 50%) var(--glow-y, 35%), rgba(32, 201, 183, 0.055), rgba(32, 201, 183, 0.015) 45%, transparent 72%)',
+                }}
+              />
+
+              {/* Compact Top-Right Utility Toolbar (Aligned to Far-Right Corner) */}
               {!isQuestMode && (
-                <div className="sticky top-0 z-20 border-b border-[rgba(150,190,185,0.12)] bg-[#080D0E]/92 backdrop-blur-md">
+                <div className="sticky top-0 z-20 border-b border-white/[0.06] bg-[#050606]/92 backdrop-blur-md">
                   {activeTab === 'theory' && (
-                    <div className="h-[2.5px] w-full bg-[#101819]">
+                    <div className="h-[2px] w-full bg-white/[0.04]">
                       <div
-                        className="h-full bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] transition-all duration-150 motion-reduce:transition-none"
+                        className="h-full bg-[#20C9B7] transition-all duration-150 motion-reduce:transition-none"
                         style={{ width: `${highestReadPct}%` }}
                       />
                     </div>
                   )}
 
-                  <div className="mx-auto flex w-full max-w-[1360px] flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
-                    {/* Left: Context + Progress Readout */}
-                    <div className="flex min-w-0 items-center gap-3 text-[11px] font-mono text-[#889B9A]">
-                      <span className="truncate font-semibold text-[#CBD8D7]">
+                  <div className="flex w-full items-center justify-between gap-2 px-4 py-1.5 sm:px-6 lg:px-8">
+                    {/* Left: Subtle Lesson & Scroll Indicator */}
+                    <div className="flex min-w-0 items-center gap-2.5 text-[11px] font-mono font-normal text-[#6B7A79]">
+                      <span className="truncate text-[#8E9F9E]">
                         {activeUnit.unitNumber} · L{activeLesson.lessonNumber}
                       </span>
                       {activeTab === 'theory' && (
                         <>
-                          <span className="text-[#515F5E]">|</span>
-                          <span className="tabular-nums text-[#36E0CC]">
-                            Scroll: {currentScrollPct}% · Highest: {highestReadPct}%
+                          <span className="text-[#364140]">/</span>
+                          <span className="tabular-nums text-[#748483]">
+                            {currentScrollPct}%
                             {persistedReading && persistedReading.totalBookPages > 1
-                              ? ` · Book p.${persistedReading.highestBookPage}/${persistedReading.totalBookPages}`
+                              ? ` · p.${persistedReading.highestBookPage}/${persistedReading.totalBookPages}`
                               : ''}
                           </span>
                         </>
                       )}
                     </div>
 
-                    {/* Right: Theory-Only Toolbar (Book Mode + Focus) + Compact 5-Mode Icon Capsule + Quest */}
-                    <div className="flex flex-wrap items-center justify-end gap-2.5 ml-auto">
+                    {/* Far-Right Utility Controls (Book Mode + Focus + 5 Learning Modes) */}
+                    <div className="flex items-center justify-end gap-1.5 ml-auto shrink-0">
                       {activeTab === 'theory' && (
-                        <div className="flex items-center gap-1.5 border-r border-[rgba(150,190,185,0.14)] pr-2.5">
+                        <div className="flex items-center gap-1 pr-1.5 mr-0.5 border-r border-white/[0.08]">
                           <div className="relative">
                             <button
                               type="button"
@@ -325,17 +370,16 @@ export default function WorkspacePage() {
                               onFocus={() => setBookTooltipOpen(true)}
                               onBlur={() => setBookTooltipOpen(false)}
                               aria-label="Read in Book Mode"
-                              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[rgba(32,201,183,0.34)] bg-[#142021] px-2.5 text-xs font-medium text-[#36E0CC] transition hover:border-[#36E0CC] hover:bg-[#192728] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#20C9B7] disabled:opacity-40 cursor-pointer"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-[#0A0D0E] text-[#8E9F9E] transition-colors hover:border-[#20C9B7]/45 hover:text-[#36E0CC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#20C9B7] disabled:opacity-40 cursor-pointer"
                             >
-                              <BookOpen size={15} />
-                              <span className="hidden md:inline">Book</span>
+                              <BookOpen size={14} />
                             </button>
                             {bookTooltipOpen && (
                               <div
                                 role="tooltip"
-                                className="pointer-events-none absolute left-1/2 top-full z-40 mt-2 -translate-x-1/2 whitespace-nowrap rounded-lg border border-[rgba(32,201,183,0.3)] bg-[#080D0E]/95 px-2.5 py-1 text-[11px] font-medium text-[#F5F7F7] shadow-lg"
+                                className="pointer-events-none absolute right-0 top-full z-40 mt-1.5 whitespace-nowrap rounded-lg border border-white/[0.12] bg-[#0A0D0E] px-2.5 py-1 text-[11px] font-normal text-[#F5F7F7] shadow-lg"
                               >
-                                Read in Book Mode
+                                Book Mode
                               </div>
                             )}
                           </div>
@@ -343,12 +387,12 @@ export default function WorkspacePage() {
                           <button
                             type="button"
                             onClick={() => setFocusMode((prev) => !prev)}
-                            title={focusMode ? 'Exit focus mode' : 'Toggle focus mode'}
-                            aria-label={focusMode ? 'Exit focus mode' : 'Toggle focus mode'}
-                            className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition-colors cursor-pointer ${
+                            title={focusMode ? 'Exit focus mode' : 'Focus mode'}
+                            aria-label={focusMode ? 'Exit focus mode' : 'Focus mode'}
+                            className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
                               focusMode
-                                ? 'border-[rgba(32,201,183,0.45)] bg-[#20C9B7]/15 text-[#36E0CC]'
-                                : 'border-[rgba(150,190,185,0.16)] bg-[#0D1415] text-[#A3B1B0] hover:text-[#F5F7F7]'
+                                ? 'border-[#20C9B7]/35 bg-[#20C9B7]/12 text-[#36E0CC]'
+                                : 'border-white/[0.08] bg-[#0A0D0E] text-[#8E9F9E] hover:text-[#F5F7F7] hover:border-white/[0.16]'
                             }`}
                           >
                             {focusMode ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
@@ -361,15 +405,13 @@ export default function WorkspacePage() {
                         onSelectTab={handleTabChange}
                         quizCount={lessonQuestionsCount}
                         qaCount={lessonExamQaCount}
-                        unitNumber={activeUnit.unitNumber}
-                        onOpenQuest={() => handleSelectKnowledgeQuest(activeUnit)}
                       />
                     </div>
                   </div>
                 </div>
               )}
 
-              <div className="px-4 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-7 pb-24">
+              <div className="relative z-10 px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8 pb-24">
                 <div
                   className={`mx-auto w-full space-y-6 ${
                     activeTab === 'theory' && !isQuestMode
@@ -396,29 +438,29 @@ export default function WorkspacePage() {
                     />
                   ) : (
                     <>
-                      {/* Lesson Identity Header */}
-                      <div className="space-y-4 pb-5 border-b border-[rgba(150,190,185,0.14)]">
-                        <div className="flex flex-wrap items-center justify-between gap-3">
+                      {/* Minimal Clean Lesson Header (Unit Eyebrow + Dominant Title + Mark Complete) */}
+                      <div className="pb-5 border-b border-white/[0.07]">
+                        <div className="flex flex-wrap items-start justify-between gap-4">
                           <div className="space-y-1.5 min-w-0">
-                            <div className="text-[11px] font-mono text-[#20C9B7] font-semibold">
-                              {activeUnit.unitNumber} · {activeUnit.title} ({activeUnit.teachingHours} hrs)
+                            <div className="text-[11px] font-mono font-normal text-[#20C9B7]">
+                              {activeUnit.unitNumber} · {activeUnit.title}
                             </div>
-                            <h1 className="font-display font-bold text-[26px] sm:text-[32px] lg:text-[36px] leading-[1.16] text-[#F5F7F7] tracking-tight">
+                            <h1 className="font-display font-semibold text-[26px] sm:text-[32px] lg:text-[35px] leading-[1.18] text-[#F5F7F7] tracking-tight">
                               Lesson {activeLesson.lessonNumber}: {activeLesson.title}
                             </h1>
                           </div>
 
-                          <div className="flex items-center gap-2 shrink-0">
+                          <div className="flex items-center gap-2 shrink-0 pt-1">
                             <button
                               type="button"
                               onClick={() => toggleComplete(activeLesson)}
-                              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-display font-bold border transition-all cursor-pointer ${
+                              className={`inline-flex h-8.5 items-center gap-1.5 px-3 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                                 isCompleted
-                                  ? 'bg-[#34D399]/16 border-[#34D399] text-[#6EE7B7]'
-                                  : 'bg-[#142021] border-[rgba(32,201,183,0.34)] text-[#36E0CC] hover:bg-[#192728]'
+                                  ? 'bg-[#34D399]/12 border-[#34D399]/40 text-[#6EE7B7]'
+                                  : 'bg-[#0A0D0E] border-white/[0.1] text-[#CBD8D7] hover:border-[#20C9B7]/45 hover:text-[#36E0CC]'
                               }`}
                             >
-                              <CheckCircle2 size={14} />
+                              <CheckCircle2 size={13.5} />
                               <span>{isCompleted ? 'Completed' : 'Mark Complete'}</span>
                             </button>
 
@@ -426,36 +468,15 @@ export default function WorkspacePage() {
                               type="button"
                               onClick={() => toggleBookmark(activeLesson.id)}
                               aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark lesson'}
-                              className={`p-2 rounded-xl border transition-colors cursor-pointer sm:hidden ${
+                              className={`inline-flex h-8.5 w-8.5 items-center justify-center rounded-lg border transition-colors cursor-pointer sm:hidden ${
                                 isBookmarked
-                                  ? 'bg-[#142021] border-[#36E0CC] text-[#36E0CC]'
-                                  : 'bg-[#0D1415] border-[rgba(150,190,185,0.15)] text-[#A3B1B0]'
+                                  ? 'bg-[#20C9B7]/12 border-[#20C9B7]/35 text-[#36E0CC]'
+                                  : 'bg-[#0A0D0E] border-white/[0.1] text-[#8E9F9E]'
                               }`}
                             >
-                              <Bookmark size={15} fill={isBookmarked ? 'currentColor' : 'none'} />
+                              <Bookmark size={14} fill={isBookmarked ? 'currentColor' : 'none'} />
                             </button>
                           </div>
-                        </div>
-
-                        {/* Accurate Lesson Progress & Reading Telemetry Strip */}
-                        <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-[#A3B1B0]">
-                          <span className="px-2.5 py-0.5 rounded-md bg-[#142021] text-[#36E0CC] border border-[rgba(32,201,183,0.28)]">
-                            {OS_COURSE.subjectCode} · MAKAUT 2023–24
-                          </span>
-                          <span className="tabular-nums">~{canonicalReadMinutes} min read</span>
-                          <span className="text-[#515F5E]">·</span>
-                          <span className="tabular-nums">
-                            {activeLesson.coreConcepts.length} concepts
-                          </span>
-                          <span className="text-[#515F5E]">·</span>
-                          <span className="tabular-nums text-[#5EEAD4]">
-                            Highest read: {highestReadPct}%
-                          </span>
-                          <span className="text-[#515F5E]">·</span>
-                          <span className="inline-flex items-center gap-1 text-[#FDBA74]">
-                            <Coins size={12} className="text-[#F4A261]" />
-                            {coinBalance} Coins
-                          </span>
                         </div>
                       </div>
 
@@ -491,12 +512,12 @@ export default function WorkspacePage() {
                             />
                           )}
 
-                          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[rgba(150,190,185,0.14)]">
+                          <div className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-white/[0.07]">
                             {prevLesson ? (
                               <button
                                 type="button"
                                 onClick={() => handleSelectLesson(prevLesson)}
-                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0D1415] hover:bg-[#142021] text-[#F5F7F7] border border-[rgba(150,190,185,0.16)] text-xs font-display font-bold transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#0A0D0E] hover:bg-white/[0.04] text-[#E2ECEB] border border-white/[0.08] text-xs font-medium transition-colors cursor-pointer"
                               >
                                 <ArrowLeft size={14} />
                                 <span>Prev: {prevLesson.title}</span>
@@ -509,10 +530,10 @@ export default function WorkspacePage() {
                               <button
                                 type="button"
                                 onClick={() => toggleComplete(activeLesson)}
-                                className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border text-xs font-display font-bold transition-all cursor-pointer ${
+                                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
                                   isCompleted
-                                    ? 'bg-[#34D399]/16 border-[#34D399] text-[#6EE7B7]'
-                                    : 'bg-[#142021] border-[rgba(150,190,185,0.18)] text-[#F5F7F7] hover:border-[#20C9B7]'
+                                    ? 'bg-[#34D399]/12 border-[#34D399]/40 text-[#6EE7B7]'
+                                    : 'bg-[#0A0D0E] border-white/[0.1] text-[#CBD8D7] hover:border-[#20C9B7]/45'
                                 }`}
                               >
                                 <CheckCircle2 size={14} />
@@ -523,7 +544,7 @@ export default function WorkspacePage() {
                                 <button
                                   type="button"
                                   onClick={() => handleSelectLesson(nextLesson)}
-                                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] text-[#080D0E] font-display font-bold text-xs shadow-md shadow-[#20C9B7]/20 hover:brightness-105 transition-all cursor-pointer"
+                                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#20C9B7] hover:bg-[#36E0CC] text-[#050606] font-medium text-xs transition-colors cursor-pointer"
                                 >
                                   <span>Next: {nextLesson.title}</span>
                                   <ArrowRight size={14} />
@@ -532,7 +553,7 @@ export default function WorkspacePage() {
                                 <button
                                   type="button"
                                   onClick={() => handleSelectKnowledgeQuest(activeUnit)}
-                                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#20C9B7] to-[#A78BFA] text-[#080D0E] font-display font-bold text-xs shadow-md hover:brightness-105 transition-all cursor-pointer"
+                                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#20C9B7]/16 border border-[#20C9B7]/40 hover:border-[#36E0CC] text-[#5EEAD4] font-medium text-xs transition-colors cursor-pointer"
                                 >
                                   <Trophy size={14} />
                                   <span>Start {activeUnit.unitNumber} Quest</span>

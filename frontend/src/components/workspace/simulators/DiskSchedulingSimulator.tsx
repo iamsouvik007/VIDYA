@@ -43,7 +43,7 @@ export const DiskSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lesso
   const xForTrack = (track: number) => 28 + (track / Math.max(1, result.maxCylinder)) * (svgWidth - 56);
 
   return (
-    <div className="my-6 rounded-2xl border border-[#F4A261]/30 bg-[#0D1618]/90 p-5 shadow-lg">
+    <div className="my-5 rounded-xl border border-white/[0.08] bg-[#080B0C] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4A261]/15 text-[#F4A261]">

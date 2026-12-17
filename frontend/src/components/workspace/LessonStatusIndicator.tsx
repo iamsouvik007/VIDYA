@@ -21,9 +21,9 @@ export default function LessonStatusIndicator({
       <span
         aria-label="Completed"
         title="Completed"
-        className={`w-[18px] h-[18px] rounded-full bg-[#22C55E] text-[#05120A] shadow-[0_0_8px_rgba(52,211,153,0.28)] flex items-center justify-center shrink-0 transition-transform duration-200 motion-reduce:transition-none ${className}`}
+        className={`w-4 h-4 rounded-full bg-[#22C55E]/90 text-[#050606] flex items-center justify-center shrink-0 transition-transform duration-150 motion-reduce:transition-none ${className}`}
       >
-        <Check size={11} strokeWidth={3} />
+        <Check size={10} strokeWidth={2.75} />
       </span>
     );
   }
@@ -33,9 +33,9 @@ export default function LessonStatusIndicator({
       <span
         aria-label="Active lesson"
         title="Active lesson"
-        className={`w-[18px] h-[18px] rounded-full bg-[#20C9B7]/20 border-[1.5px] border-[#36E0CC] text-[#36E0CC] shadow-[0_0_10px_rgba(54,224,204,0.35)] flex items-center justify-center shrink-0 transition-all duration-200 motion-reduce:transition-none ${className}`}
+        className={`w-4 h-4 rounded-full bg-[#20C9B7]/16 border border-[#20C9B7] text-[#36E0CC] flex items-center justify-center shrink-0 transition-colors duration-150 motion-reduce:transition-none ${className}`}
       >
-        <Play size={8.5} className="translate-x-[0.5px]" fill="currentColor" />
+        <Play size={7.5} className="translate-x-[0.5px]" fill="currentColor" />
       </span>
     );
   }
@@ -45,9 +45,9 @@ export default function LessonStatusIndicator({
       <span
         aria-label="Locked"
         title="Locked"
-        className={`w-[18px] h-[18px] rounded-full bg-[#101819] border border-[rgba(150,190,185,0.18)] text-[#515F5E] flex items-center justify-center shrink-0 ${className}`}
+        className={`w-4 h-4 rounded-full bg-[#0A0D0E] border border-white/[0.12] text-[#5B6968] flex items-center justify-center shrink-0 ${className}`}
       >
-        <Lock size={9.5} />
+        <Lock size={8.5} />
       </span>
     );
   }
@@ -56,7 +56,7 @@ export default function LessonStatusIndicator({
     <span
       aria-label="Not started"
       title="Not started"
-      className={`w-[18px] h-[18px] rounded-full border-[1.5px] border-[#4A5B5A] bg-[#080D0E]/60 group-hover:border-[#20C9B7]/55 transition-colors duration-200 motion-reduce:transition-none shrink-0 ${className}`}
+      className={`w-4 h-4 rounded-full border border-[#364140] bg-transparent group-hover:border-[#20C9B7]/50 transition-colors duration-150 motion-reduce:transition-none shrink-0 ${className}`}
     />
   );
 }

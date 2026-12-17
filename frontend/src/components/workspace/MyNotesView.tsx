@@ -201,17 +201,17 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-[#20C9B7]/25 bg-[#101819]/90 p-5">
+      <div className="rounded-xl border border-white/[0.08] bg-[#080B0C] p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#20C9B7]/35 bg-[#20C9B7]/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#36E0CC]">
-              <NotebookPen className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-1.5 rounded-md border border-[#20C9B7]/25 bg-[#20C9B7]/10 px-2 py-0.5 text-[10.5px] font-mono font-medium uppercase tracking-wider text-[#36E0CC]">
+              <NotebookPen className="h-3 w-3" />
               <span>Local Browser Study Notebook</span>
             </div>
-            <h2 className="mt-2 font-display text-xl font-bold text-[#F5F7F7]">
+            <h2 className="mt-2 font-display text-lg font-medium text-[#F5F7F7]">
               My Notes — {lesson.title}
             </h2>
-            <p className="mt-0.5 text-xs text-[#A3B1B0]">
+            <p className="mt-0.5 text-xs text-[#8E9F9E]">
               Stored locally inside this browser (`localStorage`) with automatic saving, search, and Markdown export.
             </p>
           </div>
@@ -235,7 +235,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
               setSaveStatus('saved');
               setLastSavedTime(new Date(created.createdAt).toLocaleTimeString());
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#20C9B7] px-3.5 py-2 text-xs font-bold text-[#080D0E] transition hover:bg-[#36E0CC] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#20C9B7] px-3.5 py-2 text-xs font-medium text-[#050606] transition hover:bg-[#36E0CC] cursor-pointer"
           >
             <FilePlus2 className="h-4 w-4" />
             <span>New Note</span>
@@ -245,7 +245,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
 
       <div className="grid gap-5 lg:grid-cols-[260px_1fr]">
         {/* Searchable Lesson Notes List */}
-        <aside className="rounded-2xl border border-white/10 bg-[#101819] p-3 space-y-2.5">
+        <aside className="rounded-xl border border-white/[0.08] bg-[#080B0C] p-3 space-y-2.5">
           <div className="flex items-center justify-between px-1">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-[#748483]">
               Lesson Notes ({lessonNotes.length})
@@ -302,7 +302,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
         </aside>
 
         {/* Single-Model Autosaving Markdown Editor */}
-        <div className="rounded-2xl border border-white/10 bg-[#0D1415] p-4 sm:p-5">
+        <div className="rounded-xl border border-white/[0.08] bg-[#080B0C] p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
             <input
               type="text"

@@ -133,17 +133,17 @@ export const ProcessStateStepper: React.FC = () => {
   };
 
   return (
-    <div className="my-6 rounded-2xl border border-[#20C9B7]/30 bg-[#0D1618]/90 p-5 shadow-lg">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+    <div className="my-5 rounded-xl border border-white/[0.08] bg-[#080B0C] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-3.5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#20C9B7]/15 text-[#36E0CC]">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#20C9B7]/12 text-[#36E0CC]">
             <Activity className="h-4 w-4" />
           </div>
           <div>
-            <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#20C9B7]">
+            <div className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#20C9B7]">
               Interactive State Simulator
             </div>
-            <h4 className="font-display text-base font-bold text-[#F5F7F7]">
+            <h4 className="font-display text-base font-medium text-[#F5F7F7]">
               5-State Process Transition &amp; Context Switch Inspector
             </h4>
           </div>
@@ -322,17 +322,17 @@ export const PetersonStepper: React.FC = () => {
   const cur = PETERSON_TRACE[stepIdx];
 
   return (
-    <div className="my-6 rounded-2xl border border-[#A78BFA]/30 bg-[#0D1618]/90 p-5 shadow-lg">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+    <div className="my-5 rounded-xl border border-white/[0.08] bg-[#080B0C] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-3.5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#A78BFA]/15 text-[#C4B5FD]">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#A78BFA]/12 text-[#C4B5FD]">
             <Lock className="h-4 w-4" />
           </div>
           <div>
-            <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C4B5FD]">
+            <div className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#C4B5FD]">
               Interactive Mutual Exclusion Trace
             </div>
-            <h4 className="font-display text-base font-bold text-[#F5F7F7]">
+            <h4 className="font-display text-base font-medium text-[#F5F7F7]">
               Peterson’s Algorithm Adversarial Interleaving Stepper
             </h4>
           </div>
@@ -480,17 +480,17 @@ export const ProducerConsumerSimulator: React.FC = () => {
   };
 
   return (
-    <div className="my-6 rounded-2xl border border-[#34D399]/30 bg-[#0D1618]/90 p-5 shadow-lg">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+    <div className="my-5 rounded-xl border border-white/[0.08] bg-[#080B0C] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-3.5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#34D399]/15 text-[#34D399]">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#34D399]/12 text-[#34D399]">
             <Cpu className="h-4 w-4" />
           </div>
           <div>
-            <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#34D399]">
+            <div className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#34D399]">
               Interactive Semaphore Visualizer
             </div>
-            <h4 className="font-display text-base font-bold text-[#F5F7F7]">
+            <h4 className="font-display text-base font-medium text-[#F5F7F7]">
               Bounded-Buffer Producer-Consumer (`N = 4`)
             </h4>
           </div>
@@ -618,17 +618,17 @@ export const DiningPhilosophersSimulator: React.FC = () => {
   };
 
   return (
-    <div className="my-6 rounded-2xl border border-[#F4A261]/30 bg-[#0D1618]/90 p-5 shadow-lg">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+    <div className="my-5 rounded-xl border border-white/[0.08] bg-[#080B0C] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-3.5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4A261]/15 text-[#F4A261]">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F4A261]/12 text-[#F4A261]">
             <Utensils className="h-4 w-4" />
           </div>
           <div>
-            <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#F4A261]">
+            <div className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#F4A261]">
               Interactive Monitor Simulator
             </div>
-            <h4 className="font-display text-base font-bold text-[#F5F7F7]">
+            <h4 className="font-display text-base font-medium text-[#F5F7F7]">
               Dining Philosophers Monitor (`test(i)` Neighbor Rule)
             </h4>
           </div>

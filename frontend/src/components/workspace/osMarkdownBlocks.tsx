@@ -368,9 +368,9 @@ export function MathEquationCard({ tex }: { tex: string }) {
       .trim();
 
   return (
-    <div className="my-5 px-5 py-4 rounded-2xl bg-gradient-to-br from-[#0E1820] via-[#0D1415] to-[#090F12] border border-[rgba(56,189,248,0.3)] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] overflow-x-auto">
-      <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#38BDF8] mb-2">
-        Formula / Scheduling Metric
+    <div className="my-5 px-5 py-4 rounded-xl bg-[#090C0D] border border-white/[0.08] overflow-x-auto">
+      <div className="text-[10px] font-mono font-medium uppercase tracking-wider text-[#38BDF8] mb-2">
+        Formula
       </div>
       {fracMatch ? (
         <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-[14px] sm:text-base text-[#F5F7F7]">
@@ -428,9 +428,9 @@ export function FigureImage({
   const [failed, setFailed] = useState(false);
 
   return (
-    <figure className="my-6 rounded-2xl bg-[#0D1415] border border-[rgba(150,190,185,0.16)] overflow-hidden shadow-[0_14px_34px_rgba(0,0,0,0.28)]">
+    <figure className="my-5 rounded-xl bg-[#080B0C] border border-white/[0.08] overflow-hidden">
       {!failed ? (
-        <div className="bg-[#090F10] p-3 sm:p-5 flex items-center justify-center">
+        <div className="bg-[#050606] p-3 sm:p-5 flex items-center justify-center">
           <img
             src={src}
             alt={alt}
@@ -453,51 +453,161 @@ export function FigureImage({
   );
 }
 
-export function getSectionHeadingAccent(text: string): {
+export type SectionIconKind =
+  | 'book'
+  | 'cpu'
+  | 'layers'
+  | 'alert'
+  | 'check'
+  | 'sparkles';
+
+export interface SectionTheme {
   barClass: string;
+  cardBorderClass: string;
+  titleTextClass: string;
+  iconBoxClass: string;
+  iconKind: SectionIconKind;
   tag?: { label: string; badgeClass: string };
-} {
+}
+
+const SECTION_THEME_CYCLE: SectionTheme[] = [
+  {
+    barClass: 'bg-[#20C9B7]',
+    cardBorderClass: 'border-white/[0.11] hover:border-[#20C9B7]/35',
+    titleTextClass: 'text-[#5EEAD4]',
+    iconBoxClass: 'border-[#20C9B7]/35 bg-[#20C9B7]/10 text-[#5EEAD4]',
+    iconKind: 'book',
+  },
+  {
+    barClass: 'bg-[#38BDF8]',
+    cardBorderClass: 'border-[#38BDF8]/25 hover:border-[#38BDF8]/42',
+    titleTextClass: 'text-[#7DD3FC]',
+    iconBoxClass: 'border-[#38BDF8]/35 bg-[#38BDF8]/10 text-[#7DD3FC]',
+    iconKind: 'cpu',
+  },
+  {
+    barClass: 'bg-[#A78BFA]',
+    cardBorderClass: 'border-[#A78BFA]/25 hover:border-[#A78BFA]/42',
+    titleTextClass: 'text-[#C4B5FD]',
+    iconBoxClass: 'border-[#A78BFA]/35 bg-[#A78BFA]/10 text-[#C4B5FD]',
+    iconKind: 'layers',
+  },
+];
+
+export function getSectionHeadingAccent(text: string, sectionIndex = 0): SectionTheme {
   const lower = text.toLowerCase();
+  if (/mistake|misunderstanding|starvation|pitfall|convoy|trap|limit|warning|deadlock/.test(lower)) {
+    return {
+      barClass: 'bg-[#F87171]',
+      cardBorderClass: 'border-[#F87171]/28 hover:border-[#F87171]/45',
+      titleTextClass: 'text-[#FCA5A5]',
+      iconBoxClass: 'border-[#F87171]/35 bg-[#F87171]/10 text-[#FCA5A5]',
+      iconKind: 'alert',
+    };
+  }
+  if (/summary|recap|takeaway|exam|revision/.test(lower)) {
+    return {
+      barClass: 'bg-[#34D399]',
+      cardBorderClass: 'border-[#34D399]/25 hover:border-[#34D399]/42',
+      titleTextClass: 'text-[#6EE7B7]',
+      iconBoxClass: 'border-[#34D399]/35 bg-[#34D399]/10 text-[#6EE7B7]',
+      iconKind: 'check',
+    };
+  }
+  if (/example|worked|numerical|simulator|visualize|try /.test(lower)) {
+    return {
+      barClass: 'bg-[#F4A261]',
+      cardBorderClass: 'border-[#F4A261]/26 hover:border-[#F4A261]/42',
+      titleTextClass: 'text-[#FDBA74]',
+      iconBoxClass: 'border-[#F4A261]/35 bg-[#F4A261]/10 text-[#FDBA74]',
+      iconKind: 'sparkles',
+    };
+  }
   if (/interview|faq|question|check your understanding/.test(lower)) {
     return {
       barClass: 'bg-[#38BDF8]',
-      tag: {
-        label: 'Interview Focus',
-        badgeClass: 'bg-[#38BDF8]/12 text-[#7DD3FC] border-[rgba(56,189,248,0.28)]',
-      },
+      cardBorderClass: 'border-[#38BDF8]/26 hover:border-[#38BDF8]/42',
+      titleTextClass: 'text-[#7DD3FC]',
+      iconBoxClass: 'border-[#38BDF8]/35 bg-[#38BDF8]/10 text-[#7DD3FC]',
+      iconKind: 'cpu',
     };
   }
-  if (/summary|recap|takeaway/.test(lower)) {
-    return {
-      barClass: 'bg-[#34D399]',
-      tag: {
-        label: 'Key Recap',
-        badgeClass: 'bg-[#34D399]/12 text-[#6EE7B7] border-[rgba(52,211,153,0.28)]',
-      },
-    };
+  if (/kernel|memory|protection|pcb|thread|scheduler|context switch|mode|synchronization|semaphore/.test(lower)) {
+    return SECTION_THEME_CYCLE[2];
   }
-  if (/mistake|misunderstanding|starvation|pitfall|convoy|trap|limit/.test(lower)) {
-    return {
-      barClass: 'bg-[#F87171]',
-      tag: {
-        label: 'Watch Out',
-        badgeClass: 'bg-[#F87171]/12 text-[#FCA5A5] border-[rgba(248,113,113,0.28)]',
-      },
-    };
+  return SECTION_THEME_CYCLE[sectionIndex % SECTION_THEME_CYCLE.length];
+}
+
+export interface TheorySectionGroup {
+  key: string;
+  heading?: Extract<MdBlock, { type: 'heading' }>;
+  items: Array<{ block: MdBlock; originalIndex: number }>;
+}
+
+/**
+ * Groups parsed lesson blocks by H2 boundaries so each major topic renders inside
+ * its own bordered dark section container on the workspace canvas.
+ */
+export function groupBlocksIntoSections(blocks: MdBlock[]): TheorySectionGroup[] {
+  const groups: TheorySectionGroup[] = [];
+  let current: TheorySectionGroup | null = null;
+
+  blocks.forEach((block, originalIndex) => {
+    if (block.type === 'heading' && block.level === 1 && originalIndex === 0) {
+      return;
+    }
+
+    if (block.type === 'heading' && (block.level === 1 || block.level === 2)) {
+      if (current) {
+        // Drop decorative trailing rule at end of a section box before next card
+        while (
+          current.items.length > 0 &&
+          current.items[current.items.length - 1].block.type === 'hr'
+        ) {
+          current.items.pop();
+        }
+        if (current.heading || current.items.length > 0) {
+          groups.push(current);
+        }
+      }
+      current = {
+        key: `${block.id}-${originalIndex}`,
+        heading: block,
+        items: [],
+      };
+      return;
+    }
+
+    if (block.type === 'pagebreak') {
+      return;
+    }
+
+    if (!current) {
+      if (block.type === 'hr') return;
+      current = {
+        key: `intro-${originalIndex}`,
+        items: [],
+      };
+    }
+
+    if (current.items.length === 0 && block.type === 'hr') {
+      return;
+    }
+
+    current.items.push({ block, originalIndex });
+  });
+
+  if (current) {
+    const tail = current as TheorySectionGroup;
+    while (tail.items.length > 0 && tail.items[tail.items.length - 1].block.type === 'hr') {
+      tail.items.pop();
+    }
+    if (tail.heading || tail.items.length > 0) {
+      groups.push(tail);
+    }
   }
-  if (/kernel|memory|protection|pcb|thread|scheduler|context switch|mode/.test(lower)) {
-    return {
-      barClass: 'bg-[#A78BFA]',
-    };
-  }
-  if (/real-world|example|observe|linux/.test(lower)) {
-    return {
-      barClass: 'bg-[#F4A261]',
-    };
-  }
-  return {
-    barClass: 'bg-[#20C9B7]',
-  };
+
+  return groups;
 }
 
 interface MarkdownBlockViewProps {
@@ -582,22 +692,15 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
       return (
         <div
           id={block.id}
-          className={`${bookMode ? 'pt-2 pb-2.5 mt-1' : 'pt-8 pb-3 mt-4'} border-b border-[rgba(150,190,185,0.13)] flex flex-wrap items-center justify-between gap-2 scroll-mt-20`}
+          className={`${bookMode ? 'pt-2 pb-2 mt-1' : 'pt-7 pb-2.5 mt-3'} border-b border-white/[0.07] flex flex-wrap items-center justify-between gap-2 scroll-mt-20`}
         >
-          <h2 className="flex items-center gap-3 font-display font-bold text-[21px] sm:text-[25px] lg:text-[27px] leading-[1.24] text-[#F5F7F7] tracking-tight">
+          <h2 className="flex items-center gap-2.5 font-display font-semibold text-[21px] sm:text-[24px] lg:text-[26px] leading-[1.24] text-[#F5F7F7] tracking-tight">
             <span
               aria-hidden="true"
-              className={`w-1.5 h-6 sm:h-7 rounded-full shrink-0 ${accent.barClass}`}
+              className={`w-1 h-5 sm:h-6 rounded-full shrink-0 ${accent.barClass}`}
             />
             <span>{renderInline(block.text)}</span>
           </h2>
-          {accent.tag && (
-            <span
-              className={`px-2.5 py-0.5 rounded-full border text-[10.5px] font-mono font-bold uppercase tracking-wider ${accent.tag.badgeClass}`}
-            >
-              {accent.tag.label}
-            </span>
-          )}
         </div>
       );
     }
@@ -605,7 +708,7 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
       return (
         <h3
           id={block.id}
-          className={`${bookMode ? 'pt-3 pb-1' : 'pt-6 pb-1.5'} font-display font-bold text-[18px] sm:text-[20px] lg:text-[22px] leading-[1.3] text-[#5EEAD4] scroll-mt-20`}
+          className={`${bookMode ? 'pt-3 pb-1' : 'pt-5 pb-1'} font-display font-medium text-[18px] sm:text-[19px] lg:text-[21px] leading-[1.3] text-[#5EEAD4] scroll-mt-20`}
         >
           {renderInline(block.text)}
         </h3>

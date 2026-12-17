@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Copy, Check, Terminal } from 'lucide-react';
+import { Copy, Check } from 'lucide-react';
 
 interface PremiumCodeBlockProps {
   lang: string;
@@ -121,14 +121,18 @@ export default function PremiumCodeBlock({ lang, code }: PremiumCodeBlockProps) 
   };
 
   return (
-    <div className="my-6 rounded-2xl bg-[#070B0C] border border-[rgba(150,190,185,0.18)] overflow-hidden shadow-[0_14px_34px_rgba(0,0,0,0.32)]">
-      <div className="flex items-center justify-between px-4 py-2.5 bg-[#0D1415] border-b border-[rgba(150,190,185,0.12)]">
-        <div className="flex items-center gap-2.5">
-          <Terminal size={14} className="text-[#20C9B7]" />
+    <div className="my-5 rounded-xl bg-[#0B0D0F] border border-white/[0.09] overflow-hidden">
+      <div className="flex items-center justify-between px-4 py-2.5 bg-[#121518] border-b border-white/[0.07]">
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444]/85" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#EAB308]/85" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#22C55E]/85" />
+          </div>
           <span
-            className={`px-2 py-0.5 rounded-md border text-[10.5px] font-mono font-bold uppercase tracking-wider ${badgeTone}`}
+            className={`px-1.5 py-0.5 rounded border text-[10px] font-mono font-medium uppercase tracking-wider ${badgeTone}`}
           >
-            {normalizedLang === 'text' ? 'SYSTEM FLOW / TRACE' : normalizedLang}
+            {normalizedLang === 'text' ? 'SYSTEM TRACE' : normalizedLang}
           </span>
         </div>
 
@@ -136,19 +140,19 @@ export default function PremiumCodeBlock({ lang, code }: PremiumCodeBlockProps) 
           type="button"
           onClick={handleCopy}
           aria-label="Copy code snippet"
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#142021] hover:bg-[#192728] border border-[rgba(150,190,185,0.18)] hover:border-[rgba(32,201,183,0.4)] text-[11px] font-mono text-[#CBD8D7] hover:text-[#36E0CC] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-[#20C9B7]/40 text-[11px] font-mono text-[#94A3A2] hover:text-[#36E0CC] transition-colors cursor-pointer"
         >
           {copied ? <Check size={12} className="text-[#34D399]" /> : <Copy size={12} />}
           <span>{copied ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
 
-      <div className="overflow-x-auto py-3.5">
+      <div className="overflow-x-auto py-3">
         <table className="w-full border-collapse font-mono text-[13px] sm:text-[14px] leading-[1.65]">
           <tbody>
             {lines.map((lineText, idx) => (
-              <tr key={idx} className="hover:bg-[#101A1B]/55 transition-colors">
-                <td className="select-none pl-4 pr-3 py-0.5 text-right text-[11px] text-[#4B5D5C] w-10 align-top tabular-nums">
+              <tr key={idx} className="hover:bg-white/[0.025] transition-colors">
+                <td className="select-none pl-4 pr-3 py-0.5 text-right text-[11px] text-[#4B5857] w-10 align-top tabular-nums">
                   {idx + 1}
                 </td>
                 <td className="pr-5 py-0.5 whitespace-pre text-[#E2ECEB]">

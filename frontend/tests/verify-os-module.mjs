@@ -269,6 +269,7 @@ async function runTests() {
     const capsuleMod = await vite.ssrLoadModule('/src/components/workspace/LearningModeCapsule.tsx');
     const myNotesMod = await vite.ssrLoadModule('/src/components/workspace/MyNotesView.tsx');
     const notesRendererMod = await vite.ssrLoadModule('/src/components/workspace/OSNotesRenderer.tsx');
+    const codeBlockMod = await vite.ssrLoadModule('/src/components/workspace/PremiumCodeBlock.tsx');
     const bookReaderMod = await vite.ssrLoadModule('/src/components/workspace/BookModeReader.tsx');
 
     const renderHtml = (Comp, props) => rdsMod.renderToStaticMarkup(React.createElement(Comp, props));
@@ -321,16 +322,31 @@ async function runTests() {
       assert.ok(html.includes('Play') || html.includes('Reset'), `Concept simulator ${stepperId} missing interactive controls`);
     }
 
-    // Verify LearningModeCapsule, MyNotesView, OSNotesRenderer, BookModeReader SSR without throwing
+    // Verify LearningModeCapsule omits Unit Quest button & keeps all 5 modes
     const capsuleHtml = renderHtml(capsuleMod.LearningModeCapsule, {
       activeTab: 'theory',
       onSelectTab: () => {},
       quizCount: 5,
       qaCount: 3,
-      unitNumber: 'Unit 01',
-      onOpenQuest: () => {},
     });
-    assert.ok(capsuleHtml.includes('Theory') && capsuleHtml.includes('My Notes'), 'LearningModeCapsule missing mode labels');
+    assert.ok(capsuleHtml.includes('Theory') && capsuleHtml.includes('Questions &amp; Answers') && capsuleHtml.includes('My Notes'), 'LearningModeCapsule missing mode labels');
+    assert.ok(!capsuleHtml.includes('Unit ') && !capsuleHtml.includes('Knowledge Quest'), 'LearningModeCapsule must NOT render Unit Quest button');
+
+    // Verify WorkspacePage full dark UI, stripped lesson header metadata, and pointer glow
+    const { MemoryRouter } = require('../node_modules/react-router-dom/dist/index.js');
+    const WorkspacePage = (await vite.ssrLoadModule('/src/pages/WorkspacePage.tsx')).default;
+    const workspaceHtml = rdsMod.renderToStaticMarkup(
+      React.createElement(
+        MemoryRouter,
+        { initialEntries: ['/learn/operating-systems?lesson=os-u02-l02'] },
+        React.createElement(WorkspacePage)
+      )
+    );
+    assert.ok(workspaceHtml.includes('bg-[#050606]'), 'WorkspacePage must use deep near-black #050606 background');
+    assert.ok(workspaceHtml.includes('--glow-x'), 'WorkspacePage missing mouse-follow radial glow container');
+    assert.ok(!workspaceHtml.includes('Unit 01 Quest') && !workspaceHtml.includes('Unit 02 Quest'), 'Workspace toolbar must not contain Unit Quest button');
+    assert.ok(!workspaceHtml.includes('Coins') && !workspaceHtml.includes('Highest read:'), 'Workspace lesson header must not show removed metadata strip');
+    assert.ok(workspaceHtml.includes('Knowledge Quest'), 'Sidebar must still keep Knowledge Quest accessible per unit');
 
     const notesHtml = renderHtml(myNotesMod.MyNotesView, {
       lesson: ALL_OS_LESSONS[0],
@@ -346,6 +362,26 @@ async function runTests() {
       markdown: sampleMd,
     });
     assert.ok(theoryHtml.includes('Process States'), 'OSNotesRenderer failed on os-u02-l02');
+    assert.ok(
+      theoryHtml.includes('rounded-2xl bg-[#090B0C]/92 border'),
+      'OSNotesRenderer must render bordered dark section cards on Theory view'
+    );
+    assert.ok(
+      theoryHtml.includes('inline-flex w-7 h-7 rounded-lg border'),
+      'OSNotesRenderer section headers must include outlined square icon badge'
+    );
+
+    const codeBlockHtml = renderHtml(codeBlockMod.default, {
+      lang: 'c',
+      code: 'pid_t pid = fork();',
+    });
+    assert.ok(
+      codeBlockHtml.includes('bg-[#121518]') &&
+        codeBlockHtml.includes('bg-[#EF4444]/85') &&
+        codeBlockHtml.includes('bg-[#EAB308]/85') &&
+        codeBlockHtml.includes('bg-[#22C55E]/85'),
+      'PremiumCodeBlock must render macOS window traffic-light dots and dark header bar'
+    );
 
     const bookHtml = renderHtml(bookReaderMod.BookModeReader, {
       unit: OS_COURSE.units[1],

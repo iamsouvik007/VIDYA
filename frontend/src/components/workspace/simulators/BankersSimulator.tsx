@@ -60,7 +60,7 @@ export const BankersSimulator: React.FC = () => {
   };
 
   return (
-    <div className="my-6 rounded-2xl border border-[#A78BFA]/30 bg-[#0D1618]/90 p-5 shadow-lg">
+    <div className="my-5 rounded-xl border border-white/[0.08] bg-[#080B0C] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#A78BFA]/15 text-[#A78BFA]">
