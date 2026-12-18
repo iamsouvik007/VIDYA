@@ -25,6 +25,7 @@ interface OSNotesRendererProps {
   scrollContainerRef?: React.RefObject<HTMLElement | null>;
   resolvedQuickCheckIds?: string[];
   onResolveQuickCheck?: (checkId: string) => void;
+  collapseTocRail?: boolean;
 }
 
 function SectionHeadingIcon({ kind }: { kind: SectionIconKind }) {
@@ -51,6 +52,7 @@ export default function OSNotesRenderer({
   scrollContainerRef,
   resolvedQuickCheckIds = [],
   onResolveQuickCheck,
+  collapseTocRail = false,
 }: OSNotesRendererProps) {
   const blocks = useMemo(() => parseMarkdownBlocks(markdown), [markdown]);
   const sectionGroups = useMemo(() => groupBlocksIntoSections(blocks), [blocks]);
@@ -72,23 +74,23 @@ export default function OSNotesRenderer({
 
   return (
     <div className="space-y-6">
-      {/* Understated Syllabus Coverage & Core Concepts Strip */}
+      {/* Dark Translucent Syllabus & Concepts Panel */}
       {(lesson.syllabusTopics.length > 0 || lesson.coreConcepts.length > 0) && (
         <section
           aria-label="Syllabus Coverage and Core Concepts"
-          className="rounded-xl bg-[#090B0C]/92 border border-white/[0.08] p-3.5 sm:p-4 space-y-2.5"
+          className="app-glass app-glass-info rounded-[18px] p-4 sm:p-5 space-y-3"
         >
           {lesson.syllabusTopics.length > 0 && (
-            <div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3">
-              <div className="flex items-center gap-1.5 text-[10.5px] font-mono font-normal uppercase tracking-wider text-[#20C9B7] shrink-0 pt-0.5">
-                <BookOpen size={12} />
+            <div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3 relative z-10">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono font-medium uppercase tracking-wider text-[#35B4A5] shrink-0 pt-0.5">
+                <BookOpen size={13} />
                 <span>Syllabus</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {lesson.syllabusTopics.map((topic) => (
                   <span
                     key={topic}
-                    className="inline-flex items-center px-2 py-0.5 rounded-md bg-white/[0.03] border border-white/[0.08] text-[11px] font-normal text-[#B9C5C4]"
+                    className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#111F25]/90 border border-[#243840] text-[11.5px] font-normal text-[#B3C0C5]"
                   >
                     {topic}
                   </span>
@@ -98,16 +100,16 @@ export default function OSNotesRenderer({
           )}
 
           {lesson.coreConcepts.length > 0 && (
-            <div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3 pt-2 border-t border-white/[0.06]">
-              <div className="flex items-center gap-1.5 text-[10.5px] font-mono font-normal uppercase tracking-wider text-[#748483] shrink-0 pt-0.5">
-                <Layers size={12} className="text-[#20C9B7]" />
+            <div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3 pt-2.5 border-t border-[#243840] relative z-10">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono font-medium uppercase tracking-wider text-[#4FA7BD] shrink-0 pt-0.5">
+                <Layers size={13} />
                 <span>Concepts</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {lesson.coreConcepts.map((concept) => (
                   <span
                     key={concept}
-                    className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#20C9B7]/[0.07] border border-[#20C9B7]/22 text-[11px] font-mono font-normal text-[#5EEAD4]"
+                    className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#15262D] border border-[#30464D] text-[11.5px] font-mono font-normal text-[#E8EFF1]"
                   >
                     {concept}
                   </span>
@@ -118,9 +120,9 @@ export default function OSNotesRenderer({
         </section>
       )}
 
-      {/* Compact Dropdown Table of Contents on Mobile / Tablet / Small Desktop */}
+      {/* Compact Dropdown Table of Contents (always on < xl, and on < 2xl when Ask VIDYA panel is open) */}
       {tocSections.length > 0 && (
-        <div className="xl:hidden">
+        <div className={collapseTocRail ? '2xl:hidden' : 'xl:hidden'}>
           <LessonTableOfContents
             sections={tocSections}
             scrollContainerRef={scrollContainerRef}
@@ -129,24 +131,41 @@ export default function OSNotesRenderer({
         </div>
       )}
 
-      {/* Codexa-Inspired Bordered Section Boxes + Quiet Sticky TOC Rail */}
-      <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_224px] 2xl:grid-cols-[minmax(0,1fr)_240px] xl:gap-8 xl:items-start">
+      {/* Restrained Liquid Glass Theory Section Cards + Sticky TOC Rail */}
+      <div
+        className={
+          collapseTocRail
+            ? '2xl:grid 2xl:grid-cols-[minmax(0,1fr)_232px] 2xl:gap-7 2xl:items-start'
+            : 'xl:grid xl:grid-cols-[minmax(0,1fr)_232px] 2xl:grid-cols-[minmax(0,1fr)_248px] xl:gap-8 xl:items-start'
+        }
+      >
         <article className="min-w-0 space-y-6">
           {sectionGroups.map((group, secIdx) => {
             const theme = group.heading
               ? getSectionHeadingAccent(group.heading.text, secIdx)
               : getSectionHeadingAccent('overview', secIdx);
 
+            const glassVariantClass =
+              theme.iconKind === 'alert'
+                ? 'app-glass-warning'
+                : theme.iconKind === 'sparkles'
+                  ? 'app-glass-example'
+                  : theme.iconKind === 'cpu'
+                    ? 'app-glass-info'
+                    : theme.iconKind === 'layers'
+                      ? 'app-glass-concept'
+                      : 'app-glass-intro';
+
             return (
               <section
                 key={group.key}
                 id={group.heading?.id}
-                className={`rounded-2xl bg-[#090B0C]/92 border ${theme.cardBorderClass} px-5 py-5 sm:px-7 sm:py-6 lg:px-8 lg:py-7 space-y-2 transition-colors duration-200 scroll-mt-20`}
+                className={`app-glass ${glassVariantClass} rounded-[18px] sm:rounded-[20px] px-5 py-5 sm:px-7 sm:py-6 lg:px-8 lg:py-7 space-y-2.5 transition-colors duration-200 scroll-mt-24`}
               >
                 {group.heading && (
-                  <div className="flex items-center gap-3 pb-3 mb-2 border-b border-white/[0.06]">
+                  <div className="relative z-10 flex items-center gap-3 pb-3 mb-2 border-b border-[#243840]/90">
                     <span
-                      className={`inline-flex w-7 h-7 rounded-lg border items-center justify-center shrink-0 ${theme.iconBoxClass}`}
+                      className={`inline-flex w-8 h-8 rounded-lg border items-center justify-center shrink-0 ${theme.iconBoxClass}`}
                       aria-hidden="true"
                     >
                       <SectionHeadingIcon kind={theme.iconKind} />
@@ -159,23 +178,25 @@ export default function OSNotesRenderer({
                   </div>
                 )}
 
-                {group.items.map(({ block, originalIndex }) => (
-                  <MarkdownBlockView
-                    key={`${group.key}-${originalIndex}`}
-                    block={block}
-                    index={originalIndex}
-                    lessonId={lesson.id}
-                    resolvedQuickCheckIds={resolvedQuickCheckIds}
-                    onResolveQuickCheck={onResolveQuickCheck}
-                  />
-                ))}
+                <div className="relative z-10 space-y-2">
+                  {group.items.map(({ block, originalIndex }) => (
+                    <MarkdownBlockView
+                      key={`${group.key}-${originalIndex}`}
+                      block={block}
+                      index={originalIndex}
+                      lessonId={lesson.id}
+                      resolvedQuickCheckIds={resolvedQuickCheckIds}
+                      onResolveQuickCheck={onResolveQuickCheck}
+                    />
+                  ))}
+                </div>
               </section>
             );
           })}
         </article>
 
         {tocSections.length > 0 && (
-          <div className="hidden xl:block">
+          <div className={collapseTocRail ? 'hidden 2xl:block' : 'hidden xl:block'}>
             <LessonTableOfContents
               sections={tocSections}
               scrollContainerRef={scrollContainerRef}

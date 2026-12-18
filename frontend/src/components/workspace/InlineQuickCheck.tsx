@@ -28,37 +28,37 @@ export const InlineQuickCheck: React.FC<InlineQuickCheckProps> = ({
   };
 
   return (
-    <div className="my-5 overflow-hidden rounded-xl border border-white/[0.08] bg-[#090C0D] transition-colors">
+    <div className="my-5 overflow-hidden rounded-xl border border-[#243840] bg-[#101E24] transition-colors">
       <button
         type="button"
         aria-expanded={expanded}
         onClick={() => setExpanded((v) => !v)}
-        className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left transition hover:bg-white/[0.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#20C9B7] cursor-pointer"
+        className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#15262D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#35B4A5] cursor-pointer"
       >
         <div className="flex items-center gap-2.5">
           {resolved || isCorrect ? (
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#34D399]" />
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#35B4A5]" />
           ) : (
-            <HelpCircle className="h-4 w-4 shrink-0 text-[#20C9B7]" />
+            <HelpCircle className="h-4 w-4 shrink-0 text-[#35B4A5]" />
           )}
-          <span className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#20C9B7]">
+          <span className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#63C8B9]">
             Quick Check
           </span>
-          <span className="hidden text-xs text-[#8E9F9E] sm:inline">
+          <span className="hidden text-xs text-[#B3C0C5] sm:inline">
             — {item.question.slice(0, 72)}
             {item.question.length > 72 ? '...' : ''}
           </span>
         </div>
         <ChevronDown
-          className={`h-4 w-4 shrink-0 text-[#6B7A79] transition-transform ${
-            expanded ? 'rotate-180 text-[#36E0CC]' : ''
+          className={`h-4 w-4 shrink-0 text-[#82939A] transition-transform ${
+            expanded ? 'rotate-180 text-[#63C8B9]' : ''
           }`}
         />
       </button>
 
       {expanded && (
-        <div className="border-t border-white/[0.07] px-4 py-3.5">
-          <p className="text-sm font-normal text-[#F5F7F7]">{item.question}</p>
+        <div className="border-t border-[#243840] px-4 py-3.5">
+          <p className="text-sm font-normal text-[#E8EFF1]">{item.question}</p>
 
           <div className="mt-3 space-y-2">
             {item.options.map((opt, idx) => {
@@ -76,17 +76,17 @@ export const InlineQuickCheck: React.FC<InlineQuickCheckProps> = ({
                   }}
                   className={`flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left text-xs transition cursor-pointer ${
                     showRight
-                      ? 'border-[#34D399]/50 bg-[#34D399]/10 text-[#F5F7F7]'
+                      ? 'border-[#35B4A5]/60 bg-[#269B8D]/16 text-[#E8EFF1]'
                       : showWrong
-                      ? 'border-[#FB7185]/50 bg-[#FB7185]/10 text-[#FDA4AF]'
+                      ? 'border-[#D1965C]/60 bg-[#D1965C]/14 text-[#E8EFF1]'
                       : isSelected
-                      ? 'border-[#20C9B7]/55 bg-[#20C9B7]/10 text-[#F5F7F7]'
-                      : 'border-white/[0.08] bg-[#050606] text-[#A3B1B0] hover:border-white/[0.16] hover:text-[#F5F7F7]'
+                      ? 'border-[#35B4A5]/55 bg-[#15262D] text-[#E8EFF1]'
+                      : 'border-[#243840] bg-[#0B1519] text-[#B3C0C5] hover:border-[#30464D] hover:text-[#E8EFF1]'
                   }`}
                 >
                   <span>{opt}</span>
-                  {showRight && <CheckCircle2 className="h-4 w-4 shrink-0 text-[#34D399]" />}
-                  {showWrong && <XCircle className="h-4 w-4 shrink-0 text-[#FB7185]" />}
+                  {showRight && <CheckCircle2 className="h-4 w-4 shrink-0 text-[#35B4A5]" />}
+                  {showWrong && <XCircle className="h-4 w-4 shrink-0 text-[#D9A773]" />}
                 </button>
               );
             })}
@@ -97,7 +97,7 @@ export const InlineQuickCheck: React.FC<InlineQuickCheckProps> = ({
               type="button"
               disabled={selectedIdx === null}
               onClick={handleSubmit}
-              className="rounded-lg bg-[#20C9B7] px-3.5 py-1.5 text-xs font-semibold text-[#080D0E] transition hover:bg-[#36E0CC] disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-lg bg-[#269B8D] px-3.5 py-1.5 text-xs font-semibold text-[#081214] transition hover:bg-[#21877C] disabled:cursor-not-allowed disabled:opacity-40"
             >
               Check Answer
             </button>
@@ -105,7 +105,7 @@ export const InlineQuickCheck: React.FC<InlineQuickCheckProps> = ({
             {submitted && (
               <span
                 className={`text-xs font-medium ${
-                  isCorrect ? 'text-[#34D399]' : 'text-[#FB7185]'
+                  isCorrect ? 'text-[#63C8B9]' : 'text-[#D9A773]'
                 }`}
               >
                 {isCorrect ? 'Spot on!' : 'Review the explanation below:'}
@@ -114,8 +114,8 @@ export const InlineQuickCheck: React.FC<InlineQuickCheckProps> = ({
           </div>
 
           {submitted && (
-            <div className="mt-3 rounded-lg border border-white/10 bg-[#080D0E]/80 p-3 text-xs leading-relaxed text-[#A3B1B0]">
-              <strong className="text-[#F5F7F7]">Explanation: </strong>
+            <div className="mt-3 rounded-lg border border-[#243840] bg-[#0B1519] p-3 text-xs leading-relaxed text-[#B3C0C5]">
+              <strong className="text-[#E8EFF1]">Explanation: </strong>
               {item.explanation}
             </div>
           )}

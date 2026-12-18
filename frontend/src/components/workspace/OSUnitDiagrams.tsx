@@ -749,20 +749,20 @@ export const OSUnitDiagram: React.FC<{ diagramId: VisualComponentId }> = ({ diag
   if (!spec) return null;
 
   return (
-    <figure className="my-5 w-full overflow-hidden rounded-xl border border-[#1E293B] bg-[#080D1A]">
-      <div className="flex items-center justify-between border-b border-[#1E293B] bg-[#0F172A] px-4 py-2">
+    <figure className="my-5 w-full overflow-hidden rounded-xl border border-[#243840] bg-[#0B1519]">
+      <div className="flex items-center justify-between border-b border-[#243840] bg-[#101E24] px-4 py-2.5">
         <div className="flex items-center gap-2">
           <Layers className="h-3.5 w-3.5" style={{ color: spec.accent }} />
-          <span className="font-display text-xs font-medium uppercase tracking-wider text-[#CBD5E1]">
+          <span className="font-display text-xs font-medium uppercase tracking-wider text-[#E8EFF1]">
             {spec.title}
           </span>
         </div>
-        <span className="rounded border border-[#1E293B] bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-[#64748B]">
+        <span className="rounded border border-[#243840] bg-[#15262D] px-2 py-0.5 font-mono text-[10px] text-[#82939A]">
           Diagram
         </span>
       </div>
       <div className="p-3 sm:p-5 lg:p-6">{spec.render()}</div>
-      <figcaption className="border-t border-[#1E293B] bg-[#020617] px-4 py-2 text-xs text-[#94A3B8]">
+      <figcaption className="border-t border-[#243840] bg-[#080F13] px-4 py-2.5 text-xs text-[#B3C0C5]">
         {spec.caption}
       </figcaption>
     </figure>

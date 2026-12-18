@@ -219,35 +219,113 @@
   animation: lpWaveBar 1.5s ease-in-out infinite;
 }
 
-/* Raycast-inspired multi-accent feature card surface & hover elevation */
-.landing-page .lp-feature-grid {
+/* Raycast-inspired multi-accent 2 + 3 + 3 Bento Grid */
+.landing-page .lp-bento-grid {
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
   gap: 20px;
   align-items: stretch;
 }
 
+.landing-page .lp-bento-span-6,
+.landing-page .lp-bento-span-4 {
+  grid-column: span 1 / span 1;
+}
+
 @media (min-width: 768px) {
-  .landing-page .lp-feature-grid {
+  .landing-page .lp-bento-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 1200px) {
-  .landing-page .lp-feature-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+@media (min-width: 1024px) {
+  .landing-page .lp-bento-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .landing-page .lp-bento-span-6 {
+    grid-column: span 6 / span 6;
+  }
+
+  .landing-page .lp-bento-span-4 {
+    grid-column: span 4 / span 4;
   }
 }
 
 .landing-page .lp-feature-card {
-  background: var(--fc-bg);
-  border: 1px solid var(--fc-border);
+  position: relative;
+  overflow: hidden;
+  background: transparent;
 }
 
-.landing-page .lp-feature-card:hover,
-.landing-page .lp-feature-card:focus-within {
-  background: var(--fc-hover-bg);
+.landing-page .lp-feature-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 25%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(7, 13, 17, 0.45) 45%,
+    #070D11 100%
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.landing-page .lp-fade-bottom-preview {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 90%,
+    rgba(0, 0, 0, 0.88) 96%,
+    rgba(0, 0, 0, 0.72) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 90%,
+    rgba(0, 0, 0, 0.88) 96%,
+    rgba(0, 0, 0, 0.72) 100%
+  );
+}
+
+.landing-page .lp-feature-card-shell {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 18, 18, 0.48) 0%,
+    rgba(7, 16, 17, 0.30) 68%,
+    rgba(7, 13, 17, 0.02) 100%
+  );
+  border: 1px solid var(--fc-border);
+  box-shadow: inset 0 1px 0 rgba(248, 250, 252, 0.045);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 72%,
+    rgba(0, 0, 0, 0.48) 87%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 72%,
+    rgba(0, 0, 0, 0.48) 87%,
+    transparent 100%
+  );
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.landing-page .lp-feature-card:hover .lp-feature-card-shell,
+.landing-page .lp-feature-card:focus-within .lp-feature-card-shell {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 24, 24, 0.62) 0%,
+    rgba(8, 20, 20, 0.42) 70%,
+    rgba(7, 13, 17, 0.08) 100%
+  );
   border-color: var(--fc-hover-border);
+  box-shadow: inset 0 1px 0 rgba(248, 250, 252, 0.075);
 }
 
 @keyframes lpWorkflowTravel {
@@ -260,14 +338,96 @@
   }
 }
 
+@keyframes lpWorkflowLoop {
+  0% {
+    stroke-dashoffset: 220;
+  }
+
+  100% {
+    stroke-dashoffset: -1080;
+  }
+}
+
 .landing-page .lp-workflow-travel {
   stroke-dasharray: 120 880;
   animation: lpWorkflowTravel 3.2s linear infinite;
 }
 
+.landing-page .lp-workflow-forward-stream {
+  stroke-dasharray: 170 1130;
+  animation: lpWorkflowLoop 5.6s linear infinite;
+}
+
 .landing-page .lp-workflow-return-travel {
-  stroke-dasharray: 140 860;
-  animation: lpWorkflowTravel 4.4s linear infinite;
+  stroke-dasharray: 160 1140;
+  animation: lpWorkflowLoop 5.2s linear infinite;
+}
+
+/* Smooth organic multi-phase voice spectrum animation for Interview Studio preview */
+@keyframes lpVoiceWaveA {
+  0%,
+  100% {
+    transform: scaleY(0.42);
+    opacity: 0.72;
+  }
+
+  35% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+
+  70% {
+    transform: scaleY(0.62);
+    opacity: 0.84;
+  }
+}
+
+@keyframes lpVoiceWaveB {
+  0%,
+  100% {
+    transform: scaleY(0.75);
+    opacity: 0.88;
+  }
+
+  45% {
+    transform: scaleY(0.38);
+    opacity: 0.68;
+  }
+
+  80% {
+    transform: scaleY(0.98);
+    opacity: 1;
+  }
+}
+
+@keyframes lpVoiceWaveC {
+  0%,
+  100% {
+    transform: scaleY(0.55);
+    opacity: 0.78;
+  }
+
+  50% {
+    transform: scaleY(0.96);
+    opacity: 0.98;
+  }
+}
+
+.landing-page .lp-voice-bar {
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.landing-page .lp-voice-bar-a {
+  animation: lpVoiceWaveA 2.2s ease-in-out infinite;
+}
+
+.landing-page .lp-voice-bar-b {
+  animation: lpVoiceWaveB 2.5s ease-in-out infinite;
+}
+
+.landing-page .lp-voice-bar-c {
+  animation: lpVoiceWaveC 1.95s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -279,7 +439,11 @@
   .landing-page .lp-node-pulse,
   .landing-page .lp-wave-bar,
   .landing-page .lp-workflow-travel,
-  .landing-page .lp-workflow-return-travel {
+  .landing-page .lp-workflow-forward-stream,
+  .landing-page .lp-workflow-return-travel,
+  .landing-page .lp-voice-bar-a,
+  .landing-page .lp-voice-bar-b,
+  .landing-page .lp-voice-bar-c {
     animation: none !important;
   }
 }

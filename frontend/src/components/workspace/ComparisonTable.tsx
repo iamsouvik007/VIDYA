@@ -26,24 +26,23 @@ export default function ComparisonTable({
   renderCell,
 }: ComparisonTableProps) {
   return (
-    <div className="my-5 rounded-xl border border-white/[0.08] overflow-hidden bg-[#050606]">
+    <div className="my-5 rounded-xl border border-[#243840] overflow-hidden bg-[#0B1519]">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-[14px] sm:text-[15px]">
           <thead>
-            <tr className="bg-[#0B0E0F] border-b border-white/[0.08]">
+            <tr className="bg-[#15262D] border-b border-[#243840]">
               {headers.map((head, hIdx) => {
                 const headerColor =
                   COLUMN_HEADER_ACCENTS[hIdx % COLUMN_HEADER_ACCENTS.length];
                 return (
                   <th
                     key={hIdx}
-                    className={`px-4 py-3 font-mono text-[11.5px] sm:text-[12px] font-medium uppercase tracking-wide whitespace-nowrap ${headerColor} ${
-                      alignments[hIdx] === 'right'
-                        ? 'text-right'
-                        : alignments[hIdx] === 'center'
-                          ? 'text-center'
-                          : 'text-left'
-                    }`}
+                    className={`px-4 py-3 font-mono text-[11.5px] sm:text-[12px] font-medium uppercase tracking-wide whitespace-nowrap ${headerColor} ${alignments[hIdx] === 'right'
+                      ? 'text-right'
+                      : alignments[hIdx] === 'center'
+                        ? 'text-center'
+                        : 'text-left'
+                      }`}
                   >
                     {renderCell(head)}
                   </th>
@@ -52,13 +51,13 @@ export default function ComparisonTable({
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-white/[0.06]">
+          <tbody className="divide-y divide-[#243840]/80">
             {rows.map((row, rIdx) => (
               <tr
                 key={rIdx}
                 className={`${
-                  rIdx % 2 === 0 ? 'bg-[#050606]' : 'bg-[#090C0D]'
-                } hover:bg-white/[0.03] transition-colors`}
+                  rIdx % 2 === 0 ? 'bg-[#0C171C]' : 'bg-[#101E24]'
+                } hover:bg-[#15262D] transition-colors`}
               >
                 {row.map((cell, cIdx) => {
                   const isNumericCell =
@@ -69,7 +68,7 @@ export default function ComparisonTable({
                     <td
                       key={cIdx}
                       className={`px-4 py-3 leading-[1.6] ${
-                        cIdx === 0 ? 'font-medium text-[#F1F6F5]' : 'text-[#C8D4D3]'
+                        cIdx === 0 ? 'font-medium text-[#E8EFF1]' : 'text-[#B3C0C5]'
                       } ${
                         alignments[cIdx] === 'right'
                           ? 'text-right font-mono tabular-nums'
@@ -78,7 +77,7 @@ export default function ComparisonTable({
                             : isNumericCell
                               ? 'font-mono tabular-nums'
                               : 'text-left'
-                      }`}
+                        }`}
                     >
                       {renderCell(cell)}
                     </td>

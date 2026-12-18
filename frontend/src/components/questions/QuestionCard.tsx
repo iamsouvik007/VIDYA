@@ -23,19 +23,19 @@ interface QuestionCardProps {
 }
 
 const GROUP_STYLES: Record<'A' | 'B' | 'C', string> = {
-  A: 'border-[#34D399]/35 bg-[#34D399]/10 text-[#34D399]',
-  B: 'border-[#38BDF8]/35 bg-[#38BDF8]/10 text-[#38BDF8]',
-  C: 'border-[#A78BFA]/35 bg-[#A78BFA]/10 text-[#C4B5FD]',
+  A: 'border-[#35B4A5]/35 bg-[#269B8D]/12 text-[#63C8B9]',
+  B: 'border-[#4FA7BD]/35 bg-[#315F83]/18 text-[#8EC5E8]',
+  C: 'border-[#30464D] bg-[#15262D] text-[#B3C0C5]',
 };
 
 const STATUS_BADGE: Record<PYQStudyStatus, { label: string; cls: string }> = {
-  unsolved: { label: 'Unsolved', cls: 'border-white/10 bg-[#142021] text-[#A3B1B0]' },
-  studied: { label: 'Studied', cls: 'border-[#38BDF8]/40 bg-[#38BDF8]/15 text-[#7DD3FC]' },
+  unsolved: { label: 'Unsolved', cls: 'border-[#243840] bg-[#15262D] text-[#B3C0C5]' },
+  studied: { label: 'Studied', cls: 'border-[#4FA7BD]/40 bg-[#315F83]/22 text-[#8EC5E8]' },
   needs_revision: {
     label: 'Needs Revision',
-    cls: 'border-[#F4A261]/45 bg-[#F4A261]/15 text-[#FDBA74]',
+    cls: 'border-[#D1965C]/40 bg-[#D1965C]/12 text-[#D1965C]',
   },
-  mastered: { label: 'Mastered', cls: 'border-[#34D399]/45 bg-[#34D399]/15 text-[#34D399]' },
+  mastered: { label: 'Mastered', cls: 'border-[#35B4A5]/45 bg-[#269B8D]/16 text-[#63C8B9]' },
 };
 
 export const QuestionCard: React.FC<QuestionCardProps> = ({
@@ -50,25 +50,25 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   onJumpToCanonicalLesson,
 }) => {
   return (
-    <article className="overflow-hidden rounded-2xl border border-white/10 bg-[#101819]/95 transition hover:border-[#20C9B7]/35">
+    <article className="overflow-hidden rounded-2xl border border-[#243840] bg-[#111F25] transition hover:border-[#30464D]">
       <div className="p-4 sm:p-5 space-y-3">
         {/* Top Metadata Strip */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono">
-            <span className="rounded-md border border-white/10 bg-[#080D0E] px-2 py-0.5 font-bold text-[#F5F7F7]">
+            <span className="rounded-md border border-[#243840] bg-[#0D181D] px-2 py-0.5 font-semibold text-[#E8EFF1]">
               {pyq.id}
             </span>
             {pyq.group && (
-              <span className={`rounded-md border px-2 py-0.5 font-bold ${GROUP_STYLES[pyq.group]}`}>
+              <span className={`rounded-md border px-2 py-0.5 font-semibold ${GROUP_STYLES[pyq.group]}`}>
                 Group {pyq.group}
               </span>
             )}
             {pyq.marks !== undefined && (
-              <span className="rounded-md bg-[#20C9B7]/15 px-2 py-0.5 font-bold text-[#36E0CC]">
+              <span className="rounded-md border border-[#269B8D]/30 bg-[#269B8D]/12 px-2 py-0.5 font-semibold text-[#63C8B9]">
                 {pyq.marks} {pyq.marks === 1 ? 'Mark' : 'Marks'}
               </span>
             )}
-            <span className="rounded-md border border-white/10 bg-[#142021] px-2 py-0.5 text-[#A3B1B0]">
+            <span className="rounded-md border border-[#243840] bg-[#15262D] px-2 py-0.5 text-[#B3C0C5]">
               {pyq.type.replace('_', ' ')}
             </span>
             <RepetitionBadge
@@ -76,7 +76,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               referenceCount={pyq.examReferences.length}
             />
             {pyq.requiresVerification && (
-              <span className="inline-flex items-center gap-1 rounded-md border border-[#FB7185]/40 bg-[#FB7185]/12 px-2 py-0.5 text-[#FDA4AF]">
+              <span className="inline-flex items-center gap-1 rounded-md border border-[#D1965C]/40 bg-[#D1965C]/12 px-2 py-0.5 text-[#D1965C]">
                 <AlertTriangle className="h-3 w-3" /> Verify Source
               </span>
             )}
@@ -101,8 +101,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               aria-label={isBookmarked ? 'Remove PYQ bookmark' : 'Bookmark PYQ'}
               className={`rounded-lg border p-1.5 transition cursor-pointer ${
                 isBookmarked
-                  ? 'border-[#F4A261]/50 bg-[#F4A261]/15 text-[#F4A261]'
-                  : 'border-white/10 bg-[#142021] text-[#748483] hover:text-[#F5F7F7]'
+                  ? 'border-[#D1965C]/45 bg-[#D1965C]/14 text-[#D1965C]'
+                  : 'border-[#243840] bg-[#15262D] text-[#82939A] hover:text-[#E8EFF1]'
               }`}
             >
               <Bookmark className="h-4 w-4" fill={isBookmarked ? 'currentColor' : 'none'} />
@@ -111,7 +111,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         </div>
 
         {/* Question Prompt */}
-        <h3 className="font-display text-base font-bold leading-snug text-[#F5F7F7]">
+        <h3 className="font-display text-base font-semibold leading-snug text-[#E8EFF1]">
           {pyq.question}
         </h3>
 
@@ -124,7 +124,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               <button
                 type="button"
                 onClick={() => onJumpToCanonicalLesson(pyq.lessonId)}
-                className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-[#142021] px-2.5 py-1.5 text-[11px] font-mono text-[#A3B1B0] hover:border-[#20C9B7]/40 hover:text-[#36E0CC] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#243840] bg-[#15262D] px-2.5 py-1.5 text-[11px] font-mono text-[#B3C0C5] hover:border-[#269B8D]/45 hover:text-[#63C8B9] cursor-pointer"
               >
                 <span>Open Lesson</span>
                 <ArrowUpRight className="h-3 w-3" />
@@ -135,13 +135,12 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               type="button"
               aria-expanded={isExpanded}
               onClick={onToggleExpand}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#20C9B7]/45 bg-[#20C9B7]/12 px-3.5 py-1.5 text-xs font-bold text-[#36E0CC] transition hover:bg-[#20C9B7]/22 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#269B8D]/45 bg-[#15262D] px-3.5 py-1.5 text-xs font-semibold text-[#63C8B9] transition hover:bg-[#1A2D34] cursor-pointer"
             >
               <span>{isExpanded ? 'Hide Answer' : 'Show Answer'}</span>
               <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform ${
-                  isExpanded ? 'rotate-180' : ''
-                }`}
+                className={`h-3.5 w-3.5 transition-transform ${isExpanded ? 'rotate-180' : ''
+                  }`}
               />
             </button>
           </div>

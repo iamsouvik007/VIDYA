@@ -7,10 +7,10 @@ import {
   Bookmark,
   BookOpen,
   CheckCircle2,
-  Maximize2,
-  Minimize2,
+  Loader2,
   Trophy,
 } from 'lucide-react';
+import '../styles/app-theme.css';
 import LearningWorkspaceHeader from '../components/workspace/LearningWorkspaceHeader';
 import {
   LearningModeCapsule,
@@ -23,7 +23,9 @@ import LessonQuizView from '../components/workspace/LessonQuizView';
 import LessonRevisionView from '../components/workspace/LessonRevisionView';
 import { ExamQaView } from '../components/workspace/ExamQaView';
 import { MyNotesView } from '../components/workspace/MyNotesView';
-import VidyaAssistantWidget from '../components/workspace/VidyaAssistantWidget';
+import { ChatProvider } from '../components/ai-assistant/ChatContext';
+import AskVIDYAButton from '../components/ai-assistant/AskVIDYAButton';
+import AskVIDYASidebar from '../components/ai-assistant/AskVIDYASidebar';
 import KnowledgeQuestPage from '../components/quest/KnowledgeQuestPage';
 import {
   ALL_OS_LESSONS,
@@ -84,6 +86,9 @@ export default function WorkspacePage() {
   const [focusMode, setFocusMode] = useState(false);
   const [bookMode, setBookMode] = useState(false);
   const [bookTooltipOpen, setBookTooltipOpen] = useState(false);
+  const [assistantOpen, setAssistantOpen] = useState(false);
+  const [isCompleting, setIsCompleting] = useState(false);
+  const completeTimerRef = useRef<number | null>(null);
 
   const [mdxCache, setMdxCache] = useState<Record<string, CachedNoteEntry>>({});
   const [liveScrollByLesson, setLiveScrollByLesson] = useState<Record<string, number>>({});
@@ -96,8 +101,21 @@ export default function WorkspacePage() {
       if (glowFrameRef.current !== null) {
         window.cancelAnimationFrame(glowFrameRef.current);
       }
+      if (completeTimerRef.current !== null) {
+        window.clearTimeout(completeTimerRef.current);
+      }
     };
   }, []);
+
+  const handleToggleCompleteSafe = () => {
+    if (isCompleting) return;
+    setIsCompleting(true);
+    toggleComplete(activeLesson);
+    completeTimerRef.current = window.setTimeout(() => {
+      setIsCompleting(false);
+      completeTimerRef.current = null;
+    }, 260);
+  };
 
   const handleWorkspacePointerMove = (e: React.MouseEvent<HTMLElement>) => {
     if (!pointerGlowRef.current || typeof window === 'undefined') return;
@@ -229,138 +247,145 @@ export default function WorkspacePage() {
   const isBookActive = bookMode && !isQuestMode && activeTab === 'theory' && !mdxLoading && !mdxError;
 
   return (
-    <div className="h-screen bg-[#050606] text-[#F5F7F7] flex flex-col overflow-hidden antialiased selection:bg-[#20C9B7]/25 selection:text-[#36E0CC]">
-      {isBookActive && (
-        <BookModeReader
-          key={`book-${activeLesson.id}`}
-          unit={activeUnit}
-          lesson={activeLesson}
-          markdown={markdown}
-          readingProgress={persistedReading}
-          isCompleted={isCompleted}
-          resolvedQuickCheckIds={state.quickCheckResolvedIds}
-          onResolveQuickCheck={markQuickCheckResolved}
-          onUpdateReadingProgress={(patch) =>
-            updateLessonReadingProgress(activeLesson.id, patch)
-          }
-          onToggleComplete={() => toggleComplete(activeLesson)}
-          onExit={() => setBookMode(false)}
-          hasNextLesson={Boolean(nextLesson)}
-          nextLessonTitle={nextLesson?.title}
-          onGoToNextLesson={
-            nextLesson ? () => handleSelectLesson(nextLesson) : undefined
-          }
-        />
-      )}
-
-      {!isBookActive && (
-        <>
-          <LearningWorkspaceHeader
-            sidebarOpen={sidebarOpen}
-            onToggleSidebar={handleSidebarToggle}
-            subjectTitle={OS_COURSE.title}
-            moduleTitle={activeUnit.title}
-            lessonTitle={activeQuestUnit ? activeQuestUnit.questTitle : activeLesson.title}
-            lessonProgressPct={highestReadPct}
+    <ChatProvider
+      lesson={activeLesson}
+      moduleTitle={activeUnit.title}
+      markdownContent={markdown}
+      activeTab={activeTab}
+      isOpen={assistantOpen}
+      onOpenChange={setAssistantOpen}
+    >
+      <div className="app-deep-slate h-screen bg-[#0A1216] text-[#E8EFF1] flex flex-col overflow-hidden antialiased selection:bg-[#269B8D]/28 selection:text-[#63C8B9]">
+        {isBookActive && (
+          <BookModeReader
+            key={`book-${activeLesson.id}`}
+            unit={activeUnit}
+            lesson={activeLesson}
+            markdown={markdown}
+            readingProgress={persistedReading}
             isCompleted={isCompleted}
-            isBookmarked={isBookmarked}
-            onToggleBookmark={() => toggleBookmark(activeLesson.id)}
-            focusMode={focusMode}
-            onToggleFocusMode={() => setFocusMode((prev) => !prev)}
-            onSelectSubjectOverview={() => handleTabChange('theory')}
+            resolvedQuickCheckIds={state.quickCheckResolvedIds}
+            onResolveQuickCheck={markQuickCheckResolved}
+            onUpdateReadingProgress={(patch) =>
+              updateLessonReadingProgress(activeLesson.id, patch)
+            }
+            onToggleComplete={handleToggleCompleteSafe}
+            onExit={() => setBookMode(false)}
+            hasNextLesson={Boolean(nextLesson)}
+            nextLessonTitle={nextLesson?.title}
+            onGoToNextLesson={
+              nextLesson ? () => handleSelectLesson(nextLesson) : undefined
+            }
           />
+        )}
 
-          <div className="flex-1 flex overflow-hidden">
-            {!focusMode && sidebarOpen && (
-              <OSCurriculumSidebar
-                manifest={OS_COURSE}
-                activeLessonId={activeLesson.id}
-                activeModuleId={activeUnit.id}
-                activeQuestModuleId={activeQuestUnit?.id ?? null}
-                completedLessonIds={state.completedLessonIds}
-                bookmarkedLessonIds={state.bookmarkedLessonIds}
-                quizAttempts={state.quizScores}
-                questProgress={state.questProgress}
-                onSelectLesson={handleSelectLesson}
-                onSelectKnowledgeQuest={handleSelectKnowledgeQuest}
-                onToggleBookmark={toggleBookmark}
-                mobileOpen={mobileDrawerOpen}
-                onCloseMobile={() => setMobileDrawerOpen(false)}
-              />
-            )}
+        {!isBookActive && (
+          <>
+            <LearningWorkspaceHeader
+              sidebarOpen={sidebarOpen}
+              onToggleSidebar={handleSidebarToggle}
+              subjectTitle={OS_COURSE.title}
+              moduleTitle={activeUnit.title}
+              lessonTitle={activeQuestUnit ? activeQuestUnit.questTitle : activeLesson.title}
+              lessonProgressPct={highestReadPct}
+              isCompleted={isCompleted}
+              isBookmarked={isBookmarked}
+              onToggleBookmark={() => toggleBookmark(activeLesson.id)}
+              focusMode={focusMode}
+              onToggleFocusMode={() => setFocusMode((prev) => !prev)}
+              onSelectSubjectOverview={() => handleTabChange('theory')}
+            />
 
-            {!focusMode && !sidebarOpen && mobileDrawerOpen && (
-              <OSCurriculumSidebar
-                manifest={OS_COURSE}
-                activeLessonId={activeLesson.id}
-                activeModuleId={activeUnit.id}
-                activeQuestModuleId={activeQuestUnit?.id ?? null}
-                completedLessonIds={state.completedLessonIds}
-                bookmarkedLessonIds={state.bookmarkedLessonIds}
-                quizAttempts={state.quizScores}
-                questProgress={state.questProgress}
-                onSelectLesson={handleSelectLesson}
-                onSelectKnowledgeQuest={handleSelectKnowledgeQuest}
-                onToggleBookmark={toggleBookmark}
-                mobileOpen={mobileDrawerOpen}
-                onCloseMobile={() => setMobileDrawerOpen(false)}
-              />
-            )}
+            <div className="flex-1 flex overflow-hidden">
+              {!focusMode && sidebarOpen && (
+                <OSCurriculumSidebar
+                  manifest={OS_COURSE}
+                  activeLessonId={activeLesson.id}
+                  activeModuleId={activeUnit.id}
+                  activeQuestModuleId={activeQuestUnit?.id ?? null}
+                  completedLessonIds={state.completedLessonIds}
+                  bookmarkedLessonIds={state.bookmarkedLessonIds}
+                  quizAttempts={state.quizScores}
+                  questProgress={state.questProgress}
+                  onSelectLesson={handleSelectLesson}
+                  onSelectKnowledgeQuest={handleSelectKnowledgeQuest}
+                  onToggleBookmark={toggleBookmark}
+                  mobileOpen={mobileDrawerOpen}
+                  onCloseMobile={() => setMobileDrawerOpen(false)}
+                />
+              )}
 
-            <main
-              ref={mainScrollRef}
-              onScroll={handleNotesScroll}
-              onMouseMove={handleWorkspacePointerMove}
-              onMouseLeave={handleWorkspacePointerLeave}
-              className="relative flex-1 min-w-0 overflow-y-auto overflow-x-hidden bg-[#050606]"
-            >
-              {/* Subtle Pointer-Follow Ambient Glow on Desktop (Touch-Disabled, Zero Rerenders) */}
-              <div
-                ref={pointerGlowRef}
-                aria-hidden="true"
-                className="pointer-events-none fixed inset-0 z-0 opacity-0 transition-opacity duration-500 motion-reduce:hidden"
-                style={{
-                  background:
-                    'radial-gradient(620px circle at var(--glow-x, 50%) var(--glow-y, 35%), rgba(32, 201, 183, 0.055), rgba(32, 201, 183, 0.015) 45%, transparent 72%)',
-                }}
-              />
+              {!focusMode && !sidebarOpen && mobileDrawerOpen && (
+                <OSCurriculumSidebar
+                  manifest={OS_COURSE}
+                  activeLessonId={activeLesson.id}
+                  activeModuleId={activeUnit.id}
+                  activeQuestModuleId={activeQuestUnit?.id ?? null}
+                  completedLessonIds={state.completedLessonIds}
+                  bookmarkedLessonIds={state.bookmarkedLessonIds}
+                  quizAttempts={state.quizScores}
+                  questProgress={state.questProgress}
+                  onSelectLesson={handleSelectLesson}
+                  onSelectKnowledgeQuest={handleSelectKnowledgeQuest}
+                  onToggleBookmark={toggleBookmark}
+                  mobileOpen={mobileDrawerOpen}
+                  onCloseMobile={() => setMobileDrawerOpen(false)}
+                />
+              )}
 
-              {/* Compact Top-Right Utility Toolbar (Aligned to Far-Right Corner) */}
-              {!isQuestMode && (
-                <div className="sticky top-0 z-20 border-b border-white/[0.06] bg-[#050606]/92 backdrop-blur-md">
-                  {activeTab === 'theory' && (
-                    <div className="h-[2px] w-full bg-white/[0.04]">
-                      <div
-                        className="h-full bg-[#20C9B7] transition-all duration-150 motion-reduce:transition-none"
-                        style={{ width: `${highestReadPct}%` }}
-                      />
-                    </div>
-                  )}
+              <main
+                ref={mainScrollRef}
+                onScroll={handleNotesScroll}
+                onMouseMove={handleWorkspacePointerMove}
+                onMouseLeave={handleWorkspacePointerLeave}
+                className="app-workspace-bg relative flex-1 min-w-0 overflow-y-auto overflow-x-hidden"
+              >
+                {/* Very subtle pointer-follow ambient light (touch-disabled, zero rerenders) */}
+                <div
+                  ref={pointerGlowRef}
+                  aria-hidden="true"
+                  className="pointer-events-none fixed inset-0 z-0 opacity-0 transition-opacity duration-500 motion-reduce:hidden"
+                  style={{
+                    background:
+                      'radial-gradient(620px circle at var(--glow-x, 50%) var(--glow-y, 35%), rgba(53, 180, 165, 0.036), rgba(49, 95, 131, 0.014) 46%, transparent 72%)',
+                  }}
+                />
 
-                  <div className="flex w-full items-center justify-between gap-2 px-4 py-1.5 sm:px-6 lg:px-8">
-                    {/* Left: Subtle Lesson & Scroll Indicator */}
-                    <div className="flex min-w-0 items-center gap-2.5 text-[11px] font-mono font-normal text-[#6B7A79]">
-                      <span className="truncate text-[#8E9F9E]">
-                        {activeUnit.unitNumber} · L{activeLesson.lessonNumber}
-                      </span>
-                      {activeTab === 'theory' && (
-                        <>
-                          <span className="text-[#364140]">/</span>
-                          <span className="tabular-nums text-[#748483]">
-                            {currentScrollPct}%
-                            {persistedReading && persistedReading.totalBookPages > 1
-                              ? ` · p.${persistedReading.highestBookPage}/${persistedReading.totalBookPages}`
-                              : ''}
-                          </span>
-                        </>
-                      )}
-                    </div>
+                {/* Sticky Row 2 Workspace Toolbar — Grouped 44px Controls */}
+                {!isQuestMode && (
+                  <div className="sticky top-0 z-30 border-b border-[#243840] bg-[#0A1419]/96 backdrop-blur-md">
+                    {activeTab === 'theory' && (
+                      <div className="h-[2px] w-full bg-[#15262D]">
+                        <div
+                          className="h-full bg-gradient-to-r from-[#269B8D] to-[#35B4A5] transition-all duration-150 motion-reduce:transition-none"
+                          style={{ width: `${highestReadPct}%` }}
+                        />
+                      </div>
+                    )}
 
-                    {/* Far-Right Utility Controls (Book Mode + Focus + 5 Learning Modes) */}
-                    <div className="flex items-center justify-end gap-1.5 ml-auto shrink-0">
-                      {activeTab === 'theory' && (
-                        <div className="flex items-center gap-1 pr-1.5 mr-0.5 border-r border-white/[0.08]">
-                          <div className="relative">
+                    <div className="flex w-full min-w-0 items-center justify-between gap-1.5 sm:gap-2.5 px-2.5 py-2 sm:px-6 lg:px-8">
+                      {/* Left: Subtle Lesson & Scroll Indicator */}
+                      <div className="hidden sm:flex min-w-0 items-center gap-2 font-mono text-[11.5px] text-[#82939A]">
+                        <span className="truncate text-[#B3C0C5]">
+                          {activeUnit.unitNumber} · L{activeLesson.lessonNumber}
+                        </span>
+                        {activeTab === 'theory' && (
+                          <>
+                            <span className="text-[#30464D]">/</span>
+                            <span className="tabular-nums text-[#82939A]">
+                              {currentScrollPct}%
+                              {persistedReading && persistedReading.totalBookPages > 1
+                                ? ` · p.${persistedReading.highestBookPage}/${persistedReading.totalBookPages}`
+                                : ''}
+                            </span>
+                          </>
+                        )}
+                      </div>
+
+                      {/* Right: Grouped Learning Mode Controls + Book Mode + Ask VIDYA */}
+                      <div className="flex flex-1 sm:flex-initial min-w-0 items-center justify-end gap-1.5 sm:gap-2 ml-auto">
+                        {activeTab === 'theory' && (
+                          <div className="relative flex items-center pr-1.5 sm:pr-2 border-r border-[#243840] shrink-0">
                             <button
                               type="button"
                               disabled={mdxLoading || Boolean(mdxError)}
@@ -370,264 +395,309 @@ export default function WorkspacePage() {
                               onFocus={() => setBookTooltipOpen(true)}
                               onBlur={() => setBookTooltipOpen(false)}
                               aria-label="Read in Book Mode"
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-[#0A0D0E] text-[#8E9F9E] transition-colors hover:border-[#20C9B7]/45 hover:text-[#36E0CC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#20C9B7] disabled:opacity-40 cursor-pointer"
+                              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#243840] bg-[#101E24] px-2.5 sm:px-3 text-[13px] font-medium text-[#B3C0C5] transition-colors hover:border-[#30464D] hover:bg-[#1A2D34] hover:text-[#63C8B9] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#35B4A5] disabled:opacity-40 cursor-pointer"
                             >
-                              <BookOpen size={14} />
+                              <BookOpen size={18} />
+                              <span
+                                className={
+                                  assistantOpen
+                                    ? 'hidden 2xl:inline whitespace-nowrap'
+                                    : 'hidden xl:inline whitespace-nowrap'
+                                }
+                              >
+                                Book Mode
+                              </span>
                             </button>
                             {bookTooltipOpen && (
                               <div
                                 role="tooltip"
-                                className="pointer-events-none absolute right-0 top-full z-40 mt-1.5 whitespace-nowrap rounded-lg border border-white/[0.12] bg-[#0A0D0E] px-2.5 py-1 text-[11px] font-normal text-[#F5F7F7] shadow-lg"
+                                className="pointer-events-none absolute right-0 top-full z-40 mt-1.5 whitespace-nowrap rounded-lg border border-[#30464D] bg-[#15262D] px-2.5 py-1 text-[11px] font-medium text-[#E8EFF1] shadow-lg xl:hidden"
                               >
                                 Book Mode
                               </div>
                             )}
                           </div>
+                        )}
 
-                          <button
-                            type="button"
-                            onClick={() => setFocusMode((prev) => !prev)}
-                            title={focusMode ? 'Exit focus mode' : 'Focus mode'}
-                            aria-label={focusMode ? 'Exit focus mode' : 'Focus mode'}
-                            className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
-                              focusMode
-                                ? 'border-[#20C9B7]/35 bg-[#20C9B7]/12 text-[#36E0CC]'
-                                : 'border-white/[0.08] bg-[#0A0D0E] text-[#8E9F9E] hover:text-[#F5F7F7] hover:border-white/[0.16]'
-                            }`}
-                          >
-                            {focusMode ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
-                          </button>
-                        </div>
-                      )}
+                        <LearningModeCapsule
+                          activeTab={activeTab}
+                          onSelectTab={handleTabChange}
+                          quizCount={lessonQuestionsCount}
+                          qaCount={lessonExamQaCount}
+                          compact={assistantOpen}
+                        />
 
-                      <LearningModeCapsule
-                        activeTab={activeTab}
-                        onSelectTab={handleTabChange}
-                        quizCount={lessonQuestionsCount}
-                        qaCount={lessonExamQaCount}
-                      />
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              <div className="relative z-10 px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8 pb-24">
-                <div
-                  className={`mx-auto w-full space-y-6 ${
-                    activeTab === 'theory' && !isQuestMode
-                      ? 'max-w-[1360px]'
-                      : 'max-w-[1040px]'
-                  }`}
-                >
-                  {activeQuestUnit ? (
-                    <KnowledgeQuestPage
-                      key={activeQuestUnit.id}
-                      unitDef={activeQuestUnit}
-                      completedLessonIds={state.completedLessonIds}
-                      questProgress={state.questProgress}
-                      streakDays={streakDays}
-                      onRecordStageAttempt={recordQuestStageAttempt}
-                      onJumpToLesson={(lesson) => {
-                        setSearchParams({ lesson: lesson.id, tab: 'theory' });
-                        mainScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      onReturnToCurriculum={() => {
-                        const firstLesson = activeQuestUnit.lessons[0] ?? activeLesson;
-                        setSearchParams({ lesson: firstLesson.id, tab: 'theory' });
-                      }}
-                    />
-                  ) : (
-                    <>
-                      {/* Minimal Clean Lesson Header (Unit Eyebrow + Dominant Title + Mark Complete) */}
-                      <div className="pb-5 border-b border-white/[0.07]">
-                        <div className="flex flex-wrap items-start justify-between gap-4">
-                          <div className="space-y-1.5 min-w-0">
-                            <div className="text-[11px] font-mono font-normal text-[#20C9B7]">
-                              {activeUnit.unitNumber} · {activeUnit.title}
-                            </div>
-                            <h1 className="font-display font-semibold text-[26px] sm:text-[32px] lg:text-[35px] leading-[1.18] text-[#F5F7F7] tracking-tight">
-                              Lesson {activeLesson.lessonNumber}: {activeLesson.title}
-                            </h1>
-                          </div>
-
-                          <div className="flex items-center gap-2 shrink-0 pt-1">
-                            <button
-                              type="button"
-                              onClick={() => toggleComplete(activeLesson)}
-                              className={`inline-flex h-8.5 items-center gap-1.5 px-3 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
-                                isCompleted
-                                  ? 'bg-[#34D399]/12 border-[#34D399]/40 text-[#6EE7B7]'
-                                  : 'bg-[#0A0D0E] border-white/[0.1] text-[#CBD8D7] hover:border-[#20C9B7]/45 hover:text-[#36E0CC]'
-                              }`}
-                            >
-                              <CheckCircle2 size={13.5} />
-                              <span>{isCompleted ? 'Completed' : 'Mark Complete'}</span>
-                            </button>
-
-                            <button
-                              type="button"
-                              onClick={() => toggleBookmark(activeLesson.id)}
-                              aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark lesson'}
-                              className={`inline-flex h-8.5 w-8.5 items-center justify-center rounded-lg border transition-colors cursor-pointer sm:hidden ${
-                                isBookmarked
-                                  ? 'bg-[#20C9B7]/12 border-[#20C9B7]/35 text-[#36E0CC]'
-                                  : 'bg-[#0A0D0E] border-white/[0.1] text-[#8E9F9E]'
-                              }`}
-                            >
-                              <Bookmark size={14} fill={isBookmarked ? 'currentColor' : 'none'} />
-                            </button>
-                          </div>
+                        <div className="pl-1.5 sm:pl-2 border-l border-[#243840] shrink-0">
+                          <AskVIDYAButton
+                            variant="toolbar"
+                            isOpen={assistantOpen}
+                            onClick={() => setAssistantOpen((prev) => !prev)}
+                          />
                         </div>
                       </div>
+                    </div>
+                  </div>
+                )}
 
-                      {/* Tab 1: Theory (MDX Notes + Sticky TOC + Diagrams + Simulators + Inline Quick Checks) */}
-                      {activeTab === 'theory' && (
-                        <>
-                          {mdxLoading && (
-                            <div className="rounded-2xl bg-[#0D1415] border border-[rgba(150,190,185,0.13)] p-8 space-y-4 animate-pulse">
-                              <div className="h-6 w-2/3 bg-[#142021] rounded-lg" />
-                              <div className="h-4 w-full bg-[#142021] rounded-lg" />
-                              <div className="h-4 w-5/6 bg-[#142021] rounded-lg" />
-                              <div className="h-40 w-full bg-[#142021] rounded-xl" />
-                            </div>
-                          )}
-
-                          {!mdxLoading && mdxError && (
-                            <div className="rounded-2xl bg-[#0D1415] border border-[rgba(251,113,133,0.35)] p-6 flex items-start gap-3 text-sm text-[#FB7185]">
-                              <AlertTriangle size={18} className="shrink-0 mt-0.5" />
-                              <div>
-                                <div className="font-bold">Could not load lesson notes</div>
-                                <p className="text-xs text-[#A3B1B0] mt-1">{mdxError}</p>
+                <div className="relative z-10 px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 pb-24">
+                  <div
+                    className={`mx-auto w-full space-y-6 ${
+                      activeTab === 'theory' && !isQuestMode
+                        ? assistantOpen
+                          ? 'max-w-[1120px]'
+                          : 'max-w-[1360px]'
+                        : 'max-w-[1040px]'
+                    }`}
+                  >
+                    {activeQuestUnit ? (
+                      <KnowledgeQuestPage
+                        key={activeQuestUnit.id}
+                        unitDef={activeQuestUnit}
+                        completedLessonIds={state.completedLessonIds}
+                        questProgress={state.questProgress}
+                        streakDays={streakDays}
+                        onRecordStageAttempt={recordQuestStageAttempt}
+                        onJumpToLesson={(lesson) => {
+                          setSearchParams({ lesson: lesson.id, tab: 'theory' });
+                          mainScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        onReturnToCurriculum={() => {
+                          const firstLesson = activeQuestUnit.lessons[0] ?? activeLesson;
+                          setSearchParams({ lesson: firstLesson.id, tab: 'theory' });
+                        }}
+                      />
+                    ) : (
+                      <>
+                        {/* Clean Lesson Header (Unit Eyebrow + Title + 44px Mark Complete) */}
+                        <div className="pb-5 border-b border-[#243840]">
+                          <div className="flex flex-wrap items-start justify-between gap-4">
+                            <div className="space-y-1.5 min-w-0">
+                              <div className="text-[11.5px] font-mono font-medium text-[#35B4A5]">
+                                {activeUnit.unitNumber} · {activeUnit.title}
                               </div>
+                              <h1 className="font-display font-semibold text-[26px] sm:text-[32px] lg:text-[34px] leading-[1.2] text-[#E8EFF1] tracking-tight">
+                                Lesson {activeLesson.lessonNumber}: {activeLesson.title}
+                              </h1>
                             </div>
-                          )}
 
-                          {!mdxLoading && !mdxError && (
-                            <OSNotesRenderer
-                              lesson={activeLesson}
-                              markdown={markdown}
-                              scrollContainerRef={mainScrollRef}
-                              resolvedQuickCheckIds={state.quickCheckResolvedIds}
-                              onResolveQuickCheck={markQuickCheckResolved}
-                            />
-                          )}
-
-                          <div className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-white/[0.07]">
-                            {prevLesson ? (
+                            <div className="flex items-center gap-2 shrink-0 pt-0.5">
                               <button
                                 type="button"
-                                onClick={() => handleSelectLesson(prevLesson)}
-                                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#0A0D0E] hover:bg-white/[0.04] text-[#E2ECEB] border border-white/[0.08] text-xs font-medium transition-colors cursor-pointer"
-                              >
-                                <ArrowLeft size={14} />
-                                <span>Prev: {prevLesson.title}</span>
-                              </button>
-                            ) : (
-                              <div />
-                            )}
-
-                            <div className="flex items-center gap-2.5 ml-auto">
-                              <button
-                                type="button"
-                                onClick={() => toggleComplete(activeLesson)}
-                                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
+                                disabled={isCompleting}
+                                aria-busy={isCompleting}
+                                onClick={handleToggleCompleteSafe}
+                                className={`inline-flex h-11 items-center gap-2 px-4 rounded-xl text-[13px] font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#35B4A5] disabled:opacity-75 cursor-pointer ${
                                   isCompleted
-                                    ? 'bg-[#34D399]/12 border-[#34D399]/40 text-[#6EE7B7]'
-                                    : 'bg-[#0A0D0E] border-white/[0.1] text-[#CBD8D7] hover:border-[#20C9B7]/45'
+                                    ? 'bg-[#269B8D]/16 border-[#35B4A5]/45 text-[#63C8B9] hover:bg-[#269B8D]/22'
+                                    : 'bg-[#15262D] border-[#30464D] text-[#E8EFF1] hover:border-[#269B8D]/55 hover:bg-[#1A2D34] hover:text-[#63C8B9]'
                                 }`}
                               >
-                                <CheckCircle2 size={14} />
-                                <span>{isCompleted ? 'Completed' : 'Mark Lesson Complete'}</span>
+                                {isCompleting ? (
+                                  <Loader2
+                                    size={17}
+                                    className="animate-spin motion-reduce:animate-none"
+                                  />
+                                ) : (
+                                  <CheckCircle2 size={18} />
+                                )}
+                                <span>
+                                  {isCompleting
+                                    ? 'Updating...'
+                                    : isCompleted
+                                      ? 'Completed'
+                                      : 'Mark Complete'}
+                                </span>
                               </button>
 
-                              {nextLesson ? (
-                                <button
-                                  type="button"
-                                  onClick={() => handleSelectLesson(nextLesson)}
-                                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#20C9B7] hover:bg-[#36E0CC] text-[#050606] font-medium text-xs transition-colors cursor-pointer"
-                                >
-                                  <span>Next: {nextLesson.title}</span>
-                                  <ArrowRight size={14} />
-                                </button>
-                              ) : (
-                                <button
-                                  type="button"
-                                  onClick={() => handleSelectKnowledgeQuest(activeUnit)}
-                                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#20C9B7]/16 border border-[#20C9B7]/40 hover:border-[#36E0CC] text-[#5EEAD4] font-medium text-xs transition-colors cursor-pointer"
-                                >
-                                  <Trophy size={14} />
-                                  <span>Start {activeUnit.unitNumber} Quest</span>
-                                </button>
-                              )}
+                              <button
+                                type="button"
+                                onClick={() => toggleBookmark(activeLesson.id)}
+                                aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark lesson'}
+                                className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#35B4A5] cursor-pointer sm:hidden ${
+                                  isBookmarked
+                                    ? 'bg-[#269B8D]/16 border-[#35B4A5]/45 text-[#63C8B9]'
+                                    : 'bg-[#101E24] border-[#243840] text-[#B3C0C5]'
+                                }`}
+                              >
+                                <Bookmark size={17} fill={isBookmarked ? 'currentColor' : 'none'} />
+                              </button>
                             </div>
                           </div>
-                        </>
-                      )}
+                        </div>
 
-                      {/* Tab 2: Multi-Format Lesson Quiz + History */}
-                      {activeTab === 'quiz' && (
-                        <LessonQuizView
-                          key={`quiz-${activeLesson.id}`}
-                          lesson={activeLesson}
-                          previousRecord={previousQuizRecord}
-                          attemptHistory={state.quizHistory}
-                          onRecordAttempt={recordQuizAttempt}
-                        />
-                      )}
+                        {/* Tab 1: Theory */}
+                        {activeTab === 'theory' && (
+                          <>
+                            {mdxLoading && (
+                              <div className="rounded-2xl bg-[#111F25] border border-[#243840] p-8 space-y-4 animate-pulse motion-reduce:animate-none">
+                                <div className="h-6 w-2/3 bg-[#1A2D34] rounded-lg" />
+                                <div className="h-4 w-full bg-[#1A2D34] rounded-lg" />
+                                <div className="h-4 w-5/6 bg-[#1A2D34] rounded-lg" />
+                                <div className="h-40 w-full bg-[#15262D] rounded-xl" />
+                              </div>
+                            )}
 
-                      {/* Tab 3: Revision Lab (Flashcards + Glossary + Compare + Active Recall) */}
-                      {activeTab === 'revision' && (
-                        <LessonRevisionView
-                          key={`rev-${activeLesson.id}`}
-                          lesson={activeLesson}
-                          unit={activeUnit}
-                          isRevised={isRevised}
-                          flashcardReviews={state.flashcardReviews}
-                          onMarkRevised={markRevised}
-                          onRecordFlashcardReview={recordFlashcardReview}
-                        />
-                      )}
+                            {!mdxLoading && mdxError && (
+                              <div className="rounded-2xl bg-[#111F25] border border-[#D1965C]/35 p-6 flex items-start gap-3 text-sm text-[#E8EFF1]">
+                                <AlertTriangle size={18} className="shrink-0 mt-0.5 text-[#D1965C]" />
+                                <div>
+                                  <div className="font-semibold">Could not load lesson notes</div>
+                                  <p className="text-xs text-[#B3C0C5] mt-1">{mdxError}</p>
+                                </div>
+                              </div>
+                            )}
 
-                      {/* Tab 4: MAKAUT / WBUT PYQ & Syllabus Questions & Answers */}
-                      {activeTab === 'qa' && (
-                        <ExamQaView
-                          key={`qa-${activeLesson.id}`}
-                          lesson={activeLesson}
-                          unit={activeUnit}
-                          pyqStatuses={state.pyqStatuses}
-                          bookmarkedQuestionIds={state.bookmarkedQuestionIds}
-                          onChangeStatus={setPyqStudyStatus}
-                          onToggleBookmark={toggleExamQuestionBookmarked}
-                          onJumpToLesson={(targetLessonId) => {
-                            setSearchParams({ lesson: targetLessonId, tab: 'qa' });
-                            mainScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
-                          }}
-                        />
-                      )}
+                            {!mdxLoading && !mdxError && (
+                              <OSNotesRenderer
+                                lesson={activeLesson}
+                                markdown={markdown}
+                                scrollContainerRef={mainScrollRef}
+                                resolvedQuickCheckIds={state.quickCheckResolvedIds}
+                                onResolveQuickCheck={markQuickCheckResolved}
+                                collapseTocRail={assistantOpen}
+                              />
+                            )}
 
-                      {/* Tab 5: Persistent Personal Study Notes Editor */}
-                      {activeTab === 'notes' && (
-                        <MyNotesView
-                          key={`notes-${activeLesson.id}`}
-                          lesson={activeLesson}
-                          unit={activeUnit}
-                        />
-                      )}
-                    </>
-                  )}
+                            <div className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-[#243840]">
+                              {prevLesson ? (
+                                <button
+                                  type="button"
+                                  onClick={() => handleSelectLesson(prevLesson)}
+                                  className="inline-flex h-11 items-center gap-2 px-4 rounded-xl bg-[#111F25] hover:bg-[#1A2D34] text-[#E8EFF1] border border-[#243840] hover:border-[#30464D] text-[13px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#35B4A5] cursor-pointer"
+                                >
+                                  <ArrowLeft size={16} />
+                                  <span className="truncate max-w-[220px] sm:max-w-xs">
+                                    Prev: {prevLesson.title}
+                                  </span>
+                                </button>
+                              ) : (
+                                <div />
+                              )}
+
+                              <div className="flex flex-wrap items-center gap-2.5 ml-auto">
+                                <button
+                                  type="button"
+                                  disabled={isCompleting}
+                                  onClick={handleToggleCompleteSafe}
+                                  className={`inline-flex h-11 items-center gap-2 px-4 rounded-xl border text-[13px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#35B4A5] disabled:opacity-75 cursor-pointer ${
+                                    isCompleted
+                                      ? 'bg-[#269B8D]/16 border-[#35B4A5]/45 text-[#63C8B9]'
+                                      : 'bg-[#111F25] border-[#30464D] text-[#E8EFF1] hover:border-[#269B8D]/55 hover:bg-[#1A2D34]'
+                                  }`}
+                                >
+                                  {isCompleting ? (
+                                    <Loader2
+                                      size={16}
+                                      className="animate-spin motion-reduce:animate-none"
+                                    />
+                                  ) : (
+                                    <CheckCircle2 size={16} />
+                                  )}
+                                  <span>
+                                    {isCompleting
+                                      ? 'Updating...'
+                                      : isCompleted
+                                        ? 'Completed'
+                                        : 'Mark Lesson Complete'}
+                                  </span>
+                                </button>
+
+                                {nextLesson ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => handleSelectLesson(nextLesson)}
+                                    className="inline-flex h-11 items-center gap-2 px-4 rounded-xl bg-[#269B8D] hover:bg-[#35B4A5] text-[#080F13] font-semibold text-[13px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#63C8B9] cursor-pointer"
+                                  >
+                                    <span className="truncate max-w-[220px] sm:max-w-xs">
+                                      Next: {nextLesson.title}
+                                    </span>
+                                    <ArrowRight size={16} />
+                                  </button>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    onClick={() => handleSelectKnowledgeQuest(activeUnit)}
+                                    className="inline-flex h-11 items-center gap-2 px-4 rounded-xl bg-[#15262D] border border-[#269B8D]/50 hover:border-[#35B4A5] text-[#63C8B9] font-medium text-[13px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#35B4A5] cursor-pointer"
+                                  >
+                                    <Trophy size={16} />
+                                    <span>Start {activeUnit.unitNumber} Quest</span>
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+                          </>
+                        )}
+
+                        {/* Tab 2: Quiz */}
+                        {activeTab === 'quiz' && (
+                          <LessonQuizView
+                            key={`quiz-${activeLesson.id}`}
+                            lesson={activeLesson}
+                            previousRecord={previousQuizRecord}
+                            attemptHistory={state.quizHistory}
+                            onRecordAttempt={recordQuizAttempt}
+                          />
+                        )}
+
+                        {/* Tab 3: Revision Lab */}
+                        {activeTab === 'revision' && (
+                          <LessonRevisionView
+                            key={`rev-${activeLesson.id}`}
+                            lesson={activeLesson}
+                            unit={activeUnit}
+                            isRevised={isRevised}
+                            flashcardReviews={state.flashcardReviews}
+                            onMarkRevised={markRevised}
+                            onRecordFlashcardReview={recordFlashcardReview}
+                          />
+                        )}
+
+                        {/* Tab 4: Exam Q&A */}
+                        {activeTab === 'qa' && (
+                          <ExamQaView
+                            key={`qa-${activeLesson.id}`}
+                            lesson={activeLesson}
+                            unit={activeUnit}
+                            pyqStatuses={state.pyqStatuses}
+                            bookmarkedQuestionIds={state.bookmarkedQuestionIds}
+                            onChangeStatus={setPyqStudyStatus}
+                            onToggleBookmark={toggleExamQuestionBookmarked}
+                            onJumpToLesson={(targetLessonId) => {
+                              setSearchParams({ lesson: targetLessonId, tab: 'qa' });
+                              mainScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}
+                          />
+                        )}
+
+                        {/* Tab 5: My Notes */}
+                        {activeTab === 'notes' && (
+                          <MyNotesView
+                            key={`notes-${activeLesson.id}`}
+                            lesson={activeLesson}
+                            unit={activeUnit}
+                          />
+                        )}
+                      </>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </main>
-          </div>
+              </main>
 
-          <VidyaAssistantWidget
-            lesson={activeLesson}
-            moduleTitle={activeUnit.title}
-            markdownContent={markdown}
-            activeTab={activeTab}
-          />
-        </>
-      )}
-    </div>
+              <AskVIDYASidebar />
+            </div>
+
+            {isQuestMode && !assistantOpen && (
+              <div className="fixed bottom-5 right-5 z-30">
+                <AskVIDYAButton
+                  variant="fab"
+                  isOpen={assistantOpen}
+                  onClick={() => setAssistantOpen(true)}
+                />
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </ChatProvider>
   );
 }

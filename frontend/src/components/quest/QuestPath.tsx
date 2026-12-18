@@ -35,8 +35,8 @@ export default function QuestPath({
   const mascotStageIndex = isUnitCompleted
     ? stages.length - 1
     : moduleUnlocked
-    ? activeStageIndex
-    : 0;
+      ? activeStageIndex
+      : 0;
 
   const segments: ConnectorSegmentPoint[] = stages.slice(0, -1).map((cur, idx) => {
     const next = stages[idx + 1];
@@ -59,13 +59,13 @@ export default function QuestPath({
   const mascotMessage = isUnitCompleted
     ? 'Mastery achieved across this entire unit! Replay any stage or refine weak spots anytime.'
     : !moduleUnlocked
-    ? 'Complete this module’s lessons first—then meet me at Stage 01 to begin your quest!'
-    : stages[mascotStageIndex]
-    ? `Ready for Stage ${stages[mascotStageIndex].stage.stageNumber}: ${stages[mascotStageIndex].stage.displayName}! Tap the glowing node to start.`
-    : 'Let’s conquer the next stage!';
+      ? 'Complete this module’s lessons first—then meet me at Stage 01 to begin your quest!'
+      : stages[mascotStageIndex]
+        ? `Ready for Stage ${stages[mascotStageIndex].stage.stageNumber}: ${stages[mascotStageIndex].stage.displayName}! Tap the glowing node to start.`
+        : 'Let’s conquer the next stage!';
 
   return (
-    <div className="relative rounded-3xl bg-gradient-to-b from-[#080D1A]/95 via-[#070B14] to-[#080D1A] border border-[rgba(148,163,184,0.14)] px-3 sm:px-8 py-6 overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+    <div className="relative rounded-3xl bg-gradient-to-b from-[#111F25] via-[#0D181D] to-[#0A1419] border border-[#243840] px-3 sm:px-8 py-6 overflow-hidden">
       {/* Mobile-friendly Compact Mascot Greeting Bar */}
       <div className="sm:hidden mb-4 flex justify-center">
         <QuestMascot

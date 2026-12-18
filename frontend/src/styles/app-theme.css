@@ -1,0 +1,275 @@
+/* ─── VIDYA Authenticated Application Theme: Deep Slate Teal ─── */
+/* Scoped strictly under .app-deep-slate so the public landing page stays untouched */
+
+.app-deep-slate {
+  --app-background: #0A1216;
+  --app-deep: #080F13;
+  --app-canvas: #0D181D;
+  --app-workspace-canvas: #0E1920;
+  --app-sidebar: #0A1419;
+  --app-reading-surface: #101E24;
+
+  --surface: #111F25;
+  --surface-elevated: #15262D;
+  --surface-hover: #1A2D34;
+  --surface-glass: rgba(21, 38, 45, 0.78);
+  --surface-code: #0B1519;
+  --surface-code-header: #101E24;
+
+  --border: #243840;
+  --border-strong: #30464D;
+
+  --text-primary: #E8EFF1;
+  --text-secondary: #B3C0C5;
+  --text-muted: #82939A;
+  --text-disabled: #627178;
+
+  --primary: #269B8D;
+  --primary-hover: #21877C;
+  --primary-highlight: #35B4A5;
+  --primary-soft: #63C8B9;
+  --accent-cyan: #4FA7BD;
+  --accent-blue: #315F83;
+
+  background-color: var(--app-background);
+  color: var(--text-primary);
+}
+
+/* Soft, understated atmospheric canvas (~75% slate/navy, restrained ambient tone) */
+.app-deep-slate .app-canvas-bg {
+  background-color: var(--app-canvas);
+  background-image:
+    radial-gradient(ellipse 72% 45% at 12% 0%, rgba(49, 95, 131, 0.085) 0%, transparent 65%),
+    radial-gradient(ellipse 64% 40% at 88% 4%, rgba(38, 155, 141, 0.05) 0%, transparent 62%),
+    linear-gradient(180deg, #0E1920 0%, #0D181D 58%, #0A1216 100%);
+}
+
+/* Comfortable workspace reading backdrop */
+.app-deep-slate .app-workspace-bg {
+  background-color: var(--app-workspace-canvas);
+  background-image:
+    radial-gradient(ellipse 70% 40% at 20% 0%, rgba(49, 95, 131, 0.07) 0%, transparent 64%),
+    radial-gradient(ellipse 60% 38% at 84% 4%, rgba(38, 155, 141, 0.045) 0%, transparent 60%),
+    linear-gradient(180deg, #101E24 0%, #0E1920 62%, #0A1419 100%);
+}
+
+/* Matte chrome — sidebars, headers, dense navigation */
+.app-deep-slate .app-matte {
+  background-color: var(--app-sidebar);
+  border-color: var(--border);
+}
+
+/* Standard dark slate-teal card surface */
+.app-deep-slate .app-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 239, 241, 0.04),
+    0 10px 26px rgba(4, 10, 14, 0.24);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.app-deep-slate .app-card-interactive:hover {
+  background-color: var(--surface-elevated);
+  border-color: var(--border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 239, 241, 0.065),
+    0 14px 32px rgba(4, 10, 14, 0.30);
+}
+
+/* Elevated surface (welcome banner, continue learning, active controls) */
+.app-deep-slate .app-elevated {
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 239, 241, 0.06),
+    0 14px 32px rgba(4, 10, 14, 0.28);
+}
+
+/* Restrained Liquid Glass — theory cards & syllabus panel ONLY (content stays crisp) */
+.app-deep-slate .app-glass {
+  position: relative;
+  background: linear-gradient(
+    162deg,
+    rgba(21, 38, 45, 0.78) 0%,
+    rgba(16, 30, 36, 0.72) 56%,
+    rgba(13, 25, 31, 0.80) 100%
+  );
+  border: 1px solid rgba(64, 96, 108, 0.44);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 239, 241, 0.09),
+    inset 0 0 24px rgba(38, 155, 141, 0.025),
+    0 14px 34px rgba(4, 10, 14, 0.32);
+}
+
+@media (min-width: 640px) {
+  .app-deep-slate .app-glass {
+    backdrop-filter: blur(18px) saturate(125%);
+    -webkit-backdrop-filter: blur(18px) saturate(125%);
+  }
+}
+
+.app-deep-slate .app-glass-intro {
+  border-color: rgba(53, 180, 165, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(99, 200, 185, 0.13),
+    inset 0 0 24px rgba(38, 155, 141, 0.03),
+    0 14px 34px rgba(4, 10, 14, 0.32);
+}
+
+.app-deep-slate .app-glass-concept {
+  background: linear-gradient(
+    162deg,
+    rgba(19, 36, 48, 0.78) 0%,
+    rgba(15, 29, 38, 0.74) 58%,
+    rgba(12, 24, 32, 0.82) 100%
+  );
+  border-color: rgba(79, 167, 189, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(179, 212, 226, 0.11),
+    0 14px 34px rgba(4, 10, 14, 0.32);
+}
+
+.app-deep-slate .app-glass-info {
+  background: linear-gradient(
+    162deg,
+    rgba(17, 36, 45, 0.80) 0%,
+    rgba(13, 28, 36, 0.75) 100%
+  );
+  border-color: rgba(79, 167, 189, 0.30);
+  box-shadow:
+    inset 0 1px 0 rgba(138, 206, 222, 0.12),
+    0 14px 34px rgba(4, 10, 14, 0.32);
+}
+
+.app-deep-slate .app-glass-example {
+  background: linear-gradient(
+    162deg,
+    rgba(21, 38, 45, 0.84) 0%,
+    rgba(16, 30, 36, 0.80) 100%
+  );
+  border-color: rgba(99, 200, 185, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(200, 228, 224, 0.11),
+    0 14px 34px rgba(4, 10, 14, 0.32);
+}
+
+.app-deep-slate .app-glass-warning {
+  background: linear-gradient(
+    162deg,
+    rgba(30, 34, 38, 0.82) 0%,
+    rgba(20, 28, 33, 0.80) 100%
+  );
+  border-color: rgba(209, 150, 92, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(235, 198, 154, 0.10),
+    0 14px 34px rgba(4, 10, 14, 0.32);
+}
+
+/* Elevated glass — Ask VIDYA contextual panel & overlays */
+.app-deep-slate .app-glass-panel {
+  background: linear-gradient(
+    172deg,
+    rgba(18, 33, 40, 0.90) 0%,
+    rgba(12, 24, 30, 0.94) 100%
+  );
+  border-color: var(--border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 239, 241, 0.08),
+    -12px 0 36px rgba(4, 10, 14, 0.42);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+}
+
+/* ─── Digital Textbook Library (Subtle Hardcover Spine, Cover & Page Edges) ─── */
+.app-deep-slate .vidya-book-stage {
+  perspective: 1400px;
+}
+
+.app-deep-slate .vidya-book-card {
+  position: relative;
+  transform: translateY(0) rotateY(0deg);
+  transform-origin: left center;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow:
+    0 14px 30px rgba(3, 9, 13, 0.44),
+    0 2px 6px rgba(3, 9, 13, 0.36);
+}
+
+.app-deep-slate .vidya-book-wrap:hover .vidya-book-card,
+.app-deep-slate .vidya-book-wrap:focus-visible .vidya-book-card {
+  transform: translateY(-4px) rotateY(-2.8deg);
+  box-shadow:
+    0 22px 42px rgba(3, 9, 13, 0.56),
+    0 4px 10px rgba(3, 9, 13, 0.40);
+}
+
+.app-deep-slate .vidya-book-texture {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(ellipse 80% 55% at 22% 10%, rgba(232, 239, 241, 0.055) 0%, transparent 65%);
+}
+
+.app-deep-slate .vidya-book-pages-right {
+  background: repeating-linear-gradient(
+    90deg,
+    #25343A 0px,
+    #25343A 1px,
+    #1A262B 1px,
+    #1A262B 2.5px
+  );
+  transition: filter 0.32s ease;
+}
+
+.app-deep-slate .vidya-book-pages-bottom {
+  background: repeating-linear-gradient(
+    180deg,
+    #27363C 0px,
+    #27363C 1px,
+    #182328 1px,
+    #182328 2.5px
+  );
+  transition: filter 0.32s ease;
+}
+
+.app-deep-slate .vidya-book-wrap:hover .vidya-book-pages-right,
+.app-deep-slate .vidya-book-wrap:hover .vidya-book-pages-bottom {
+  filter: brightness(1.14);
+}
+
+/* Scoped focus & scrollbar comfort inside Dashboard + Learn */
+.app-deep-slate :focus-visible {
+  outline: 2px solid var(--primary-highlight);
+  outline-offset: 2px;
+}
+
+.app-deep-slate ::-webkit-scrollbar-track {
+  background: #0A1216;
+}
+
+.app-deep-slate ::-webkit-scrollbar-thumb {
+  background: #243840;
+  border-radius: 4px;
+}
+
+.app-deep-slate ::-webkit-scrollbar-thumb:hover {
+  background: #30464D;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-deep-slate .vidya-book-card,
+  .app-deep-slate .vidya-book-pages-right,
+  .app-deep-slate .vidya-book-pages-bottom {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+

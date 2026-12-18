@@ -158,11 +158,10 @@ export default function LandingHeroSection({ onOpenAuth }: LandingHeroSectionPro
             <div className="relative mb-8 w-full max-w-lg">
               <form
                 onSubmit={handleSearchSubmit}
-                className={`relative flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#0F172A]/90 border transition-colors duration-200 ${
-                  searchFocused
-                    ? 'border-[#20C9B7] shadow-[0_0_0_3px_rgba(32,201,183,0.18),0_12px_30px_rgba(2,6,23,0.65)]'
-                    : 'border-[#1E293B] hover:border-[#334155] shadow-[0_6px_20px_rgba(2,6,23,0.4)]'
-                }`}
+                className={`relative flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#0F172A]/90 border transition-colors duration-200 ${searchFocused
+                  ? 'border-[#20C9B7] shadow-[0_0_0_3px_rgba(32,201,183,0.18),0_12px_30px_rgba(2,6,23,0.65)]'
+                  : 'border-[#1E293B] hover:border-[#334155] shadow-[0_6px_20px_rgba(2,6,23,0.4)]'
+                  }`}
               >
                 <Search
                   size={15}
@@ -178,9 +177,8 @@ export default function LandingHeroSection({ onOpenAuth }: LandingHeroSectionPro
                       <span>{reducedMotion ? SUGGESTED_QUERIES[0] : displayText}</span>
                       {!reducedMotion && (
                         <span
-                          className={`ml-0.5 inline-block w-[1.5px] h-3.5 bg-[#36E0CC] shrink-0 ${
-                            phase === 'holding' || phase === 'pausing' ? 'animate-pulse' : ''
-                          }`}
+                          className={`ml-0.5 inline-block w-[1.5px] h-3.5 bg-[#36E0CC] shrink-0 ${phase === 'holding' || phase === 'pausing' ? 'animate-pulse' : ''
+                            }`}
                         />
                       )}
                     </span>

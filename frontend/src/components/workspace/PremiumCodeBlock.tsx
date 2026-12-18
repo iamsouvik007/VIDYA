@@ -121,8 +121,8 @@ export default function PremiumCodeBlock({ lang, code }: PremiumCodeBlockProps) 
   };
 
   return (
-    <div className="my-5 rounded-xl bg-[#0B0D0F] border border-white/[0.09] overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-2.5 bg-[#121518] border-b border-white/[0.07]">
+    <div className="my-5 rounded-xl bg-[#0B1519] border border-[#243840] overflow-hidden shadow-[0_8px_22px_rgba(3,9,13,0.28)]">
+      <div className="flex items-center justify-between px-4 py-2.5 bg-[#101E24] border-b border-[#243840]">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5" aria-hidden="true">
             <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444]/85" />
@@ -130,7 +130,7 @@ export default function PremiumCodeBlock({ lang, code }: PremiumCodeBlockProps) 
             <span className="w-2.5 h-2.5 rounded-full bg-[#22C55E]/85" />
           </div>
           <span
-            className={`px-1.5 py-0.5 rounded border text-[10px] font-mono font-medium uppercase tracking-wider ${badgeTone}`}
+            className={`px-2 py-0.5 rounded border text-[10px] font-mono font-medium uppercase tracking-wider ${badgeTone}`}
           >
             {normalizedLang === 'text' ? 'SYSTEM TRACE' : normalizedLang}
           </span>
@@ -140,22 +140,22 @@ export default function PremiumCodeBlock({ lang, code }: PremiumCodeBlockProps) 
           type="button"
           onClick={handleCopy}
           aria-label="Copy code snippet"
-          className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-[#20C9B7]/40 text-[11px] font-mono text-[#94A3A2] hover:text-[#36E0CC] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#15262D] hover:bg-[#1A2D34] border border-[#243840] hover:border-[#269B8D]/55 text-[11px] font-mono text-[#B3C0C5] hover:text-[#E8EFF1] transition-colors cursor-pointer"
         >
-          {copied ? <Check size={12} className="text-[#34D399]" /> : <Copy size={12} />}
+          {copied ? <Check size={12} className="text-[#35B4A5]" /> : <Copy size={12} />}
           <span>{copied ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
 
-      <div className="overflow-x-auto py-3">
+      <div className="overflow-x-auto py-3.5">
         <table className="w-full border-collapse font-mono text-[13px] sm:text-[14px] leading-[1.65]">
           <tbody>
             {lines.map((lineText, idx) => (
-              <tr key={idx} className="hover:bg-white/[0.025] transition-colors">
-                <td className="select-none pl-4 pr-3 py-0.5 text-right text-[11px] text-[#4B5857] w-10 align-top tabular-nums">
+              <tr key={idx} className="hover:bg-[#111F25] transition-colors">
+                <td className="select-none pl-4 pr-3 py-0.5 text-right text-[11px] text-[#627178] w-10 align-top tabular-nums">
                   {idx + 1}
                 </td>
-                <td className="pr-5 py-0.5 whitespace-pre text-[#E2ECEB]">
+                <td className="pr-5 py-0.5 whitespace-pre text-[#E8EFF1]">
                   {highlightCodeLine(lineText, normalizedLang)}
                 </td>
               </tr>

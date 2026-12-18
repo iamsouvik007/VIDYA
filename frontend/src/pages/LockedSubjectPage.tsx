@@ -17,21 +17,21 @@ export default function LockedSubjectPage() {
       ]}
     >
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-16">
-        <div className="rounded-3xl bg-[#0D1415] border border-[rgba(150,190,185,0.15)] p-8 sm:p-10 text-center space-y-6 shadow-2xl">
-          <div className="w-14 h-14 rounded-2xl bg-[#142021] border border-[rgba(150,190,185,0.2)] flex items-center justify-center text-[#A3B1B0] mx-auto">
+        <div className="app-card rounded-2xl p-8 sm:p-10 text-center space-y-6">
+          <div className="w-14 h-14 rounded-xl bg-[#15262D] border border-[#243840] flex items-center justify-center text-[#B3C0C5] mx-auto">
             <Lock size={24} />
           </div>
 
           <div className="space-y-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#142021] border border-[rgba(244,162,97,0.3)] text-[11px] font-mono uppercase tracking-wider text-[#F4A261] font-semibold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#15262D] border border-[#D1965C]/35 text-[11px] font-mono uppercase tracking-wider text-[#D9A773] font-semibold">
               {matched ? `${matched.code} · Coming Soon` : 'Unavailable Route'}
             </span>
 
-            <h1 className="font-display font-bold text-2xl sm:text-3xl text-[#F5F7F7]">
+            <h1 className="font-display font-bold text-2xl sm:text-3xl text-[#E8EFF1]">
               {matched ? `${matched.title} Is Locked` : 'Subject Curriculum Unavailable'}
             </h1>
 
-            <p className="text-sm text-[#A3B1B0] max-w-md mx-auto leading-relaxed">
+            <p className="text-sm text-[#B3C0C5] max-w-md mx-auto leading-relaxed">
               {matched
                 ? `${matched.title} (${matched.code}) is currently under curriculum development and locked. Only Operating Systems (CS-301) is accessible at this stage.`
                 : 'The requested subject path does not exist or has not been unlocked yet. Currently only Operating Systems (CS-301) is unlocked.'}
@@ -41,7 +41,7 @@ export default function LockedSubjectPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link
               to="/learn/operating-systems"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] text-[#080D0E] font-display font-bold text-xs uppercase tracking-wide"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#269B8D] hover:bg-[#21877C] text-[#081214] font-display font-bold text-xs uppercase tracking-wide transition-colors"
             >
               <Cpu size={14} />
               <span>Open Operating Systems</span>
@@ -50,7 +50,7 @@ export default function LockedSubjectPage() {
 
             <Link
               to="/learn"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#142021] hover:bg-[#192728] text-[#F5F7F7] border border-[rgba(150,190,185,0.18)] text-xs font-display font-semibold"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#15262D] hover:bg-[#1A2D34] text-[#E8EFF1] border border-[#243840] text-xs font-display font-semibold transition-colors"
             >
               <ArrowLeft size={14} />
               <span>Back to Subjects</span>

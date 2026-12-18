@@ -58,7 +58,7 @@ export const WORKFLOW_STAGES: WorkflowStageItem[] = [
     title: 'Learn',
     shortDesc: 'Visual lessons & diagrams',
     description:
-      'Read structured lessons with inline architectural diagrams, worked examples, and distraction-free Book Mode.',
+      'Read structured lessons paired with interactive diagrams, worked examples and concept explanations.',
     outcome: 'Build conceptual understanding through structured lessons and diagrams.',
     icon: BookOpen,
     ctaLabel: 'Open Lesson 11',
@@ -81,7 +81,7 @@ export const WORKFLOW_STAGES: WorkflowStageItem[] = [
     description:
       'Manipulate real CPU schedulers, page replacement labs, and upcoming coding & SQL problem exercises.',
     outcome:
-      'Apply concepts through coding challenges, SQL exercises and interactive activities.',
+      'Apply knowledge through coding challenges, SQL exercises and interactive simulations.',
     icon: Code2,
     ctaLabel: 'Try OS Simulator',
     ctaHref: '/learn/operating-systems?lesson=os-u02-l09',
@@ -102,7 +102,7 @@ export const WORKFLOW_STAGES: WorkflowStageItem[] = [
     shortDesc: 'Quizzes, PYQs & Quests',
     description:
       'Validate conceptual accuracy using lesson MCQs, university PYQ answer guides, and staged Unit Knowledge Quests.',
-    outcome: 'Identify knowledge gaps through assessments and targeted questions.',
+    outcome: 'Identify weaknesses through assessments, quizzes and practice questions.',
     icon: Target,
     ctaLabel: 'Try Unit Quizzes',
     ctaHref: '/learn/operating-systems?tab=quiz',
@@ -123,7 +123,7 @@ export const WORKFLOW_STAGES: WorkflowStageItem[] = [
     shortDesc: 'Revise gaps & loop forward',
     description:
       'Review missed concepts, drill revision flashcards, and feed progress back into the next learning cycle.',
-    outcome: 'Review mistakes, revise weak concepts and choose the next learning activity.',
+    outcome: 'Review mistakes, revise weak concepts and identify the next learning activity.',
     icon: TrendingUp,
     ctaLabel: 'View Dashboard',
     ctaHref: '/dashboard',

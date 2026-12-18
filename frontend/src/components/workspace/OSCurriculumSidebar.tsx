@@ -66,20 +66,20 @@ function CurriculumLesson({
     <div className="relative pl-4 py-[2px]">
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute left-[6px] top-0 w-px bg-white/[0.08] ${
+        className={`pointer-events-none absolute left-[6px] top-0 w-px bg-[#243840] ${
           isLastInBranch ? 'h-[19px]' : 'bottom-0'
         }`}
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-[6px] top-0 w-[10px] h-[19px] rounded-bl-[7px] border-l border-b border-white/[0.08]"
+        className="pointer-events-none absolute left-[6px] top-0 w-[10px] h-[19px] rounded-bl-[7px] border-l border-b border-[#243840]"
       />
 
       <div
-        className={`group relative flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] transition-colors duration-150 motion-reduce:transition-none ${
+        className={`group relative flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-lg text-[12px] transition-colors duration-150 motion-reduce:transition-none ${
           isActive
-            ? 'bg-[#20C9B7]/[0.08] text-[#F5F7F7] border border-[#20C9B7]/35 border-l-2 border-l-[#20C9B7]'
-            : 'border border-transparent text-[#8B9A99] hover:bg-white/[0.03] hover:text-[#DCE6E5]'
+            ? 'bg-[#15262D] text-[#E8EFF1] border border-[#243840] border-l-2 border-l-[#269B8D]'
+            : 'border border-transparent text-[#82939A] hover:bg-[#111F25] hover:text-[#E8EFF1]'
         }`}
       >
         <button
@@ -92,13 +92,13 @@ function CurriculumLesson({
 
           <span className="min-w-0 flex-1">
             <span
-              className={`block leading-[1.35] ${
-                isActive ? 'font-medium text-[#F5F7F7]' : 'font-normal'
+              className={`block leading-[1.38] ${
+                isActive ? 'font-medium text-[#E8EFF1]' : 'font-normal text-[#B3C0C5] group-hover:text-[#E8EFF1]'
               }`}
             >
               <span
                 className={`font-mono text-[10px] mr-1.5 tabular-nums ${
-                  isActive ? 'text-[#5EEAD4]' : 'text-[#5B6968]'
+                  isActive ? 'text-[#63C8B9]' : 'text-[#627178]'
                 }`}
               >
                 {lesson.lessonNumber}.
@@ -106,14 +106,14 @@ function CurriculumLesson({
               {lesson.title}
             </span>
 
-            <span className="mt-0.5 flex flex-wrap items-center gap-2 text-[10px] font-mono text-[#5B6968]">
+            <span className="mt-0.5 flex flex-wrap items-center gap-2 text-[10px] font-mono text-[#82939A]">
               <span className="inline-flex items-center gap-1">
-                <Play size={8} className={isActive ? 'text-[#20C9B7]' : 'text-[#5B6968]'} />
+                <Play size={8} className={isActive ? 'text-[#35B4A5]' : 'text-[#627178]'} />
                 <span className="tabular-nums">{lesson.estimatedMinutes} min</span>
               </span>
 
               {quizRecord && (
-                <span className="inline-flex items-center gap-1 px-1 py-0.2 rounded bg-white/[0.04] border border-white/[0.08] text-[9.5px] text-[#7DD3FC] tabular-nums">
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-[#111F25] border border-[#243840] text-[9.5px] text-[#4FA7BD] tabular-nums">
                   Quiz {quizRecord.bestAccuracy}%
                 </span>
               )}
@@ -134,8 +134,8 @@ function CurriculumLesson({
           }}
           className={`p-1 rounded shrink-0 transition-colors cursor-pointer ${
             isBookmarked
-              ? 'text-[#36E0CC]'
-              : 'text-[#4B5857] opacity-0 group-hover:opacity-100 hover:text-[#A3B1B0]'
+              ? 'text-[#35B4A5]'
+              : 'text-[#627178] opacity-0 group-hover:opacity-100 hover:text-[#B3C0C5]'
           }`}
         >
           <Bookmark size={12} fill={isBookmarked ? 'currentColor' : 'none'} />
@@ -198,7 +198,7 @@ function CurriculumModule({
     <div className="relative pl-4">
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute left-[6px] top-0 w-px bg-white/[0.08] ${
+        className={`pointer-events-none absolute left-[6px] top-0 w-px bg-[#243840] ${
           isLastModule && !isExpanded ? 'h-[18px]' : isLastModule ? 'bottom-3' : 'bottom-0'
         }`}
       />
@@ -206,7 +206,7 @@ function CurriculumModule({
       <span
         aria-hidden="true"
         className={`pointer-events-none absolute left-[3.5px] top-[15px] w-1.5 h-1.5 rounded-full transition-colors ${
-          isActiveModule || isExpanded ? 'bg-[#20C9B7]' : 'bg-[#364140]'
+          isActiveModule || isExpanded ? 'bg-[#35B4A5]' : 'bg-[#30464D]'
         }`}
       />
 
@@ -214,39 +214,39 @@ function CurriculumModule({
         type="button"
         onClick={onToggleExpand}
         aria-expanded={isExpanded}
-        className={`w-full px-2 py-2 rounded-lg flex items-center justify-between gap-2 text-left transition-colors duration-150 cursor-pointer ${
+        className={`w-full px-2.5 py-2 rounded-lg flex items-center justify-between gap-2 text-left transition-colors duration-150 cursor-pointer ${
           isExpanded
-            ? 'bg-white/[0.035] text-[#F5F7F7]'
-            : 'hover:bg-white/[0.025] text-[#B9C5C4]'
+            ? 'bg-[#111F25] text-[#E8EFF1]'
+            : 'hover:bg-[#111F25]/75 text-[#B3C0C5]'
         }`}
       >
         <div className="flex items-start gap-2 min-w-0">
           <span
             className={`mt-0.5 shrink-0 transition-colors ${
               allModCompleted
-                ? 'text-[#34D399]'
+                ? 'text-[#35B4A5]'
                 : isActiveModule || isExpanded
-                ? 'text-[#20C9B7]'
-                : 'text-[#6B7A79]'
-            }`}
+                ? 'text-[#35B4A5]'
+                : 'text-[#82939A]'
+              }`}
           >
             {isExpanded ? <FolderOpen size={14.5} /> : <Folder size={14.5} />}
           </span>
 
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono text-[#6B7A79] font-normal leading-none">
+              <span className="text-[10px] font-mono text-[#82939A] font-normal leading-none">
                 {moduleItem.unitNumber}
               </span>
               <span
                 className={`text-[10px] font-mono font-normal tabular-nums ${
-                  allModCompleted ? 'text-[#34D399]' : 'text-[#556362]'
+                  allModCompleted ? 'text-[#63C8B9]' : 'text-[#627178]'
                 }`}
               >
                 {modCompleted}/{moduleItem.lessons.length}
               </span>
             </div>
-            <span className="font-sans font-medium text-[12.5px] text-[#DCE6E5] leading-snug block mt-0.5">
+            <span className="font-sans font-medium text-[12.5px] text-[#E8EFF1] leading-snug block mt-0.5">
               {moduleItem.title}
             </span>
           </div>
@@ -255,7 +255,7 @@ function CurriculumModule({
         <ChevronDown
           size={14}
           className={`shrink-0 transition-transform duration-150 motion-reduce:transition-none ${
-            isExpanded ? 'rotate-180 text-[#36E0CC]' : 'rotate-0 text-[#5B6968]'
+            isExpanded ? 'rotate-180 text-[#35B4A5]' : 'rotate-0 text-[#82939A]'
           }`}
         />
       </button>
@@ -269,8 +269,8 @@ function CurriculumModule({
             const status: LessonNodeStatus = isActive
               ? 'active'
               : isDone
-              ? 'completed'
-              : 'not-started';
+                ? 'completed'
+                : 'not-started';
 
             return (
               <CurriculumLesson
@@ -362,12 +362,12 @@ export default function OSCurriculumSidebar({
     .filter(({ lessons, showQuestItem }) => lessons.length > 0 || showQuestItem || !trimmedQuery);
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#050606] select-none">
-      <div className="px-3.5 pt-3 pb-3.5 border-b border-white/[0.06] space-y-3">
+    <div className="flex flex-col h-full bg-[#0A1419] select-none">
+      <div className="px-3.5 pt-3.5 pb-3.5 border-b border-[#243840] space-y-3">
         <div className="flex items-center justify-between gap-2">
           <Link
             to="/learn"
-            className="inline-flex items-center gap-1.5 text-xs font-normal text-[#8E9F9E] hover:text-[#F5F7F7] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-normal text-[#82939A] hover:text-[#E8EFF1] transition-colors"
           >
             <ArrowLeft size={13.5} />
             <span>Back</span>
@@ -379,7 +379,7 @@ export default function OSCurriculumSidebar({
               onClick={() => searchInputRef.current?.focus()}
               aria-label="Focus lesson search"
               title="Search lessons"
-              className="p-1.5 rounded-lg text-[#8E9F9E] hover:text-[#36E0CC] hover:bg-white/[0.04] transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-[#82939A] hover:text-[#63C8B9] hover:bg-[#111F25] transition-colors cursor-pointer"
             >
               <Search size={13.5} />
             </button>
@@ -389,7 +389,7 @@ export default function OSCurriculumSidebar({
                 type="button"
                 onClick={onCloseMobile}
                 aria-label="Close curriculum menu"
-                className="lg:hidden p-1.5 rounded-lg text-[#8E9F9E] hover:text-[#F5F7F7] hover:bg-white/[0.04] cursor-pointer"
+                className="lg:hidden p-1.5 rounded-lg text-[#82939A] hover:text-[#E8EFF1] hover:bg-[#111F25] cursor-pointer"
               >
                 <X size={14} />
               </button>
@@ -398,32 +398,32 @@ export default function OSCurriculumSidebar({
         </div>
 
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-[#0A0D0E] border border-white/[0.08] flex items-center justify-center text-[#20C9B7] shrink-0">
+          <div className="w-8 h-8 rounded-lg bg-[#111F25] border border-[#243840] flex items-center justify-center text-[#35B4A5] shrink-0">
             <Layers size={15} />
           </div>
 
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display font-semibold text-[14px] text-[#F1F5F5] truncate">
+              <h2 className="font-display font-semibold text-[14px] text-[#E8EFF1] truncate">
                 {manifest.title}
               </h2>
-              <span className="shrink-0 inline-flex items-center px-1.5 py-0.5 rounded bg-white/[0.03] text-[#748483] border border-white/[0.08] text-[10px] font-mono font-normal">
+              <span className="shrink-0 inline-flex items-center px-1.5 py-0.5 rounded bg-[#111F25] text-[#B3C0C5] border border-[#243840] text-[10px] font-mono font-normal">
                 {manifest.subjectCode}
               </span>
             </div>
 
             <div className="flex items-center justify-between text-[10.5px] font-mono font-normal mt-1">
-              <span className="text-[#6B7A79] tabular-nums">
+              <span className="text-[#82939A] tabular-nums">
                 {completedCount} / {totalLessons} completed
               </span>
-              <span className="text-[#A3B1B0] font-medium tabular-nums">{progressPct}%</span>
+              <span className="text-[#63C8B9] font-medium tabular-nums">{progressPct}%</span>
             </div>
           </div>
         </div>
 
-        <div className="w-full h-[3px] bg-white/[0.06] rounded-full overflow-hidden">
+        <div className="w-full h-[3px] bg-[#15262D] rounded-full overflow-hidden">
           <div
-            className="h-full rounded-full bg-[#20C9B7] transition-all duration-500 motion-reduce:transition-none"
+            className="h-full rounded-full bg-gradient-to-r from-[#269B8D] to-[#35B4A5] transition-all duration-500 motion-reduce:transition-none"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -431,7 +431,7 @@ export default function OSCurriculumSidebar({
         <div className="relative">
           <Search
             size={13}
-            className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#5B6968]"
+            className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#82939A]"
           />
           <input
             ref={searchInputRef}
@@ -440,14 +440,14 @@ export default function OSCurriculumSidebar({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search lessons..."
             aria-label="Search Operating Systems lessons and quests"
-            className="w-full pl-8 pr-7 py-1.5 rounded-lg bg-[#0A0D0E] border border-white/[0.08] text-xs font-normal text-[#E2ECEB] placeholder-[#5B6968] focus:outline-hidden focus:border-[#20C9B7]/60 transition-colors"
+            className="w-full pl-8 pr-7 py-2 rounded-lg bg-[#111F25] border border-[#243840] text-xs font-normal text-[#E8EFF1] placeholder-[#82939A] focus:outline-hidden focus:border-[#269B8D] transition-colors"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#748483] hover:text-[#F5F7F7] cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#82939A] hover:text-[#E8EFF1] cursor-pointer"
             >
               <X size={12} />
             </button>
@@ -460,7 +460,7 @@ export default function OSCurriculumSidebar({
         className="flex-1 overflow-y-auto px-2.5 py-3 space-y-1"
       >
         {filteredModules.length === 0 ? (
-          <div className="py-8 px-3 text-center text-xs text-[#6B7A79]">
+          <div className="py-8 px-3 text-center text-xs text-[#82939A]">
             No lessons match &ldquo;{searchQuery}&rdquo;.
           </div>
         ) : (
@@ -500,12 +500,12 @@ export default function OSCurriculumSidebar({
         )}
       </nav>
 
-      <div className="p-3 border-t border-white/[0.06]">
+      <div className="p-3 border-t border-[#243840]">
         <Link
           to="/learn"
-          className="w-full flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg bg-[#0A0D0E] hover:bg-white/[0.04] border border-white/[0.08] hover:border-[#20C9B7]/40 text-xs font-medium text-[#CBD8D7] transition-colors"
+          className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg bg-[#111F25] hover:bg-[#1A2D34] border border-[#243840] hover:border-[#30464D] text-xs font-medium text-[#E8EFF1] transition-colors"
         >
-          <LayoutGrid size={14} className="text-[#20C9B7]" />
+          <LayoutGrid size={14} className="text-[#35B4A5]" />
           <span>All Subjects</span>
         </Link>
       </div>
@@ -514,7 +514,7 @@ export default function OSCurriculumSidebar({
 
   return (
     <>
-      <aside className="hidden lg:flex w-[288px] xl:w-[300px] shrink-0 border-r border-white/[0.06] h-full overflow-hidden">
+      <aside className="hidden lg:flex w-[288px] xl:w-[298px] shrink-0 border-r border-[#243840] h-full overflow-hidden">
         {sidebarContent}
       </aside>
 
@@ -526,10 +526,10 @@ export default function OSCurriculumSidebar({
           aria-label="Operating Systems Curriculum Navigation"
         >
           <div
-            className="fixed inset-0 bg-black/80 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#04090C]/80 backdrop-blur-xs"
             onClick={onCloseMobile}
           />
-          <div className="relative w-80 max-w-[88vw] h-full border-r border-white/[0.08] shadow-2xl z-10 overflow-hidden">
+          <div className="relative w-80 max-w-[88vw] h-full border-r border-[#243840] shadow-2xl z-10 overflow-hidden">
             {sidebarContent}
           </div>
         </div>

@@ -21,7 +21,7 @@ export default function LessonStatusIndicator({
       <span
         aria-label="Completed"
         title="Completed"
-        className={`w-4 h-4 rounded-full bg-[#22C55E]/90 text-[#050606] flex items-center justify-center shrink-0 transition-transform duration-150 motion-reduce:transition-none ${className}`}
+        className={`w-4 h-4 rounded-full bg-[#269B8D] text-[#081214] flex items-center justify-center shrink-0 transition-transform duration-150 motion-reduce:transition-none ${className}`}
       >
         <Check size={10} strokeWidth={2.75} />
       </span>
@@ -33,7 +33,7 @@ export default function LessonStatusIndicator({
       <span
         aria-label="Active lesson"
         title="Active lesson"
-        className={`w-4 h-4 rounded-full bg-[#20C9B7]/16 border border-[#20C9B7] text-[#36E0CC] flex items-center justify-center shrink-0 transition-colors duration-150 motion-reduce:transition-none ${className}`}
+        className={`w-4 h-4 rounded-full bg-[#269B8D]/20 border border-[#35B4A5] text-[#63C8B9] flex items-center justify-center shrink-0 transition-colors duration-150 motion-reduce:transition-none ${className}`}
       >
         <Play size={7.5} className="translate-x-[0.5px]" fill="currentColor" />
       </span>
@@ -45,7 +45,7 @@ export default function LessonStatusIndicator({
       <span
         aria-label="Locked"
         title="Locked"
-        className={`w-4 h-4 rounded-full bg-[#0A0D0E] border border-white/[0.12] text-[#5B6968] flex items-center justify-center shrink-0 ${className}`}
+        className={`w-4 h-4 rounded-full bg-[#111F25] border border-[#243840] text-[#627178] flex items-center justify-center shrink-0 ${className}`}
       >
         <Lock size={8.5} />
       </span>
@@ -56,7 +56,7 @@ export default function LessonStatusIndicator({
     <span
       aria-label="Not started"
       title="Not started"
-      className={`w-4 h-4 rounded-full border border-[#364140] bg-transparent group-hover:border-[#20C9B7]/50 transition-colors duration-150 motion-reduce:transition-none shrink-0 ${className}`}
+      className={`w-4 h-4 rounded-full border border-[#30464D] bg-transparent group-hover:border-[#35B4A5]/60 transition-colors duration-150 motion-reduce:transition-none shrink-0 ${className}`}
     />
   );
 }

@@ -54,11 +54,10 @@ function StageProductPreview({ stage }: { stage: WorkflowStageItem }) {
               ].map((node, idx) => (
                 <div
                   key={node.label}
-                  className={`rounded-lg px-2.5 py-2 border ${
-                    idx === 1
-                      ? 'bg-[#102523] border-[#2DD4BF]/50 text-[#F8FAFC]'
-                      : 'bg-[#071112] border-[#1D3834]/80 text-[#CBD5E1]'
-                  }`}
+                  className={`rounded-lg px-2.5 py-2 border ${idx === 1
+                    ? 'bg-[#102523] border-[#2DD4BF]/50 text-[#F8FAFC]'
+                    : 'bg-[#071112] border-[#1D3834]/80 text-[#CBD5E1]'
+                    }`}
                 >
                   <div className="truncate font-medium">{node.label}</div>
                   <div className="text-[9.5px] mt-0.5 text-[#5EEAD4]">{node.state}</div>
@@ -250,7 +249,7 @@ export default function WorkflowDetailPanel({
       id={`workflow-panel-${activeStage.id}`}
       role="tabpanel"
       aria-labelledby={`workflow-tab-${activeStage.id}`}
-      className="border-t border-[#1D3834]/80 bg-[#060E12]/80 p-5 sm:p-7 lg:p-8 relative"
+      className="border-t border-[#1D3834]/80 bg-[#060E12]/85 p-6 sm:p-8 lg:p-9 relative"
     >
       {/* Subtle Top Accent Hairline Synchronized with Active Stage */}
       <div
@@ -261,7 +260,7 @@ export default function WorkflowDetailPanel({
         aria-hidden="true"
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
         {/* Left: Active Stage Narrative, Outcome & Interactive Controls */}
         <div className="lg:col-span-6 space-y-4">
           <AnimatePresence mode="wait">
@@ -271,31 +270,35 @@ export default function WorkflowDetailPanel({
               animate={{ opacity: 1, y: 0 }}
               exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-3"
+              className="space-y-3.5"
             >
               <div className="flex flex-wrap items-center gap-2.5">
                 <span
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-mono text-[10.5px] font-semibold uppercase tracking-wider"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-mono text-[11px] font-semibold uppercase tracking-wider"
                   style={{
                     backgroundColor: theme.softBg,
                     borderColor: theme.borderColor,
                     color: theme.textColor,
                   }}
                 >
-                  STAGE {activeStage.num} — {activeStage.title}
+                  STAGE {activeStage.num} · {activeStage.title}
                 </span>
-                <span className="font-mono text-[10.5px] text-[#64748B]">
+                <span className="font-mono text-[11px] text-[#94A3B8]">
                   {statusLabel}
                 </span>
               </div>
 
-              <p className="text-sm sm:text-[15.5px] text-[#CBD5E1] leading-relaxed">
+              <h3 className="font-display font-bold text-xl sm:text-2xl text-[#F8FAFC] tracking-[-0.02em]">
+                {activeStage.title} — {activeStage.shortDesc}
+              </h3>
+
+              <p className="text-sm sm:text-[15.5px] text-[#94A3B8] leading-relaxed">
                 {activeStage.description}
               </p>
 
               {/* Explicit Expected Outcome Callout */}
-              <div className="rounded-xl bg-[#0A1718]/90 border border-[#1D3834] px-3.5 py-2.5 text-xs sm:text-[13px] text-[#F8FAFC]">
-                <span className="font-mono font-semibold mr-1.5" style={{ color: theme.textColor }}>
+              <div className="rounded-xl bg-[#0A1718]/90 border border-[#1D3834] px-4 py-3 text-xs sm:text-[13.5px] text-[#F8FAFC]">
+                <span className="font-mono font-semibold mr-2" style={{ color: theme.textColor }}>
                   Outcome:
                 </span>
                 <span className="text-[#CBD5E1]">{activeStage.outcome}</span>
@@ -314,17 +317,16 @@ export default function WorkflowDetailPanel({
                     type="button"
                     onClick={() => onSelectStage(idx)}
                     aria-label={`Select Stage ${s.num}: ${s.title}`}
-                    className={`px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold border transition-colors cursor-pointer ${
-                      selected
-                        ? 'text-[#050C0C]'
-                        : 'bg-[#091416] border-[#1D3834] text-[#94A3B8] hover:text-[#F8FAFC]'
-                    }`}
+                    className={`px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold border transition-colors cursor-pointer ${selected
+                      ? 'text-[#050C0C]'
+                      : 'bg-[#091416] border-[#1D3834] text-[#94A3B8] hover:text-[#F8FAFC]'
+                      }`}
                     style={
                       selected
                         ? {
-                            backgroundColor: s.theme.accentHex,
-                            borderColor: s.theme.accentHex,
-                          }
+                          backgroundColor: s.theme.accentHex,
+                          borderColor: s.theme.accentHex,
+                        }
                         : undefined
                     }
                   >

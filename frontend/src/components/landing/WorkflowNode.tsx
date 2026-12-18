@@ -38,57 +38,54 @@ export default function WorkflowNode({
       tabIndex={isActive ? 0 : -1}
       onClick={() => onSelect(index)}
       onKeyDown={(e) => onKeyDown(index, e)}
-      style={{ top: `${topPx - 28}px` }}
-      className={`group absolute -translate-x-1/2 flex flex-col items-center text-center focus-visible:outline-none cursor-pointer z-20 w-[128px] md:w-[136px] lg:w-[176px] xl:w-[214px] ${positionClass}`}
+      style={{ top: `${topPx - 32}px` }}
+      className={`group absolute -translate-x-1/2 flex flex-col items-center text-center focus-visible:outline-none cursor-pointer z-20 w-[132px] md:w-[140px] lg:w-[186px] xl:w-[224px] ${positionClass}`}
     >
-      {/* Circular Stage Hub Riding Directly on the SVG Wave */}
-      <div className="relative flex items-center justify-center w-14 h-14">
-        {/* Controlled Outer Halo Only on the Active Node */}
+      {/* Circular Stage Hub Riding Directly on the SVG Wave (64px) */}
+      <div className="relative flex items-center justify-center w-16 h-16">
         <span
-          className={`pointer-events-none absolute inset-[-6px] rounded-full transition-opacity duration-500 ${
+          className={`pointer-events-none absolute inset-[-10px] rounded-full transition-opacity duration-500 ${
             isActive ? 'opacity-100' : 'opacity-0'
           }`}
           style={{
-            background: `radial-gradient(circle, ${theme.accentHex}38 0%, transparent 72%)`,
+            background: `radial-gradient(circle, ${theme.accentHex}4A 0%, transparent 72%)`,
           }}
           aria-hidden="true"
         />
 
-        {/* Outer Ring Indicator */}
         <span
-          className={`relative z-10 w-14 h-14 rounded-full border-2 flex items-center justify-center transition-all duration-300 ${
+          className={`relative z-10 w-16 h-16 rounded-full border-2 flex items-center justify-center transition-all duration-300 ${
             isActive
               ? 'scale-110'
               : 'group-hover:scale-105 group-focus-visible:scale-105'
           }`}
           style={{
             backgroundColor: isActive
-              ? '#0B1718'
+              ? '#0B1819'
               : isCompleted
                 ? '#091517'
                 : '#070E13',
             borderColor: isActive
               ? theme.accentHex
               : isCompleted
-                ? `${theme.accentHex}85`
+                ? `${theme.accentHex}90`
                 : '#1D3834',
-            boxShadow: isActive ? theme.glowShadow : '0 8px 22px rgba(2, 6, 23, 0.55)',
+            boxShadow: isActive ? theme.glowShadow : '0 10px 24px rgba(2, 6, 23, 0.6)',
           }}
         >
-          {/* Inner Crisp Ring */}
           <span
-            className="w-10 h-10 rounded-full flex items-center justify-center border transition-colors duration-300"
+            className="w-11 h-11 rounded-full flex items-center justify-center border transition-colors duration-300"
             style={{
               backgroundColor: isActive
                 ? theme.softBg
                 : isCompleted
-                  ? 'rgba(16, 37, 35, 0.7)'
-                  : 'rgba(13, 27, 25, 0.65)',
+                  ? 'rgba(16, 37, 35, 0.78)'
+                  : 'rgba(13, 27, 25, 0.7)',
               borderColor: isActive
-                ? `${theme.secondaryHex}80`
+                ? `${theme.secondaryHex}95`
                 : isCompleted
-                  ? `${theme.accentHex}45`
-                  : 'rgba(29, 56, 52, 0.7)',
+                  ? `${theme.accentHex}55`
+                  : 'rgba(29, 56, 52, 0.75)',
               color: isActive
                 ? theme.textColor
                 : isCompleted
@@ -96,38 +93,38 @@ export default function WorkflowNode({
                   : '#94A3B8',
             }}
           >
-            <Icon size={18} />
+            <Icon size={21} />
           </span>
         </span>
       </div>
 
       {/* Stage Number, Title, and Concise Description */}
       <div
-        className={`mt-3 px-2 py-1.5 rounded-xl transition-all duration-300 border ${
+        className={`mt-3 px-2.5 py-2 rounded-xl transition-all duration-300 border ${
           isActive
-            ? 'bg-[#0D1B19]/90 backdrop-blur-sm'
-            : 'bg-transparent border-transparent group-hover:bg-[#0D1B19]/55'
+            ? 'bg-[#0D1E1C]/95 backdrop-blur-sm shadow-[0_10px_24px_rgba(2,6,23,0.45)]'
+            : 'bg-transparent border-transparent group-hover:bg-[#0D1B19]/60'
         }`}
         style={
           isActive
-            ? { borderColor: `${theme.accentHex}50` }
+            ? { borderColor: `${theme.accentHex}65` }
             : undefined
         }
       >
         <div
-          className="font-mono text-[10px] font-semibold tracking-[0.14em] uppercase transition-colors"
+          className="font-mono text-[10.5px] font-semibold tracking-[0.14em] uppercase transition-colors"
           style={{ color: isActive || isCompleted ? theme.textColor : '#64748B' }}
         >
           Stage {stage.num}
         </div>
         <div
-          className={`mt-0.5 font-display font-semibold text-[14px] lg:text-[15.5px] leading-tight transition-colors ${
+          className={`mt-0.5 font-display font-bold text-[15px] lg:text-[17px] leading-tight transition-colors ${
             isActive ? 'text-[#F8FAFC]' : 'text-[#CBD5E1] group-hover:text-[#F8FAFC]'
           }`}
         >
           {stage.title}
         </div>
-        <div className="mt-1 text-[11px] lg:text-[12px] leading-snug text-[#94A3B8] line-clamp-2">
+        <div className="mt-1 text-[11.5px] lg:text-[12.5px] leading-snug text-[#94A3B8]">
           {stage.shortDesc}
         </div>
       </div>

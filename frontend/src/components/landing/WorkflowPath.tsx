@@ -13,42 +13,45 @@ interface WorkflowPathProps {
 }
 
 const NODE_POSITIONS = [
-  { leftClass: 'left-[10%]', topPx: 104 },
-  { leftClass: 'left-[30%]', topPx: 58 },
-  { leftClass: 'left-[50%]', topPx: 104 },
-  { leftClass: 'left-[70%]', topPx: 58 },
-  { leftClass: 'left-[90%]', topPx: 104 },
+  { leftClass: 'left-[10%]', topPx: 108 },
+  { leftClass: 'left-[30%]', topPx: 60 },
+  { leftClass: 'left-[50%]', topPx: 108 },
+  { leftClass: 'left-[70%]', topPx: 60 },
+  { leftClass: 'left-[90%]', topPx: 108 },
 ] as const;
 
 const FORWARD_SEGMENTS = [
   {
     id: 'seg-0',
-    d: 'M 120 104 C 204 104, 276 58, 360 58',
+    d: 'M 120 108 C 204 108, 276 60, 360 60',
     fromColor: '#14B8A6',
     toColor: '#2DD4BF',
   },
   {
     id: 'seg-1',
-    d: 'M 360 58 C 444 58, 516 104, 600 104',
+    d: 'M 360 60 C 444 60, 516 108, 600 108',
     fromColor: '#2DD4BF',
     toColor: '#22D3EE',
   },
   {
     id: 'seg-2',
-    d: 'M 600 104 C 684 104, 756 58, 840 58',
+    d: 'M 600 108 C 684 108, 756 60, 840 60',
     fromColor: '#22D3EE',
     toColor: '#6366F1',
   },
   {
     id: 'seg-3',
-    d: 'M 840 58 C 924 58, 996 104, 1080 104',
+    d: 'M 840 60 C 924 60, 996 108, 1080 108',
     fromColor: '#6366F1',
     toColor: '#8B5CF6',
   },
 ] as const;
 
+const FULL_FORWARD_WAVE =
+  'M 120 108 C 204 108, 276 60, 360 60 C 444 60, 516 108, 600 108 C 684 108, 756 60, 840 60 C 924 60, 996 108, 1080 108';
+
 const RETURN_FEEDBACK_PATH =
-  'M 1080 104 C 1152 104, 1166 170, 1150 228 C 1134 272, 1074 276, 976 276 L 224 276 C 126 276, 66 272, 50 228 C 34 170, 48 104, 120 104';
+  'M 1080 108 C 1152 108, 1168 178, 1150 240 C 1134 288, 1074 292, 976 292 L 224 292 C 126 292, 66 288, 50 240 C 32 178, 48 108, 120 108';
 
 export default function WorkflowPath({
   stages,
@@ -83,13 +86,12 @@ export default function WorkflowPath({
     <div>
       {/* DESKTOP & TABLET (md+): Continuous Connected Sinuous SVG Wave + Return Feedback Loop */}
       <div
-        className="hidden md:block relative h-[320px] select-none"
+        className="hidden md:block relative h-[340px] select-none"
         role="tablist"
         aria-label="VIDYA 5-stage continuous learning pathway"
       >
-        {/* Sinuous Flowing Path SVG Layer */}
         <svg
-          viewBox="0 0 1200 320"
+          viewBox="0 0 1200 340"
           preserveAspectRatio="none"
           className="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
           fill="none"
@@ -109,25 +111,33 @@ export default function WorkflowPath({
               <stop offset="100%" stopColor="#14B8A6" />
             </linearGradient>
 
+            <linearGradient id="lp-forward-stream-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#2DD4BF" stopOpacity="0" />
+              <stop offset="45%" stopColor="#5EEAD4" stopOpacity="0.92" />
+              <stop offset="55%" stopColor="#F8FAFC" stopOpacity="1" />
+              <stop offset="75%" stopColor="#818CF8" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0" />
+            </linearGradient>
+
             <linearGradient id="lp-travel-light" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#2DD4BF" stopOpacity="0" />
-              <stop offset="55%" stopColor="#F8FAFC" stopOpacity="0.95" />
+              <stop offset="55%" stopColor="#F8FAFC" stopOpacity="0.98" />
               <stop offset="100%" stopColor="#818CF8" stopOpacity="0" />
             </linearGradient>
 
             <linearGradient id="lp-return-light" x1="100%" y1="0%" x2="0%" y2="0%">
               <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0" />
-              <stop offset="50%" stopColor="#E879F9" stopOpacity="0.9" />
+              <stop offset="50%" stopColor="#C4B5FD" stopOpacity="0.95" />
               <stop offset="100%" stopColor="#2DD4BF" stopOpacity="0" />
             </linearGradient>
           </defs>
 
-          {/* Base Return Feedback Loop Track (Always Visible Dotted Return Arc) */}
+          {/* Distinct Indigo/Violet Feedback Return Path (Improve -> Discover) */}
           <path
             d={RETURN_FEEDBACK_PATH}
-            stroke={isFeedbackLit ? '#8B5CF6' : '#1D3834'}
-            strokeOpacity={isFeedbackLit ? 0.45 : 0.7}
-            strokeWidth="1.75"
+            stroke={isFeedbackLit ? '#8B5CF6' : '#4C3D8F'}
+            strokeOpacity={isFeedbackLit ? 0.56 : 0.45}
+            strokeWidth="2"
             strokeDasharray="6 6"
             vectorEffect="non-scaling-stroke"
             className="transition-colors duration-500"
@@ -137,24 +147,25 @@ export default function WorkflowPath({
           <motion.path
             d={RETURN_FEEDBACK_PATH}
             stroke="url(#lp-return-grad)"
-            strokeWidth="2.4"
+            strokeWidth="2.8"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
             initial={false}
             animate={{
               pathLength: isFeedbackLit ? 1 : 0,
-              opacity: isFeedbackLit ? 0.85 : 0,
+              opacity: isFeedbackLit ? 0.92 : 0,
             }}
             transition={{ duration: reducedMotion ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }}
           />
 
-          {/* Subtle Travelling Feedback Signal Returning Toward Next Learning Cycle */}
-          {!reducedMotion && isFeedbackLit && (
+          {/* Subtle Travelling Feedback Pulse Returning Toward Discover */}
+          {!reducedMotion && (
             <path
               d={RETURN_FEEDBACK_PATH}
               pathLength={1000}
               stroke="url(#lp-return-light)"
-              strokeWidth="3.2"
+              strokeWidth={isFeedbackLit ? '3.6' : '2.4'}
+              strokeOpacity={isFeedbackLit ? '0.96' : '0.42'}
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
               className="lp-workflow-return-travel"
@@ -168,35 +179,32 @@ export default function WorkflowPath({
 
             return (
               <g key={seg.id}>
-                {/* Subtle Dark Resting Track */}
                 <path
                   d={seg.d}
-                  stroke="#1D3834"
-                  strokeWidth="2.2"
-                  strokeOpacity="0.85"
+                  stroke="#244641"
+                  strokeWidth="2.4"
+                  strokeOpacity="0.9"
                   vectorEffect="non-scaling-stroke"
                 />
 
-                {/* Soft Ambient Halo Under Illuminated Segment */}
                 <motion.path
                   d={seg.d}
                   stroke={`url(#lp-${seg.id}-grad)`}
-                  strokeWidth="6"
+                  strokeWidth="8"
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"
                   initial={false}
                   animate={{
                     pathLength: isSegmentLit ? 1 : 0,
-                    opacity: isSegmentLit ? 0.22 : 0,
+                    opacity: isSegmentLit ? 0.28 : 0,
                   }}
                   transition={{ duration: reducedMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
                 />
 
-                {/* Crisp Illuminated Progress Curve */}
                 <motion.path
                   d={seg.d}
                   stroke={`url(#lp-${seg.id}-grad)`}
-                  strokeWidth="2.8"
+                  strokeWidth="3.2"
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"
                   initial={false}
@@ -207,13 +215,12 @@ export default function WorkflowPath({
                   transition={{ duration: reducedMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
                 />
 
-                {/* Smooth Moving Light Packet Guiding Attention to Next Stage */}
                 {isActiveTravel && (
                   <path
                     d={seg.d}
                     pathLength={1000}
                     stroke="url(#lp-travel-light)"
-                    strokeWidth="3.2"
+                    strokeWidth="3.6"
                     strokeLinecap="round"
                     vectorEffect="non-scaling-stroke"
                     className="lp-workflow-travel"
@@ -222,6 +229,20 @@ export default function WorkflowPath({
               </g>
             );
           })}
+
+          {/* Continuous Subtle Forward Light Flowing Across the Curved Pathway */}
+          {!reducedMotion && (
+            <path
+              d={FULL_FORWARD_WAVE}
+              pathLength={1000}
+              stroke="url(#lp-forward-stream-grad)"
+              strokeWidth="2.8"
+              strokeOpacity="0.72"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+              className="lp-workflow-forward-stream"
+            />
+          )}
         </svg>
 
         {/* Five Interactive Stage Nodes Aligned Exactly to the SVG Wave Coordinates */}
@@ -247,20 +268,20 @@ export default function WorkflowPath({
 
         {/* Return Direction Chevrons on the Feedback Arc */}
         <div
-          className={`pointer-events-none hidden lg:flex items-center justify-center w-5 h-5 rounded-full border absolute left-[20%] bottom-[34px] -translate-x-1/2 z-10 transition-colors duration-500 ${
+          className={`pointer-events-none hidden lg:flex items-center justify-center w-5 h-5 rounded-full border absolute left-[20%] bottom-[38px] -translate-x-1/2 z-10 transition-colors duration-500 ${
             isFeedbackLit
-              ? 'bg-[#121024] border-[#2DD4BF]/55 text-[#5EEAD4]'
-              : 'bg-[#071112] border-[#1D3834] text-[#64748B]'
+              ? 'bg-[#121024] border-[#2DD4BF]/65 text-[#5EEAD4]'
+              : 'bg-[#0C1022] border-[#6366F1]/45 text-[#A5B4FC]'
           }`}
           aria-hidden="true"
         >
           <ChevronLeft size={12} />
         </div>
         <div
-          className={`pointer-events-none hidden lg:flex items-center justify-center w-5 h-5 rounded-full border absolute right-[20%] bottom-[34px] translate-x-1/2 z-10 transition-colors duration-500 ${
+          className={`pointer-events-none hidden lg:flex items-center justify-center w-5 h-5 rounded-full border absolute right-[20%] bottom-[38px] translate-x-1/2 z-10 transition-colors duration-500 ${
             isFeedbackLit
-              ? 'bg-[#17122B] border-[#8B5CF6]/55 text-[#C4B5FD]'
-              : 'bg-[#071112] border-[#1D3834] text-[#64748B]'
+              ? 'bg-[#17122B] border-[#8B5CF6]/65 text-[#C4B5FD]'
+              : 'bg-[#0F1024] border-[#8B5CF6]/45 text-[#C4B5FD]'
           }`}
           aria-hidden="true"
         >
@@ -268,23 +289,23 @@ export default function WorkflowPath({
         </div>
 
         {/* Centered Return Feedback Loop Badge Sitting on the Bottom Return Arc */}
-        <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[29px] z-10">
+        <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[34px] z-10">
           <div
-            className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-[10.5px] font-mono transition-colors duration-500 whitespace-nowrap ${
+            className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-[11px] font-mono transition-colors duration-500 whitespace-nowrap ${
               isFeedbackLit
-                ? 'bg-[#17122B] border-[#8B5CF6]/55 text-[#E9D5FF] shadow-[0_0_24px_rgba(139,92,246,0.28)]'
-                : 'bg-[#071112] border-[#1D3834] text-[#94A3B8]'
+                ? 'bg-[#17122B] border-[#8B5CF6]/65 text-[#E9D5FF] shadow-[0_0_26px_rgba(139,92,246,0.32)]'
+                : 'bg-[#0C1022] border-[#6366F1]/40 text-[#CBD5E1]'
             }`}
           >
             <RotateCcw
               size={11}
-              className={isFeedbackLit ? 'text-[#A78BFA]' : 'text-[#2DD4BF]'}
+              className={isFeedbackLit ? 'text-[#C4B5FD]' : 'text-[#818CF8]'}
             />
             <span>
-              <strong className={isFeedbackLit ? 'text-[#F8FAFC]' : 'text-[#CBD5E1]'}>
+              <strong className={isFeedbackLit ? 'text-[#F8FAFC]' : 'text-[#C4B5FD]'}>
                 Feedback Loop:
               </strong>{' '}
-              Revision insights shape what you discover &amp; practice next
+              Revision insights guide what you discover next
             </span>
           </div>
         </div>
@@ -292,13 +313,12 @@ export default function WorkflowPath({
 
       {/* MOBILE (< md): Clean Vertical Connected Timeline */}
       <div
-        className="md:hidden relative pl-10 space-y-3"
+        className="md:hidden relative pl-11 space-y-3"
         role="tablist"
         aria-label="VIDYA 5-stage continuous learning pathway"
       >
-        {/* Continuous Vertical Connecting Rail */}
         <div
-          className="absolute top-6 bottom-12 left-[21px] w-[2px] bg-[#1D3834] rounded-full overflow-hidden"
+          className="absolute top-6 bottom-12 left-[23px] w-[2px] bg-[#1D3834] rounded-full overflow-hidden"
           aria-hidden="true"
         >
           <motion.div
@@ -323,23 +343,21 @@ export default function WorkflowPath({
               aria-selected={isActive}
               aria-controls={`workflow-panel-${stage.id}`}
               onClick={() => onSelectStage(idx)}
-              className={`relative w-full text-left rounded-2xl border p-4 transition-all cursor-pointer ${
-                isActive
-                  ? 'bg-[#0D1B19]'
-                  : 'bg-[#081213]/85 border-[#1D3834]/80 hover:border-[#2DD4BF]/35'
-              }`}
+              className={`relative w-full text-left rounded-2xl border p-4 transition-all cursor-pointer ${isActive
+                ? 'bg-[#0D1B19]'
+                : 'bg-[#081213]/85 border-[#1D3834]/80 hover:border-[#2DD4BF]/35'
+                }`}
               style={
                 isActive
                   ? {
-                      borderColor: theme.borderColor,
-                      boxShadow: '0 10px 26px rgba(2, 6, 23, 0.45)',
-                    }
+                    borderColor: theme.borderColor,
+                    boxShadow: '0 10px 26px rgba(2, 6, 23, 0.45)',
+                  }
                   : undefined
               }
             >
-              {/* Circular Node Aligned on Left Vertical Rail */}
               <span
-                className={`absolute -left-10 top-4 w-11 h-11 rounded-full border-2 flex items-center justify-center transition-all ${
+                className={`absolute -left-11 top-4 w-12 h-12 rounded-full border-2 flex items-center justify-center transition-all ${
                   isActive ? 'scale-105' : ''
                 }`}
                 style={{
@@ -347,22 +365,22 @@ export default function WorkflowPath({
                   borderColor: isActive
                     ? theme.accentHex
                     : isCompleted
-                      ? `${theme.accentHex}80`
+                      ? `${theme.accentHex}85`
                       : '#1D3834',
                   color: isActive || isCompleted ? theme.textColor : '#64748B',
                   boxShadow: isActive ? theme.glowShadow : undefined,
                 }}
                 aria-hidden="true"
               >
-                <Icon size={16} />
+                <Icon size={18} />
               </span>
 
               <div className="flex items-center justify-between gap-2">
-                <span className="font-display font-semibold text-sm text-[#F8FAFC]">
+                <span className="font-display font-bold text-[15px] text-[#F8FAFC]">
                   {stage.title}
                 </span>
                 <span
-                  className="font-mono text-[10px] font-semibold"
+                  className="font-mono text-[10.5px] font-semibold"
                   style={{ color: isActive || isCompleted ? theme.textColor : '#64748B' }}
                 >
                   STAGE {stage.num}
@@ -374,8 +392,7 @@ export default function WorkflowPath({
           );
         })}
 
-        {/* Mobile Return Loop Indicator */}
-        <div className="flex items-center gap-2 rounded-xl border border-[#8B5CF6]/30 bg-[#121024]/70 px-3.5 py-2.5 text-[11px] font-mono text-[#CBD5E1]">
+        <div className="flex items-center gap-2 rounded-xl border border-[#8B5CF6]/35 bg-[#121024]/75 px-3.5 py-2.5 text-[11px] font-mono text-[#CBD5E1]">
           <RotateCcw size={13} className="text-[#A78BFA] shrink-0" />
           <span>Improve feeds directly back into your next Discover cycle.</span>
         </div>
