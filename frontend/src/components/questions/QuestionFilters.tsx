@@ -85,11 +85,10 @@ export const QuestionFilters: React.FC<QuestionFiltersProps> = ({
               key={id}
               type="button"
               onClick={() => onScopeChange(id)}
-              className={`rounded-lg px-3 py-1 font-medium transition cursor-pointer ${
-                scope === id
-                  ? 'bg-[#269B8D] text-[#080F13]'
-                  : 'text-[#B3C0C5] hover:text-[#E8EFF1]'
-              }`}
+              className={`rounded-lg px-3 py-1 font-medium transition cursor-pointer ${scope === id
+                ? 'bg-[#269B8D] text-[#080F13]'
+                : 'text-[#B3C0C5] hover:text-[#E8EFF1]'
+                }`}
             >
               {label}
             </button>
@@ -99,11 +98,10 @@ export const QuestionFilters: React.FC<QuestionFiltersProps> = ({
         <button
           type="button"
           onClick={onToggleRepeated}
-          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${
-            onlyRepeated
-              ? 'border-[#D1965C]/45 bg-[#D1965C]/12 text-[#D1965C]'
-              : 'border-[#243840] bg-[#15262D] text-[#B3C0C5] hover:text-[#E8EFF1]'
-          }`}
+          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${onlyRepeated
+            ? 'border-[#D1965C]/45 bg-[#D1965C]/12 text-[#D1965C]'
+            : 'border-[#243840] bg-[#15262D] text-[#B3C0C5] hover:text-[#E8EFF1]'
+            }`}
         >
           <Repeat className="h-3.5 w-3.5" /> Repeated
         </button>
@@ -111,11 +109,10 @@ export const QuestionFilters: React.FC<QuestionFiltersProps> = ({
         <button
           type="button"
           onClick={onToggleBookmarked}
-          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${
-            onlyBookmarked
-              ? 'border-[#269B8D]/50 bg-[#269B8D]/16 text-[#63C8B9]'
-              : 'border-[#243840] bg-[#15262D] text-[#B3C0C5] hover:text-[#E8EFF1]'
-          }`}
+          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${onlyBookmarked
+            ? 'border-[#269B8D]/50 bg-[#269B8D]/16 text-[#63C8B9]'
+            : 'border-[#243840] bg-[#15262D] text-[#B3C0C5] hover:text-[#E8EFF1]'
+            }`}
         >
           <Bookmark className="h-3.5 w-3.5" /> Bookmarked
         </button>
@@ -124,11 +121,10 @@ export const QuestionFilters: React.FC<QuestionFiltersProps> = ({
           <button
             type="button"
             onClick={onToggleNeedsVerification}
-            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${
-              onlyNeedsVerification
-                ? 'border-[#C97B8A]/50 bg-[#C97B8A]/14 text-[#DF9AA7]'
-                : 'border-[#243840] bg-[#15262D] text-[#B3C0C5] hover:text-[#E8EFF1]'
-            }`}
+            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${onlyNeedsVerification
+              ? 'border-[#C97B8A]/50 bg-[#C97B8A]/14 text-[#DF9AA7]'
+              : 'border-[#243840] bg-[#15262D] text-[#B3C0C5] hover:text-[#E8EFF1]'
+              }`}
           >
             <AlertTriangle className="h-3.5 w-3.5" /> Verify ({verificationCountInPool})
           </button>
@@ -155,11 +151,10 @@ export const QuestionFilters: React.FC<QuestionFiltersProps> = ({
               key={g}
               type="button"
               onClick={() => onGroupFilterChange(g)}
-              className={`rounded-md px-2 py-0.5 text-[11px] font-semibold transition cursor-pointer ${
-                groupFilter === g
-                  ? 'bg-[#269B8D]/22 text-[#63C8B9]'
-                  : 'text-[#B3C0C5] hover:text-[#E8EFF1]'
-              }`}
+              className={`rounded-md px-2 py-0.5 text-[11px] font-semibold transition cursor-pointer ${groupFilter === g
+                ? 'bg-[#269B8D]/22 text-[#63C8B9]'
+                : 'text-[#B3C0C5] hover:text-[#E8EFF1]'
+                }`}
             >
               {g === 'All' ? 'All' : `Grp ${g}`}
             </button>

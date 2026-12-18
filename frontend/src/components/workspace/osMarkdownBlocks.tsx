@@ -48,11 +48,109 @@ export function slugifyHeading(text: string): string {
     .replace(/(^-|-$)/g, '');
 }
 
-const PITFALL_BOLD_PATTERN =
-  /\b(avoid|never|mistake|trap|starvation|zombie|orphan|crash|overflow|overhead|thrashing|bottleneck|danger|blocking)\b/i;
+const CRITICAL_PATTERN =
+  /\b(avoid|never|mistake|trap|zombie|orphan|crash|overflow|deadlock|thrashing|danger|abort|sigkill|invalid|unsafe|error|fault|corrupt)\b/i;
 
-const KERNEL_BOLD_PATTERN =
-  /\b(kernel|pcb|mmu|tlb|syscall|system call|virtual memory|address space|process|thread|scheduler|context switch|interrupt|paging|descriptor|user mode|kernel mode)\b/i;
+const WARNING_AMBER_PATTERN =
+  /\b(important|note|must|always|critical|overhead|cost|latency|waiting|blocked|blocking|suspend|starvation|bottleneck|limit|constraint|prerequisite|remember|warning|exam|miss|preempt|swap|disk|io|i\/o|slow|pitfall|problem)\b/i;
+
+const SUCCESS_GREEN_PATTERN =
+  /\b(running|ready|admitted|complete|completed|safe|optimal|fast|efficient|valid|unlock|signal|benefit|advantage|guarantee|in short|takeaway|summary|recap|true|yes)\b/i;
+
+const VIOLET_CONCEPT_PATTERN =
+  /\b(transition|analogy|example|intuition|difference|compare|versus|\bvs\b|model|dispatch|scenario|pcb|mmu|tlb|pid|ppid|tid|inode|struct|table|context)\b/i;
+
+const BLUE_SYSTEM_PATTERN =
+  /\b(kernel|syscall|system call|virtual memory|address space|process|thread|scheduler|context switch|interrupt|paging|descriptor|user mode|kernel mode|cpu|ram|register|cache|queue|memory|stack|heap|page|frame|hardware|fork|exec|wait|mmap|open|read|write|exit|strace)\b/i;
+
+const HIGHLIGHTER_CHIPS = [
+  'bg-[#2D7D7B]/16 border-[#6FB2AE]/30 text-[#8CC8C4]',
+  'bg-[#6D98BC]/14 border-[#6D98BC]/28 text-[#96B9D6]',
+  'bg-[#9687DC]/14 border-[#9687DC]/28 text-[#B8ADEA]',
+  'bg-[#4C5E9B]/18 border-[#8A9AD8]/30 text-[#A6B3E5]',
+  'bg-[#CCA068]/14 border-[#CCA068]/30 text-[#DDB788]',
+  'bg-[#72A386]/14 border-[#72A386]/30 text-[#94C0A6]',
+] as const;
+
+const BOLD_ACCENTS = [
+  'text-[#8CC8C4]',
+  'text-[#96B9D6]',
+  'text-[#B8ADEA]',
+  'text-[#A6B3E5]',
+  'text-[#DDB788]',
+  'text-[#94C0A6]',
+] as const;
+
+const SUBHEADING_ACCENTS = [
+  { text: 'text-[#8CC8C4]', bar: 'bg-[#6FB2AE]' },
+  { text: 'text-[#96B9D6]', bar: 'bg-[#6D98BC]' },
+  { text: 'text-[#B8ADEA]', bar: 'bg-[#9687DC]' },
+  { text: 'text-[#DDB788]', bar: 'bg-[#CCA068]' },
+  { text: 'text-[#94C0A6]', bar: 'bg-[#72A386]' },
+  { text: 'text-[#A6B3E5]', bar: 'bg-[#4C5E9B]' },
+] as const;
+
+const LIST_MARKERS = [
+  'marker:text-[#6FB2AE]',
+  'marker:text-[#6D98BC]',
+  'marker:text-[#9687DC]',
+] as const;
+
+function hashToken(input: string): number {
+  let h = 0;
+  for (let i = 0; i < input.length; i++) {
+    h = (h * 31 + input.charCodeAt(i)) | 0;
+  }
+  return Math.abs(h);
+}
+
+function getHighlighterChipClass(raw: string): string {
+  if (CRITICAL_PATTERN.test(raw)) {
+    return 'bg-[#C07A8E]/14 border-[#C07A8E]/34 text-[#D89FB0]';
+  }
+  if (WARNING_AMBER_PATTERN.test(raw)) {
+    return 'bg-[#CCA068]/14 border-[#CCA068]/32 text-[#DDB788]';
+  }
+  if (SUCCESS_GREEN_PATTERN.test(raw)) {
+    return 'bg-[#72A386]/14 border-[#72A386]/32 text-[#94C0A6]';
+  }
+  if (VIOLET_CONCEPT_PATTERN.test(raw)) {
+    return 'bg-[#9687DC]/14 border-[#9687DC]/32 text-[#B8ADEA]';
+  }
+  if (BLUE_SYSTEM_PATTERN.test(raw) || raw.includes('()')) {
+    return 'bg-[#6D98BC]/14 border-[#6D98BC]/32 text-[#96B9D6]';
+  }
+  return HIGHLIGHTER_CHIPS[hashToken(raw) % HIGHLIGHTER_CHIPS.length];
+}
+
+function getBoldAccentClass(raw: string): string {
+  if (CRITICAL_PATTERN.test(raw)) return 'text-[#D89FB0]';
+  if (WARNING_AMBER_PATTERN.test(raw)) return 'text-[#DDB788]';
+  if (SUCCESS_GREEN_PATTERN.test(raw)) return 'text-[#94C0A6]';
+  if (VIOLET_CONCEPT_PATTERN.test(raw)) return 'text-[#B8ADEA]';
+  if (BLUE_SYSTEM_PATTERN.test(raw)) return 'text-[#96B9D6]';
+  return BOLD_ACCENTS[hashToken(raw) % BOLD_ACCENTS.length];
+}
+
+function getSubheadingTone(text: string, fallbackIndex: number): { text: string; bar: string } {
+  const lower = text.toLowerCase();
+  if (/mistake|misconception|pitfall|warning|deadlock|problem|trap|risk/.test(lower)) {
+    return { text: 'text-[#D89FB0]', bar: 'bg-[#C07A8E]' };
+  }
+  if (/important|note|limit|cost|overhead|constraint|rule|prerequisite/.test(lower)) {
+    return { text: 'text-[#DDB788]', bar: 'bg-[#CCA068]' };
+  }
+  if (/summary|recap|takeaway|exam|key|benefit|advantage|why /.test(lower)) {
+    return { text: 'text-[#94C0A6]', bar: 'bg-[#72A386]' };
+  }
+  if (/intuition|analogy|example|scenario|walkthrough|real-world|transition/.test(lower)) {
+    return { text: 'text-[#B8ADEA]', bar: 'bg-[#9687DC]' };
+  }
+  if (/model|state|pcb|memory|hardware|architecture|detail|how /.test(lower)) {
+    return { text: 'text-[#96B9D6]', bar: 'bg-[#6D98BC]' };
+  }
+  return SUBHEADING_ACCENTS[Math.abs(fallbackIndex) % SUBHEADING_ACCENTS.length];
+}
 
 export function formatLatexMath(expr: string): string {
   return expr
@@ -80,11 +178,81 @@ export function formatLatexMath(expr: string): string {
 }
 
 /**
+ * Parses nested `inline code`, \(math\), and [links](url) inside bold, italic, or link labels
+ * so strings like **Process States (`os-u02-l02`)** never leak raw backticks.
+ */
+function renderNestedInline(text: string, keyPrefix: string, inheritColor = false): React.ReactNode[] {
+  const nestedRegex = /(`[^`\n]+`|\\\([^)]+\\\)|\[[^\]]+\]\([^)]+\))/g;
+  const parts: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let key = 0;
+
+  while ((match = nestedRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    const token = match[0];
+
+    if (token.startsWith('\\(') && token.endsWith('\\)')) {
+      parts.push(
+        <span
+          key={`${keyPrefix}-m-${key++}`}
+          className={`font-mono text-[0.92em] font-semibold ${inheritColor ? '' : 'text-[#6D98BC]'}`}
+        >
+          {formatLatexMath(token.slice(2, -2))}
+        </span>
+      );
+    } else if (token.startsWith('`') && token.endsWith('`')) {
+      const codeInner = token.slice(1, -1);
+      parts.push(
+        <code
+          key={`${keyPrefix}-c-${key++}`}
+          className={`px-1.5 py-0.5 mx-0.5 rounded-md border text-[0.86em] font-mono font-medium ${getHighlighterChipClass(
+            codeInner
+          )}`}
+        >
+          {codeInner}
+        </code>
+      );
+    } else if (token.startsWith('[')) {
+      const m = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      if (m) {
+        const [, label, href] = m;
+        const safeHref =
+          href.startsWith('https://') || href.startsWith('http://') || href.startsWith('/')
+            ? href
+            : '#';
+        parts.push(
+          <a
+            key={`${keyPrefix}-a-${key++}`}
+            href={safeHref}
+            target={safeHref.startsWith('http') ? '_blank' : undefined}
+            rel={safeHref.startsWith('http') ? 'noreferrer noopener' : undefined}
+            className="text-[#6FB2AE] underline underline-offset-4 hover:text-[#8CC8C4] transition-colors"
+          >
+            {label}
+          </a>
+        );
+      } else {
+        parts.push(token);
+      }
+    }
+    lastIndex = nestedRegex.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+  return parts;
+}
+
+/**
  * Safe inline formatter supporting **bold**, *italic*, `inline code`, \(math\), [link](url)
- * while preserving every character verbatim and adding purposeful semantic emphasis.
+ * including nested backticks/math inside bold, italic, and link labels.
  */
 export function renderInline(text: string): React.ReactNode[] {
-  const tokenRegex = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\\\([^)]+\\\)|\[[^\]]+\]\([^)]+\))/g;
+  const tokenRegex = /(\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`\n]+`|\\\([^)]+\\\)|\[[^\]]+\]\([^)]+\))/g;
   const parts: React.ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -98,35 +266,36 @@ export function renderInline(text: string): React.ReactNode[] {
 
     if (token.startsWith('\\(') && token.endsWith('\\)')) {
       parts.push(
-        <span key={key++} className="font-mono text-[0.92em] font-semibold text-[#75A8CC]">
+        <span key={key++} className="font-mono text-[0.92em] font-semibold text-[#6D98BC]">
           {formatLatexMath(token.slice(2, -2))}
         </span>
       );
     } else if (token.startsWith('**') && token.endsWith('**')) {
       const inner = token.slice(2, -2);
-      const toneClass = PITFALL_BOLD_PATTERN.test(inner)
-        ? 'text-[#D9A66C]'
-        : KERNEL_BOLD_PATTERN.test(inner)
-          ? 'text-[#8CB9DA]'
-          : 'text-[#E8EEF2]';
+      const tokenKey = `b-${key++}`;
       parts.push(
-        <strong key={key++} className={`font-semibold ${toneClass}`}>
-          {inner}
+        <strong key={tokenKey} className={`font-semibold ${getBoldAccentClass(inner)}`}>
+          {renderNestedInline(inner, tokenKey)}
         </strong>
       );
     } else if (token.startsWith('*') && token.endsWith('*')) {
+      const inner = token.slice(1, -1);
+      const tokenKey = `i-${key++}`;
       parts.push(
-        <em key={key++} className="italic text-[#AEBBC5]">
-          {token.slice(1, -1)}
+        <em key={tokenKey} className="italic text-[#95A2B0]">
+          {renderNestedInline(inner, tokenKey, true)}
         </em>
       );
     } else if (token.startsWith('`') && token.endsWith('`')) {
+      const codeInner = token.slice(1, -1);
       parts.push(
         <code
           key={key++}
-          className="px-1.5 py-0.5 mx-0.5 rounded-md bg-[#12202E] border border-[#293A48] text-[0.87em] font-mono text-[#7EC7BC]"
+          className={`px-1.5 py-0.5 mx-0.5 rounded-md border text-[0.87em] font-mono font-medium ${getHighlighterChipClass(
+            codeInner
+          )}`}
         >
-          {token.slice(1, -1)}
+          {codeInner}
         </code>
       );
     } else if (token.startsWith('[')) {
@@ -137,15 +306,16 @@ export function renderInline(text: string): React.ReactNode[] {
           href.startsWith('https://') || href.startsWith('http://') || href.startsWith('/')
             ? href
             : '#';
+        const tokenKey = `l-${key++}`;
         parts.push(
           <a
-            key={key++}
+            key={tokenKey}
             href={safeHref}
             target={safeHref.startsWith('http') ? '_blank' : undefined}
             rel={safeHref.startsWith('http') ? 'noreferrer noopener' : undefined}
-            className="text-[#63BFB2] underline underline-offset-4 hover:text-[#8CD4CA] transition-colors"
+            className="text-[#6FB2AE] underline underline-offset-4 hover:text-[#8CC8C4] transition-colors"
           >
-            {label}
+            {renderNestedInline(label, tokenKey, true)}
           </a>
         );
       } else {
@@ -368,25 +538,25 @@ export function MathEquationCard({ tex }: { tex: string }) {
       .trim();
 
   return (
-    <div className="my-5 px-5 py-4 rounded-xl bg-[#0B1519] border border-[#243840] overflow-x-auto">
-      <div className="text-[10px] font-mono font-medium uppercase tracking-wider text-[#4FA7BD] mb-2">
+    <div className="my-5 px-5 py-4 rounded-xl bg-[#060A0E] border border-[#1C2633] overflow-x-auto">
+      <div className="text-[10px] font-mono font-medium uppercase tracking-wider text-[#6D98BC] mb-2">
         Formula
       </div>
       {fracMatch ? (
-        <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-[14px] sm:text-base text-[#E8EFF1]">
+        <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-[14px] sm:text-base text-[#EEF2F6]">
           {fracMatch[1] && (
-            <span className="text-[#63C8B9] font-bold">{cleanTex(fracMatch[1])}</span>
+            <span className="text-[#6FB2AE] font-bold">{cleanTex(fracMatch[1])}</span>
           )}
           <div className="inline-flex flex-col items-center text-center px-2">
-            <span className="pb-1 border-b border-[#4FA7BD]/65 text-[#E8EFF1] font-semibold">
+            <span className="pb-1 border-b border-[#6D98BC]/60 text-[#EEF2F6] font-semibold">
               {cleanTex(fracMatch[2])}
             </span>
-            <span className="pt-1 text-[#B3C0C5]">{cleanTex(fracMatch[3])}</span>
+            <span className="pt-1 text-[#95A2B0]">{cleanTex(fracMatch[3])}</span>
           </div>
-          {fracMatch[4] && <span className="text-[#63C8B9]">{cleanTex(fracMatch[4])}</span>}
+          {fracMatch[4] && <span className="text-[#6FB2AE]">{cleanTex(fracMatch[4])}</span>}
         </div>
       ) : (
-        <div className="text-center font-mono text-[14px] sm:text-base font-semibold text-[#63C8B9] tracking-wide whitespace-pre-wrap">
+        <div className="text-center font-mono text-[14px] sm:text-base font-semibold text-[#8CC8C4] tracking-wide whitespace-pre-wrap">
           {cleanTex(tex)}
         </div>
       )}
@@ -428,9 +598,9 @@ export function FigureImage({
   const [failed, setFailed] = useState(false);
 
   return (
-    <figure className="my-5 rounded-xl bg-[#0B1519] border border-[#243840] overflow-hidden">
+    <figure className="my-5 rounded-xl bg-[#0B1017] border border-[#1C2633] overflow-hidden">
       {!failed ? (
-        <div className="bg-[#080F13] p-3 sm:p-5 flex items-center justify-center">
+        <div className="bg-[#060A0E] p-3 sm:p-5 flex items-center justify-center">
           <img
             src={src}
             alt={alt}
@@ -440,12 +610,12 @@ export function FigureImage({
           />
         </div>
       ) : (
-        <div className="p-5 text-center text-xs font-mono text-[#82939A]">
+        <div className="p-5 text-center text-xs font-mono text-[#6C7A89]">
           Diagram reference image unavailable offline: {alt}
         </div>
       )}
       {(caption || alt) && (
-        <figcaption className="px-4 py-3 border-t border-[#243840] text-xs sm:text-[13px] text-[#B3C0C5] italic text-center">
+        <figcaption className="px-4 py-3 border-t border-[#1C2633] text-xs sm:text-[13px] text-[#95A2B0] italic text-center">
           {caption ?? alt}
         </figcaption>
       )}
@@ -473,35 +643,35 @@ export interface SectionTheme {
 
 const SECTION_THEME_CYCLE: SectionTheme[] = [
   {
-    barClass: 'bg-[#379E91]',
-    cardBorderClass: 'border-[#379E91]/32 hover:border-[#63BFB2]/48',
+    barClass: 'bg-[#2D7D7B]',
+    cardBorderClass: 'border-[#2D7D7B]/34 hover:border-[#6FB2AE]/46',
     glassVariantClass: 'app-glass-intro',
-    titleTextClass: 'text-[#E8EEF2]',
-    iconBoxClass: 'border-[#379E91]/38 bg-[#379E91]/14 text-[#63BFB2]',
+    titleTextClass: 'text-[#EEF2F6]',
+    iconBoxClass: 'border-[#2D7D7B]/40 bg-[#2D7D7B]/14 text-[#6FB2AE]',
     iconKind: 'book',
   },
   {
-    barClass: 'bg-[#75A8CC]',
-    cardBorderClass: 'border-[#75A8CC]/32 hover:border-[#75A8CC]/50',
+    barClass: 'bg-[#6D98BC]',
+    cardBorderClass: 'border-[#6D98BC]/26 hover:border-[#6D98BC]/44',
     glassVariantClass: 'app-glass-concept',
-    titleTextClass: 'text-[#E8EEF2]',
-    iconBoxClass: 'border-[#75A8CC]/36 bg-[#75A8CC]/14 text-[#8BB9D8]',
+    titleTextClass: 'text-[#EEF2F6]',
+    iconBoxClass: 'border-[#6D98BC]/32 bg-[#6D98BC]/12 text-[#96B9D6]',
     iconKind: 'layers',
   },
   {
-    barClass: 'bg-[#9B8AE5]',
-    cardBorderClass: 'border-[#9B8AE5]/30 hover:border-[#9B8AE5]/48',
+    barClass: 'bg-[#9687DC]',
+    cardBorderClass: 'border-[#9687DC]/26 hover:border-[#9687DC]/44',
     glassVariantClass: 'app-glass-detail',
-    titleTextClass: 'text-[#E8EEF2]',
-    iconBoxClass: 'border-[#9B8AE5]/35 bg-[#9B8AE5]/14 text-[#B4A7EE]',
+    titleTextClass: 'text-[#EEF2F6]',
+    iconBoxClass: 'border-[#9687DC]/32 bg-[#9687DC]/12 text-[#B8ADEA]',
     iconKind: 'cpu',
   },
   {
-    barClass: 'bg-[#5368AA]',
-    cardBorderClass: 'border-[#5368AA]/42 hover:border-[#8E9FE0]/52',
+    barClass: 'bg-[#4C5E9B]',
+    cardBorderClass: 'border-[#4C5E9B]/38 hover:border-[#8A9AD8]/46',
     glassVariantClass: 'app-glass-example',
-    titleTextClass: 'text-[#E8EEF2]',
-    iconBoxClass: 'border-[#5368AA]/45 bg-[#5368AA]/18 text-[#96A6E2]',
+    titleTextClass: 'text-[#EEF2F6]',
+    iconBoxClass: 'border-[#4C5E9B]/42 bg-[#4C5E9B]/16 text-[#9BAAE0]',
     iconKind: 'sparkles',
   },
 ];
@@ -513,31 +683,31 @@ export function getSectionHeadingAccent(text: string, sectionIndex = 0): Section
   }
   if (/mistake|misunderstanding|starvation|pitfall|convoy|trap|warning|deadlock|error|risk/.test(lower)) {
     return {
-      barClass: 'bg-[#C47D91]',
-      cardBorderClass: 'border-[#C47D91]/34 hover:border-[#C47D91]/52',
+      barClass: 'bg-[#C07A8E]',
+      cardBorderClass: 'border-[#C07A8E]/30 hover:border-[#C07A8E]/48',
       glassVariantClass: 'app-glass-warning',
-      titleTextClass: 'text-[#E8EEF2]',
-      iconBoxClass: 'border-[#C47D91]/38 bg-[#C47D91]/14 text-[#D698AA]',
+      titleTextClass: 'text-[#EEF2F6]',
+      iconBoxClass: 'border-[#C07A8E]/34 bg-[#C07A8E]/12 text-[#D89FB0]',
       iconKind: 'alert',
     };
   }
   if (/important|note|limit|constraint|rule|property|criteria/.test(lower)) {
     return {
-      barClass: 'bg-[#D9A66C]',
-      cardBorderClass: 'border-[#D9A66C]/32 hover:border-[#D9A66C]/50',
+      barClass: 'bg-[#CCA068]',
+      cardBorderClass: 'border-[#CCA068]/28 hover:border-[#CCA068]/46',
       glassVariantClass: 'app-glass-note',
-      titleTextClass: 'text-[#E8EEF2]',
-      iconBoxClass: 'border-[#D9A66C]/36 bg-[#D9A66C]/14 text-[#E1B684]',
+      titleTextClass: 'text-[#EEF2F6]',
+      iconBoxClass: 'border-[#CCA068]/32 bg-[#CCA068]/12 text-[#DDB788]',
       iconKind: 'alert',
     };
   }
   if (/summary|recap|takeaway|exam|revision|conclusion/.test(lower)) {
     return {
-      barClass: 'bg-[#78AE8D]',
-      cardBorderClass: 'border-[#78AE8D]/34 hover:border-[#78AE8D]/52',
+      barClass: 'bg-[#72A386]',
+      cardBorderClass: 'border-[#72A386]/28 hover:border-[#72A386]/46',
       glassVariantClass: 'app-glass-success',
-      titleTextClass: 'text-[#E8EEF2]',
-      iconBoxClass: 'border-[#78AE8D]/38 bg-[#78AE8D]/14 text-[#96C7A9]',
+      titleTextClass: 'text-[#EEF2F6]',
+      iconBoxClass: 'border-[#72A386]/32 bg-[#72A386]/12 text-[#94C0A6]',
       iconKind: 'check',
     };
   }
@@ -654,7 +824,7 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
             <button
               type="button"
               onClick={() => onExpandVisual(block)}
-              className="rounded-lg border border-[rgba(32,201,183,0.3)] bg-[#0D1415]/90 px-2.5 py-1 text-[10.5px] font-mono text-[#5EEAD4] hover:border-[#36E0CC] cursor-pointer"
+              className="rounded-lg border border-[#273545] bg-[#0B1017]/95 px-2.5 py-1 text-[10.5px] font-mono text-[#6FB2AE] hover:border-[#6FB2AE]/60 hover:text-[#8CC8C4] transition-colors cursor-pointer"
             >
               Expand Diagram
             </button>
@@ -673,7 +843,7 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
             <button
               type="button"
               onClick={() => onExpandVisual(block)}
-              className="rounded-lg border border-[rgba(32,201,183,0.3)] bg-[#0D1415]/90 px-2.5 py-1 text-[10.5px] font-mono text-[#5EEAD4] hover:border-[#36E0CC] cursor-pointer"
+              className="rounded-lg border border-[#273545] bg-[#0B1017]/95 px-2.5 py-1 text-[10.5px] font-mono text-[#6FB2AE] hover:border-[#6FB2AE]/60 hover:text-[#8CC8C4] transition-colors cursor-pointer"
             >
               Expand Simulator
             </button>
@@ -707,9 +877,9 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
       return (
         <div
           id={block.id}
-          className={`${bookMode ? 'pt-2 pb-2 mt-1' : 'pt-7 pb-2.5 mt-3'} border-b border-[#293A48] flex flex-wrap items-center justify-between gap-2 scroll-mt-24`}
+          className={`${bookMode ? 'pt-2 pb-2 mt-1' : 'pt-7 pb-2.5 mt-3'} border-b border-[#1C2633] flex flex-wrap items-center justify-between gap-2 scroll-mt-24`}
         >
-          <h2 className="flex items-center gap-2.5 font-display font-semibold text-[21px] sm:text-[24px] lg:text-[26px] leading-[1.24] text-[#E8EEF2] tracking-tight">
+          <h2 className="flex items-center gap-2.5 font-display font-semibold text-[21px] sm:text-[24px] lg:text-[26px] leading-[1.24] text-[#EEF2F6] tracking-tight">
             <span
               aria-hidden="true"
               className={`w-1 h-5 sm:h-6 rounded-full shrink-0 ${accent.barClass}`}
@@ -720,19 +890,22 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
       );
     }
     if (block.level === 3) {
+      const subTone = getSubheadingTone(block.text, index);
       return (
         <h3
           id={block.id}
-          className={`${bookMode ? 'pt-3 pb-1' : 'pt-5 pb-1'} font-display font-semibold text-[18px] sm:text-[19px] lg:text-[20px] leading-[1.3] text-[#E8EEF2] scroll-mt-24`}
+          className={`${bookMode ? 'pt-3 pb-1' : 'pt-5 pb-1'} flex items-center gap-2 font-display font-semibold text-[18px] sm:text-[19px] lg:text-[20px] leading-[1.3] ${subTone.text} scroll-mt-24`}
         >
-          {renderInline(block.text)}
+          <span aria-hidden="true" className={`w-1.5 h-1.5 rounded-full shrink-0 ${subTone.bar}`} />
+          <span>{renderInline(block.text)}</span>
         </h3>
       );
     }
+    const h4Tone = getSubheadingTone(block.text, index + 2);
     return (
       <h4
         id={block.id}
-        className="pt-3.5 pb-1 font-mono font-semibold text-[14px] sm:text-[14.5px] text-[#75A8CC] scroll-mt-24"
+        className={`pt-3.5 pb-1 font-mono font-semibold text-[14px] sm:text-[14.5px] ${h4Tone.text} scroll-mt-24`}
       >
         {renderInline(block.text)}
       </h4>
@@ -740,7 +913,7 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
   }
 
   if (block.type === 'hr') {
-    return <hr className="my-5 border-t border-[#243840]" />;
+    return <hr className="my-5 border-t border-[#1C2633]" />;
   }
 
   if (block.type === 'blockquote') {
@@ -794,8 +967,8 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
     return (
       <ListTag
         start={block.ordered ? block.startIndex : undefined}
-        className={`my-3.5 ${bookMode ? '' : 'max-w-[900px]'} pl-6 space-y-2 text-[15.5px] sm:text-[16.5px] text-[#D8E2E6] leading-[1.74] ${block.ordered ? 'list-decimal' : 'list-disc'
-          } marker:text-[#35B4A5] marker:font-semibold`}
+        className={`my-3.5 ${bookMode ? '' : 'max-w-[900px]'} pl-6 space-y-2 text-[15.5px] sm:text-[16.5px] text-[#CBD3DC] leading-[1.74] ${block.ordered ? 'list-decimal' : 'list-disc'
+          } ${LIST_MARKERS[index % LIST_MARKERS.length]} marker:font-semibold`}
       >
         {block.items.map((item, iIdx) => (
           <li key={iIdx} className="pl-1.5">
@@ -841,7 +1014,7 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
   }
 
   return (
-    <p className={`py-1.5 ${bookMode ? '' : 'max-w-[900px]'} text-[15.5px] sm:text-[16.5px] text-[#D8E2E6] leading-[1.76]`}>
+    <p className={`py-1.5 ${bookMode ? '' : 'max-w-[900px]'} text-[15.5px] sm:text-[16.5px] text-[#CBD3DC] leading-[1.76]`}>
       {renderInline(block.text)}
     </p>
   );

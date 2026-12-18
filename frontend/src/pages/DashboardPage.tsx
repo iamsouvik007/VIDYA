@@ -558,11 +558,10 @@ export default function DashboardPage() {
               {milestones.map((ms) => (
                 <div
                   key={ms.id}
-                  className={`p-3.5 rounded-xl border transition-colors ${
-                    ms.unlocked
-                      ? 'bg-[#182735] border-[#78AE8D]/45'
-                      : 'bg-[#0C151D] border-[#293A48]'
-                  }`}
+                  className={`p-3.5 rounded-xl border transition-colors ${ms.unlocked
+                    ? 'bg-[#182735] border-[#78AE8D]/45'
+                    : 'bg-[#0C151D] border-[#293A48]'
+                    }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className={`text-xs font-display font-semibold ${ms.unlocked ? 'text-[#E8EEF2]' : 'text-[#AEBBC5]'}`}>

@@ -30,10 +30,10 @@ const INITIAL_PROCESSES: PcbSnapshot[] = [
 
 const STATE_BADGE: Record<ProcState, string> = {
   NEW: 'border-[#94A3B8]/40 bg-[#94A3B8]/10 text-[#CBD5E1]',
-  READY: 'border-[#38BDF8]/40 bg-[#38BDF8]/15 text-[#7DD3FC]',
-  RUNNING: 'border-[#20C9B7]/50 bg-[#20C9B7]/20 text-[#5EEAD4]',
-  WAITING: 'border-[#F4A261]/45 bg-[#F4A261]/15 text-[#FDBA74]',
-  TERMINATED: 'border-[#34D399]/40 bg-[#34D399]/15 text-[#6EE7B7]',
+  READY: 'border-[#6D98BC]/40 bg-[#6D98BC]/15 text-[#96B9D6]',
+  RUNNING: 'border-[#2D7D7B]/50 bg-[#2D7D7B]/20 text-[#8CC8C4]',
+  WAITING: 'border-[#CCA068]/45 bg-[#CCA068]/15 text-[#DDB788]',
+  TERMINATED: 'border-[#72A386]/40 bg-[#72A386]/15 text-[#94C0A6]',
 };
 
 export const ProcessStateStepper: React.FC = () => {
@@ -133,17 +133,17 @@ export const ProcessStateStepper: React.FC = () => {
   };
 
   return (
-    <div className="my-5 rounded-xl border border-white/[0.08] bg-[#080B0C] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-3.5">
+    <div className="my-5 rounded-xl border border-[#1C2633] bg-[#060A0E] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1C2633] pb-3.5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#20C9B7]/12 text-[#36E0CC]">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2D7D7B]/12 text-[#6FB2AE]">
             <Activity className="h-4 w-4" />
           </div>
           <div>
-            <div className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#20C9B7]">
+            <div className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#2D7D7B]">
               Interactive State Simulator
             </div>
-            <h4 className="font-display text-base font-medium text-[#F5F7F7]">
+            <h4 className="font-display text-base font-medium text-[#EEF2F6]">
               5-State Process Transition &amp; Context Switch Inspector
             </h4>
           </div>
@@ -154,7 +154,7 @@ export const ProcessStateStepper: React.FC = () => {
             setProcs(INITIAL_PROCESSES);
             setEventLog('Reset to initial 3-process Ready/Running/Waiting snapshot.');
           }}
-          className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-[#142021] px-2.5 py-1 text-xs text-[#A3B1B0] hover:text-[#F5F7F7] cursor-pointer"
+          className="inline-flex items-center gap-1 rounded-lg border border-[#1C2633] bg-[#101722] px-2.5 py-1 text-xs text-[#95A2B0] hover:text-[#EEF2F6] cursor-pointer"
         >
           <RotateCcw className="h-3 w-3" /> Reset
         </button>
@@ -164,14 +164,14 @@ export const ProcessStateStepper: React.FC = () => {
         <button
           type="button"
           onClick={handleCpuTick}
-          className="rounded-xl bg-[#20C9B7] px-3 py-1.5 text-xs font-bold text-[#080D0E] hover:brightness-105 cursor-pointer"
+          className="rounded-xl btn-metallic-teal px-3 py-1.5 text-xs font-semibold cursor-pointer"
         >
           Execute 1 CPU Tick
         </button>
         <button
           type="button"
           onClick={handleTimerPreempt}
-          className="rounded-xl border border-[#38BDF8]/40 bg-[#142021] px-3 py-1.5 text-xs font-semibold text-[#7DD3FC] hover:bg-[#192728] cursor-pointer"
+          className="rounded-xl border border-[#6D98BC]/40 bg-[#101722] px-3 py-1.5 text-xs font-semibold text-[#96B9D6] hover:bg-[#151E2C] cursor-pointer"
         >
           Timer Preempt (Context Switch)
         </button>
@@ -179,7 +179,7 @@ export const ProcessStateStepper: React.FC = () => {
           type="button"
           disabled={runningIdx === -1}
           onClick={handleIoWait}
-          className="rounded-xl border border-[#F4A261]/40 bg-[#142021] px-3 py-1.5 text-xs font-semibold text-[#FDBA74] disabled:opacity-40 cursor-pointer"
+          className="rounded-xl border border-[#CCA068]/40 bg-[#101722] px-3 py-1.5 text-xs font-semibold text-[#DDB788] disabled:opacity-40 cursor-pointer"
         >
           Request Blocking I/O
         </button>
@@ -187,7 +187,7 @@ export const ProcessStateStepper: React.FC = () => {
           type="button"
           disabled={firstWaitingIdx === -1}
           onClick={handleIoComplete}
-          className="rounded-xl border border-[#34D399]/40 bg-[#142021] px-3 py-1.5 text-xs font-semibold text-[#6EE7B7] disabled:opacity-40 cursor-pointer"
+          className="rounded-xl border border-[#72A386]/40 bg-[#101722] px-3 py-1.5 text-xs font-semibold text-[#94C0A6] disabled:opacity-40 cursor-pointer"
         >
           I/O Complete IRQ
         </button>
@@ -197,17 +197,17 @@ export const ProcessStateStepper: React.FC = () => {
         {procs.map((p) => (
           <div
             key={p.pid}
-            className="rounded-xl border border-white/10 bg-[#080D0E] p-3.5 text-xs space-y-2"
+            className="rounded-xl border border-[#1C2633] bg-[#060A0E] p-3.5 text-xs space-y-2"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="font-display font-bold text-[#F5F7F7]">{p.pid}</span>
+              <span className="font-display font-bold text-[#EEF2F6]">{p.pid}</span>
               <span
                 className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-bold ${STATE_BADGE[p.state]}`}
               >
                 {p.state}
               </span>
             </div>
-            <div className="flex justify-between font-mono text-[11px] text-[#889B9A]">
+            <div className="flex justify-between font-mono text-[11px] text-[#6C7A89]">
               <span>PC: {p.pc}</span>
               <span>
                 Burst: {p.burstDone}/{p.burstTotal}
@@ -217,8 +217,8 @@ export const ProcessStateStepper: React.FC = () => {
         ))}
       </div>
 
-      <div className="mt-3 rounded-xl border border-white/10 bg-[#101819] px-3.5 py-2.5 text-xs text-[#CBD8D7]">
-        <strong className="font-mono text-[#36E0CC]">Kernel Trace: </strong>
+      <div className="mt-3 rounded-xl border border-[#1C2633] bg-[#0B1017] px-3.5 py-2.5 text-xs text-[#CBD3DC]">
+        <strong className="font-mono text-[#6FB2AE]">Kernel Trace: </strong>
         {eventLog}
       </div>
     </div>
@@ -322,8 +322,8 @@ export const PetersonStepper: React.FC = () => {
   const cur = PETERSON_TRACE[stepIdx];
 
   return (
-    <div className="my-5 rounded-xl border border-white/[0.08] bg-[#080B0C] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-3.5">
+    <div className="my-5 rounded-xl border border-[#1C2633] bg-[#060A0E] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1C2633] pb-3.5">
         <div className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#A78BFA]/12 text-[#C4B5FD]">
             <Lock className="h-4 w-4" />
@@ -332,7 +332,7 @@ export const PetersonStepper: React.FC = () => {
             <div className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#C4B5FD]">
               Interactive Mutual Exclusion Trace
             </div>
-            <h4 className="font-display text-base font-medium text-[#F5F7F7]">
+            <h4 className="font-display text-base font-medium text-[#EEF2F6]">
               Peterson’s Algorithm Adversarial Interleaving Stepper
             </h4>
           </div>
@@ -345,7 +345,7 @@ export const PetersonStepper: React.FC = () => {
               if (stepIdx >= PETERSON_TRACE.length - 1) setStepIdx(0);
               setPlaying((v) => !v);
             }}
-            className="inline-flex items-center gap-1 rounded-xl bg-[#A78BFA] px-3 py-1.5 text-xs font-bold text-[#080D0E] cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-xl bg-[#A78BFA] px-3 py-1.5 text-xs font-bold text-[#060A0E] cursor-pointer"
           >
             {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
             <span>{playing ? 'Pause' : 'Play'}</span>
@@ -357,7 +357,7 @@ export const PetersonStepper: React.FC = () => {
               setStepIdx((i) => Math.min(PETERSON_TRACE.length - 1, i + 1));
             }}
             disabled={stepIdx >= PETERSON_TRACE.length - 1}
-            className="inline-flex items-center gap-1 rounded-xl border border-white/15 bg-[#142021] px-3 py-1.5 text-xs text-[#F5F7F7] disabled:opacity-40 cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-xl border border-[#273545] bg-[#101722] px-3 py-1.5 text-xs text-[#EEF2F6] disabled:opacity-40 cursor-pointer"
           >
             <StepForward className="h-3.5 w-3.5" />
             <span>Step ({stepIdx + 1}/{PETERSON_TRACE.length})</span>
@@ -368,7 +368,7 @@ export const PetersonStepper: React.FC = () => {
               setPlaying(false);
               setStepIdx(0);
             }}
-            className="rounded-xl border border-white/10 bg-[#142021] p-1.5 text-[#A3B1B0] hover:text-[#F5F7F7] cursor-pointer"
+            className="rounded-xl border border-[#1C2633] bg-[#101722] p-1.5 text-[#95A2B0] hover:text-[#EEF2F6] cursor-pointer"
             aria-label="Reset Peterson trace"
           >
             <RotateCcw className="h-3.5 w-3.5" />
@@ -377,37 +377,37 @@ export const PetersonStepper: React.FC = () => {
       </div>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-3 font-mono text-xs">
-        <div className="rounded-xl border border-white/10 bg-[#080D0E] p-3">
+        <div className="rounded-xl border border-[#1C2633] bg-[#060A0E] p-3">
           <div className="text-[#748483]">Shared Variables</div>
           <div className="mt-1.5 flex flex-wrap gap-2">
-            <span className={cur.flag0 ? 'text-[#34D399]' : 'text-[#889B9A]'}>
+            <span className={cur.flag0 ? 'text-[#72A386]' : 'text-[#6C7A89]'}>
               flag[0]={String(cur.flag0)}
             </span>
-            <span className={cur.flag1 ? 'text-[#34D399]' : 'text-[#889B9A]'}>
+            <span className={cur.flag1 ? 'text-[#72A386]' : 'text-[#6C7A89]'}>
               flag[1]={String(cur.flag1)}
             </span>
-            <span className="text-[#FDBA74]">turn={cur.turn}</span>
+            <span className="text-[#DDB788]">turn={cur.turn}</span>
           </div>
         </div>
-        <div className="rounded-xl border border-white/10 bg-[#080D0E] p-3">
+        <div className="rounded-xl border border-[#1C2633] bg-[#060A0E] p-3">
           <div className="text-[#748483]">Process P0 Status</div>
           <div
             className={`mt-1.5 font-bold ${
-              cur.p0State.includes('INSIDE') ? 'text-[#34D399]' : 'text-[#F5F7F7]'
+              cur.p0State.includes('INSIDE') ? 'text-[#72A386]' : 'text-[#EEF2F6]'
             }`}
           >
             {cur.p0State}
           </div>
         </div>
-        <div className="rounded-xl border border-white/10 bg-[#080D0E] p-3">
+        <div className="rounded-xl border border-[#1C2633] bg-[#060A0E] p-3">
           <div className="text-[#748483]">Process P1 Status</div>
           <div
             className={`mt-1.5 font-bold ${
               cur.p1State.includes('INSIDE')
-                ? 'text-[#34D399]'
+                ? 'text-[#72A386]'
                 : cur.p1State.includes('Blocked')
-                  ? 'text-[#FDBA74]'
-                  : 'text-[#F5F7F7]'
+                  ? 'text-[#DDB788]'
+                  : 'text-[#EEF2F6]'
             }`}
           >
             {cur.p1State}
@@ -415,7 +415,7 @@ export const PetersonStepper: React.FC = () => {
         </div>
       </div>
 
-      <div className="mt-3 rounded-xl border border-[#A78BFA]/25 bg-[#101819] px-3.5 py-2.5 text-xs text-[#E2E8F0]">
+      <div className="mt-3 rounded-xl border border-[#A78BFA]/25 bg-[#0B1017] px-3.5 py-2.5 text-xs text-[#E2E8F0]">
         <strong className="font-mono text-[#C4B5FD]">{cur.label}: </strong>
         {cur.note}
       </div>
@@ -480,18 +480,18 @@ export const ProducerConsumerSimulator: React.FC = () => {
   };
 
   return (
-    <div className="my-5 rounded-xl border border-white/[0.08] bg-[#080B0C] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-3.5">
+    <div className="my-5 rounded-xl border border-[#1C2633] bg-[#060A0E] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1C2633] pb-3.5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#34D399]/12 text-[#34D399]">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#72A386]/12 text-[#72A386]">
             <Cpu className="h-4 w-4" />
           </div>
           <div>
-            <div className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#34D399]">
+            <div className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#72A386]">
               Interactive Semaphore Visualizer
             </div>
-            <h4 className="font-display text-base font-medium text-[#F5F7F7]">
-              Bounded-Buffer Producer-Consumer (`N = 4`)
+            <h4 className="font-display text-base font-medium text-[#EEF2F6]">
+              Bounded-Buffer Producer-Consumer (<code className="font-mono text-[0.9em] text-[#8CC8C4]">N = 4</code>)
             </h4>
           </div>
         </div>
@@ -504,7 +504,7 @@ export const ProducerConsumerSimulator: React.FC = () => {
             setNextItemId(3);
             setLog('Reset buffer: mutex = 1, empty = 2, full = 2.');
           }}
-          className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-[#142021] px-2.5 py-1 text-xs text-[#A3B1B0] hover:text-[#F5F7F7] cursor-pointer"
+          className="inline-flex items-center gap-1 rounded-lg border border-[#1C2633] bg-[#101722] px-2.5 py-1 text-xs text-[#95A2B0] hover:text-[#EEF2F6] cursor-pointer"
         >
           <RotateCcw className="h-3 w-3" /> Reset
         </button>
@@ -515,27 +515,27 @@ export const ProducerConsumerSimulator: React.FC = () => {
           <button
             type="button"
             onClick={produce}
-            className="rounded-xl bg-[#20C9B7] px-3.5 py-1.5 text-xs font-bold text-[#080D0E] hover:brightness-105 cursor-pointer"
+            className="rounded-xl btn-metallic-teal px-3.5 py-1.5 text-xs font-semibold cursor-pointer"
           >
             + Producer: wait(empty) &amp; Insert
           </button>
           <button
             type="button"
             onClick={consume}
-            className="rounded-xl border border-[#38BDF8]/45 bg-[#142021] px-3.5 py-1.5 text-xs font-bold text-[#7DD3FC] hover:bg-[#192728] cursor-pointer"
+            className="rounded-xl border border-[#6D98BC]/45 bg-[#101722] px-3.5 py-1.5 text-xs font-bold text-[#96B9D6] hover:bg-[#151E2C] cursor-pointer"
           >
             - Consumer: wait(full) &amp; Remove
           </button>
         </div>
 
         <div className="flex gap-2 font-mono text-xs">
-          <span className="rounded-lg border border-white/10 bg-[#080D0E] px-2.5 py-1 text-[#5EEAD4]">
+          <span className="rounded-lg border border-[#1C2633] bg-[#060A0E] px-2.5 py-1 text-[#8CC8C4]">
             mutex = 1
           </span>
-          <span className="rounded-lg border border-white/10 bg-[#080D0E] px-2.5 py-1 text-[#34D399]">
+          <span className="rounded-lg border border-[#1C2633] bg-[#060A0E] px-2.5 py-1 text-[#72A386]">
             empty = {emptyCount}
           </span>
-          <span className="rounded-lg border border-white/10 bg-[#080D0E] px-2.5 py-1 text-[#FDBA74]">
+          <span className="rounded-lg border border-[#1C2633] bg-[#060A0E] px-2.5 py-1 text-[#DDB788]">
             full = {fullCount}
           </span>
         </div>
@@ -547,11 +547,11 @@ export const ProducerConsumerSimulator: React.FC = () => {
             key={idx}
             className={`rounded-xl border p-3 text-center font-mono text-xs ${
               slot
-                ? 'border-[#20C9B7]/45 bg-[#142929] text-[#F5F7F7]'
-                : 'border-dashed border-white/15 bg-[#080D0E] text-[#64748B]'
+                ? 'border-[#2D7D7B]/45 bg-[#0F1C20] text-[#EEF2F6]'
+                : 'border-dashed border-[#273545] bg-[#060A0E] text-[#4E5A68]'
             }`}
           >
-            <div className="text-[10px] text-[#889B9A]">
+            <div className="text-[10px] text-[#6C7A89]">
               Slot {idx} {idx === inPtr ? '(in)' : ''} {idx === outPtr ? '(out)' : ''}
             </div>
             <div className="mt-1 font-bold">{slot ?? 'EMPTY'}</div>
@@ -559,7 +559,7 @@ export const ProducerConsumerSimulator: React.FC = () => {
         ))}
       </div>
 
-      <div className="mt-3 rounded-xl border border-white/10 bg-[#101819] px-3.5 py-2.5 text-xs text-[#CBD8D7]">
+      <div className="mt-3 rounded-xl border border-[#1C2633] bg-[#0B1017] px-3.5 py-2.5 text-xs text-[#CBD3DC]">
         {log}
       </div>
     </div>
@@ -618,18 +618,18 @@ export const DiningPhilosophersSimulator: React.FC = () => {
   };
 
   return (
-    <div className="my-5 rounded-xl border border-white/[0.08] bg-[#080B0C] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-3.5">
+    <div className="my-5 rounded-xl border border-[#1C2633] bg-[#060A0E] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1C2633] pb-3.5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F4A261]/12 text-[#F4A261]">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#CCA068]/12 text-[#CCA068]">
             <Utensils className="h-4 w-4" />
           </div>
           <div>
-            <div className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#F4A261]">
+            <div className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#CCA068]">
               Interactive Monitor Simulator
             </div>
-            <h4 className="font-display text-base font-medium text-[#F5F7F7]">
-              Dining Philosophers Monitor (`test(i)` Neighbor Rule)
+            <h4 className="font-display text-base font-medium text-[#EEF2F6]">
+              Dining Philosophers Monitor (<code className="font-mono text-[0.9em] text-[#DDB788]">test(i)</code> Neighbor Rule)
             </h4>
           </div>
         </div>
@@ -639,7 +639,7 @@ export const DiningPhilosophersSimulator: React.FC = () => {
             setStates(['THINKING', 'THINKING', 'THINKING', 'THINKING', 'THINKING']);
             setNote('All 5 philosophers reset to THINKING.');
           }}
-          className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-[#142021] px-2.5 py-1 text-xs text-[#A3B1B0] hover:text-[#F5F7F7] cursor-pointer"
+          className="inline-flex items-center gap-1 rounded-lg border border-[#1C2633] bg-[#101722] px-2.5 py-1 text-xs text-[#95A2B0] hover:text-[#EEF2F6] cursor-pointer"
         >
           <RotateCcw className="h-3 w-3" /> Reset
         </button>
@@ -653,10 +653,10 @@ export const DiningPhilosophersSimulator: React.FC = () => {
             onClick={() => togglePhilosopher(idx)}
             className={`rounded-xl border p-3 text-left transition cursor-pointer ${
               st === 'EATING'
-                ? 'border-[#34D399]/60 bg-[#34D399]/15 text-[#6EE7B7]'
+                ? 'border-[#72A386]/60 bg-[#72A386]/15 text-[#94C0A6]'
                 : st === 'HUNGRY'
-                  ? 'border-[#F4A261]/60 bg-[#F4A261]/15 text-[#FDBA74]'
-                  : 'border-white/10 bg-[#080D0E] text-[#CBD8D7] hover:border-[#20C9B7]/45'
+                  ? 'border-[#CCA068]/60 bg-[#CCA068]/15 text-[#DDB788]'
+                  : 'border-[#1C2633] bg-[#060A0E] text-[#CBD3DC] hover:border-[#2D7D7B]/45'
             }`}
           >
             <div className="font-mono text-xs font-bold">Philosopher P{idx}</div>
@@ -672,7 +672,7 @@ export const DiningPhilosophersSimulator: React.FC = () => {
         ))}
       </div>
 
-      <div className="mt-3 rounded-xl border border-white/10 bg-[#101819] px-3.5 py-2.5 text-xs text-[#CBD8D7]">
+      <div className="mt-3 rounded-xl border border-[#1C2633] bg-[#0B1017] px-3.5 py-2.5 text-xs text-[#CBD3DC]">
         {note}
       </div>
     </div>

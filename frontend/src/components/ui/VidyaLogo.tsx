@@ -19,7 +19,8 @@ export function VidyaSymbol({
   className?: string;
   variant?: 'teal' | 'blue';
 }) {
-  const idSuffix = variant === 'blue' ? 'blue' : 'v2';
+  const reactId = React.useId().replace(/:/g, '');
+  const idSuffix = `${variant}-${reactId}`;
   const isBlue = variant === 'blue';
 
   return (

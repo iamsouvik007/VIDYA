@@ -1,76 +1,141 @@
-/* ─── VIDYA Authenticated Application Theme: Obsidian Aurora ─── */
+/* ─── VIDYA Authenticated Application Theme: Obsidian Carbon & Metallic Teal ─── */
 /* Scoped strictly under .app-deep-slate so the public landing page stays untouched */
 
 .app-deep-slate {
-  /* Backgrounds & Neutrals */
-  --app-obsidian: #080E14;
-  --app-background: #0B131B;
-  --app-workspace-canvas: #0C151D;
-  --app-sidebar: #09131A;
-  --app-secondary-canvas: #101B25;
-  --app-reading-surface: #0E1822;
+  /* Deep Obsidian Carbon Neutrals */
+  --app-obsidian: #040608;
+  --app-sidebar: #05080C;
+  --app-background: #06090D;
+  --app-workspace-canvas: #060A0F;
+  --app-secondary-canvas: #090E14;
+  --app-reading-surface: #0A0F16;
 
-  /* Surfaces */
-  --surface: #131E29;
-  --surface-elevated: #182735;
-  --surface-hover: #1D2E3D;
-  --surface-glass: rgba(17, 29, 39, 0.68);
-  --surface-code: #0A1118;
-  --surface-code-header: #0F1822;
+  /* Elevated Surfaces (subtle, engineered separation) */
+  --surface: #0B1017;
+  --surface-elevated: #101722;
+  --surface-hover: #151E2C;
+  --surface-glass: rgba(11, 16, 23, 0.72);
+  --surface-code: #060A0E;
+  --surface-code-header: #0B1017;
 
-  /* Borders */
-  --border: #293A48;
-  --border-strong: #344653;
+  /* Razor-thin Hairline Borders */
+  --border: #1C2633;
+  --border-strong: #273545;
 
-  /* Typography */
-  --text-heading: #E8EEF2;
-  --text-primary: #D5DEE4;
-  --text-secondary: #AEBBC5;
-  --text-muted: #82919D;
-  --text-disabled: #647482;
+  /* High-Contrast Anti-Halation Typography */
+  --text-heading: #EEF2F6;
+  --text-primary: #CBD3DC;
+  --text-secondary: #95A2B0;
+  --text-muted: #6C7A89;
+  --text-disabled: #4E5A68;
 
-  /* Multi-Accent Semantic Palette */
-  --accent-teal: #379E91;
-  --accent-turquoise: #63BFB2;
-  --accent-indigo: #5368AA;
-  --accent-indigo-soft: #8E9FE0;
-  --accent-blue: #75A8CC;
-  --accent-violet: #9B8AE5;
-  --accent-amber: #D9A66C;
-  --accent-green: #78AE8D;
-  --accent-rose: #C47D91;
+  /* Anodized Metallic Teal Ramp (used selectively for brand & primary actions) */
+  --teal-deep: #1B5555;
+  --teal-metallic: #2D7D7B;
+  --teal-highlight: #6FB2AE;
+  --teal-specular: #8CC8C4;
 
-  /* Legacy alias bindings for smooth transition */
+  /* Calibrated Multi-Accent Semantics */
+  --accent-teal: var(--teal-metallic);
+  --accent-turquoise: var(--teal-highlight);
+  --accent-indigo: #4C5E9B;
+  --accent-indigo-soft: #8A9AD8;
+  --accent-blue: #6D98BC;
+  --accent-violet: #9687DC;
+  --accent-amber: #CCA068;
+  --accent-green: #72A386;
+  --accent-rose: #C07A8E;
+
+  /* Aliases */
   --app-deep: var(--app-obsidian);
   --app-canvas: var(--app-background);
   --primary: var(--accent-teal);
-  --primary-hover: #2E887D;
+  --primary-hover: #3B8F8C;
   --primary-highlight: var(--accent-turquoise);
-  --primary-soft: var(--accent-turquoise);
+  --primary-soft: var(--teal-specular);
   --accent-cyan: var(--accent-blue);
 
   background-color: var(--app-obsidian);
   color: var(--text-primary);
 }
 
-/* Dashboard atmospheric canvas: Obsidian Slate + subtle violet upper-right + navy center + restrained teal */
+/* Deep carbon atmospheric canvas — ultra subtle depth, zero loud neon patches */
 .app-deep-slate .app-canvas-bg {
   background-color: var(--app-background);
   background-image:
-    radial-gradient(ellipse 64% 48% at 88% 0%, rgba(41, 32, 68, 0.42) 0%, transparent 66%),
-    radial-gradient(ellipse 72% 46% at 44% 18%, rgba(23, 44, 64, 0.44) 0%, transparent 68%),
-    radial-gradient(ellipse 48% 36% at 8% 4%, rgba(23, 66, 61, 0.24) 0%, transparent 62%),
-    linear-gradient(180deg, #0B131B 0%, #0A1219 56%, #080E14 100%);
+    radial-gradient(ellipse 60% 42% at 88% -4%, rgba(36, 28, 62, 0.24) 0%, transparent 64%),
+    radial-gradient(ellipse 66% 42% at 42% 16%, rgba(16, 32, 48, 0.26) 0%, transparent 68%),
+    radial-gradient(ellipse 40% 28% at 6% 2%, rgba(22, 62, 62, 0.14) 0%, transparent 60%),
+    linear-gradient(180deg, #070B10 0%, #06090D 52%, #040608 100%);
 }
 
-/* Learning workspace atmospheric canvas */
+/* Darker, calmer Learn workspace backdrop — matches uploaded #080D1A / #080E1B swatch */
 .app-deep-slate .app-workspace-bg {
-  background-color: var(--app-workspace-canvas);
-  background-image:
-    radial-gradient(ellipse 62% 44% at 90% 2%, rgba(41, 32, 68, 0.40) 0%, transparent 65%),
-    radial-gradient(ellipse 68% 46% at 42% 20%, rgba(23, 44, 64, 0.40) 0%, transparent 68%),
-    radial-gradient(ellipse 44% 34% at 10% 4%, rgba(23, 66, 61, 0.20) 0%, transparent 60%),
-    linear-gradient(180deg, #0C151D 0%, #0A131B 60%, #080E14 100%);
+  background-color: #080D1A;
+  background-image: linear-gradient(180deg, #080D1A 0%, #080E1B 60%, #070B16 100%);
+}
+
+/* Machined Metallic Teal Primary Button */
+.app-deep-slate .btn-metallic-teal {
+  background: linear-gradient(180deg, #4E9A96 0%, #2D7D7B 52%, #1E5B5A 100%);
+  border: 1px solid rgba(140, 200, 196, 0.42);
+  color: #F4F9F9;
+  box-shadow:
+    inset 0 1px 0 rgba(235, 249, 248, 0.34),
+    inset 0 -1px 0 rgba(11, 38, 38, 0.45),
+    0 6px 18px rgba(0, 0, 0, 0.42);
+  transition: filter 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.app-deep-slate .btn-metallic-teal:hover {
+  filter: brightness(1.08);
+  border-color: rgba(158, 214, 210, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 252, 251, 0.44),
+    inset 0 -1px 0 rgba(11, 38, 38, 0.5),
+    0 8px 22px rgba(0, 0, 0, 0.5),
+    0 0 16px rgba(45, 125, 123, 0.22);
+}
+
+/* Metallic hairline progress track */
+.app-deep-slate .bar-metallic-teal {
+  background: linear-gradient(90deg, #1E5B5A 0%, #3E928E 55%, #84C4C0 100%);
+}
+
+/* Brushed Anodized Metallic Orange / Copper — Section Headings */
+.app-deep-slate .text-metallic-orange {
+  color: #DF9452;
+  background: linear-gradient(180deg, #F7D4AE 0%, #E0934F 48%, #B86827 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.app-deep-slate .text-metallic-orange code {
+  -webkit-text-fill-color: initial;
+  background-clip: border-box;
+}
+
+.app-deep-slate .text-metallic-orange-muted {
+  color: #C78349;
+  background: linear-gradient(180deg, #E8C097 0%, #C78349 52%, #985623 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.app-deep-slate .bar-metallic-orange {
+  background: linear-gradient(180deg, #F5CB9F 0%, #DF9452 50%, #A95D22 100%);
+}
+
+/* Refined Learn Sidebar Surface (harmonizes with #080D1A / #080E1B canvas) */
+.app-deep-slate .app-learn-sidebar {
+  background: linear-gradient(180deg, #060A15 0%, #050912 56%, #04070F 100%);
+  border-color: #192236;
 }
 
 /* Matte chrome — sidebars, headers, dense navigation */
@@ -79,13 +144,13 @@
   border-color: var(--border);
 }
 
-/* Standard Obsidian Slate card surface */
+/* Standard ultra-dark Obsidian card surface */
 .app-deep-slate .app-card {
   background-color: var(--surface);
   border: 1px solid var(--border);
   box-shadow:
-    inset 0 1px 0 rgba(232, 238, 242, 0.045),
-    0 12px 28px rgba(3, 8, 12, 0.30);
+    inset 0 1px 0 rgba(238, 242, 246, 0.04),
+    0 12px 30px rgba(0, 0, 0, 0.42);
   transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -93,181 +158,163 @@
   background-color: var(--surface-elevated);
   border-color: var(--border-strong);
   box-shadow:
-    inset 0 1px 0 rgba(232, 238, 242, 0.075),
-    0 16px 34px rgba(3, 8, 12, 0.36);
+    inset 0 1px 0 rgba(238, 242, 246, 0.068),
+    0 16px 36px rgba(0, 0, 0, 0.5);
 }
 
-/* Elevated surface (welcome banner, continue learning, active controls) */
+/* Elevated panel */
 .app-deep-slate .app-elevated {
-  background-color: var(--surface-elevated);
+  background: linear-gradient(180deg, #111824 0%, #0C121A 100%);
   border: 1px solid var(--border-strong);
   box-shadow:
-    inset 0 1px 0 rgba(232, 238, 242, 0.07),
-    0 16px 36px rgba(3, 8, 12, 0.34);
+    inset 0 1px 0 rgba(238, 242, 246, 0.065),
+    0 18px 40px rgba(0, 0, 0, 0.48);
 }
 
-/* ─── Transparent Liquid Glass — Theory Cards & Metadata ONLY (Text Remains Opaque) ─── */
+/* ─── Smoked Liquid Glass — Theory Cards & Metadata ONLY (Text Remains Opaque) ─── */
 .app-deep-slate .app-glass {
   position: relative;
-  background: linear-gradient(
-    162deg,
-    rgba(19, 31, 42, 0.72) 0%,
-    rgba(15, 25, 34, 0.66) 56%,
-    rgba(11, 20, 28, 0.74) 100%
-  );
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: linear-gradient(165deg,
+      rgba(13, 19, 27, 0.80) 0%,
+      rgba(9, 13, 20, 0.76) 56%,
+      rgba(6, 10, 15, 0.84) 100%);
+  border: 1px solid rgba(120, 138, 158, 0.16);
   box-shadow:
-    inset 0 1px 0 rgba(232, 238, 242, 0.09),
-    0 14px 36px rgba(3, 8, 12, 0.36);
+    inset 0 1px 0 rgba(238, 242, 246, 0.075),
+    0 16px 40px rgba(0, 0, 0, 0.46);
 }
 
 @media (min-width: 640px) {
   .app-deep-slate .app-glass {
-    backdrop-filter: blur(18px) saturate(130%);
-    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    backdrop-filter: blur(20px) saturate(122%);
+    -webkit-backdrop-filter: blur(20px) saturate(122%);
   }
 }
 
-/* 1. Introduction & Objectives — Muted Teal Glass */
+/* 1. Introduction & Objectives — Brushed Metallic Teal Edge */
 .app-deep-slate .app-glass-intro {
-  background: linear-gradient(
-    162deg,
-    rgba(16, 36, 40, 0.70) 0%,
-    rgba(13, 27, 33, 0.66) 58%,
-    rgba(10, 21, 27, 0.74) 100%
-  );
-  border-color: rgba(55, 158, 145, 0.34);
+  background: linear-gradient(165deg,
+      rgba(12, 22, 25, 0.82) 0%,
+      rgba(8, 14, 19, 0.78) 58%,
+      rgba(6, 10, 15, 0.86) 100%);
+  border-color: rgba(74, 148, 144, 0.30);
   box-shadow:
-    inset 0 1px 0 rgba(99, 191, 178, 0.18),
-    0 14px 36px rgba(3, 8, 12, 0.36);
+    inset 0 1px 0 rgba(140, 200, 196, 0.14),
+    0 16px 40px rgba(0, 0, 0, 0.48);
 }
 
-/* 2. Core Concepts & Metadata — Soft Blue Glass */
+/* 2. Core Concepts & Metadata — Neutral Smoked Slate / Subtle Steel Blue */
 .app-deep-slate .app-glass-concept,
 .app-deep-slate .app-glass-info {
-  background: linear-gradient(
-    162deg,
-    rgba(16, 29, 44, 0.72) 0%,
-    rgba(13, 23, 35, 0.66) 58%,
-    rgba(10, 19, 29, 0.74) 100%
-  );
-  border-color: rgba(117, 168, 204, 0.32);
+  background: linear-gradient(165deg,
+      rgba(12, 18, 27, 0.82) 0%,
+      rgba(8, 13, 21, 0.78) 58%,
+      rgba(6, 10, 15, 0.86) 100%);
+  border-color: rgba(109, 152, 188, 0.24);
   box-shadow:
-    inset 0 1px 0 rgba(117, 168, 204, 0.18),
-    0 14px 36px rgba(3, 8, 12, 0.36);
+    inset 0 1px 0 rgba(145, 182, 212, 0.12),
+    0 16px 40px rgba(0, 0, 0, 0.48);
 }
 
-/* 3. Detailed Explanations — Charcoal-Violet Glass */
+/* 3. Detailed Explanations — Deep Obsidian + Hairline Violet */
 .app-deep-slate .app-glass-detail {
-  background: linear-gradient(
-    162deg,
-    rgba(25, 24, 42, 0.70) 0%,
-    rgba(16, 20, 34, 0.66) 58%,
-    rgba(12, 16, 28, 0.74) 100%
-  );
-  border-color: rgba(155, 138, 229, 0.30);
+  background: linear-gradient(165deg,
+      rgba(16, 15, 27, 0.82) 0%,
+      rgba(10, 12, 21, 0.78) 58%,
+      rgba(6, 9, 15, 0.86) 100%);
+  border-color: rgba(150, 135, 220, 0.24);
   box-shadow:
-    inset 0 1px 0 rgba(155, 138, 229, 0.17),
-    0 14px 36px rgba(3, 8, 12, 0.36);
+    inset 0 1px 0 rgba(176, 164, 232, 0.12),
+    0 16px 40px rgba(0, 0, 0, 0.48);
 }
 
-/* 4. Examples & Case Studies — Deep Indigo Slate Glass */
+/* 4. Examples & Case Studies — Deep Indigo Edge */
 .app-deep-slate .app-glass-example {
-  background: linear-gradient(
-    162deg,
-    rgba(18, 25, 44, 0.72) 0%,
-    rgba(14, 20, 35, 0.68) 58%,
-    rgba(11, 16, 28, 0.76) 100%
-  );
-  border-color: rgba(83, 104, 170, 0.42);
+  background: linear-gradient(165deg,
+      rgba(12, 16, 28, 0.82) 0%,
+      rgba(9, 12, 21, 0.78) 58%,
+      rgba(6, 9, 15, 0.86) 100%);
+  border-color: rgba(76, 94, 155, 0.36);
   box-shadow:
-    inset 0 1px 0 rgba(142, 159, 224, 0.16),
-    0 14px 36px rgba(3, 8, 12, 0.36);
+    inset 0 1px 0 rgba(138, 154, 216, 0.12),
+    0 16px 40px rgba(0, 0, 0, 0.48);
 }
 
-/* 5. Important Notes — Deep Charcoal + Muted Amber Edge */
+/* 5. Important Notes — Brushed Brass Amber Edge */
 .app-deep-slate .app-glass-note {
-  background: linear-gradient(
-    162deg,
-    rgba(28, 27, 30, 0.72) 0%,
-    rgba(18, 22, 29, 0.68) 58%,
-    rgba(12, 17, 24, 0.76) 100%
-  );
-  border-color: rgba(217, 166, 108, 0.32);
+  background: linear-gradient(165deg,
+      rgba(18, 16, 19, 0.82) 0%,
+      rgba(11, 13, 18, 0.78) 58%,
+      rgba(6, 9, 14, 0.86) 100%);
+  border-color: rgba(204, 160, 104, 0.26);
   box-shadow:
-    inset 0 1px 0 rgba(217, 166, 108, 0.15),
-    0 14px 36px rgba(3, 8, 12, 0.36);
+    inset 0 1px 0 rgba(218, 182, 134, 0.11),
+    0 16px 40px rgba(0, 0, 0, 0.48);
 }
 
-/* 6. Warnings & Common Mistakes — Dark Slate + Soft Rose Edge */
+/* 6. Warnings & Common Mistakes — Muted Rose Edge */
 .app-deep-slate .app-glass-warning {
-  background: linear-gradient(
-    162deg,
-    rgba(30, 22, 30, 0.72) 0%,
-    rgba(18, 20, 28, 0.68) 58%,
-    rgba(12, 16, 24, 0.76) 100%
-  );
-  border-color: rgba(196, 125, 145, 0.34);
+  background: linear-gradient(165deg,
+      rgba(19, 14, 19, 0.82) 0%,
+      rgba(11, 11, 17, 0.78) 58%,
+      rgba(6, 9, 14, 0.86) 100%);
+  border-color: rgba(192, 122, 142, 0.28);
   box-shadow:
-    inset 0 1px 0 rgba(196, 125, 145, 0.16),
-    0 14px 36px rgba(3, 8, 12, 0.36);
+    inset 0 1px 0 rgba(208, 146, 164, 0.11),
+    0 16px 40px rgba(0, 0, 0, 0.48);
 }
 
-/* 7. Success & Key Takeaways — Dark Surface + Muted Green Edge */
+/* 7. Success & Key Takeaways — Sage Green Edge */
 .app-deep-slate .app-glass-success {
-  background: linear-gradient(
-    162deg,
-    rgba(16, 30, 31, 0.72) 0%,
-    rgba(13, 24, 28, 0.68) 58%,
-    rgba(10, 19, 24, 0.76) 100%
-  );
-  border-color: rgba(120, 174, 141, 0.34);
+  background: linear-gradient(165deg,
+      rgba(11, 19, 20, 0.82) 0%,
+      rgba(8, 14, 17, 0.78) 58%,
+      rgba(6, 10, 14, 0.86) 100%);
+  border-color: rgba(114, 163, 134, 0.26);
   box-shadow:
-    inset 0 1px 0 rgba(120, 174, 141, 0.16),
-    0 14px 36px rgba(3, 8, 12, 0.36);
+    inset 0 1px 0 rgba(144, 188, 162, 0.11),
+    0 16px 40px rgba(0, 0, 0, 0.48);
 }
 
 /* Soft violet Ask VIDYA panel shell */
 .app-deep-slate .app-ai-panel {
-  background-color: #09131A;
-  border-color: rgba(155, 138, 229, 0.30);
+  background-color: #05080C;
+  border-color: rgba(150, 135, 220, 0.26);
   box-shadow:
-    inset 1px 0 0 rgba(155, 138, 229, 0.10),
-    -12px 0 36px rgba(3, 8, 12, 0.44);
+    inset 1px 0 0 rgba(150, 135, 220, 0.08),
+    -16px 0 44px rgba(0, 0, 0, 0.62);
 }
 
-/* Subtle purple glow strictly around the Ask VIDYA header icon */
 .app-deep-slate .app-ai-icon-glow {
   box-shadow:
-    0 0 18px rgba(155, 138, 229, 0.28),
-    inset 0 1px 0 rgba(232, 238, 242, 0.14);
+    0 0 18px rgba(150, 135, 220, 0.26),
+    inset 0 1px 0 rgba(238, 242, 246, 0.14);
 }
 
-/* ─── Persistent IDE-Style Active Tree Branch Highlight (Left Sidebar) ─── */
+/* ─── Persistent IDE-Style Teal Active Tree Branch Highlight ─── */
 .app-deep-slate .tree-branch-active-line {
-  background: linear-gradient(
-    180deg,
-    rgba(232, 238, 242, 0.90) 0%,
-    rgba(232, 238, 242, 0.78) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(140, 200, 196, 0.94) 0%,
+      rgba(45, 125, 123, 0.88) 100%);
   box-shadow:
-    0 0 6px rgba(232, 238, 242, 0.32),
-    0 0 12px rgba(99, 191, 178, 0.18);
+    0 0 6px rgba(111, 178, 174, 0.42),
+    0 0 12px rgba(45, 125, 123, 0.24);
 }
 
 .app-deep-slate .tree-branch-active-arm {
-  border-color: rgba(232, 238, 242, 0.92);
-  filter: drop-shadow(0 0 4px rgba(232, 238, 242, 0.34)) drop-shadow(0 0 8px rgba(99, 191, 178, 0.18));
+  border-color: rgba(111, 178, 174, 0.94);
+  filter:
+    drop-shadow(0 0 4px rgba(111, 178, 174, 0.42)) drop-shadow(0 0 8px rgba(45, 125, 123, 0.24));
 }
 
 .app-deep-slate .tree-dot-active {
-  background-color: #E8EEF2;
+  background-color: #8CC8C4;
   box-shadow:
-    0 0 0 2px rgba(99, 191, 178, 0.22),
-    0 0 8px rgba(232, 238, 242, 0.48);
+    0 0 0 2px rgba(45, 125, 123, 0.28),
+    0 0 8px rgba(111, 178, 174, 0.56);
 }
 
-/* ─── Digital Textbook Library (Hardcover Spine, Cover & Page Edges) ─── */
+/* ─── Digital Textbook Library (Refined Hardcover Depth) ─── */
 .app-deep-slate .vidya-book-stage {
   perspective: 1400px;
 }
@@ -277,57 +324,52 @@
   transform: translateY(0) rotateY(0deg);
   transform-origin: left center;
   transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow:
-    0 14px 32px rgba(3, 8, 12, 0.48),
-    0 2px 6px rgba(3, 8, 12, 0.38);
+    0 18px 38px rgba(0, 0, 0, 0.62),
+    0 3px 8px rgba(0, 0, 0, 0.48);
 }
 
 .app-deep-slate .vidya-book-card:hover {
   transform: translateY(-4px) rotateY(-2deg);
   box-shadow:
-    0 22px 44px rgba(3, 8, 12, 0.56),
-    0 6px 14px rgba(3, 8, 12, 0.42);
+    0 26px 50px rgba(0, 0, 0, 0.72),
+    0 8px 18px rgba(0, 0, 0, 0.52);
 }
 
 .app-deep-slate .vidya-book-texture {
   background-image:
     repeating-linear-gradient(90deg,
-      rgba(232, 238, 242, 0.014) 0px,
-      rgba(232, 238, 242, 0.014) 1px,
+      rgba(238, 242, 246, 0.015) 0px,
+      rgba(238, 242, 246, 0.015) 1px,
       transparent 1px,
-      transparent 3px
-    ),
-    radial-gradient(ellipse 85% 60% at 22% 10%, rgba(232, 238, 242, 0.04) 0%, transparent 65%);
+      transparent 3px),
+    radial-gradient(ellipse 85% 60% at 22% 8%, rgba(238, 242, 246, 0.05) 0%, transparent 65%);
 }
 
 .app-deep-slate .vidya-book-pages-right {
-  background: repeating-linear-gradient(
-    90deg,
-    #1c2a35 0px,
-    #2b3d4a 1px,
-    #131e28 2px,
-    #243542 3px
-  );
-  border-top: 1px solid rgba(232, 238, 242, 0.08);
-  border-right: 1px solid rgba(232, 238, 242, 0.14);
-  border-bottom: 1px solid rgba(10, 18, 24, 0.72);
+  background: repeating-linear-gradient(90deg,
+      #141c24 0px,
+      #24313d 1px,
+      #0e151c 2px,
+      #1c2732 3px);
+  border-top: 1px solid rgba(238, 242, 246, 0.08);
+  border-right: 1px solid rgba(238, 242, 246, 0.14);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.85);
 }
 
 .app-deep-slate .vidya-book-pages-bottom {
-  background: repeating-linear-gradient(
-    180deg,
-    #182530 0px,
-    #263643 1px,
-    #101a22 2px
-  );
-  border-bottom: 1px solid rgba(232, 238, 242, 0.08);
+  background: repeating-linear-gradient(180deg,
+      #121a22 0px,
+      #202c37 1px,
+      #0c1218 2px);
+  border-bottom: 1px solid rgba(238, 242, 246, 0.08);
 }
 
 /* Scoped focus ring & sleek dark scrollbar */
 .app-deep-slate :focus-visible {
-  outline: 2px solid #63BFB2;
+  outline: 2px solid #6FB2AE;
   outline-offset: 2px;
 }
 
@@ -337,16 +379,16 @@
 }
 
 .app-deep-slate ::-webkit-scrollbar-track {
-  background: #080E14;
+  background: #040608;
 }
 
 .app-deep-slate ::-webkit-scrollbar-thumb {
-  background: #293A48;
+  background: #1E2937;
   border-radius: 9999px;
 }
 
 .app-deep-slate ::-webkit-scrollbar-thumb:hover {
-  background: #344653;
+  background: #2E3D4F;
 }
 
 @media (prefers-reduced-motion: reduce) {

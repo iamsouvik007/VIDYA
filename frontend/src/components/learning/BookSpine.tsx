@@ -17,11 +17,13 @@ export default function BookSpine({ palette, code, isActive }: BookSpineProps) {
       style={{ background: palette.spineBg }}
       aria-hidden="true"
     >
-      {/* Active left spine edge accent bar */}
+      {/* Active left spine metallic edge bar */}
       {isActive && (
         <span
           className="absolute inset-y-0 left-0 w-[2.5px]"
-          style={{ backgroundColor: palette.accentHex }}
+          style={{
+            background: 'linear-gradient(180deg, #8CC8C4 0%, #2D7D7B 55%, #1B5555 100%)',
+          }}
         />
       )}
 

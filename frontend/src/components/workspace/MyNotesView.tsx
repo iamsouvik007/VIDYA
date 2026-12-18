@@ -201,17 +201,17 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-[#344653] bg-[#131E29] p-5">
+      <div className="rounded-2xl border border-[#1C2633] bg-[#0B1017] p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-md border border-[#78AE8D]/35 bg-[#78AE8D]/12 px-2 py-0.5 text-[10.5px] font-mono font-medium uppercase tracking-wider text-[#96C7A9]">
+            <div className="inline-flex items-center gap-1.5 rounded-md border border-[#72A386]/32 bg-[#72A386]/12 px-2 py-0.5 text-[10.5px] font-mono font-medium uppercase tracking-wider text-[#94C0A6]">
               <NotebookPen className="h-3 w-3" />
               <span>Local Browser Study Notebook</span>
             </div>
-            <h2 className="mt-2 font-display text-lg font-semibold text-[#E8EEF2]">
+            <h2 className="mt-2 font-display text-lg font-semibold text-[#EEF2F6]">
               My Notes — {lesson.title}
             </h2>
-            <p className="mt-0.5 text-xs text-[#82919D]">
+            <p className="mt-0.5 text-xs text-[#6C7A89]">
               Stored locally inside this browser (localStorage) with automatic saving, search, and Markdown export.
             </p>
           </div>
@@ -235,7 +235,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
               setSaveStatus('saved');
               setLastSavedTime(new Date(created.createdAt).toLocaleTimeString());
             }}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#78AE8D] px-3.5 text-xs font-semibold text-[#080E14] transition hover:bg-[#96C7A9] cursor-pointer"
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#72A386] px-3.5 text-xs font-semibold text-[#040608] transition hover:bg-[#8AB69C] cursor-pointer"
           >
             <FilePlus2 className="h-4 w-4" />
             <span>New Note</span>
@@ -245,9 +245,9 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
 
       <div className="grid gap-5 lg:grid-cols-[260px_1fr]">
         {/* Searchable Lesson Notes List */}
-        <aside className="rounded-2xl border border-[#243840] bg-[#111F25] p-3 space-y-2.5">
+        <aside className="rounded-2xl border border-[#1C2633] bg-[#0B1017] p-3 space-y-2.5">
           <div className="flex items-center justify-between px-1">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#82939A]">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6C7A89]">
               Lesson Notes ({lessonNotes.length})
             </span>
           </div>
@@ -255,7 +255,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
           <div className="relative">
             <Search
               size={13}
-              className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#82939A]"
+              className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#6C7A89]"
             />
             <input
               type="text"
@@ -263,12 +263,12 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search notes..."
               aria-label="Search lesson notes"
-              className="w-full rounded-lg border border-[#243840] bg-[#0D181D] py-1.5 pl-8 pr-2.5 text-xs text-[#E8EFF1] placeholder:text-[#627178] focus:border-[#269B8D] focus:outline-none"
+              className="w-full rounded-lg border border-[#1C2633] bg-[#060A0E] py-1.5 pl-8 pr-2.5 text-xs text-[#EEF2F6] placeholder:text-[#4E5A68] focus:border-[#72A386] focus:outline-none"
             />
           </div>
 
           {filteredNotes.length === 0 ? (
-            <p className="px-2 py-4 text-xs text-[#82939A]">
+            <p className="px-2 py-4 text-xs text-[#6C7A89]">
               {lessonNotes.length === 0
                 ? 'Start typing on the right—your first personal note will autosave locally.'
                 : 'No notes matched your search.'}
@@ -283,14 +283,14 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
                     type="button"
                     onClick={() => selectNote(note.noteId)}
                     className={`w-full rounded-xl border p-2.5 text-left transition cursor-pointer ${isSelected
-                      ? 'border-[#269B8D]/55 bg-[#15262D]'
-                      : 'border-[#243840] bg-[#0D181D] hover:border-[#30464D]'
+                      ? 'border-[#72A386]/45 bg-[#101722]'
+                      : 'border-[#1C2633] bg-[#060A0E] hover:border-[#273545]'
                       }`}
                   >
-                    <div className="truncate text-xs font-semibold text-[#E8EFF1]">
+                    <div className="truncate text-xs font-semibold text-[#EEF2F6]">
                       {note.title}
                     </div>
-                    <div className="mt-1 truncate text-[11px] text-[#82939A]">
+                    <div className="mt-1 truncate text-[11px] text-[#6C7A89]">
                       {new Date(note.updatedAt).toLocaleString()}
                     </div>
                   </button>
@@ -300,9 +300,9 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
           )}
         </aside>
 
-        {/* Single-Model Autosaving Markdown Editor */}
-        <div className="rounded-2xl border border-[#243840] bg-[#111F25] p-4 sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-[#243840] pb-3">
+        {/* Single-Model Autosaving Markdown Editor — Full-width Title Row to Prevent Clipping */}
+        <div className="rounded-2xl border border-[#1C2633] bg-[#0B1017] p-4 sm:p-5">
+          <div className="space-y-3 border-b border-[#1C2633] pb-3.5">
             <input
               type="text"
               value={title}
@@ -310,22 +310,23 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
                 setTitle(e.target.value);
                 scheduleAutosave(e.target.value, content);
               }}
+              aria-label="Note title"
               placeholder="Note title..."
-              className="min-w-[200px] flex-1 bg-transparent font-display text-lg font-semibold text-[#E8EFF1] outline-none placeholder:text-[#627178]"
+              className="w-full rounded-lg bg-transparent px-1 py-0.5 font-display text-lg sm:text-[19px] font-semibold leading-snug text-[#EEF2F6] outline-none placeholder:text-[#4E5A68] focus:bg-[#060A0E]/60"
             />
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               {/* Single unambiguous save-state indicator */}
               <span
                 role="status"
                 aria-live="polite"
                 className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${saveStatus === 'saved'
-                  ? 'border-[#35B4A5]/40 bg-[#269B8D]/14 text-[#63C8B9]'
+                  ? 'border-[#72A386]/38 bg-[#72A386]/12 text-[#94C0A6]'
                   : saveStatus === 'saving'
-                    ? 'border-[#4FA7BD]/40 bg-[#315F83]/18 text-[#8EC5E8]'
+                    ? 'border-[#6D98BC]/38 bg-[#6D98BC]/14 text-[#96B9D6]'
                     : saveStatus === 'unsaved'
-                      ? 'border-[#D1965C]/40 bg-[#D1965C]/12 text-[#D1965C]'
-                      : 'border-[#C97B8A]/45 bg-[#C97B8A]/14 text-[#DF9AA7]'
+                      ? 'border-[#CCA068]/38 bg-[#CCA068]/12 text-[#DDB788]'
+                      : 'border-[#C07A8E]/42 bg-[#C07A8E]/14 text-[#D89FB0]'
                   }`}
               >
                 {saveStatus === 'saved' && (
@@ -349,61 +350,63 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
                 )}
               </span>
 
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#243840] bg-[#15262D] px-2.5 py-1.5 text-xs text-[#B3C0C5] hover:text-[#E8EFF1] cursor-pointer"
-              >
-                {copied ? <Check className="h-3.5 w-3.5 text-[#63C8B9]" /> : <Copy className="h-3.5 w-3.5" />}
-                <span>{copied ? 'Copied' : 'Copy'}</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#1C2633] bg-[#101722] px-2.5 py-1.5 text-xs text-[#95A2B0] hover:border-[#273545] hover:text-[#EEF2F6] transition-colors cursor-pointer"
+                >
+                  {copied ? <Check className="h-3.5 w-3.5 text-[#72A386]" /> : <Copy className="h-3.5 w-3.5" />}
+                  <span>{copied ? 'Copied' : 'Copy'}</span>
+                </button>
 
-              <button
-                type="button"
-                onClick={handleExportMd}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#243840] bg-[#15262D] px-2.5 py-1.5 text-xs text-[#B3C0C5] hover:text-[#E8EFF1] cursor-pointer"
-              >
-                <Download className="h-3.5 w-3.5" /> .md
-              </button>
+                <button
+                  type="button"
+                  onClick={handleExportMd}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#1C2633] bg-[#101722] px-2.5 py-1.5 text-xs text-[#95A2B0] hover:border-[#273545] hover:text-[#EEF2F6] transition-colors cursor-pointer"
+                >
+                  <Download className="h-3.5 w-3.5" /> .md
+                </button>
 
-              {activeNote &&
-                (confirmDeleteId === activeNote.noteId ? (
-                  <div className="flex items-center gap-1.5 rounded-lg border border-[#C97B8A]/45 bg-[#C97B8A]/15 px-2.5 py-1 text-xs">
-                    <span className="text-[#F2CFD6]">Delete?</span>
+                {activeNote &&
+                  (confirmDeleteId === activeNote.noteId ? (
+                    <div className="flex items-center gap-1.5 rounded-lg border border-[#C07A8E]/42 bg-[#C07A8E]/14 px-2.5 py-1 text-xs">
+                      <span className="text-[#E6C3CE]">Delete?</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          deleteNote(activeNote.noteId);
+                          setConfirmDeleteId(null);
+                          setSelectedNoteId(null);
+                          setTitle(`${lesson.lessonNumber}. ${lesson.title} — Study Notes`);
+                          setContent('');
+                          latestDraftRef.current.dirty = false;
+                          setSaveStatus('saved');
+                          setLastSavedTime('');
+                        }}
+                        className="font-semibold text-[#D89FB0] underline cursor-pointer"
+                      >
+                        Yes
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDeleteId(null)}
+                        className="text-[#95A2B0] cursor-pointer"
+                      >
+                        No
+                      </button>
+                    </div>
+                  ) : (
                     <button
                       type="button"
-                      onClick={() => {
-                        deleteNote(activeNote.noteId);
-                        setConfirmDeleteId(null);
-                        setSelectedNoteId(null);
-                        setTitle(`${lesson.lessonNumber}. ${lesson.title} — Study Notes`);
-                        setContent('');
-                        latestDraftRef.current.dirty = false;
-                        setSaveStatus('saved');
-                        setLastSavedTime('');
-                      }}
-                      className="font-semibold text-[#DF9AA7] underline cursor-pointer"
+                      onClick={() => setConfirmDeleteId(activeNote.noteId)}
+                      aria-label="Delete note"
+                      className="rounded-lg border border-[#1C2633] bg-[#101722] p-1.5 text-[#6C7A89] hover:border-[#C07A8E]/45 hover:text-[#D89FB0] transition-colors cursor-pointer"
                     >
-                      Yes
+                      <Trash2 className="h-3.5 w-3.5" />
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => setConfirmDeleteId(null)}
-                      className="text-[#B3C0C5] cursor-pointer"
-                    >
-                      No
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setConfirmDeleteId(activeNote.noteId)}
-                    aria-label="Delete note"
-                    className="rounded-lg border border-[#243840] bg-[#15262D] p-1.5 text-[#82939A] hover:border-[#C97B8A]/45 hover:text-[#DF9AA7] cursor-pointer"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
-                ))}
+                  ))}
+              </div>
             </div>
           </div>
 
@@ -419,7 +422,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
                 key={label}
                 type="button"
                 onClick={() => insertSnippet(snip)}
-                className="rounded-lg border border-[#243840] bg-[#15262D] px-2.5 py-1 text-[11px] text-[#B3C0C5] hover:border-[#269B8D]/45 hover:text-[#E8EFF1] cursor-pointer"
+                className="rounded-lg border border-[#1C2633] bg-[#101722] px-2.5 py-1 text-[11px] text-[#95A2B0] hover:border-[#273545] hover:text-[#EEF2F6] transition-colors cursor-pointer"
               >
                 {label}
               </button>
@@ -434,7 +437,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
             }}
             rows={14}
             placeholder="Write your own OS definitions, numerical shortcuts, mnemonics, or exam reminders here in Markdown..."
-            className="mt-3 w-full resize-y rounded-xl border border-[#243840] bg-[#0B1519] p-4 font-mono text-sm leading-relaxed text-[#E8EFF1] placeholder:text-[#627178] focus:border-[#269B8D] focus:outline-none"
+            className="mt-3 w-full resize-y rounded-xl border border-[#1C2633] bg-[#060A0E] p-4 font-mono text-sm leading-relaxed text-[#CBD3DC] placeholder:text-[#4E5A68] focus:border-[#72A386] focus:outline-none"
           />
         </div>
       </div>

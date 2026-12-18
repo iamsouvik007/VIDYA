@@ -15,9 +15,9 @@ export default function VidyaRobotIcon({
   className = '',
   variant = 'teal',
 }: VidyaRobotIconProps) {
-  const strokeMain = variant === 'violet' ? '#B4A7EE' : '#63BFB2';
-  const accentFill = variant === 'violet' ? '#9B8AE5' : '#379E91';
-  const eyeFill = variant === 'violet' ? '#9B8AE5' : '#63BFB2';
+  const strokeMain = variant === 'violet' ? '#B8ADEA' : '#6FB2AE';
+  const accentFill = variant === 'violet' ? '#9687DC' : '#2D7D7B';
+  const eyeFill = variant === 'violet' ? '#9687DC' : '#6FB2AE';
 
   return (
     <svg
@@ -43,19 +43,19 @@ export default function VidyaRobotIcon({
         width="24"
         height="20"
         rx="7.5"
-        fill="#131E29"
+        fill="#0B1017"
         stroke={strokeMain}
         strokeWidth="1.7"
       />
 
       {/* Inner Dark Glass Visor */}
-      <rect x="9.5" y="13" width="17" height="10" rx="4" fill="#080E14" />
+      <rect x="9.5" y="13" width="17" height="10" rx="4" fill="#040608" />
 
       {/* Friendly Expressive Luminous Eyes */}
       <circle cx="14.2" cy="17.8" r="2.05" fill={eyeFill} />
       <circle cx="21.8" cy="17.8" r="2.05" fill={eyeFill} />
-      <circle cx="13.6" cy="17.1" r="0.6" fill="#E8EEF2" />
-      <circle cx="21.2" cy="17.1" r="0.6" fill="#E8EEF2" />
+      <circle cx="13.6" cy="17.1" r="0.6" fill="#EEF2F6" />
+      <circle cx="21.2" cy="17.1" r="0.6" fill="#EEF2F6" />
 
       {/* Gentle Smile Arc */}
       <path

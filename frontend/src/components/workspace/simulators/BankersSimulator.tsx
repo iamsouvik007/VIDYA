@@ -60,8 +60,8 @@ export const BankersSimulator: React.FC = () => {
   };
 
   return (
-    <div className="my-5 rounded-xl border border-white/[0.08] bg-[#080B0C] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+    <div className="my-5 rounded-xl border border-[#1C2633] bg-[#060A0E] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1C2633] pb-4">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#A78BFA]/15 text-[#A78BFA]">
             <ShieldCheck className="h-4 w-4" />
@@ -70,7 +70,7 @@ export const BankersSimulator: React.FC = () => {
             <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A78BFA]">
               Interactive Simulator
             </div>
-            <h4 className="font-display text-base font-bold text-[#F5F7F7]">
+            <h4 className="font-display text-base font-bold text-[#EEF2F6]">
               Dijkstra&apos;s Banker&apos;s Safety & Resource-Request Verifier
             </h4>
           </div>
@@ -78,7 +78,7 @@ export const BankersSimulator: React.FC = () => {
         <button
           type="button"
           onClick={resetBenchmark}
-          className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-[#142021] px-2.5 py-1 text-xs text-[#A3B1B0] hover:text-[#F5F7F7]"
+          className="inline-flex items-center gap-1 rounded-lg border border-[#1C2633] bg-[#101722] px-2.5 py-1 text-xs text-[#95A2B0] hover:text-[#EEF2F6]"
         >
           <RotateCcw className="h-3 w-3" /> Load Silberschatz Benchmark
         </button>
@@ -86,8 +86,8 @@ export const BankersSimulator: React.FC = () => {
 
       {/* Available Vector & Request Simulator */}
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-white/10 bg-[#142021]/60 p-3.5">
-          <div className="text-xs font-semibold text-[#F5F7F7]">Available Vector [A, B, C]</div>
+        <div className="rounded-xl border border-[#1C2633] bg-[#101722]/60 p-3.5">
+          <div className="text-xs font-semibold text-[#EEF2F6]">Available Vector [A, B, C]</div>
           <div className="mt-2 flex gap-2">
             {['A', 'B', 'C'].map((label, rIdx) => (
               <label key={label} className="flex flex-col text-[11px] text-[#748483]">
@@ -101,22 +101,22 @@ export const BankersSimulator: React.FC = () => {
                     const val = Math.max(0, Math.min(25, Number(e.target.value) || 0));
                     setAvailable((prev) => prev.map((v, i) => (i === rIdx ? val : v)));
                   }}
-                  className="mt-1 w-14 rounded bg-[#080D0E] px-2 py-1 font-mono text-xs text-[#36E0CC] ring-1 ring-white/10 outline-none focus:ring-[#20C9B7]"
+                  className="mt-1 w-14 rounded bg-[#060A0E] px-2 py-1 font-mono text-xs text-[#6FB2AE] ring-1 ring-[#1C2633] outline-none focus:ring-[#2D7D7B]"
                 />
               </label>
             ))}
           </div>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-[#142021]/60 p-3.5">
+        <div className="rounded-xl border border-[#1C2633] bg-[#101722]/60 p-3.5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#F5F7F7]">Simulate Incoming Request</span>
-            <label className="flex items-center gap-1.5 text-xs text-[#A3B1B0]">
+            <span className="text-xs font-semibold text-[#EEF2F6]">Simulate Incoming Request</span>
+            <label className="flex items-center gap-1.5 text-xs text-[#95A2B0]">
               <input
                 type="checkbox"
                 checked={testRequest}
                 onChange={(e) => setTestRequest(e.target.checked)}
-                className="accent-[#20C9B7]"
+                className="accent-[#2D7D7B]"
               />
               Enable Request Check
             </label>
@@ -126,7 +126,7 @@ export const BankersSimulator: React.FC = () => {
               <select
                 value={reqProcIdx}
                 onChange={(e) => setReqProcIdx(Number(e.target.value))}
-                className="rounded bg-[#080D0E] px-2 py-1 font-mono text-xs text-[#F5F7F7] ring-1 ring-white/10"
+                className="rounded bg-[#060A0E] px-2 py-1 font-mono text-xs text-[#EEF2F6] ring-1 ring-[#1C2633]"
               >
                 {processes.map((p, idx) => (
                   <option key={p.id} value={idx}>
@@ -146,7 +146,7 @@ export const BankersSimulator: React.FC = () => {
                     const val = Math.max(0, Math.min(20, Number(e.target.value) || 0));
                     setReqVector((prev) => prev.map((v, i) => (i === rIdx ? val : v)));
                   }}
-                  className="w-12 rounded bg-[#080D0E] px-2 py-1 font-mono text-xs text-[#F4A261] ring-1 ring-white/10"
+                  className="w-12 rounded bg-[#060A0E] px-2 py-1 font-mono text-xs text-[#CCA068] ring-1 ring-[#1C2633]"
                 />
               ))}
             </div>
@@ -158,7 +158,7 @@ export const BankersSimulator: React.FC = () => {
       <div className="mt-4 overflow-x-auto">
         <table className="w-full min-w-[500px] text-left text-xs">
           <thead>
-            <tr className="border-b border-white/10 text-[#748483]">
+            <tr className="border-b border-[#1C2633] text-[#748483]">
               <th className="py-2 pr-3">Process</th>
               <th className="py-2 pr-3">Allocation (A B C)</th>
               <th className="py-2 pr-3">Max (A B C)</th>
@@ -168,7 +168,7 @@ export const BankersSimulator: React.FC = () => {
           <tbody className="divide-y divide-white/5 font-mono">
             {processes.map((proc, pIdx) => (
               <tr key={proc.id}>
-                <td className="py-2 pr-3 font-bold text-[#36E0CC]">{proc.id}</td>
+                <td className="py-2 pr-3 font-bold text-[#6FB2AE]">{proc.id}</td>
                 <td className="py-2 pr-3">
                   <div className="flex gap-1.5">
                     {proc.allocation.map((val, rIdx) => (
@@ -179,7 +179,7 @@ export const BankersSimulator: React.FC = () => {
                         max={20}
                         value={val}
                         onChange={(e) => updateMatrix(pIdx, 'allocation', rIdx, e.target.value)}
-                        className="w-11 rounded bg-[#142021] px-1.5 py-1 text-center text-[#F5F7F7] ring-1 ring-white/10"
+                        className="w-11 rounded bg-[#101722] px-1.5 py-1 text-center text-[#EEF2F6] ring-1 ring-[#1C2633]"
                       />
                     ))}
                   </div>
@@ -194,7 +194,7 @@ export const BankersSimulator: React.FC = () => {
                         max={20}
                         value={val}
                         onChange={(e) => updateMatrix(pIdx, 'max', rIdx, e.target.value)}
-                        className="w-11 rounded bg-[#142021] px-1.5 py-1 text-center text-[#F5F7F7] ring-1 ring-white/10"
+                        className="w-11 rounded bg-[#101722] px-1.5 py-1 text-center text-[#EEF2F6] ring-1 ring-[#1C2633]"
                       />
                     ))}
                   </div>
@@ -212,15 +212,15 @@ export const BankersSimulator: React.FC = () => {
       <div
         className={`mt-4 rounded-xl border p-4 ${
           result.isSafe
-            ? 'border-[#34D399]/35 bg-[#34D399]/10'
-            : 'border-[#FB7185]/35 bg-[#FB7185]/10'
+            ? 'border-[#72A386]/35 bg-[#72A386]/10'
+            : 'border-[#C07A8E]/35 bg-[#C07A8E]/10'
         }`}
       >
-        <div className="flex items-center gap-2 text-sm font-bold text-[#F5F7F7]">
+        <div className="flex items-center gap-2 text-sm font-bold text-[#EEF2F6]">
           {result.isSafe ? (
-            <ShieldCheck className="h-4 w-4 text-[#34D399]" />
+            <ShieldCheck className="h-4 w-4 text-[#72A386]" />
           ) : (
-            <ShieldAlert className="h-4 w-4 text-[#FB7185]" />
+            <ShieldAlert className="h-4 w-4 text-[#C07A8E]" />
           )}
           <span>
             {result.isSafe
@@ -233,8 +233,8 @@ export const BankersSimulator: React.FC = () => {
           <div
             className={`mt-2 rounded-lg border px-3 py-2 text-xs font-medium ${
               result.requestEvaluation.granted
-                ? 'border-[#20C9B7]/30 bg-[#080D0E]/70 text-[#36E0CC]'
-                : 'border-[#FB7185]/30 bg-[#080D0E]/70 text-[#FDA4AF]'
+                ? 'border-[#2D7D7B]/30 bg-[#060A0E]/70 text-[#6FB2AE]'
+                : 'border-[#C07A8E]/30 bg-[#060A0E]/70 text-[#D89FB0]'
             }`}
           >
             {result.requestEvaluation.reason}
@@ -246,12 +246,12 @@ export const BankersSimulator: React.FC = () => {
             {result.steps.map((st, idx) => (
               <div
                 key={`${st.processId}-${idx}`}
-                className="rounded-lg border border-white/10 bg-[#080D0E]/80 px-2.5 py-1.5 font-mono text-[11px] text-[#A3B1B0]"
+                className="rounded-lg border border-[#1C2633] bg-[#060A0E]/80 px-2.5 py-1.5 font-mono text-[11px] text-[#95A2B0]"
               >
-                <span className="font-bold text-[#34D399]">{st.processId}</span>{' '}
+                <span className="font-bold text-[#72A386]">{st.processId}</span>{' '}
                 <span>Need[{st.need.join(',')}]</span> &le;{' '}
                 <span>Work[{st.workBefore.join(',')}]</span> &rarr;{' '}
-                <span className="text-[#36E0CC]">[{st.workAfter.join(',')}]</span>
+                <span className="text-[#6FB2AE]">[{st.workAfter.join(',')}]</span>
               </div>
             ))}
           </div>

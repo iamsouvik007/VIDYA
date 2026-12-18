@@ -48,17 +48,17 @@ export const PageReplacementSimulator: React.FC<{ lessonId?: string }> = ({ less
   );
 
   return (
-    <div className="my-5 rounded-xl border border-white/[0.08] bg-[#080B0C] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+    <div className="my-5 rounded-xl border border-[#1C2633] bg-[#060A0E] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1C2633] pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#38BDF8]/15 text-[#38BDF8]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6D98BC]/15 text-[#6D98BC]">
             <Layers className="h-4 w-4" />
           </div>
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#38BDF8]">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#6D98BC]">
               Interactive Simulator
             </div>
-            <h4 className="font-display text-base font-bold text-[#F5F7F7]">
+            <h4 className="font-display text-base font-bold text-[#EEF2F6]">
               Virtual Memory Page Replacement Frame Trace
             </h4>
           </div>
@@ -73,7 +73,7 @@ export const PageReplacementSimulator: React.FC<{ lessonId?: string }> = ({ less
                 setFrameCount(preset.frames);
                 setRefInput(preset.refs);
               }}
-              className="rounded-lg border border-white/10 bg-[#142021] px-2.5 py-1 text-xs text-[#A3B1B0] hover:border-[#38BDF8]/40 hover:text-[#F5F7F7]"
+              className="rounded-lg border border-[#1C2633] bg-[#101722] px-2.5 py-1 text-xs text-[#95A2B0] hover:border-[#6D98BC]/40 hover:text-[#EEF2F6]"
             >
               {preset.label}
             </button>
@@ -99,8 +99,8 @@ export const PageReplacementSimulator: React.FC<{ lessonId?: string }> = ({ less
               onClick={() => setAlgorithm(id)}
               className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                 algorithm === id
-                  ? 'bg-[#38BDF8] text-[#080D0E]'
-                  : 'border border-white/10 bg-[#142021] text-[#A3B1B0] hover:text-[#F5F7F7]'
+                  ? 'bg-[#6D98BC] text-[#060A0E]'
+                  : 'border border-[#1C2633] bg-[#101722] text-[#95A2B0] hover:text-[#EEF2F6]'
               }`}
             >
               {label}
@@ -108,7 +108,7 @@ export const PageReplacementSimulator: React.FC<{ lessonId?: string }> = ({ less
           ))}
         </div>
 
-        <label className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#142021] px-3 py-1.5 text-xs text-[#A3B1B0]">
+        <label className="flex items-center gap-2 rounded-xl border border-[#1C2633] bg-[#101722] px-3 py-1.5 text-xs text-[#95A2B0]">
           <span>Frames:</span>
           <input
             type="number"
@@ -116,7 +116,7 @@ export const PageReplacementSimulator: React.FC<{ lessonId?: string }> = ({ less
             max={7}
             value={frameCount}
             onChange={(e) => setFrameCount(Math.max(1, Math.min(7, Number(e.target.value) || 3)))}
-            className="w-12 rounded bg-[#080D0E] px-1.5 py-0.5 text-center font-mono text-[#38BDF8] ring-1 ring-white/10"
+            className="w-12 rounded bg-[#060A0E] px-1.5 py-0.5 text-center font-mono text-[#6D98BC] ring-1 ring-[#1C2633]"
           />
         </label>
       </div>
@@ -127,25 +127,25 @@ export const PageReplacementSimulator: React.FC<{ lessonId?: string }> = ({ less
           type="text"
           value={refInput}
           onChange={(e) => setRefInput(e.target.value)}
-          className="flex-1 rounded-xl border border-white/10 bg-[#080D0E] px-3 py-1.5 font-mono text-xs text-[#F5F7F7] outline-none focus:border-[#38BDF8]"
+          className="flex-1 rounded-xl border border-[#1C2633] bg-[#060A0E] px-3 py-1.5 font-mono text-xs text-[#EEF2F6] outline-none focus:border-[#6D98BC]"
         />
         <button
           type="button"
           onClick={() => setRefInput(PRESETS[0].refs)}
-          className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-[#142021] px-2.5 py-1.5 text-xs text-[#A3B1B0] hover:text-[#F5F7F7]"
+          className="inline-flex items-center gap-1 rounded-lg border border-[#1C2633] bg-[#101722] px-2.5 py-1.5 text-xs text-[#95A2B0] hover:text-[#EEF2F6]"
         >
           <RotateCcw className="h-3 w-3" /> Reset
         </button>
       </div>
 
       {/* Step Matrix */}
-      <div className="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-[#080D0E] p-3">
+      <div className="mt-4 overflow-x-auto rounded-xl border border-[#1C2633] bg-[#060A0E] p-3">
         <table className="border-collapse font-mono text-xs">
           <thead>
             <tr>
               <th className="px-2 py-1 text-left text-[#748483]">Ref</th>
               {result.steps.map((st) => (
-                <th key={st.step} className="min-w-[34px] px-1.5 py-1 text-center text-[#F5F7F7]">
+                <th key={st.step} className="min-w-[34px] px-1.5 py-1 text-center text-[#EEF2F6]">
                   {st.page}
                 </th>
               ))}
@@ -160,8 +160,8 @@ export const PageReplacementSimulator: React.FC<{ lessonId?: string }> = ({ less
                     key={st.step}
                     className={`px-1.5 py-1 text-center ${
                       !st.hit && st.frames[fIdx] === st.page
-                        ? 'font-bold text-[#38BDF8]'
-                        : 'text-[#A3B1B0]'
+                        ? 'font-bold text-[#6D98BC]'
+                        : 'text-[#95A2B0]'
                     }`}
                   >
                     {st.frames[fIdx] === null ? '-' : st.frames[fIdx]}
@@ -169,14 +169,14 @@ export const PageReplacementSimulator: React.FC<{ lessonId?: string }> = ({ less
                 ))}
               </tr>
             ))}
-            <tr className="border-t border-white/10">
+            <tr className="border-t border-[#1C2633]">
               <td className="px-2 py-1.5 text-[#748483]">Status</td>
               {result.steps.map((st) => (
                 <td
                   key={st.step}
                   title={st.note}
                   className={`px-1.5 py-1.5 text-center font-bold ${
-                    st.hit ? 'text-[#34D399]' : 'text-[#FB7185]'
+                    st.hit ? 'text-[#72A386]' : 'text-[#C07A8E]'
                   }`}
                 >
                   {st.hit ? 'H' : 'F'}
@@ -188,9 +188,9 @@ export const PageReplacementSimulator: React.FC<{ lessonId?: string }> = ({ less
       </div>
 
       {/* Totals + Step Inspection */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#0A1112] px-3.5 py-2.5 text-xs">
-        <div className="text-[#CBD8D7]">
-          <strong className="font-mono text-[10.5px] uppercase tracking-wider text-[#38BDF8]">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#1C2633] bg-[#0A1112] px-3.5 py-2.5 text-xs">
+        <div className="text-[#CBD3DC]">
+          <strong className="font-mono text-[10.5px] uppercase tracking-wider text-[#6D98BC]">
             Decision Note:{' '}
           </strong>
           {result.steps.length > 0
@@ -210,7 +210,7 @@ export const PageReplacementSimulator: React.FC<{ lessonId?: string }> = ({ less
                   cur === null || cur + 1 >= result.steps.length ? 0 : cur + 1
                 )
               }
-              className="inline-flex items-center gap-1 rounded-lg border border-[#38BDF8]/35 bg-[#142021] px-2.5 py-1 text-[11px] text-[#7DD3FC] hover:bg-[#192728] cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#6D98BC]/35 bg-[#101722] px-2.5 py-1 text-[11px] text-[#96B9D6] hover:bg-[#151E2C] cursor-pointer"
             >
               <StepForward className="h-3 w-3" />
               <span>
@@ -224,27 +224,27 @@ export const PageReplacementSimulator: React.FC<{ lessonId?: string }> = ({ less
 
       {/* Totals */}
       <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-white/10 bg-[#142021]/80 p-3">
+        <div className="rounded-xl border border-[#1C2633] bg-[#101722]/80 p-3">
           <div className="text-[11px] text-[#748483]">Page Faults (F)</div>
-          <div className="mt-0.5 font-mono text-lg font-bold text-[#FB7185]">
+          <div className="mt-0.5 font-mono text-lg font-bold text-[#C07A8E]">
             {result.pageFaults}
           </div>
         </div>
-        <div className="rounded-xl border border-white/10 bg-[#142021]/80 p-3">
+        <div className="rounded-xl border border-[#1C2633] bg-[#101722]/80 p-3">
           <div className="text-[11px] text-[#748483]">Page Hits (H)</div>
-          <div className="mt-0.5 font-mono text-lg font-bold text-[#34D399]">
+          <div className="mt-0.5 font-mono text-lg font-bold text-[#72A386]">
             {result.pageHits}
           </div>
         </div>
-        <div className="rounded-xl border border-white/10 bg-[#142021]/80 p-3">
+        <div className="rounded-xl border border-[#1C2633] bg-[#101722]/80 p-3">
           <div className="text-[11px] text-[#748483]">Hit Ratio</div>
-          <div className="mt-0.5 font-mono text-lg font-bold text-[#20C9B7]">
+          <div className="mt-0.5 font-mono text-lg font-bold text-[#2D7D7B]">
             {result.hitRatioPct}%
           </div>
         </div>
-        <div className="rounded-xl border border-white/10 bg-[#142021]/80 p-3">
+        <div className="rounded-xl border border-[#1C2633] bg-[#101722]/80 p-3">
           <div className="text-[11px] text-[#748483]">Fault Ratio</div>
-          <div className="mt-0.5 font-mono text-lg font-bold text-[#F4A261]">
+          <div className="mt-0.5 font-mono text-lg font-bold text-[#CCA068]">
             {result.faultRatioPct}%
           </div>
         </div>

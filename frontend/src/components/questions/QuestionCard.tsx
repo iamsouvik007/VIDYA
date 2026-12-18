@@ -23,19 +23,19 @@ interface QuestionCardProps {
 }
 
 const GROUP_STYLES: Record<'A' | 'B' | 'C', string> = {
-  A: 'border-[#35B4A5]/35 bg-[#269B8D]/12 text-[#63C8B9]',
+  A: 'border-[#6FB2AE]/35 bg-[#2D7D7B]/12 text-[#8CC8C4]',
   B: 'border-[#4FA7BD]/35 bg-[#315F83]/18 text-[#8EC5E8]',
-  C: 'border-[#30464D] bg-[#15262D] text-[#B3C0C5]',
+  C: 'border-[#273545] bg-[#101722] text-[#95A2B0]',
 };
 
 const STATUS_BADGE: Record<PYQStudyStatus, { label: string; cls: string }> = {
-  unsolved: { label: 'Unsolved', cls: 'border-[#243840] bg-[#15262D] text-[#B3C0C5]' },
+  unsolved: { label: 'Unsolved', cls: 'border-[#1C2633] bg-[#101722] text-[#95A2B0]' },
   studied: { label: 'Studied', cls: 'border-[#4FA7BD]/40 bg-[#315F83]/22 text-[#8EC5E8]' },
   needs_revision: {
     label: 'Needs Revision',
-    cls: 'border-[#D1965C]/40 bg-[#D1965C]/12 text-[#D1965C]',
+    cls: 'border-[#CCA068]/40 bg-[#CCA068]/12 text-[#CCA068]',
   },
-  mastered: { label: 'Mastered', cls: 'border-[#35B4A5]/45 bg-[#269B8D]/16 text-[#63C8B9]' },
+  mastered: { label: 'Mastered', cls: 'border-[#6FB2AE]/45 bg-[#2D7D7B]/16 text-[#8CC8C4]' },
 };
 
 export const QuestionCard: React.FC<QuestionCardProps> = ({
@@ -50,12 +50,12 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   onJumpToCanonicalLesson,
 }) => {
   return (
-    <article className="overflow-hidden rounded-2xl border border-[#293A48] bg-[#131E29] transition hover:border-[#9B8AE5]/42">
+    <article className="overflow-hidden rounded-2xl border border-[#1C2633] bg-[#0B1017] transition hover:border-[#9687DC]/42">
       <div className="p-4 sm:p-5 space-y-3">
         {/* Top Metadata Strip */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono">
-            <span className="rounded-md border border-[#243840] bg-[#0D181D] px-2 py-0.5 font-semibold text-[#E8EFF1]">
+            <span className="rounded-md border border-[#1C2633] bg-[#06090D] px-2 py-0.5 font-semibold text-[#EEF2F6]">
               {pyq.id}
             </span>
             {pyq.group && (
@@ -64,11 +64,11 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               </span>
             )}
             {pyq.marks !== undefined && (
-              <span className="rounded-md border border-[#269B8D]/30 bg-[#269B8D]/12 px-2 py-0.5 font-semibold text-[#63C8B9]">
+              <span className="rounded-md border border-[#2D7D7B]/30 bg-[#2D7D7B]/12 px-2 py-0.5 font-semibold text-[#8CC8C4]">
                 {pyq.marks} {pyq.marks === 1 ? 'Mark' : 'Marks'}
               </span>
             )}
-            <span className="rounded-md border border-[#243840] bg-[#15262D] px-2 py-0.5 text-[#B3C0C5]">
+            <span className="rounded-md border border-[#1C2633] bg-[#101722] px-2 py-0.5 text-[#95A2B0]">
               {pyq.type.replace('_', ' ')}
             </span>
             <RepetitionBadge
@@ -76,7 +76,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               referenceCount={pyq.examReferences.length}
             />
             {pyq.requiresVerification && (
-              <span className="inline-flex items-center gap-1 rounded-md border border-[#D1965C]/40 bg-[#D1965C]/12 px-2 py-0.5 text-[#D1965C]">
+              <span className="inline-flex items-center gap-1 rounded-md border border-[#CCA068]/40 bg-[#CCA068]/12 px-2 py-0.5 text-[#CCA068]">
                 <AlertTriangle className="h-3 w-3" /> Verify Source
               </span>
             )}
@@ -100,8 +100,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               onClick={onToggleBookmark}
               aria-label={isBookmarked ? 'Remove PYQ bookmark' : 'Bookmark PYQ'}
               className={`rounded-lg border p-1.5 transition cursor-pointer ${isBookmarked
-                ? 'border-[#D1965C]/45 bg-[#D1965C]/14 text-[#D1965C]'
-                : 'border-[#243840] bg-[#15262D] text-[#82939A] hover:text-[#E8EFF1]'
+                ? 'border-[#CCA068]/45 bg-[#CCA068]/14 text-[#CCA068]'
+                : 'border-[#1C2633] bg-[#101722] text-[#6C7A89] hover:text-[#EEF2F6]'
                 }`}
             >
               <Bookmark className="h-4 w-4" fill={isBookmarked ? 'currentColor' : 'none'} />
@@ -110,7 +110,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         </div>
 
         {/* Question Prompt */}
-        <h3 className="font-display text-base font-semibold leading-snug text-[#E8EFF1]">
+        <h3 className="font-display text-base font-semibold leading-snug text-[#EEF2F6]">
           {pyq.question}
         </h3>
 
@@ -123,7 +123,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               <button
                 type="button"
                 onClick={() => onJumpToCanonicalLesson(pyq.lessonId)}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#243840] bg-[#15262D] px-2.5 py-1.5 text-[11px] font-mono text-[#B3C0C5] hover:border-[#269B8D]/45 hover:text-[#63C8B9] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#1C2633] bg-[#101722] px-2.5 py-1.5 text-[11px] font-mono text-[#95A2B0] hover:border-[#2D7D7B]/45 hover:text-[#8CC8C4] cursor-pointer"
               >
                 <span>Open Lesson</span>
                 <ArrowUpRight className="h-3 w-3" />
@@ -134,7 +134,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               type="button"
               aria-expanded={isExpanded}
               onClick={onToggleExpand}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#269B8D]/45 bg-[#15262D] px-3.5 py-1.5 text-xs font-semibold text-[#63C8B9] transition hover:bg-[#1A2D34] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#2D7D7B]/45 bg-[#101722] px-3.5 py-1.5 text-xs font-semibold text-[#8CC8C4] transition hover:bg-[#151E2C] cursor-pointer"
             >
               <span>{isExpanded ? 'Hide Answer' : 'Show Answer'}</span>
               <ChevronDown

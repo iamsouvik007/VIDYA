@@ -344,36 +344,36 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
       {/* Advantages / Disadvantages */}
       {((answer.advantages && answer.advantages.length > 0) ||
         (answer.disadvantages && answer.disadvantages.length > 0)) && (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {answer.advantages && answer.advantages.length > 0 && (
-            <div className="rounded-xl border border-[#35B4A5]/28 bg-[#101E24] p-3.5">
-              <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#63C8B9]">
-                <ThumbsUp className="h-3.5 w-3.5 shrink-0" />
-                <span>Advantages</span>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {answer.advantages && answer.advantages.length > 0 && (
+              <div className="rounded-xl border border-[#35B4A5]/28 bg-[#101E24] p-3.5">
+                <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#63C8B9]">
+                  <ThumbsUp className="h-3.5 w-3.5 shrink-0" />
+                  <span>Advantages</span>
+                </div>
+                <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-[#D2DCDF] marker:text-[#35B4A5]">
+                  {answer.advantages.map((adv, i) => (
+                    <li key={i}>{adv}</li>
+                  ))}
+                </ul>
               </div>
-              <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-[#D2DCDF] marker:text-[#35B4A5]">
-                {answer.advantages.map((adv, i) => (
-                  <li key={i}>{adv}</li>
-                ))}
-              </ul>
-            </div>
-          )}
+            )}
 
-          {answer.disadvantages && answer.disadvantages.length > 0 && (
-            <div className="rounded-xl border border-[#D1965C]/28 bg-[#151D21] p-3.5">
-              <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#D1965C]">
-                <ThumbsDown className="h-3.5 w-3.5 shrink-0" />
-                <span>Disadvantages / Limitations</span>
+            {answer.disadvantages && answer.disadvantages.length > 0 && (
+              <div className="rounded-xl border border-[#D1965C]/28 bg-[#151D21] p-3.5">
+                <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#D1965C]">
+                  <ThumbsDown className="h-3.5 w-3.5 shrink-0" />
+                  <span>Disadvantages / Limitations</span>
+                </div>
+                <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-[#D2DCDF] marker:text-[#D1965C]">
+                  {answer.disadvantages.map((dis, i) => (
+                    <li key={i}>{dis}</li>
+                  ))}
+                </ul>
               </div>
-              <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-[#D2DCDF] marker:text-[#D1965C]">
-                {answer.disadvantages.map((dis, i) => (
-                  <li key={i}>{dis}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      )}
+            )}
+          </div>
+        )}
 
       {/* Applications */}
       {answer.applications && answer.applications.length > 0 && (

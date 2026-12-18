@@ -6,6 +6,10 @@ import AboutPage from './pages/AboutPage';
 import LearningHubPage from './pages/LearningHubPage';
 import WorkspacePage from './pages/WorkspacePage';
 import LockedSubjectPage from './pages/LockedSubjectPage';
+import ResumeStudioPage from './pages/ResumeStudioPage';
+import ResumeCreatorPage from './pages/ResumeCreatorPage';
+import ResumeAnalyzerPage from './pages/ResumeAnalyzerPage';
+import ResumeSharePage from './pages/ResumeSharePage';
 import { isSubjectUnlocked } from './data/subjectsCatalog';
 
 function SubjectRouteGuard() {
@@ -34,6 +38,14 @@ export default function App() {
         <Route path="/learn/os/quest/:moduleId" element={<WorkspacePage />} />
         <Route path="/learn/:subjectSlug" element={<SubjectRouteGuard />} />
         <Route path="/dashboard/learn/:subjectSlug" element={<SubjectRouteGuard />} />
+
+        {/* VIDYA Resume Studio */}
+        <Route path="/resume" element={<ResumeStudioPage />} />
+        <Route path="/dashboard/resume" element={<Navigate to="/resume" replace />} />
+        <Route path="/resume/new" element={<ResumeCreatorPage />} />
+        <Route path="/resume/edit/:resumeId" element={<ResumeCreatorPage />} />
+        <Route path="/resume/analyze/:resumeId" element={<ResumeAnalyzerPage />} />
+        <Route path="/resume/share/:resumeId" element={<ResumeSharePage />} />
 
         <Route path="/about" element={<AboutPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

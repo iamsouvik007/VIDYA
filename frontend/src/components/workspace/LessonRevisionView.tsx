@@ -87,17 +87,17 @@ export default function LessonRevisionView({
   return (
     <div className="space-y-6">
       {/* Top Status & Revision Progress — Indigo Revision Identity */}
-      <div className="rounded-2xl border border-[#5368AA]/42 bg-[#131E29] p-5">
+      <div className="rounded-2xl border border-[#4C5E9B]/42 bg-[#0B1017] p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#5368AA]/48 bg-[#5368AA]/18 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#A7B5EA]">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#4C5E9B]/48 bg-[#4C5E9B]/18 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#A6B3E5]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Active Recall &amp; Spaced Repetition</span>
             </div>
-            <h2 className="mt-2 font-display text-xl font-semibold text-[#E8EEF2]">
+            <h2 className="mt-2 font-display text-xl font-semibold text-[#EEF2F6]">
               Revision Lab — {lesson.title}
             </h2>
-            <p className="mt-0.5 text-xs text-[#82919D]">
+            <p className="mt-0.5 text-xs text-[#6C7A89]">
               Flashcards Known: {knownCardsCount}/{bundle.flashcards.length} · Needs Review: {needsReviewCount}
             </p>
           </div>
@@ -105,11 +105,10 @@ export default function LessonRevisionView({
           <button
             type="button"
             onClick={() => onMarkRevised(lesson.id)}
-            className={`inline-flex h-10 items-center gap-2 rounded-xl px-4 text-xs font-semibold transition cursor-pointer ${
-              isRevised
-                ? 'border border-[#78AE8D]/48 bg-[#78AE8D]/16 text-[#96C7A9]'
-                : 'bg-[#5368AA] text-[#F1F5F9] hover:bg-[#647AC0]'
-            }`}
+            className={`inline-flex h-10 items-center gap-2 rounded-xl px-4 text-xs font-semibold transition cursor-pointer ${isRevised
+              ? 'border border-[#78AE8D]/48 bg-[#78AE8D]/16 text-[#96C7A9]'
+              : 'bg-[#5368AA] text-[#F1F5F9] hover:bg-[#647AC0]'
+              }`}
           >
             <BookOpenCheck className="h-4 w-4" />
             <span>{isRevised ? 'Lesson Revised' : 'Mark Lesson as Revised'}</span>

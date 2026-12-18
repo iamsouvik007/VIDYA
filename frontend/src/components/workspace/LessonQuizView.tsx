@@ -28,9 +28,9 @@ interface LessonQuizViewProps {
 }
 
 const DIFFICULTY_STYLES: Record<QuestionDifficulty, string> = {
-  Easy: 'border-[#78AE8D]/38 bg-[#78AE8D]/12 text-[#96C7A9]',
-  Medium: 'border-[#D9A66C]/38 bg-[#D9A66C]/12 text-[#D9A66C]',
-  Hard: 'border-[#C47D91]/38 bg-[#C47D91]/12 text-[#D698AA]',
+  Easy: 'border-[#72A386]/38 bg-[#72A386]/12 text-[#94C0A6]',
+  Medium: 'border-[#CCA068]/38 bg-[#CCA068]/12 text-[#CCA068]',
+  Hard: 'border-[#C07A8E]/38 bg-[#C07A8E]/12 text-[#D698AA]',
 };
 
 type AnswerMap = Record<
@@ -153,7 +153,7 @@ export default function LessonQuizView({
 
   if (questions.length === 0 || !currentQuestion) {
     return (
-      <div className="rounded-2xl border border-[#243840] bg-[#111F25] p-8 text-center text-sm text-[#B3C0C5]">
+      <div className="rounded-2xl border border-[#1C2633] bg-[#0B1017] p-8 text-center text-sm text-[#95A2B0]">
         No quiz items are configured for this lesson yet.
       </div>
     );
@@ -162,26 +162,26 @@ export default function LessonQuizView({
   return (
     <div className="space-y-6">
       {/* Header & Controls — Muted Amber Quiz Identity */}
-      <div className="rounded-2xl border border-[#D9A66C]/32 bg-[#131E29] p-5">
+      <div className="rounded-2xl border border-[#CCA068]/32 bg-[#0B1017] p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D9A66C]/38 bg-[#D9A66C]/12 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#D9A66C]">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#CCA068]/38 bg-[#CCA068]/12 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#CCA068]">
               <ClipboardCheck className="h-3.5 w-3.5" />
               <span>Multi-Format Lesson Quiz</span>
             </div>
-            <h2 className="mt-2 font-display text-xl font-semibold text-[#E8EEF2]">
+            <h2 className="mt-2 font-display text-xl font-semibold text-[#EEF2F6]">
               Practice Check — {lesson.title}
             </h2>
-            <p className="mt-0.5 text-xs text-[#82919D]">
+            <p className="mt-0.5 text-xs text-[#6C7A89]">
               {questions.length} syllabus-aligned questions covering conceptual, scenario &amp; numerical mastery.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             {previousRecord && (
-              <div className="rounded-xl border border-[#243840] bg-[#15262D] px-3.5 py-2 text-right">
-                <div className="text-[11px] text-[#82939A]">Best Accuracy</div>
-                <div className="font-mono text-sm font-semibold text-[#63C8B9] tabular-nums">
+              <div className="rounded-xl border border-[#1C2633] bg-[#101722] px-3.5 py-2 text-right">
+                <div className="text-[11px] text-[#6C7A89]">Best Accuracy</div>
+                <div className="font-mono text-sm font-semibold text-[#8CC8C4] tabular-nums">
                   {previousRecord.bestAccuracy}% ({previousRecord.attemptsCount} tries)
                 </div>
               </div>
@@ -190,7 +190,7 @@ export default function LessonQuizView({
             <button
               type="button"
               onClick={() => setShowHistory((v) => !v)}
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#243840] bg-[#15262D] px-3 text-xs font-medium text-[#B3C0C5] hover:border-[#30464D] hover:bg-[#1A2D34] hover:text-[#E8EFF1] cursor-pointer"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#1C2633] bg-[#101722] px-3 text-xs font-medium text-[#95A2B0] hover:border-[#273545] hover:bg-[#151E2C] hover:text-[#EEF2F6] cursor-pointer"
             >
               <History className="h-3.5 w-3.5 text-[#4FA7BD]" />
               <span>History ({lessonHistory.length})</span>
@@ -199,7 +199,7 @@ export default function LessonQuizView({
         </div>
 
         {/* Difficulty Filter + Palette */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#243840] pt-4">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#1C2633] pt-4">
           <div className="flex flex-wrap gap-1.5">
             {(['All', 'Easy', 'Medium', 'Hard'] as const).map((diff) => (
               <button
@@ -211,8 +211,8 @@ export default function LessonQuizView({
                   setActiveIndex(0);
                 }}
                 className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition disabled:opacity-50 cursor-pointer ${difficultyFilter === diff
-                  ? 'border-[#269B8D]/60 bg-[#15262D] text-[#63C8B9]'
-                  : 'border-[#243840] bg-[#0D181D] text-[#82939A] hover:text-[#E8EFF1]'
+                  ? 'border-[#2D7D7B]/60 bg-[#101722] text-[#8CC8C4]'
+                  : 'border-[#1C2633] bg-[#06090D] text-[#6C7A89] hover:text-[#EEF2F6]'
                   }`}
               >
                 {diff}
@@ -232,15 +232,15 @@ export default function LessonQuizView({
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   className={`h-8 w-8 rounded-lg font-mono text-xs font-semibold transition cursor-pointer ${idx === activeIndex
-                    ? 'ring-2 ring-[#35B4A5] ring-offset-1 ring-offset-[#111F25]'
+                    ? 'ring-2 ring-[#6FB2AE] ring-offset-1 ring-offset-[#0B1017]'
                     : ''
                     } ${wrong
-                      ? 'bg-[#C97B8A]/18 text-[#DF9AA7] border border-[#C97B8A]/45'
+                      ? 'bg-[#C07A8E]/18 text-[#D89FB0] border border-[#C07A8E]/45'
                       : correct
-                        ? 'bg-[#269B8D]/20 text-[#63C8B9] border border-[#35B4A5]/45'
+                        ? 'bg-[#2D7D7B]/20 text-[#8CC8C4] border border-[#6FB2AE]/45'
                         : answered
                           ? 'bg-[#315F83]/28 text-[#8EC5E8] border border-[#4FA7BD]/40'
-                          : 'bg-[#0D181D] text-[#82939A] border border-[#243840]'
+                          : 'bg-[#06090D] text-[#6C7A89] border border-[#1C2633]'
                     }`}
                 >
                   {idx + 1}
@@ -253,12 +253,12 @@ export default function LessonQuizView({
 
       {/* Persistent Attempt History Drawer */}
       {showHistory && (
-        <div className="rounded-2xl border border-[#30464D] bg-[#111F25] p-4">
-          <h3 className="font-display text-sm font-semibold text-[#E8EFF1]">
+        <div className="rounded-2xl border border-[#273545] bg-[#0B1017] p-4">
+          <h3 className="font-display text-sm font-semibold text-[#EEF2F6]">
             Recorded Quiz Attempts (Persisted Locally)
           </h3>
           {lessonHistory.length === 0 ? (
-            <p className="mt-2 text-xs text-[#82939A]">
+            <p className="mt-2 text-xs text-[#6C7A89]">
               Complete a quiz attempt to start tracking your score timeline.
             </p>
           ) : (
@@ -266,13 +266,13 @@ export default function LessonQuizView({
               {lessonHistory.slice(0, 8).map((attempt) => (
                 <div
                   key={attempt.attemptId}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#243840] bg-[#15262D] px-3 py-2 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#1C2633] bg-[#101722] px-3 py-2 text-xs"
                 >
-                  <span className="font-mono text-[#B3C0C5]">
+                  <span className="font-mono text-[#95A2B0]">
                     {new Date(attempt.timestamp).toLocaleString()}
                   </span>
-                  <span className="text-[#82939A]">Filter: {attempt.difficultyFilter}</span>
-                  <span className="font-mono font-semibold text-[#63C8B9] tabular-nums">
+                  <span className="text-[#6C7A89]">Filter: {attempt.difficultyFilter}</span>
+                  <span className="font-mono font-semibold text-[#8CC8C4] tabular-nums">
                     {attempt.score}/{attempt.total} ({attempt.accuracy}%)
                   </span>
                 </div>
@@ -284,23 +284,23 @@ export default function LessonQuizView({
 
       {/* Results Banner when submitted */}
       {submitted && (
-        <div className="rounded-2xl border border-[#269B8D]/40 bg-[#15262D] p-5">
+        <div className="rounded-2xl border border-[#2D7D7B]/40 bg-[#101722] p-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#35B4A5]">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#6FB2AE]">
                 Attempt Recorded
               </div>
-              <div className="mt-1 font-display text-2xl font-semibold text-[#E8EFF1] tabular-nums">
+              <div className="mt-1 font-display text-2xl font-semibold text-[#EEF2F6] tabular-nums">
                 Score: {correctCount} / {questions.length} ({accuracy}%)
               </div>
-              <p className="mt-1 text-xs text-[#B3C0C5]">
+              <p className="mt-1 text-xs text-[#95A2B0]">
                 Navigate through questions above to inspect step-by-step explanations.
               </p>
             </div>
             <button
               type="button"
               onClick={handleRestart}
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#269B8D] px-4 text-xs font-semibold text-[#080F13] transition hover:bg-[#35B4A5] cursor-pointer"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl btn-metallic-teal px-4 text-xs font-semibold cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" /> Retake Quiz
             </button>
@@ -309,30 +309,30 @@ export default function LessonQuizView({
       )}
 
       {/* Active Question Card */}
-      <div className="rounded-2xl border border-[#D9A66C]/28 bg-[#131E29] p-5 sm:p-6">
+      <div className="rounded-2xl border border-[#CCA068]/28 bg-[#0B1017] p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider">
-          <span className="rounded-md bg-[#D9A66C]/14 border border-[#D9A66C]/35 px-2 py-0.5 font-mono text-[#D9A66C]">
+          <span className="rounded-md bg-[#CCA068]/14 border border-[#CCA068]/35 px-2 py-0.5 font-mono text-[#CCA068]">
             Q{activeIndex + 1} / {questions.length}
           </span>
           <span className={`rounded-md border px-2 py-0.5 ${DIFFICULTY_STYLES[currentQuestion.difficulty]}`}>
             {currentQuestion.difficulty}
           </span>
-          <span className="rounded-md border border-[#243840] bg-[#15262D] px-2 py-0.5 text-[#B3C0C5]">
+          <span className="rounded-md border border-[#1C2633] bg-[#101722] px-2 py-0.5 text-[#95A2B0]">
             {currentQuestion.type.replace('-', ' ')}
           </span>
-          <span className="rounded-md border border-[#243840] bg-[#0D181D] px-2 py-0.5 text-[#82939A]">
+          <span className="rounded-md border border-[#1C2633] bg-[#06090D] px-2 py-0.5 text-[#6C7A89]">
             {currentQuestion.topicTag}
           </span>
         </div>
 
         {currentQuestion.scenarioContext && (
-          <div className="mt-4 rounded-xl border border-[#315F83]/45 bg-[#315F83]/14 p-3.5 text-xs leading-relaxed text-[#E8EFF1]">
+          <div className="mt-4 rounded-xl border border-[#315F83]/45 bg-[#315F83]/14 p-3.5 text-xs leading-relaxed text-[#EEF2F6]">
             <strong className="text-[#8EC5E8]">Scenario: </strong>
             {currentQuestion.scenarioContext}
           </div>
         )}
 
-        <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-[#E8EFF1]">
+        <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-[#EEF2F6]">
           {currentQuestion.prompt}
         </h3>
 
@@ -348,18 +348,18 @@ export default function LessonQuizView({
                 <div
                   key={pair.id}
                   className={`flex flex-col gap-2 rounded-xl border p-3 sm:flex-row sm:items-center sm:justify-between ${pairOk
-                    ? 'border-[#35B4A5]/50 bg-[#269B8D]/12'
+                    ? 'border-[#6FB2AE]/50 bg-[#2D7D7B]/12'
                     : pairBad
-                      ? 'border-[#C97B8A]/50 bg-[#C97B8A]/12'
-                      : 'border-[#243840] bg-[#15262D]'
+                      ? 'border-[#C07A8E]/50 bg-[#C07A8E]/12'
+                      : 'border-[#1C2633] bg-[#101722]'
                     }`}
                 >
-                  <span className="text-sm font-medium text-[#E8EFF1]">{pair.left}</span>
+                  <span className="text-sm font-medium text-[#EEF2F6]">{pair.left}</span>
                   <select
                     disabled={submitted}
                     value={selectedVal}
                     onChange={(e) => setMatchChoice(currentQuestion.id, pair.id, e.target.value)}
-                    className="rounded-lg border border-[#30464D] bg-[#0D181D] px-3 py-2 text-xs text-[#E8EFF1] outline-none focus:border-[#269B8D] sm:max-w-[300px]"
+                    className="rounded-lg border border-[#273545] bg-[#06090D] px-3 py-2 text-xs text-[#EEF2F6] outline-none focus:border-[#2D7D7B] sm:max-w-[300px]"
                   >
                     <option value="">-- Select matching definition --</option>
                     {rightOptions.map((opt) => (
@@ -389,7 +389,7 @@ export default function LessonQuizView({
                 }))
               }
               placeholder="Type your answer or select a suggestion below..."
-              className="w-full rounded-xl border border-[#30464D] bg-[#0D181D] px-4 py-2.5 text-sm text-[#E8EFF1] placeholder:text-[#627178] focus:border-[#269B8D] focus:outline-none"
+              className="w-full rounded-xl border border-[#273545] bg-[#06090D] px-4 py-2.5 text-sm text-[#EEF2F6] placeholder:text-[#4E5A68] focus:border-[#2D7D7B] focus:outline-none"
             />
             <div className="flex flex-wrap gap-2">
               {currentQuestion.options.map((opt, idx) => {
@@ -402,8 +402,8 @@ export default function LessonQuizView({
                     disabled={submitted}
                     onClick={() => setOptionChoice(currentQuestion, idx)}
                     className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${isSelected
-                      ? 'border-[#269B8D] bg-[#15262D] text-[#63C8B9]'
-                      : 'border-[#243840] bg-[#0D181D] text-[#B3C0C5] hover:text-[#E8EFF1]'
+                      ? 'border-[#2D7D7B] bg-[#101722] text-[#8CC8C4]'
+                      : 'border-[#1C2633] bg-[#06090D] text-[#95A2B0] hover:text-[#EEF2F6]'
                       }`}
                   >
                     {opt}
@@ -431,17 +431,17 @@ export default function LessonQuizView({
                   disabled={submitted}
                   onClick={() => setOptionChoice(currentQuestion, idx)}
                   className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm transition cursor-pointer ${showGreen
-                    ? 'border-[#35B4A5]/55 bg-[#269B8D]/14 text-[#E8EFF1]'
+                    ? 'border-[#6FB2AE]/55 bg-[#2D7D7B]/14 text-[#EEF2F6]'
                     : showRed
-                      ? 'border-[#C97B8A]/55 bg-[#C97B8A]/14 text-[#F2CFD6]'
+                      ? 'border-[#C07A8E]/55 bg-[#C07A8E]/14 text-[#F2CFD6]'
                       : isSelected
-                        ? 'border-[#269B8D]/70 bg-[#15262D] text-[#E8EFF1]'
-                        : 'border-[#243840] bg-[#0D181D] text-[#D2DCDF] hover:border-[#30464D] hover:bg-[#15262D]/80'
+                        ? 'border-[#2D7D7B]/70 bg-[#101722] text-[#EEF2F6]'
+                        : 'border-[#1C2633] bg-[#06090D] text-[#D2DCDF] hover:border-[#273545] hover:bg-[#101722]/80'
                     }`}
                 >
                   <span>{opt}</span>
-                  {showGreen && <CheckCircle2 className="h-4 w-4 shrink-0 text-[#63C8B9]" />}
-                  {showRed && <XCircle className="h-4 w-4 shrink-0 text-[#DF9AA7]" />}
+                  {showGreen && <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8CC8C4]" />}
+                  {showRed && <XCircle className="h-4 w-4 shrink-0 text-[#D89FB0]" />}
                 </button>
               );
             })}
@@ -450,20 +450,20 @@ export default function LessonQuizView({
 
         {/* Explanation after submit */}
         {submitted && (
-          <div className="mt-5 rounded-xl border border-[#243840] bg-[#0D181D] p-4 text-xs leading-relaxed text-[#B3C0C5]">
-            <strong className="text-[#63C8B9]">Explanation: </strong>
+          <div className="mt-5 rounded-xl border border-[#1C2633] bg-[#06090D] p-4 text-xs leading-relaxed text-[#95A2B0]">
+            <strong className="text-[#8CC8C4]">Explanation: </strong>
             {currentQuestion.explanation}
           </div>
         )}
 
         {/* Navigation + Confirm Before Submit */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#243840] pt-4">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#1C2633] pt-4">
           <div className="flex gap-2">
             <button
               type="button"
               disabled={activeIndex === 0}
               onClick={() => setActiveIndex((i) => Math.max(0, i - 1))}
-              className="h-10 rounded-xl border border-[#243840] bg-[#15262D] px-3.5 text-xs font-medium text-[#B3C0C5] hover:bg-[#1A2D34] hover:text-[#E8EFF1] disabled:opacity-40 cursor-pointer"
+              className="h-10 rounded-xl border border-[#1C2633] bg-[#101722] px-3.5 text-xs font-medium text-[#95A2B0] hover:bg-[#151E2C] hover:text-[#EEF2F6] disabled:opacity-40 cursor-pointer"
             >
               Previous
             </button>
@@ -471,7 +471,7 @@ export default function LessonQuizView({
               type="button"
               disabled={activeIndex >= questions.length - 1}
               onClick={() => setActiveIndex((i) => Math.min(questions.length - 1, i + 1))}
-              className="h-10 rounded-xl border border-[#243840] bg-[#15262D] px-3.5 text-xs font-medium text-[#B3C0C5] hover:bg-[#1A2D34] hover:text-[#E8EFF1] disabled:opacity-40 cursor-pointer"
+              className="h-10 rounded-xl border border-[#1C2633] bg-[#101722] px-3.5 text-xs font-medium text-[#95A2B0] hover:bg-[#151E2C] hover:text-[#EEF2F6] disabled:opacity-40 cursor-pointer"
             >
               Next Question
             </button>
@@ -479,22 +479,22 @@ export default function LessonQuizView({
 
           {!submitted && (
             confirmingSubmit ? (
-              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#D1965C]/40 bg-[#D1965C]/12 px-3.5 py-2 text-xs">
-                <AlertCircle className="h-4 w-4 text-[#D1965C]" />
-                <span className="text-[#E8EFF1]">
+              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#CCA068]/40 bg-[#CCA068]/12 px-3.5 py-2 text-xs">
+                <AlertCircle className="h-4 w-4 text-[#CCA068]" />
+                <span className="text-[#EEF2F6]">
                   Submit quiz ({answeredCount}/{questions.length} answered)?
                 </span>
                 <button
                   type="button"
                   onClick={finalizeSubmission}
-                  className="rounded-lg bg-[#269B8D] px-3 py-1 font-semibold text-[#080F13] cursor-pointer"
+                  className="rounded-lg btn-metallic-teal px-3 py-1 font-semibold cursor-pointer"
                 >
                   Confirm Submit
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmingSubmit(false)}
-                  className="rounded-lg border border-[#30464D] px-2.5 py-1 text-[#B3C0C5] cursor-pointer"
+                  className="rounded-lg border border-[#273545] px-2.5 py-1 text-[#95A2B0] cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -503,7 +503,7 @@ export default function LessonQuizView({
               <button
                 type="button"
                 onClick={() => setConfirmingSubmit(true)}
-                className="h-10 rounded-xl bg-[#D9A66C] px-4 text-xs font-semibold text-[#080E14] transition hover:bg-[#E4B882] cursor-pointer"
+                className="h-10 rounded-xl bg-[#CCA068] px-4 text-xs font-semibold text-[#040608] transition hover:bg-[#DDB788] cursor-pointer"
               >
                 Submit Quiz ({answeredCount}/{questions.length})
               </button>

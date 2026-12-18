@@ -24,6 +24,7 @@ interface StudentLayoutProps {
   children: React.ReactNode;
   activeModule?: string;
   breadcrumbs?: Array<{ label: string; href?: string }>;
+  canvasClassName?: string;
 }
 
 export interface NavigationModule {
@@ -42,7 +43,7 @@ export const DASHBOARD_MODULES: NavigationModule[] = [
     icon: BookOpen,
     status: 'unlocked',
     path: '/learn',
-    colorAccent: '#63BFB2',
+    colorAccent: '#6FB2AE',
   },
   {
     id: 'practice',
@@ -58,7 +59,7 @@ export const DASHBOARD_MODULES: NavigationModule[] = [
     icon: Mic,
     status: 'coming-soon',
     path: '#',
-    colorAccent: '#63BFB2',
+    colorAccent: '#6FB2AE',
   },
   {
     id: 'ai-tutor',
@@ -72,9 +73,9 @@ export const DASHBOARD_MODULES: NavigationModule[] = [
     id: 'resume-builder',
     name: 'Resume Builder',
     icon: FileText,
-    status: 'coming-soon',
-    path: '#',
-    colorAccent: '#8E9FE0',
+    status: 'unlocked',
+    path: '/resume',
+    colorAccent: '#6FB2AE',
   },
   {
     id: 'roadmap-builder',
@@ -98,7 +99,7 @@ export const DASHBOARD_MODULES: NavigationModule[] = [
     icon: FolderKanban,
     status: 'coming-soon',
     path: '#',
-    colorAccent: '#78AE8D',
+    colorAccent: '#72A386',
   },
 ];
 
@@ -106,19 +107,20 @@ export default function StudentLayout({
   children,
   activeModule,
   breadcrumbs = [],
+  canvasClassName = 'app-canvas-bg',
 }: StudentLayoutProps) {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const location = useLocation();
 
   return (
-    <div className="app-deep-slate min-h-screen bg-[#080E14] text-[#D5DEE4] flex flex-col antialiased selection:bg-[#379E91]/28 selection:text-[#E8EEF2]">
-      {/* Matte Obsidian Aurora Application Header */}
-      <header className="sticky top-0 z-30 h-16 bg-[#09131A] border-b border-[#293A48] px-4 sm:px-6 flex items-center justify-between gap-4">
+    <div className="app-deep-slate min-h-screen bg-[#04070A] text-[#CBD3DC] flex flex-col antialiased selection:bg-[#2D7D7B]/28 selection:text-[#EEF2F6]">
+      {/* Matte Obsidian Header */}
+      <header className="sticky top-0 z-30 h-16 bg-[#050A0E] border-b border-[#1A2832] px-4 sm:px-6 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
           <button
             type="button"
             onClick={() => setMobileSidebarOpen(!mobileSidebarOpen)}
-            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#AEBBC5] hover:text-[#E8EEF2] hover:bg-[#182735] border border-[#293A48] cursor-pointer"
+            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#95A2B0] hover:text-[#EEF2F6] hover:bg-[#0B151D] border border-[#1A2832] cursor-pointer"
             aria-label="Toggle navigation menu"
           >
             {mobileSidebarOpen ? <X size={18} /> : <Menu size={18} />}
@@ -126,7 +128,7 @@ export default function StudentLayout({
 
           <Link to="/" className="flex items-center gap-2.5 group shrink-0">
             <VidyaLogo size={26} showWordmark={true} />
-            <span className="hidden sm:inline-block px-2 py-0.5 rounded-md text-[10px] font-mono tracking-wider uppercase text-[#63BFB2] bg-[#379E91]/14 border border-[#379E91]/32 font-medium">
+            <span className="hidden sm:inline-block px-2 py-0.5 rounded-md text-[10px] font-mono tracking-wider uppercase text-[#6FB2AE] bg-[#2D7D7B]/14 border border-[#2D7D7B]/32 font-medium">
               STUDENT APP
             </span>
           </Link>
@@ -134,20 +136,20 @@ export default function StudentLayout({
           {breadcrumbs.length > 0 && (
             <nav
               aria-label="Breadcrumb"
-              className="hidden lg:flex items-center gap-1.5 text-xs font-mono pl-4 border-l border-[#293A48] min-w-0"
+              className="hidden lg:flex items-center gap-1.5 text-xs font-mono pl-4 border-l border-[#1A2832] min-w-0"
             >
-              <Link to="/dashboard" className="text-[#82919D] hover:text-[#E8EEF2] transition-colors shrink-0">
+              <Link to="/dashboard" className="text-[#6C7A89] hover:text-[#EEF2F6] transition-colors shrink-0">
                 Dashboard
               </Link>
               {breadcrumbs.map((crumb, idx) => (
                 <React.Fragment key={idx}>
-                  <ChevronRight size={12} className="text-[#647482] shrink-0" />
+                  <ChevronRight size={12} className="text-[#4E5E6D] shrink-0" />
                   {crumb.href ? (
-                    <Link to={crumb.href} className="text-[#82919D] hover:text-[#E8EEF2] transition-colors shrink-0">
+                    <Link to={crumb.href} className="text-[#6C7A89] hover:text-[#EEF2F6] transition-colors shrink-0">
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span className="text-[#E8EEF2] font-medium truncate">{crumb.label}</span>
+                    <span className="text-[#EEF2F6] font-medium truncate">{crumb.label}</span>
                   )}
                 </React.Fragment>
               ))}
@@ -158,19 +160,19 @@ export default function StudentLayout({
         <div className="flex items-center gap-3 shrink-0">
           <Link
             to="/"
-            className="hidden md:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[#101B25] hover:bg-[#1D2E3D] border border-[#293A48] hover:border-[#344653] text-xs font-medium text-[#AEBBC5] hover:text-[#E8EEF2] transition-colors"
+            className="hidden md:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[#0A131A] hover:bg-[#101D27] border border-[#1A2832] hover:border-[#243644] text-xs font-medium text-[#95A2B0] hover:text-[#EEF2F6] transition-colors"
           >
             <ArrowLeft size={14} />
             <span>Public Website</span>
           </Link>
 
-          <div className="flex items-center gap-2.5 pl-3 border-l border-[#293A48]">
-            <div className="w-9 h-9 rounded-lg bg-[#17192B] border border-[#9B8AE5]/35 flex items-center justify-center text-[#9B8AE5]">
+          <div className="flex items-center gap-2.5 pl-3 border-l border-[#1A2832]">
+            <div className="w-9 h-9 rounded-lg bg-[#141323] border border-[#9687DC]/32 flex items-center justify-center text-[#9687DC]">
               <User size={16} />
             </div>
             <div className="hidden xl:block text-left text-xs font-mono leading-tight">
-              <div className="text-[#E8EEF2] font-semibold">Student Account</div>
-              <div className="text-[10.5px] text-[#78AE8D] mt-0.5">Ready to Learn</div>
+              <div className="text-[#EEF2F6] font-semibold">Student Account</div>
+              <div className="text-[10.5px] text-[#72A386] mt-0.5">Ready to Learn</div>
             </div>
           </div>
         </div>
@@ -178,27 +180,31 @@ export default function StudentLayout({
 
       {/* App Shell Body */}
       <div className="flex-1 flex overflow-hidden">
-        {/* Desktop Persistent Matte Obsidian Sidebar */}
-        <aside className="hidden md:flex flex-col w-64 bg-[#09131A] border-r border-[#293A48] shrink-0 justify-between select-none">
+        {/* Desktop Persistent Matte Bluish-Obsidian Sidebar */}
+        <aside className="app-learn-sidebar hidden md:flex flex-col w-64 border-r shrink-0 justify-between select-none">
           <div className="p-4 space-y-6">
             <Link
               to="/dashboard"
-              className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[13px] transition-colors ${
-                location.pathname === '/dashboard'
-                  ? 'bg-[#182735] text-[#E8EEF2] border border-[#344653] border-l-2 border-l-[#E8EEF2] font-semibold'
-                  : 'border border-transparent text-[#82919D] hover:text-[#E8EEF2] hover:bg-[#131E29]'
-              }`}
+              className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] transition-colors ${location.pathname === '/dashboard'
+                ? 'bg-[#0C1D24] text-[#E2F4F2] border border-[#2D7D7B]/45 border-l-2 border-l-[#6FB2AE] font-semibold shadow-[inset_0_1px_0_rgba(140,200,196,0.08)]'
+                : 'border border-transparent text-[#8596A6] hover:text-[#E2F4F2] hover:bg-[#0A101E]'
+                }`}
             >
               <LayoutDashboard
                 size={16}
-                className={location.pathname === '/dashboard' ? 'text-[#63BFB2]' : 'text-[#82919D]'}
+                className={location.pathname === '/dashboard' ? 'text-[#6FB2AE]' : 'text-[#6C7A89]'}
               />
               <span>Dashboard Overview</span>
             </Link>
 
-            <div className="space-y-1.5">
-              <div className="px-3 text-[10px] font-mono uppercase tracking-wider text-[#647482] font-semibold">
-                Modules (8)
+            <div className="space-y-2">
+              <div className="px-3 flex items-center justify-between">
+                <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#6C7A89] font-semibold">
+                  Modules
+                </span>
+                <span className="text-[10px] font-mono text-[#566675] tabular-nums">
+                  {DASHBOARD_MODULES.length}
+                </span>
               </div>
 
               <div className="space-y-1">
@@ -206,27 +212,36 @@ export default function StudentLayout({
                   const Icon = mod.icon;
                   const isUnlocked = mod.status === 'unlocked';
                   const isActive =
-                    mod.id === 'learn' &&
-                    (location.pathname.startsWith('/learn') ||
-                      location.pathname.startsWith('/dashboard/learn') ||
-                      activeModule === 'learn');
+                    (mod.id === 'learn' &&
+                      (location.pathname.startsWith('/learn') ||
+                        location.pathname.startsWith('/dashboard/learn') ||
+                        activeModule === 'learn')) ||
+                    (mod.id === 'resume-builder' &&
+                      (location.pathname.startsWith('/resume') ||
+                        location.pathname.startsWith('/dashboard/resume') ||
+                        activeModule === 'resume-builder'));
 
                   if (isUnlocked) {
                     return (
                       <Link
                         key={mod.id}
                         to={mod.path}
-                        className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-[13px] transition-colors ${
-                          isActive
-                            ? 'bg-[#182735] text-[#E8EEF2] border border-[#344653] border-l-2 border-l-[#E8EEF2] font-semibold'
-                            : 'border border-transparent text-[#AEBBC5] hover:text-[#E8EEF2] hover:bg-[#131E29]'
-                        }`}
+                        className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] transition-all ${isActive
+                          ? 'bg-[#0C1D24] text-[#E2F4F2] border border-[#2D7D7B]/45 border-l-2 border-l-[#6FB2AE] font-semibold shadow-[inset_0_1px_0_rgba(140,200,196,0.08),0_6px_16px_rgba(0,0,0,0.34)]'
+                          : 'border border-transparent text-[#9BAAB8] hover:text-[#E2F4F2] hover:bg-[#0A101E]'
+                          }`}
                       >
                         <div className="flex items-center gap-2.5">
-                          <Icon size={16} className={isActive ? 'text-[#63BFB2]' : 'text-[#63BFB2]/80'} />
+                          <span className={`w-6 h-6 rounded-md border flex items-center justify-center ${
+                            isActive
+                              ? 'bg-[#2D7D7B]/18 border-[#6FB2AE]/36 text-[#6FB2AE]'
+                              : 'bg-[#0A131A] border-[#1A2832] text-[#6FB2AE]/80'
+                          }`}>
+                            <Icon size={13.5} />
+                          </span>
                           <span>{mod.name}</span>
                         </div>
-                        <span className="text-[9.5px] font-mono px-1.5 py-0.5 rounded bg-[#78AE8D]/16 text-[#78AE8D] border border-[#78AE8D]/32 font-semibold">
+                        <span className="text-[9.5px] font-mono px-1.5 py-0.5 rounded bg-[#72A386]/14 text-[#94C0A6] border border-[#72A386]/32 font-semibold">
                           ACTIVE
                         </span>
                       </Link>
@@ -236,15 +251,17 @@ export default function StudentLayout({
                   return (
                     <div
                       key={mod.id}
-                      className="flex items-center justify-between px-3.5 py-2 rounded-lg text-[12.5px] text-[#82919D] cursor-not-allowed select-none"
+                      className="flex items-center justify-between px-3 py-2 rounded-lg text-[12.5px] text-[#7A8B9A] cursor-not-allowed select-none"
                       title={`${mod.name} is coming soon`}
                     >
                       <div className="flex items-center gap-2.5">
-                        <Icon size={15} style={{ color: mod.colorAccent, opacity: 0.72 }} />
+                        <span className="w-6 h-6 rounded-md bg-[#081016] border border-[#16222C] flex items-center justify-center">
+                          <Icon size={13} style={{ color: mod.colorAccent, opacity: 0.72 }} />
+                        </span>
                         <span>{mod.name}</span>
                       </div>
-                      <span className="flex items-center gap-1 text-[9.5px] font-mono px-1.5 py-0.5 rounded bg-[#101B25] border border-[#293A48] text-[#647482]">
-                        <Lock size={9} />
+                      <span className="flex items-center gap-1 text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#081016] border border-[#1A2832] text-[#526270]">
+                        <Lock size={8.5} />
                         <span>SOON</span>
                       </span>
                     </div>
@@ -254,14 +271,14 @@ export default function StudentLayout({
             </div>
           </div>
 
-          <div className="p-4 border-t border-[#293A48]">
-            <div className="p-3.5 rounded-xl bg-[#101B25] border border-[#293A48] text-[11px] font-mono space-y-1.5">
-              <div className="text-[#63BFB2] font-semibold flex items-center gap-1.5">
+          <div className="p-4 border-t border-[#1A2832]">
+            <div className="p-3.5 rounded-xl bg-[#0A131A] border border-[#1B2B36] text-[11px] font-mono space-y-1.5 shadow-[inset_0_1px_0_rgba(238,242,246,0.03)]">
+              <div className="text-[#6FB2AE] font-semibold flex items-center gap-1.5">
                 <BookOpen size={12.5} className="shrink-0" />
-                <span>CS-301 Active</span>
+                <span>CS-301 &amp; Resume Studio</span>
               </div>
-              <p className="text-[#82919D] leading-relaxed">
-                Operating Systems workspace &amp; notes unlocked. Other modules Coming Soon.
+              <p className="text-[#6C7A89] leading-relaxed">
+                Operating Systems workspace &amp; Resume Studio unlocked. Other modules Coming Soon.
               </p>
             </div>
           </div>
@@ -271,18 +288,18 @@ export default function StudentLayout({
         {mobileSidebarOpen && (
           <div className="fixed inset-0 z-50 md:hidden flex">
             <div
-              className="fixed inset-0 bg-[#05090D]/80 backdrop-blur-xs"
+              className="fixed inset-0 bg-[#04070A]/85 backdrop-blur-xs"
               onClick={() => setMobileSidebarOpen(false)}
             />
-            <div className="relative w-72 max-w-[82vw] bg-[#09131A] border-r border-[#293A48] p-5 flex flex-col justify-between z-10">
+            <div className="app-learn-sidebar relative w-72 max-w-[82vw] border-r p-5 flex flex-col justify-between z-10">
               <div className="space-y-6">
-                <div className="flex items-center justify-between pb-4 border-b border-[#293A48]">
+                <div className="flex items-center justify-between pb-4 border-b border-[#1A2832]">
                   <VidyaLogo size={24} showWordmark={true} />
                   <button
                     type="button"
                     onClick={() => setMobileSidebarOpen(false)}
                     aria-label="Close navigation menu"
-                    className="p-1.5 rounded-md text-[#AEBBC5] hover:text-[#E8EEF2] hover:bg-[#182735]"
+                    className="p-1.5 rounded-md text-[#95A2B0] hover:text-[#EEF2F6] hover:bg-[#0F1B24]"
                   >
                     <X size={18} />
                   </button>
@@ -292,17 +309,16 @@ export default function StudentLayout({
                   <Link
                     to="/dashboard"
                     onClick={() => setMobileSidebarOpen(false)}
-                    className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium ${
-                      location.pathname === '/dashboard'
-                        ? 'bg-[#182735] text-[#E8EEF2] border border-[#344653] border-l-2 border-l-[#E8EEF2]'
-                        : 'text-[#AEBBC5] hover:bg-[#131E29]'
-                    }`}
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium ${location.pathname === '/dashboard'
+                      ? 'bg-[#0C1D24] text-[#E2F4F2] border border-[#2D7D7B]/45 border-l-2 border-l-[#6FB2AE]'
+                      : 'text-[#95A2B0] hover:bg-[#0A101E]'
+                      }`}
                   >
-                    <LayoutDashboard size={16} className={location.pathname === '/dashboard' ? 'text-[#63BFB2]' : 'text-[#82919D]'} />
+                    <LayoutDashboard size={16} className={location.pathname === '/dashboard' ? 'text-[#6FB2AE]' : 'text-[#6C7A89]'} />
                     <span>Dashboard Overview</span>
                   </Link>
 
-                  <div className="pt-3 pb-1 px-2 text-[10px] font-mono text-[#647482] uppercase tracking-wider">
+                  <div className="pt-3 pb-1 px-2 text-[10px] font-mono text-[#6C7A89] font-semibold uppercase tracking-[0.14em]">
                     Modules
                   </div>
 
@@ -311,18 +327,31 @@ export default function StudentLayout({
                     const isUnlocked = mod.status === 'unlocked';
 
                     if (isUnlocked) {
+                      const isMobileActive =
+                        (mod.id === 'learn' &&
+                          (location.pathname.startsWith('/learn') ||
+                            location.pathname.startsWith('/dashboard/learn') ||
+                            activeModule === 'learn')) ||
+                        (mod.id === 'resume-builder' &&
+                          (location.pathname.startsWith('/resume') ||
+                            location.pathname.startsWith('/dashboard/resume') ||
+                            activeModule === 'resume-builder'));
                       return (
                         <Link
                           key={mod.id}
                           to={mod.path}
                           onClick={() => setMobileSidebarOpen(false)}
-                          className="flex items-center justify-between px-3 py-2.5 rounded-lg text-[13px] font-medium text-[#E8EEF2] bg-[#182735] border border-[#344653] border-l-2 border-l-[#E8EEF2]"
+                          className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-medium ${
+                            isMobileActive
+                              ? 'text-[#E2F4F2] bg-[#0C1D24] border border-[#2D7D7B]/45 border-l-2 border-l-[#6FB2AE]'
+                              : 'border border-transparent text-[#9BAAB8] hover:text-[#E2F4F2] hover:bg-[#0A101E]'
+                          }`}
                         >
                           <div className="flex items-center gap-2.5">
-                            <Icon size={16} className="text-[#63BFB2]" />
+                            <Icon size={16} className={isMobileActive ? 'text-[#6FB2AE]' : 'text-[#6FB2AE]/80'} />
                             <span>{mod.name}</span>
                           </div>
-                          <span className="text-[9.5px] font-mono font-semibold text-[#78AE8D]">ACTIVE</span>
+                          <span className="text-[9.5px] font-mono font-semibold text-[#72A386]">ACTIVE</span>
                         </Link>
                       );
                     }
@@ -330,13 +359,13 @@ export default function StudentLayout({
                     return (
                       <div
                         key={mod.id}
-                        className="flex items-center justify-between px-3 py-2 rounded-lg text-[12.5px] text-[#82919D]"
+                        className="flex items-center justify-between px-3 py-2 rounded-lg text-[12.5px] text-[#6C7A89]"
                       >
                         <div className="flex items-center gap-2.5">
                           <Icon size={15} style={{ color: mod.colorAccent, opacity: 0.72 }} />
                           <span>{mod.name}</span>
                         </div>
-                        <span className="flex items-center gap-1 text-[9.5px] font-mono text-[#647482]">
+                        <span className="flex items-center gap-1 text-[9.5px] font-mono text-[#526270]">
                           <Lock size={10} />
                           <span>SOON</span>
                         </span>
@@ -346,10 +375,10 @@ export default function StudentLayout({
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#293A48]">
+              <div className="pt-4 border-t border-[#1A2832]">
                 <Link
                   to="/"
-                  className="flex items-center gap-2 text-xs text-[#AEBBC5] hover:text-[#E8EEF2]"
+                  className="flex items-center gap-2 text-xs text-[#95A2B0] hover:text-[#EEF2F6]"
                 >
                   <ArrowLeft size={14} />
                   <span>Back to Website</span>
@@ -360,7 +389,7 @@ export default function StudentLayout({
         )}
 
         {/* Main Scrollable Content Container */}
-        <main className="app-canvas-bg flex-1 overflow-y-auto min-h-0">{children}</main>
+        <main className={`${canvasClassName} flex-1 overflow-y-auto min-h-0`}>{children}</main>
       </div>
     </div>
   );

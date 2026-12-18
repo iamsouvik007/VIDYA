@@ -1,0 +1,66 @@
+/* ─── VIDYA Resume Studio — Printable White-Paper A4 Surface ─── */
+/* Scoped strictly under .resume-paper so dark app chrome stays isolated */
+
+.resume-paper-frame {
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(45, 125, 123, 0.08) 0%, transparent 70%);
+}
+
+.resume-paper {
+  width: 100%;
+  max-width: 794px; /* ~210mm at 96 DPI */
+  min-height: 1060px; /* ~A4 visual aspect ratio on desktop */
+  margin: 0 auto;
+  background-color: #FFFFFF;
+  color: #1F2937;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  line-height: 1.48;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.52),
+    0 2px 10px rgba(0, 0, 0, 0.34);
+  border-radius: 6px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.resume-paper-classic {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.resume-paper a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.resume-paper a:hover {
+  text-decoration: underline;
+}
+
+.resume-entry-block {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.resume-heading {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+@media (max-width: 640px) {
+  .resume-paper {
+    min-height: 760px;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+  .resume-paper {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: auto !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+}

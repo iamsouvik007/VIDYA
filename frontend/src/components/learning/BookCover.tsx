@@ -50,7 +50,7 @@ export default function BookCover({
       {/* Upper Academic Masthead & Course Title */}
       <div className="relative z-10 space-y-4">
         <div className="flex items-center justify-between gap-2 pb-3 border-b" style={{ borderColor: palette.ruleColor }}>
-          <span className="font-mono text-[9.5px] font-medium tracking-[0.18em] uppercase text-[#B3C0C5] truncate">
+          <span className="font-mono text-[9.5px] font-medium tracking-[0.18em] uppercase text-[#95A2B0] truncate">
             VIDYA Academic Series
           </span>
 
@@ -67,7 +67,7 @@ export default function BookCover({
               <span>Active</span>
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 shrink-0 px-2 py-0.5 rounded-full font-mono text-[9.5px] font-medium bg-[#0B151A]/75 border border-[#2A3F47] text-[#9AAAB1]">
+            <span className="inline-flex items-center gap-1 shrink-0 px-2 py-0.5 rounded-full font-mono text-[9.5px] font-medium bg-[#060A0E]/85 border border-[#1C2633] text-[#95A2B0]">
               <Lock size={9.5} />
               <span>Coming Soon</span>
             </span>
@@ -82,15 +82,15 @@ export default function BookCover({
           >
             {subject.code}
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[10.5px] font-mono text-[#82939A]">
-            <Icon size={12.5} style={{ color: palette.accentHex, opacity: 0.9 }} />
+          <span className="inline-flex items-center gap-1.5 text-[10.5px] font-mono text-[#6C7A89]">
+            <Icon size={12.5} style={{ color: palette.accentSoft, opacity: 0.85 }} />
             <span>{palette.categoryLabel}</span>
           </span>
         </div>
 
         {/* Prominent Textbook Title */}
         <div className="space-y-1.5 min-h-[78px]">
-          <h2 className="font-display font-bold text-[22px] sm:text-[23px] leading-[1.16] tracking-[-0.02em] text-[#E8EFF1] uppercase">
+          <h2 className="font-display font-bold text-[22px] sm:text-[23px] leading-[1.16] tracking-[-0.02em] text-[#EEF2F6] uppercase">
             {subject.title}
           </h2>
           <p className="font-mono text-[11px] leading-snug" style={{ color: palette.accentSoft }}>
@@ -100,7 +100,7 @@ export default function BookCover({
 
         {/* Bespoke Technical Cover Plate */}
         <div
-          className="rounded-lg p-2.5 border bg-[#071014]/45"
+          className="rounded-lg p-2.5 border bg-[#05090D]/68"
           style={{ borderColor: palette.ruleColor }}
         >
           <BookArtwork
@@ -110,7 +110,7 @@ export default function BookCover({
           />
         </div>
 
-        <p className="text-[12px] leading-[1.58] text-[#B3C0C5] line-clamp-3">
+        <p className="text-[12px] leading-[1.58] text-[#95A2B0] line-clamp-3">
           {subject.description}
         </p>
       </div>
@@ -120,7 +120,7 @@ export default function BookCover({
         {isUnlocked ? (
           <>
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-[11px] font-mono text-[#B3C0C5]">
+              <div className="flex items-center justify-between text-[11px] font-mono text-[#95A2B0]">
                 <span>
                   {completedCount} / {totalLessons} Lessons
                 </span>
@@ -128,19 +128,16 @@ export default function BookCover({
                   {overallProgressPct}%
                 </span>
               </div>
-              <div className="w-full h-1.5 rounded-full bg-[#080F13] overflow-hidden border border-[#243840]">
+              <div className="w-full h-1.5 rounded-full bg-[#040608] overflow-hidden border border-[#1C2633]">
                 <div
-                  className="h-full rounded-full transition-all duration-300"
-                  style={{
-                    width: `${overallProgressPct}%`,
-                    background: `linear-gradient(90deg, #269B8D 0%, ${palette.accentSoft} 100%)`,
-                  }}
+                  className="h-full rounded-full bar-metallic-teal transition-all duration-300"
+                  style={{ width: `${overallProgressPct}%` }}
                 />
               </div>
             </div>
 
             <div className="flex items-center justify-between pt-0.5">
-              <span className="font-mono text-[10px] tracking-wider uppercase text-[#82939A]">
+              <span className="font-mono text-[10px] tracking-wider uppercase text-[#6C7A89]">
                 {palette.editionLabel}
               </span>
               <span
@@ -154,8 +151,8 @@ export default function BookCover({
           </>
         ) : (
           <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
-            <span className="text-[#82939A]">Curriculum in development</span>
-            <span className="inline-flex items-center gap-1 text-[#9AAAB1] shrink-0">
+            <span className="text-[#6C7A89]">Curriculum in development</span>
+            <span className="inline-flex items-center gap-1 text-[#95A2B0] shrink-0">
               <Lock size={11.5} />
               <span>Locked</span>
             </span>

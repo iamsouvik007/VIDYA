@@ -28,25 +28,25 @@ function highlightCodeLine(line: string, lang: string): React.ReactNode {
 
     if (token.startsWith('#')) {
       parts.push(
-        <span key={key++} className="text-[#6B817F] italic">
+        <span key={key++} className="text-[#596876] italic">
           {token}
         </span>
       );
     } else if (token.startsWith('"') || token.startsWith("'")) {
       parts.push(
-        <span key={key++} className="text-[#FCD34D]">
+        <span key={key++} className="text-[#DDB788]">
           {token}
         </span>
       );
     } else if (token.startsWith('-') && /^-[a-zA-Z0-9-]+$/.test(token)) {
       parts.push(
-        <span key={key++} className="text-[#7DD3FC]">
+        <span key={key++} className="text-[#96B9D6]">
           {token}
         </span>
       );
     } else if (/^\d+(?:\.\d+)?$/.test(token) && !isPlainDiagram) {
       parts.push(
-        <span key={key++} className="text-[#F4A261] tabular-nums">
+        <span key={key++} className="text-[#CCA068] tabular-nums">
           {token}
         </span>
       );
@@ -57,12 +57,12 @@ function highlightCodeLine(line: string, lang: string): React.ReactNode {
     ) {
       const stateTone =
         token === 'RUNNING' || token === 'READY'
-          ? 'text-[#34D399]'
+          ? 'text-[#72A386]'
           : token === 'ZOMBIE' || token === 'ORPHAN' || token === 'SIGKILL'
-            ? 'text-[#F87171]'
+            ? 'text-[#C07A8E]'
             : token === 'KERNEL' || token === 'PCB' || token === 'TLB' || token === 'MMU'
-              ? 'text-[#C4B5FD]'
-              : 'text-[#5EEAD4]';
+              ? 'text-[#B8ADEA]'
+              : 'text-[#8CC8C4]';
       parts.push(
         <span key={key++} className={`${stateTone} font-semibold`}>
           {token}
@@ -70,13 +70,13 @@ function highlightCodeLine(line: string, lang: string): React.ReactNode {
       );
     } else if (token === '->' || token === '-->') {
       parts.push(
-        <span key={key++} className="text-[#20C9B7]">
+        <span key={key++} className="text-[#6FB2AE]">
           {token}
         </span>
       );
     } else {
       parts.push(
-        <span key={key++} className="text-[#36E0CC] font-semibold">
+        <span key={key++} className="text-[#8CC8C4] font-semibold">
           {token}
         </span>
       );
@@ -93,12 +93,12 @@ function highlightCodeLine(line: string, lang: string): React.ReactNode {
 }
 
 const LANG_BADGE_TONE: Record<string, string> = {
-  bash: 'bg-[#20C9B7]/12 text-[#5EEAD4] border-[rgba(32,201,183,0.3)]',
-  sh: 'bg-[#20C9B7]/12 text-[#5EEAD4] border-[rgba(32,201,183,0.3)]',
-  shell: 'bg-[#20C9B7]/12 text-[#5EEAD4] border-[rgba(32,201,183,0.3)]',
-  c: 'bg-[#A78BFA]/12 text-[#C4B5FD] border-[rgba(167,139,250,0.3)]',
-  cpp: 'bg-[#A78BFA]/12 text-[#C4B5FD] border-[rgba(167,139,250,0.3)]',
-  text: 'bg-[#38BDF8]/10 text-[#7DD3FC] border-[rgba(56,189,248,0.28)]',
+  bash: 'bg-[#2D7D7B]/14 text-[#8CC8C4] border-[#2D7D7B]/36',
+  sh: 'bg-[#2D7D7B]/14 text-[#8CC8C4] border-[#2D7D7B]/36',
+  shell: 'bg-[#2D7D7B]/14 text-[#8CC8C4] border-[#2D7D7B]/36',
+  c: 'bg-[#9687DC]/12 text-[#B8ADEA] border-[#9687DC]/30',
+  cpp: 'bg-[#9687DC]/12 text-[#B8ADEA] border-[#9687DC]/30',
+  text: 'bg-[#6D98BC]/12 text-[#96B9D6] border-[#6D98BC]/30',
 };
 
 export default function PremiumCodeBlock({ lang, code }: PremiumCodeBlockProps) {
@@ -108,7 +108,7 @@ export default function PremiumCodeBlock({ lang, code }: PremiumCodeBlockProps) 
   const normalizedLang = (lang || 'text').toLowerCase();
   const badgeTone =
     LANG_BADGE_TONE[normalizedLang] ??
-    'bg-[#142021] text-[#A3B1B0] border-[rgba(150,190,185,0.22)]';
+    'bg-[#101722] text-[#95A2B0] border-[#1C2633]';
 
   const handleCopy = async () => {
     try {
@@ -121,13 +121,13 @@ export default function PremiumCodeBlock({ lang, code }: PremiumCodeBlockProps) 
   };
 
   return (
-    <div className="my-5 rounded-xl bg-[#0A1118] border border-[#293A48] overflow-hidden shadow-[0_10px_26px_rgba(3,8,12,0.34)]">
-      <div className="flex items-center justify-between px-4 py-2.5 bg-[#0F1822] border-b border-[#293A48]">
+    <div className="my-5 rounded-xl bg-[#060A0E] border border-[#1C2633] overflow-hidden shadow-[0_12px_30px_rgba(0,0,0,0.48)]">
+      <div className="flex items-center justify-between px-4 py-2.5 bg-[#0B1017] border-b border-[#1C2633]">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444]/85" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#EAB308]/85" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#22C55E]/85" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#C07A8E]/75" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#CCA068]/75" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#72A386]/75" />
           </div>
           <span
             className={`px-2 py-0.5 rounded border text-[10px] font-mono font-medium uppercase tracking-wider ${badgeTone}`}
@@ -140,9 +140,9 @@ export default function PremiumCodeBlock({ lang, code }: PremiumCodeBlockProps) 
           type="button"
           onClick={handleCopy}
           aria-label="Copy code snippet"
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#131E29] hover:bg-[#1D2E3D] border border-[#293A48] hover:border-[#75A8CC]/50 text-[11px] font-mono text-[#AEBBC5] hover:text-[#E8EEF2] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#101722] hover:bg-[#151E2C] border border-[#1C2633] hover:border-[#273545] text-[11px] font-mono text-[#95A2B0] hover:text-[#EEF2F6] transition-colors cursor-pointer"
         >
-          {copied ? <Check size={12} className="text-[#78AE8D]" /> : <Copy size={12} />}
+          {copied ? <Check size={12} className="text-[#72A386]" /> : <Copy size={12} />}
           <span>{copied ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
@@ -151,11 +151,11 @@ export default function PremiumCodeBlock({ lang, code }: PremiumCodeBlockProps) 
         <table className="w-full border-collapse font-mono text-[13px] sm:text-[14px] leading-[1.65]">
           <tbody>
             {lines.map((lineText, idx) => (
-              <tr key={idx} className="hover:bg-[#131E29] transition-colors">
-                <td className="select-none pl-4 pr-3 py-0.5 text-right text-[11px] text-[#647482] w-10 align-top tabular-nums">
+              <tr key={idx} className="hover:bg-[#0B1017] transition-colors">
+                <td className="select-none pl-4 pr-3 py-0.5 text-right text-[11px] text-[#4E5A68] w-10 align-top tabular-nums">
                   {idx + 1}
                 </td>
-                <td className="pr-5 py-0.5 whitespace-pre text-[#E8EEF2]">
+                <td className="pr-5 py-0.5 whitespace-pre text-[#CBD3DC]">
                   {highlightCodeLine(lineText, normalizedLang)}
                 </td>
               </tr>
