@@ -28,9 +28,9 @@ interface LessonQuizViewProps {
 }
 
 const DIFFICULTY_STYLES: Record<QuestionDifficulty, string> = {
-  Easy: 'border-[#35B4A5]/35 bg-[#269B8D]/12 text-[#63C8B9]',
-  Medium: 'border-[#D1965C]/35 bg-[#D1965C]/12 text-[#D1965C]',
-  Hard: 'border-[#C97B8A]/35 bg-[#C97B8A]/12 text-[#DF9AA7]',
+  Easy: 'border-[#78AE8D]/38 bg-[#78AE8D]/12 text-[#96C7A9]',
+  Medium: 'border-[#D9A66C]/38 bg-[#D9A66C]/12 text-[#D9A66C]',
+  Hard: 'border-[#C47D91]/38 bg-[#C47D91]/12 text-[#D698AA]',
 };
 
 type AnswerMap = Record<
@@ -161,18 +161,18 @@ export default function LessonQuizView({
 
   return (
     <div className="space-y-6">
-      {/* Header & Controls */}
-      <div className="rounded-2xl border border-[#243840] bg-[#111F25] p-5">
+      {/* Header & Controls — Muted Amber Quiz Identity */}
+      <div className="rounded-2xl border border-[#D9A66C]/32 bg-[#131E29] p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#269B8D]/35 bg-[#269B8D]/12 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#63C8B9]">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D9A66C]/38 bg-[#D9A66C]/12 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#D9A66C]">
               <ClipboardCheck className="h-3.5 w-3.5" />
               <span>Multi-Format Lesson Quiz</span>
             </div>
-            <h2 className="mt-2 font-display text-xl font-semibold text-[#E8EFF1]">
+            <h2 className="mt-2 font-display text-xl font-semibold text-[#E8EEF2]">
               Practice Check — {lesson.title}
             </h2>
-            <p className="mt-0.5 text-xs text-[#82939A]">
+            <p className="mt-0.5 text-xs text-[#82919D]">
               {questions.length} syllabus-aligned questions covering conceptual, scenario &amp; numerical mastery.
             </p>
           </div>
@@ -210,11 +210,10 @@ export default function LessonQuizView({
                   setDifficultyFilter(diff);
                   setActiveIndex(0);
                 }}
-                className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition disabled:opacity-50 cursor-pointer ${
-                  difficultyFilter === diff
-                    ? 'border-[#269B8D]/60 bg-[#15262D] text-[#63C8B9]'
-                    : 'border-[#243840] bg-[#0D181D] text-[#82939A] hover:text-[#E8EFF1]'
-                }`}
+                className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition disabled:opacity-50 cursor-pointer ${difficultyFilter === diff
+                  ? 'border-[#269B8D]/60 bg-[#15262D] text-[#63C8B9]'
+                  : 'border-[#243840] bg-[#0D181D] text-[#82939A] hover:text-[#E8EFF1]'
+                  }`}
               >
                 {diff}
               </button>
@@ -232,19 +231,17 @@ export default function LessonQuizView({
                   key={q.id}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className={`h-8 w-8 rounded-lg font-mono text-xs font-semibold transition cursor-pointer ${
-                    idx === activeIndex
-                      ? 'ring-2 ring-[#35B4A5] ring-offset-1 ring-offset-[#111F25]'
-                      : ''
-                  } ${
-                    wrong
+                  className={`h-8 w-8 rounded-lg font-mono text-xs font-semibold transition cursor-pointer ${idx === activeIndex
+                    ? 'ring-2 ring-[#35B4A5] ring-offset-1 ring-offset-[#111F25]'
+                    : ''
+                    } ${wrong
                       ? 'bg-[#C97B8A]/18 text-[#DF9AA7] border border-[#C97B8A]/45'
                       : correct
-                      ? 'bg-[#269B8D]/20 text-[#63C8B9] border border-[#35B4A5]/45'
-                      : answered
-                      ? 'bg-[#315F83]/28 text-[#8EC5E8] border border-[#4FA7BD]/40'
-                      : 'bg-[#0D181D] text-[#82939A] border border-[#243840]'
-                  }`}
+                        ? 'bg-[#269B8D]/20 text-[#63C8B9] border border-[#35B4A5]/45'
+                        : answered
+                          ? 'bg-[#315F83]/28 text-[#8EC5E8] border border-[#4FA7BD]/40'
+                          : 'bg-[#0D181D] text-[#82939A] border border-[#243840]'
+                    }`}
                 >
                   {idx + 1}
                 </button>
@@ -312,9 +309,9 @@ export default function LessonQuizView({
       )}
 
       {/* Active Question Card */}
-      <div className="rounded-2xl border border-[#243840] bg-[#111F25] p-5 sm:p-6">
+      <div className="rounded-2xl border border-[#D9A66C]/28 bg-[#131E29] p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider">
-          <span className="rounded-md bg-[#269B8D]/16 border border-[#269B8D]/30 px-2 py-0.5 font-mono text-[#63C8B9]">
+          <span className="rounded-md bg-[#D9A66C]/14 border border-[#D9A66C]/35 px-2 py-0.5 font-mono text-[#D9A66C]">
             Q{activeIndex + 1} / {questions.length}
           </span>
           <span className={`rounded-md border px-2 py-0.5 ${DIFFICULTY_STYLES[currentQuestion.difficulty]}`}>
@@ -350,10 +347,9 @@ export default function LessonQuizView({
               return (
                 <div
                   key={pair.id}
-                  className={`flex flex-col gap-2 rounded-xl border p-3 sm:flex-row sm:items-center sm:justify-between ${
-                    pairOk
-                      ? 'border-[#35B4A5]/50 bg-[#269B8D]/12'
-                      : pairBad
+                  className={`flex flex-col gap-2 rounded-xl border p-3 sm:flex-row sm:items-center sm:justify-between ${pairOk
+                    ? 'border-[#35B4A5]/50 bg-[#269B8D]/12'
+                    : pairBad
                       ? 'border-[#C97B8A]/50 bg-[#C97B8A]/12'
                       : 'border-[#243840] bg-[#15262D]'
                     }`}
@@ -405,11 +401,10 @@ export default function LessonQuizView({
                     type="button"
                     disabled={submitted}
                     onClick={() => setOptionChoice(currentQuestion, idx)}
-                    className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
-                      isSelected
-                        ? 'border-[#269B8D] bg-[#15262D] text-[#63C8B9]'
-                        : 'border-[#243840] bg-[#0D181D] text-[#B3C0C5] hover:text-[#E8EFF1]'
-                    }`}
+                    className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${isSelected
+                      ? 'border-[#269B8D] bg-[#15262D] text-[#63C8B9]'
+                      : 'border-[#243840] bg-[#0D181D] text-[#B3C0C5] hover:text-[#E8EFF1]'
+                      }`}
                   >
                     {opt}
                   </button>
@@ -435,15 +430,14 @@ export default function LessonQuizView({
                   type="button"
                   disabled={submitted}
                   onClick={() => setOptionChoice(currentQuestion, idx)}
-                  className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm transition cursor-pointer ${
-                    showGreen
-                      ? 'border-[#35B4A5]/55 bg-[#269B8D]/14 text-[#E8EFF1]'
-                      : showRed
+                  className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm transition cursor-pointer ${showGreen
+                    ? 'border-[#35B4A5]/55 bg-[#269B8D]/14 text-[#E8EFF1]'
+                    : showRed
                       ? 'border-[#C97B8A]/55 bg-[#C97B8A]/14 text-[#F2CFD6]'
                       : isSelected
-                      ? 'border-[#269B8D]/70 bg-[#15262D] text-[#E8EFF1]'
-                      : 'border-[#243840] bg-[#0D181D] text-[#D2DCDF] hover:border-[#30464D] hover:bg-[#15262D]/80'
-                  }`}
+                        ? 'border-[#269B8D]/70 bg-[#15262D] text-[#E8EFF1]'
+                        : 'border-[#243840] bg-[#0D181D] text-[#D2DCDF] hover:border-[#30464D] hover:bg-[#15262D]/80'
+                    }`}
                 >
                   <span>{opt}</span>
                   {showGreen && <CheckCircle2 className="h-4 w-4 shrink-0 text-[#63C8B9]" />}
@@ -509,7 +503,7 @@ export default function LessonQuizView({
               <button
                 type="button"
                 onClick={() => setConfirmingSubmit(true)}
-                className="h-10 rounded-xl bg-[#269B8D] px-4 text-xs font-semibold text-[#080F13] transition hover:bg-[#35B4A5] cursor-pointer"
+                className="h-10 rounded-xl bg-[#D9A66C] px-4 text-xs font-semibold text-[#080E14] transition hover:bg-[#E4B882] cursor-pointer"
               >
                 Submit Quiz ({answeredCount}/{questions.length})
               </button>

@@ -74,15 +74,15 @@ export default function OSNotesRenderer({
 
   return (
     <div className="space-y-6">
-      {/* Dark Translucent Syllabus & Concepts Panel */}
+      {/* Obsidian Aurora Translucent Syllabus & Concepts Metadata Panel */}
       {(lesson.syllabusTopics.length > 0 || lesson.coreConcepts.length > 0) && (
         <section
           aria-label="Syllabus Coverage and Core Concepts"
-          className="app-glass app-glass-info rounded-[18px] p-4 sm:p-5 space-y-3"
+          className="app-glass app-glass-concept rounded-[18px] p-4 sm:p-5 space-y-3"
         >
           {lesson.syllabusTopics.length > 0 && (
             <div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3 relative z-10">
-              <div className="flex items-center gap-1.5 text-[11px] font-mono font-medium uppercase tracking-wider text-[#35B4A5] shrink-0 pt-0.5">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono font-medium uppercase tracking-wider text-[#63BFB2] shrink-0 pt-0.5">
                 <BookOpen size={13} />
                 <span>Syllabus</span>
               </div>
@@ -90,7 +90,7 @@ export default function OSNotesRenderer({
                 {lesson.syllabusTopics.map((topic) => (
                   <span
                     key={topic}
-                    className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#111F25]/90 border border-[#243840] text-[11.5px] font-normal text-[#B3C0C5]"
+                    className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#131E29]/90 border border-[#293A48] text-[11.5px] font-normal text-[#AEBBC5]"
                   >
                     {topic}
                   </span>
@@ -100,8 +100,8 @@ export default function OSNotesRenderer({
           )}
 
           {lesson.coreConcepts.length > 0 && (
-            <div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3 pt-2.5 border-t border-[#243840] relative z-10">
-              <div className="flex items-center gap-1.5 text-[11px] font-mono font-medium uppercase tracking-wider text-[#4FA7BD] shrink-0 pt-0.5">
+            <div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3 pt-2.5 border-t border-[#293A48] relative z-10">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono font-medium uppercase tracking-wider text-[#75A8CC] shrink-0 pt-0.5">
                 <Layers size={13} />
                 <span>Concepts</span>
               </div>
@@ -109,7 +109,7 @@ export default function OSNotesRenderer({
                 {lesson.coreConcepts.map((concept) => (
                   <span
                     key={concept}
-                    className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#15262D] border border-[#30464D] text-[11.5px] font-mono font-normal text-[#E8EFF1]"
+                    className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#182735]/90 border border-[#344653] text-[11.5px] font-mono font-normal text-[#E8EEF2]"
                   >
                     {concept}
                   </span>
@@ -131,7 +131,7 @@ export default function OSNotesRenderer({
         </div>
       )}
 
-      {/* Restrained Liquid Glass Theory Section Cards + Sticky TOC Rail */}
+      {/* Multi-Accent Transparent Liquid Glass Theory Section Cards + Sticky TOC Rail */}
       <div
         className={
           collapseTocRail
@@ -145,25 +145,14 @@ export default function OSNotesRenderer({
               ? getSectionHeadingAccent(group.heading.text, secIdx)
               : getSectionHeadingAccent('overview', secIdx);
 
-            const glassVariantClass =
-              theme.iconKind === 'alert'
-                ? 'app-glass-warning'
-                : theme.iconKind === 'sparkles'
-                  ? 'app-glass-example'
-                  : theme.iconKind === 'cpu'
-                    ? 'app-glass-info'
-                    : theme.iconKind === 'layers'
-                      ? 'app-glass-concept'
-                      : 'app-glass-intro';
-
             return (
               <section
                 key={group.key}
                 id={group.heading?.id}
-                className={`app-glass ${glassVariantClass} rounded-[18px] sm:rounded-[20px] px-5 py-5 sm:px-7 sm:py-6 lg:px-8 lg:py-7 space-y-2.5 transition-colors duration-200 scroll-mt-24`}
+                className={`app-glass ${theme.glassVariantClass} rounded-[18px] sm:rounded-[20px] px-5 py-5 sm:px-7 sm:py-6 lg:px-8 lg:py-7 space-y-2.5 transition-colors duration-200 scroll-mt-24`}
               >
                 {group.heading && (
-                  <div className="relative z-10 flex items-center gap-3 pb-3 mb-2 border-b border-[#243840]/90">
+                  <div className="relative z-10 flex items-center gap-3 pb-3 mb-2 border-b border-[#293A48]/90">
                     <span
                       className={`inline-flex w-8 h-8 rounded-lg border items-center justify-center shrink-0 ${theme.iconBoxClass}`}
                       aria-hidden="true"

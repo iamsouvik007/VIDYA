@@ -201,17 +201,17 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-[#243840] bg-[#111F25] p-5">
+      <div className="rounded-2xl border border-[#344653] bg-[#131E29] p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-md border border-[#269B8D]/30 bg-[#269B8D]/12 px-2 py-0.5 text-[10.5px] font-mono font-medium uppercase tracking-wider text-[#63C8B9]">
+            <div className="inline-flex items-center gap-1.5 rounded-md border border-[#78AE8D]/35 bg-[#78AE8D]/12 px-2 py-0.5 text-[10.5px] font-mono font-medium uppercase tracking-wider text-[#96C7A9]">
               <NotebookPen className="h-3 w-3" />
               <span>Local Browser Study Notebook</span>
             </div>
-            <h2 className="mt-2 font-display text-lg font-semibold text-[#E8EFF1]">
+            <h2 className="mt-2 font-display text-lg font-semibold text-[#E8EEF2]">
               My Notes — {lesson.title}
             </h2>
-            <p className="mt-0.5 text-xs text-[#82939A]">
+            <p className="mt-0.5 text-xs text-[#82919D]">
               Stored locally inside this browser (localStorage) with automatic saving, search, and Markdown export.
             </p>
           </div>
@@ -235,7 +235,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
               setSaveStatus('saved');
               setLastSavedTime(new Date(created.createdAt).toLocaleTimeString());
             }}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#269B8D] px-3.5 text-xs font-semibold text-[#080F13] transition hover:bg-[#35B4A5] cursor-pointer"
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#78AE8D] px-3.5 text-xs font-semibold text-[#080E14] transition hover:bg-[#96C7A9] cursor-pointer"
           >
             <FilePlus2 className="h-4 w-4" />
             <span>New Note</span>
@@ -282,11 +282,10 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
                     key={note.noteId}
                     type="button"
                     onClick={() => selectNote(note.noteId)}
-                    className={`w-full rounded-xl border p-2.5 text-left transition cursor-pointer ${
-                      isSelected
-                        ? 'border-[#269B8D]/55 bg-[#15262D]'
-                        : 'border-[#243840] bg-[#0D181D] hover:border-[#30464D]'
-                    }`}
+                    className={`w-full rounded-xl border p-2.5 text-left transition cursor-pointer ${isSelected
+                      ? 'border-[#269B8D]/55 bg-[#15262D]'
+                      : 'border-[#243840] bg-[#0D181D] hover:border-[#30464D]'
+                      }`}
                   >
                     <div className="truncate text-xs font-semibold text-[#E8EFF1]">
                       {note.title}
@@ -320,15 +319,14 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({ lesson, unit }) => {
               <span
                 role="status"
                 aria-live="polite"
-                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${
-                  saveStatus === 'saved'
-                    ? 'border-[#35B4A5]/40 bg-[#269B8D]/14 text-[#63C8B9]'
-                    : saveStatus === 'saving'
-                      ? 'border-[#4FA7BD]/40 bg-[#315F83]/18 text-[#8EC5E8]'
-                      : saveStatus === 'unsaved'
-                        ? 'border-[#D1965C]/40 bg-[#D1965C]/12 text-[#D1965C]'
-                        : 'border-[#C97B8A]/45 bg-[#C97B8A]/14 text-[#DF9AA7]'
-                }`}
+                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${saveStatus === 'saved'
+                  ? 'border-[#35B4A5]/40 bg-[#269B8D]/14 text-[#63C8B9]'
+                  : saveStatus === 'saving'
+                    ? 'border-[#4FA7BD]/40 bg-[#315F83]/18 text-[#8EC5E8]'
+                    : saveStatus === 'unsaved'
+                      ? 'border-[#D1965C]/40 bg-[#D1965C]/12 text-[#D1965C]'
+                      : 'border-[#C97B8A]/45 bg-[#C97B8A]/14 text-[#DF9AA7]'
+                  }`}
               >
                 {saveStatus === 'saved' && (
                   <>

@@ -8,11 +8,11 @@ interface ComparisonTableProps {
 }
 
 const COLUMN_HEADER_ACCENTS = [
-  'text-[#5EEAD4]',
-  'text-[#C4B5FD]',
-  'text-[#7DD3FC]',
-  'text-[#6EE7B7]',
-  'text-[#F4A261]',
+  'text-[#63BFB2]',
+  'text-[#9B8AE5]',
+  'text-[#75A8CC]',
+  'text-[#78AE8D]',
+  'text-[#D9A66C]',
 ];
 
 /**
@@ -26,11 +26,11 @@ export default function ComparisonTable({
   renderCell,
 }: ComparisonTableProps) {
   return (
-    <div className="my-5 rounded-xl border border-[#243840] overflow-hidden bg-[#0B1519]">
+    <div className="my-5 rounded-xl border border-[#293A48] overflow-hidden bg-[#0A1118]">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-[14px] sm:text-[15px]">
           <thead>
-            <tr className="bg-[#15262D] border-b border-[#243840]">
+            <tr className="bg-[#131E29] border-b border-[#293A48]">
               {headers.map((head, hIdx) => {
                 const headerColor =
                   COLUMN_HEADER_ACCENTS[hIdx % COLUMN_HEADER_ACCENTS.length];
@@ -51,13 +51,13 @@ export default function ComparisonTable({
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-[#243840]/80">
+          <tbody className="divide-y divide-[#293A48]/80">
             {rows.map((row, rIdx) => (
               <tr
                 key={rIdx}
                 className={`${
-                  rIdx % 2 === 0 ? 'bg-[#0C171C]' : 'bg-[#101E24]'
-                } hover:bg-[#15262D] transition-colors`}
+                  rIdx % 2 === 0 ? 'bg-[#0C151D]' : 'bg-[#101B25]'
+                } hover:bg-[#182735] transition-colors`}
               >
                 {row.map((cell, cIdx) => {
                   const isNumericCell =
@@ -68,7 +68,7 @@ export default function ComparisonTable({
                     <td
                       key={cIdx}
                       className={`px-4 py-3 leading-[1.6] ${
-                        cIdx === 0 ? 'font-medium text-[#E8EFF1]' : 'text-[#B3C0C5]'
+                        cIdx === 0 ? 'font-medium text-[#E8EEF2]' : 'text-[#AEBBC5]'
                       } ${
                         alignments[cIdx] === 'right'
                           ? 'text-right font-mono tabular-nums'

@@ -19,7 +19,7 @@ export default function ChatComposer() {
         e.preventDefault();
         submit();
       }}
-      className="shrink-0 border-t border-[#243840] bg-[#0A1419] p-3"
+      className="shrink-0 border-t border-[#293A48] bg-[#09131A] p-3"
     >
       <div className="flex items-end gap-2">
         <textarea
@@ -34,7 +34,7 @@ export default function ChatComposer() {
           }}
           placeholder="Ask about this lesson..."
           aria-label="Ask VIDYA a question about this lesson"
-          className={`min-h-[44px] max-h-[120px] flex-1 resize-none rounded-xl border border-[#243840] bg-[#0D181D] px-3.5 py-2.5 text-[13px] leading-[1.4] text-[#E8EFF1] placeholder:text-[#627178] focus:border-[#269B8D] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#35B4A5] transition-colors ${
+          className={`min-h-[44px] max-h-[120px] flex-1 resize-none rounded-xl border border-[#293A48] bg-[#0B131B] px-3.5 py-2.5 text-[13px] leading-[1.4] text-[#E8EEF2] placeholder:text-[#647482] focus:border-[#9B8AE5]/65 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#9B8AE5] transition-colors ${
             value.includes('\n') || value.length > 48 ? 'overflow-y-auto' : 'overflow-hidden'
           }`}
         />
@@ -43,12 +43,12 @@ export default function ChatComposer() {
           disabled={!value.trim() || isProcessing}
           aria-label="Send message"
           title="Send message"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#269B8D] text-[#080F13] transition-colors hover:bg-[#35B4A5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#63C8B9] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#9B8AE5] text-[#080E14] transition-colors hover:bg-[#B4A7EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFF4] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
         >
           <Send size={16} />
         </button>
       </div>
-      <div className="mt-1.5 flex items-center justify-between px-1 text-[10.5px] text-[#627178]">
+      <div className="mt-1.5 flex items-center justify-between px-1 text-[10.5px] text-[#647482]">
         <span>Enter to send · Shift+Enter for newline</span>
         <span>Esc to close</span>
       </div>

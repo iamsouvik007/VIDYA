@@ -3,12 +3,22 @@ import React from 'react';
 interface VidyaRobotIconProps {
   size?: number;
   className?: string;
+  variant?: 'teal' | 'violet';
 }
 
 /**
  * Custom rounded friendly robot-face mascot SVG for the Ask VIDYA study assistant.
+ * Supports Soft Turquoise (toolbar) and Soft Violet (Ask VIDYA header & AI panel).
  */
-export default function VidyaRobotIcon({ size = 26, className = '' }: VidyaRobotIconProps) {
+export default function VidyaRobotIcon({
+  size = 26,
+  className = '',
+  variant = 'teal',
+}: VidyaRobotIconProps) {
+  const strokeMain = variant === 'violet' ? '#B4A7EE' : '#63BFB2';
+  const accentFill = variant === 'violet' ? '#9B8AE5' : '#379E91';
+  const eyeFill = variant === 'violet' ? '#9B8AE5' : '#63BFB2';
+
   return (
     <svg
       width={size}
@@ -19,12 +29,12 @@ export default function VidyaRobotIcon({ size = 26, className = '' }: VidyaRobot
       aria-hidden="true"
     >
       {/* Antenna stem + signal node */}
-      <line x1="18" y1="4.5" x2="18" y2="8.5" stroke="#63C8B9" strokeWidth="1.9" strokeLinecap="round" />
-      <circle cx="18" cy="3.8" r="2" fill="#35B4A5" />
+      <line x1="18" y1="4.5" x2="18" y2="8.5" stroke={strokeMain} strokeWidth="1.9" strokeLinecap="round" />
+      <circle cx="18" cy="3.8" r="2" fill={accentFill} />
 
       {/* Side ear headphones */}
-      <rect x="3" y="15" width="3" height="8" rx="1.5" fill="#269B8D" />
-      <rect x="30" y="15" width="3" height="8" rx="1.5" fill="#269B8D" />
+      <rect x="3" y="15" width="3" height="8" rx="1.5" fill={accentFill} />
+      <rect x="30" y="15" width="3" height="8" rx="1.5" fill={accentFill} />
 
       {/* Rounded Robot Head Shell */}
       <rect
@@ -33,24 +43,24 @@ export default function VidyaRobotIcon({ size = 26, className = '' }: VidyaRobot
         width="24"
         height="20"
         rx="7.5"
-        fill="#15262D"
-        stroke="#63C8B9"
+        fill="#131E29"
+        stroke={strokeMain}
         strokeWidth="1.7"
       />
 
       {/* Inner Dark Glass Visor */}
-      <rect x="9.5" y="13" width="17" height="10" rx="4" fill="#0A1216" />
+      <rect x="9.5" y="13" width="17" height="10" rx="4" fill="#080E14" />
 
-      {/* Friendly Expressive Luminous Teal Eyes */}
-      <circle cx="14.2" cy="17.8" r="2.05" fill="#35B4A5" />
-      <circle cx="21.8" cy="17.8" r="2.05" fill="#35B4A5" />
-      <circle cx="13.6" cy="17.1" r="0.6" fill="#E8EFF1" />
-      <circle cx="21.2" cy="17.1" r="0.6" fill="#E8EFF1" />
+      {/* Friendly Expressive Luminous Eyes */}
+      <circle cx="14.2" cy="17.8" r="2.05" fill={eyeFill} />
+      <circle cx="21.8" cy="17.8" r="2.05" fill={eyeFill} />
+      <circle cx="13.6" cy="17.1" r="0.6" fill="#E8EEF2" />
+      <circle cx="21.2" cy="17.1" r="0.6" fill="#E8EEF2" />
 
       {/* Gentle Smile Arc */}
       <path
         d="M14.5 25.2 C16 26.7, 20 26.7, 21.5 25.2"
-        stroke="#63C8B9"
+        stroke={strokeMain}
         strokeWidth="1.5"
         strokeLinecap="round"
         fill="none"

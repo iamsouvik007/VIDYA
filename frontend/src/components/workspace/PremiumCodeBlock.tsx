@@ -121,8 +121,8 @@ export default function PremiumCodeBlock({ lang, code }: PremiumCodeBlockProps) 
   };
 
   return (
-    <div className="my-5 rounded-xl bg-[#0B1519] border border-[#243840] overflow-hidden shadow-[0_8px_22px_rgba(3,9,13,0.28)]">
-      <div className="flex items-center justify-between px-4 py-2.5 bg-[#101E24] border-b border-[#243840]">
+    <div className="my-5 rounded-xl bg-[#0A1118] border border-[#293A48] overflow-hidden shadow-[0_10px_26px_rgba(3,8,12,0.34)]">
+      <div className="flex items-center justify-between px-4 py-2.5 bg-[#0F1822] border-b border-[#293A48]">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5" aria-hidden="true">
             <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444]/85" />
@@ -140,9 +140,9 @@ export default function PremiumCodeBlock({ lang, code }: PremiumCodeBlockProps) 
           type="button"
           onClick={handleCopy}
           aria-label="Copy code snippet"
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#15262D] hover:bg-[#1A2D34] border border-[#243840] hover:border-[#269B8D]/55 text-[11px] font-mono text-[#B3C0C5] hover:text-[#E8EFF1] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#131E29] hover:bg-[#1D2E3D] border border-[#293A48] hover:border-[#75A8CC]/50 text-[11px] font-mono text-[#AEBBC5] hover:text-[#E8EEF2] transition-colors cursor-pointer"
         >
-          {copied ? <Check size={12} className="text-[#35B4A5]" /> : <Copy size={12} />}
+          {copied ? <Check size={12} className="text-[#78AE8D]" /> : <Copy size={12} />}
           <span>{copied ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
@@ -151,11 +151,11 @@ export default function PremiumCodeBlock({ lang, code }: PremiumCodeBlockProps) 
         <table className="w-full border-collapse font-mono text-[13px] sm:text-[14px] leading-[1.65]">
           <tbody>
             {lines.map((lineText, idx) => (
-              <tr key={idx} className="hover:bg-[#111F25] transition-colors">
-                <td className="select-none pl-4 pr-3 py-0.5 text-right text-[11px] text-[#627178] w-10 align-top tabular-nums">
+              <tr key={idx} className="hover:bg-[#131E29] transition-colors">
+                <td className="select-none pl-4 pr-3 py-0.5 text-right text-[11px] text-[#647482] w-10 align-top tabular-nums">
                   {idx + 1}
                 </td>
-                <td className="pr-5 py-0.5 whitespace-pre text-[#E8EFF1]">
+                <td className="pr-5 py-0.5 whitespace-pre text-[#E8EEF2]">
                   {highlightCodeLine(lineText, normalizedLang)}
                 </td>
               </tr>

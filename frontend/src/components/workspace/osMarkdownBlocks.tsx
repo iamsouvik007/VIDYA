@@ -98,17 +98,17 @@ export function renderInline(text: string): React.ReactNode[] {
 
     if (token.startsWith('\\(') && token.endsWith('\\)')) {
       parts.push(
-        <span key={key++} className="font-mono text-[0.92em] font-semibold text-[#7DD3FC]">
+        <span key={key++} className="font-mono text-[0.92em] font-semibold text-[#75A8CC]">
           {formatLatexMath(token.slice(2, -2))}
         </span>
       );
     } else if (token.startsWith('**') && token.endsWith('**')) {
       const inner = token.slice(2, -2);
       const toneClass = PITFALL_BOLD_PATTERN.test(inner)
-        ? 'text-[#E3B17C]'
+        ? 'text-[#D9A66C]'
         : KERNEL_BOLD_PATTERN.test(inner)
-          ? 'text-[#9DC4DF]'
-          : 'text-[#E8EFF1]';
+          ? 'text-[#8CB9DA]'
+          : 'text-[#E8EEF2]';
       parts.push(
         <strong key={key++} className={`font-semibold ${toneClass}`}>
           {inner}
@@ -116,7 +116,7 @@ export function renderInline(text: string): React.ReactNode[] {
       );
     } else if (token.startsWith('*') && token.endsWith('*')) {
       parts.push(
-        <em key={key++} className="italic text-[#B3C0C5]">
+        <em key={key++} className="italic text-[#AEBBC5]">
           {token.slice(1, -1)}
         </em>
       );
@@ -124,7 +124,7 @@ export function renderInline(text: string): React.ReactNode[] {
       parts.push(
         <code
           key={key++}
-          className="px-1.5 py-0.5 mx-0.5 rounded-md bg-[#15262D] border border-[#243840] text-[0.87em] font-mono text-[#63C8B9]"
+          className="px-1.5 py-0.5 mx-0.5 rounded-md bg-[#12202E] border border-[#293A48] text-[0.87em] font-mono text-[#7EC7BC]"
         >
           {token.slice(1, -1)}
         </code>
@@ -143,7 +143,7 @@ export function renderInline(text: string): React.ReactNode[] {
             href={safeHref}
             target={safeHref.startsWith('http') ? '_blank' : undefined}
             rel={safeHref.startsWith('http') ? 'noreferrer noopener' : undefined}
-            className="text-[#35B4A5] underline underline-offset-4 hover:text-[#63C8B9] transition-colors"
+            className="text-[#63BFB2] underline underline-offset-4 hover:text-[#8CD4CA] transition-colors"
           >
             {label}
           </a>
@@ -464,6 +464,7 @@ export type SectionIconKind =
 export interface SectionTheme {
   barClass: string;
   cardBorderClass: string;
+  glassVariantClass: string;
   titleTextClass: string;
   iconBoxClass: string;
   iconKind: SectionIconKind;
@@ -472,68 +473,82 @@ export interface SectionTheme {
 
 const SECTION_THEME_CYCLE: SectionTheme[] = [
   {
-    barClass: 'bg-[#269B8D]',
-    cardBorderClass: 'border-[#243840] hover:border-[#269B8D]/45',
-    titleTextClass: 'text-[#E8EFF1]',
-    iconBoxClass: 'border-[#269B8D]/35 bg-[#269B8D]/14 text-[#35B4A5]',
+    barClass: 'bg-[#379E91]',
+    cardBorderClass: 'border-[#379E91]/32 hover:border-[#63BFB2]/48',
+    glassVariantClass: 'app-glass-intro',
+    titleTextClass: 'text-[#E8EEF2]',
+    iconBoxClass: 'border-[#379E91]/38 bg-[#379E91]/14 text-[#63BFB2]',
     iconKind: 'book',
   },
   {
-    barClass: 'bg-[#4FA7BD]',
-    cardBorderClass: 'border-[#315F83]/45 hover:border-[#4FA7BD]/50',
-    titleTextClass: 'text-[#E8EFF1]',
-    iconBoxClass: 'border-[#4FA7BD]/35 bg-[#315F83]/22 text-[#4FA7BD]',
+    barClass: 'bg-[#75A8CC]',
+    cardBorderClass: 'border-[#75A8CC]/32 hover:border-[#75A8CC]/50',
+    glassVariantClass: 'app-glass-concept',
+    titleTextClass: 'text-[#E8EEF2]',
+    iconBoxClass: 'border-[#75A8CC]/36 bg-[#75A8CC]/14 text-[#8BB9D8]',
+    iconKind: 'layers',
+  },
+  {
+    barClass: 'bg-[#9B8AE5]',
+    cardBorderClass: 'border-[#9B8AE5]/30 hover:border-[#9B8AE5]/48',
+    glassVariantClass: 'app-glass-detail',
+    titleTextClass: 'text-[#E8EEF2]',
+    iconBoxClass: 'border-[#9B8AE5]/35 bg-[#9B8AE5]/14 text-[#B4A7EE]',
     iconKind: 'cpu',
   },
   {
-    barClass: 'bg-[#63C8B9]',
-    cardBorderClass: 'border-[#30464D] hover:border-[#63C8B9]/45',
-    titleTextClass: 'text-[#E8EFF1]',
-    iconBoxClass: 'border-[#63C8B9]/30 bg-[#15262D] text-[#63C8B9]',
-    iconKind: 'layers',
+    barClass: 'bg-[#5368AA]',
+    cardBorderClass: 'border-[#5368AA]/42 hover:border-[#8E9FE0]/52',
+    glassVariantClass: 'app-glass-example',
+    titleTextClass: 'text-[#E8EEF2]',
+    iconBoxClass: 'border-[#5368AA]/45 bg-[#5368AA]/18 text-[#96A6E2]',
+    iconKind: 'sparkles',
   },
 ];
 
 export function getSectionHeadingAccent(text: string, sectionIndex = 0): SectionTheme {
   const lower = text.toLowerCase();
-  if (/mistake|misunderstanding|starvation|pitfall|convoy|trap|limit|warning|deadlock/.test(lower)) {
+  if (/introduction|objective|overview|prerequisite/.test(lower)) {
+    return SECTION_THEME_CYCLE[0];
+  }
+  if (/mistake|misunderstanding|starvation|pitfall|convoy|trap|warning|deadlock|error|risk/.test(lower)) {
     return {
-      barClass: 'bg-[#D1965C]',
-      cardBorderClass: 'border-[#D1965C]/32 hover:border-[#D1965C]/48',
-      titleTextClass: 'text-[#E8EFF1]',
-      iconBoxClass: 'border-[#D1965C]/38 bg-[#D1965C]/14 text-[#D9A773]',
+      barClass: 'bg-[#C47D91]',
+      cardBorderClass: 'border-[#C47D91]/34 hover:border-[#C47D91]/52',
+      glassVariantClass: 'app-glass-warning',
+      titleTextClass: 'text-[#E8EEF2]',
+      iconBoxClass: 'border-[#C47D91]/38 bg-[#C47D91]/14 text-[#D698AA]',
       iconKind: 'alert',
     };
   }
-  if (/summary|recap|takeaway|exam|revision/.test(lower)) {
+  if (/important|note|limit|constraint|rule|property|criteria/.test(lower)) {
     return {
-      barClass: 'bg-[#35B4A5]',
-      cardBorderClass: 'border-[#269B8D]/35 hover:border-[#35B4A5]/50',
-      titleTextClass: 'text-[#E8EFF1]',
-      iconBoxClass: 'border-[#269B8D]/38 bg-[#269B8D]/16 text-[#63C8B9]',
+      barClass: 'bg-[#D9A66C]',
+      cardBorderClass: 'border-[#D9A66C]/32 hover:border-[#D9A66C]/50',
+      glassVariantClass: 'app-glass-note',
+      titleTextClass: 'text-[#E8EEF2]',
+      iconBoxClass: 'border-[#D9A66C]/36 bg-[#D9A66C]/14 text-[#E1B684]',
+      iconKind: 'alert',
+    };
+  }
+  if (/summary|recap|takeaway|exam|revision|conclusion/.test(lower)) {
+    return {
+      barClass: 'bg-[#78AE8D]',
+      cardBorderClass: 'border-[#78AE8D]/34 hover:border-[#78AE8D]/52',
+      glassVariantClass: 'app-glass-success',
+      titleTextClass: 'text-[#E8EEF2]',
+      iconBoxClass: 'border-[#78AE8D]/38 bg-[#78AE8D]/14 text-[#96C7A9]',
       iconKind: 'check',
     };
   }
-  if (/example|worked|numerical|simulator|visualize|try /.test(lower)) {
-    return {
-      barClass: 'bg-[#4FA7BD]',
-      cardBorderClass: 'border-[#4FA7BD]/30 hover:border-[#4FA7BD]/48',
-      titleTextClass: 'text-[#E8EFF1]',
-      iconBoxClass: 'border-[#4FA7BD]/35 bg-[#4FA7BD]/14 text-[#6DC1D5]',
-      iconKind: 'sparkles',
-    };
+  if (/example|worked|numerical|simulator|visualize|try |transition|case study/.test(lower)) {
+    return SECTION_THEME_CYCLE[3];
   }
-  if (/interview|faq|question|check your understanding/.test(lower)) {
-    return {
-      barClass: 'bg-[#4FA7BD]',
-      cardBorderClass: 'border-[#315F83]/45 hover:border-[#4FA7BD]/50',
-      titleTextClass: 'text-[#E8EFF1]',
-      iconBoxClass: 'border-[#4FA7BD]/35 bg-[#315F83]/22 text-[#4FA7BD]',
-      iconKind: 'cpu',
-    };
-  }
-  if (/kernel|memory|protection|pcb|thread|scheduler|context switch|mode|synchronization|semaphore/.test(lower)) {
+  if (/interview|faq|question|check your understanding|detailed|explanation|architecture|deep dive/.test(lower)) {
     return SECTION_THEME_CYCLE[2];
+  }
+  if (/model|concept|kernel|memory|protection|pcb|thread|scheduler|context switch|mode|state|synchronization|semaphore/.test(lower)) {
+    return SECTION_THEME_CYCLE[1];
   }
   return SECTION_THEME_CYCLE[sectionIndex % SECTION_THEME_CYCLE.length];
 }
@@ -692,9 +707,9 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
       return (
         <div
           id={block.id}
-          className={`${bookMode ? 'pt-2 pb-2 mt-1' : 'pt-7 pb-2.5 mt-3'} border-b border-[#243840] flex flex-wrap items-center justify-between gap-2 scroll-mt-24`}
+          className={`${bookMode ? 'pt-2 pb-2 mt-1' : 'pt-7 pb-2.5 mt-3'} border-b border-[#293A48] flex flex-wrap items-center justify-between gap-2 scroll-mt-24`}
         >
-          <h2 className="flex items-center gap-2.5 font-display font-semibold text-[21px] sm:text-[24px] lg:text-[26px] leading-[1.24] text-[#E8EFF1] tracking-tight">
+          <h2 className="flex items-center gap-2.5 font-display font-semibold text-[21px] sm:text-[24px] lg:text-[26px] leading-[1.24] text-[#E8EEF2] tracking-tight">
             <span
               aria-hidden="true"
               className={`w-1 h-5 sm:h-6 rounded-full shrink-0 ${accent.barClass}`}
@@ -708,7 +723,7 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
       return (
         <h3
           id={block.id}
-          className={`${bookMode ? 'pt-3 pb-1' : 'pt-5 pb-1'} font-display font-medium text-[18px] sm:text-[19px] lg:text-[21px] leading-[1.3] text-[#63C8B9] scroll-mt-24`}
+          className={`${bookMode ? 'pt-3 pb-1' : 'pt-5 pb-1'} font-display font-semibold text-[18px] sm:text-[19px] lg:text-[20px] leading-[1.3] text-[#E8EEF2] scroll-mt-24`}
         >
           {renderInline(block.text)}
         </h3>
@@ -717,7 +732,7 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
     return (
       <h4
         id={block.id}
-        className="pt-3.5 pb-1 font-mono font-bold text-[14px] sm:text-[15px] text-[#4FA7BD] scroll-mt-24"
+        className="pt-3.5 pb-1 font-mono font-semibold text-[14px] sm:text-[14.5px] text-[#75A8CC] scroll-mt-24"
       >
         {renderInline(block.text)}
       </h4>
@@ -779,9 +794,8 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
     return (
       <ListTag
         start={block.ordered ? block.startIndex : undefined}
-        className={`my-3.5 ${bookMode ? '' : 'max-w-[900px]'} pl-6 space-y-2 text-[15.5px] sm:text-[16.5px] text-[#D8E2E6] leading-[1.74] ${
-          block.ordered ? 'list-decimal' : 'list-disc'
-        } marker:text-[#35B4A5] marker:font-semibold`}
+        className={`my-3.5 ${bookMode ? '' : 'max-w-[900px]'} pl-6 space-y-2 text-[15.5px] sm:text-[16.5px] text-[#D8E2E6] leading-[1.74] ${block.ordered ? 'list-decimal' : 'list-disc'
+          } marker:text-[#35B4A5] marker:font-semibold`}
       >
         {block.items.map((item, iIdx) => (
           <li key={iIdx} className="pl-1.5">

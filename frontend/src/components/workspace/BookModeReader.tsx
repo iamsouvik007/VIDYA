@@ -286,7 +286,7 @@ export const BookModeReader: React.FC<BookModeReaderProps> = ({
       className="app-deep-slate app-workspace-bg fixed inset-0 z-50 flex flex-col text-[#E8EFF1] antialiased"
     >
       {/* Compact Book Mode Top Toolbar */}
-      <header className="relative z-20 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-[#243840] bg-[#0A1419]/96 px-3 sm:px-6 backdrop-blur-md">
+      <header className="relative z-20 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-[#293A48] bg-[#09131A]/96 px-3 sm:px-6 backdrop-blur-md">
         <div className="flex min-w-0 items-center gap-2.5">
           <button
             type="button"
@@ -322,11 +322,10 @@ export const BookModeReader: React.FC<BookModeReaderProps> = ({
               onClick={() => setTocOpen((v) => !v)}
               aria-expanded={tocOpen}
               aria-label="Toggle chapter contents"
-              className={`inline-flex h-10 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors cursor-pointer ${
-                tocOpen
-                  ? 'border-[#269B8D]/50 bg-[#15262D] text-[#63C8B9]'
-                  : 'border-[#243840] bg-[#101E24] text-[#B3C0C5] hover:text-[#E8EFF1]'
-              }`}
+              className={`inline-flex h-10 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors cursor-pointer ${tocOpen
+                ? 'border-[#269B8D]/50 bg-[#15262D] text-[#63C8B9]'
+                : 'border-[#243840] bg-[#101E24] text-[#B3C0C5] hover:text-[#E8EFF1]'
+                }`}
             >
               <ListChecks size={15} />
               <span className="hidden sm:inline">Contents</span>
@@ -409,7 +408,7 @@ export const BookModeReader: React.FC<BookModeReaderProps> = ({
                 ease: [0.22, 1, 0.36, 1],
               }}
               onAnimationComplete={() => setIsTurning(false)}
-              className="relative min-h-[calc(100vh-12.5rem)] rounded-2xl border border-[#243840] bg-[#101E24] px-5 py-6 sm:px-10 sm:py-8 shadow-[0_20px_54px_rgba(0,0,0,0.4)]"
+              className="relative min-h-[calc(100vh-12.5rem)] rounded-2xl border border-[#75A8CC]/28 bg-[#0E1822] px-5 py-6 sm:px-10 sm:py-8 shadow-[0_20px_54px_rgba(3,8,12,0.46)]"
             >
               {/* Subtle Spine / Binding Highlight Line on Left Edge */}
               <div
@@ -488,11 +487,10 @@ export const BookModeReader: React.FC<BookModeReaderProps> = ({
               <button
                 type="button"
                 onClick={onToggleComplete}
-                className={`inline-flex h-10 items-center gap-1.5 rounded-xl border px-3.5 text-xs font-display font-semibold transition cursor-pointer ${
-                  isCompleted
-                    ? 'border-[#35B4A5]/50 bg-[#269B8D]/16 text-[#63C8B9]'
-                    : 'border-[#269B8D]/55 bg-[#15262D] text-[#63C8B9] hover:bg-[#1A2D34]'
-                }`}
+                className={`inline-flex h-10 items-center gap-1.5 rounded-xl border px-3.5 text-xs font-display font-semibold transition cursor-pointer ${isCompleted
+                  ? 'border-[#35B4A5]/50 bg-[#269B8D]/16 text-[#63C8B9]'
+                  : 'border-[#269B8D]/55 bg-[#15262D] text-[#63C8B9] hover:bg-[#1A2D34]'
+                  }`}
               >
                 <CheckCircle2 size={14} />
                 <span>{isCompleted ? 'Completed' : 'Mark Complete'}</span>

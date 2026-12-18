@@ -86,18 +86,18 @@ export default function LessonRevisionView({
 
   return (
     <div className="space-y-6">
-      {/* Top Status & Revision Progress */}
-      <div className="rounded-2xl border border-[#243840] bg-[#111F25] p-5">
+      {/* Top Status & Revision Progress — Indigo Revision Identity */}
+      <div className="rounded-2xl border border-[#5368AA]/42 bg-[#131E29] p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#269B8D]/35 bg-[#269B8D]/12 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#63C8B9]">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#5368AA]/48 bg-[#5368AA]/18 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#A7B5EA]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Active Recall &amp; Spaced Repetition</span>
             </div>
-            <h2 className="mt-2 font-display text-xl font-semibold text-[#E8EFF1]">
+            <h2 className="mt-2 font-display text-xl font-semibold text-[#E8EEF2]">
               Revision Lab — {lesson.title}
             </h2>
-            <p className="mt-0.5 text-xs text-[#82939A]">
+            <p className="mt-0.5 text-xs text-[#82919D]">
               Flashcards Known: {knownCardsCount}/{bundle.flashcards.length} · Needs Review: {needsReviewCount}
             </p>
           </div>
@@ -107,8 +107,8 @@ export default function LessonRevisionView({
             onClick={() => onMarkRevised(lesson.id)}
             className={`inline-flex h-10 items-center gap-2 rounded-xl px-4 text-xs font-semibold transition cursor-pointer ${
               isRevised
-                ? 'border border-[#35B4A5]/45 bg-[#269B8D]/16 text-[#63C8B9]'
-                : 'bg-[#269B8D] text-[#080F13] hover:bg-[#35B4A5]'
+                ? 'border border-[#78AE8D]/48 bg-[#78AE8D]/16 text-[#96C7A9]'
+                : 'bg-[#5368AA] text-[#F1F5F9] hover:bg-[#647AC0]'
             }`}
           >
             <BookOpenCheck className="h-4 w-4" />
@@ -119,7 +119,7 @@ export default function LessonRevisionView({
 
       {/* Interactive Flashcards */}
       {activeFlashcard && (
-        <section className="rounded-2xl border border-[#243840] bg-[#111F25] p-5">
+        <section className="rounded-2xl border border-[#5368AA]/38 bg-[#131E29] p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
             <h3 className="font-display text-base font-semibold text-[#E8EFF1]">
               Flashcards ({cardIndex + 1} / {bundle.flashcards.length})
@@ -127,11 +127,10 @@ export default function LessonRevisionView({
             <div className="flex items-center gap-2">
               {flashcardReviews[activeFlashcard.id]?.status && (
                 <span
-                  className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
-                    flashcardReviews[activeFlashcard.id].status === 'known'
-                      ? 'border-[#35B4A5]/40 bg-[#269B8D]/14 text-[#63C8B9]'
-                      : 'border-[#D1965C]/40 bg-[#D1965C]/12 text-[#D1965C]'
-                  }`}
+                  className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${flashcardReviews[activeFlashcard.id].status === 'known'
+                    ? 'border-[#35B4A5]/40 bg-[#269B8D]/14 text-[#63C8B9]'
+                    : 'border-[#D1965C]/40 bg-[#D1965C]/12 text-[#D1965C]'
+                    }`}
                 >
                   {flashcardReviews[activeFlashcard.id].status === 'known'
                     ? 'Known'
@@ -159,7 +158,7 @@ export default function LessonRevisionView({
             <p className="font-display text-base font-semibold leading-relaxed text-[#E8EFF1] sm:text-lg">
               {flipped ? activeFlashcard.back : activeFlashcard.front}
             </p>
-            <RotateCw className="mt-4 h-4 w-4 text-[#35B4A5]" />
+            <RotateCw className="mt-4 h-4 w-4 text-[#8E9FE0]" />
           </button>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
@@ -222,11 +221,11 @@ export default function LessonRevisionView({
 
       {/* Quick Summary & Formulas */}
       <div className="grid gap-5 md:grid-cols-2">
-        <section className="rounded-2xl border border-[#243840] bg-[#111F25] p-5">
-          <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-[#63C8B9]">
+        <section className="rounded-2xl border border-[#78AE8D]/28 bg-[#131E29] p-5">
+          <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-[#96C7A9]">
             Quick Revision Summary
           </h3>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#D2DCDF] marker:text-[#35B4A5]">
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#D5DEE4] marker:text-[#78AE8D]">
             {bundle.quickSummary.map((pt, i) => (
               <li key={i}>{pt}</li>
             ))}
@@ -345,11 +344,10 @@ export default function LessonRevisionView({
                 key={id}
                 type="button"
                 onClick={() => setGlossaryScope(id)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition cursor-pointer ${
-                  glossaryScope === id
-                    ? 'bg-[#269B8D] text-[#080F13]'
-                    : 'border border-[#243840] bg-[#15262D] text-[#B3C0C5] hover:text-[#E8EFF1]'
-                }`}
+                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition cursor-pointer ${glossaryScope === id
+                  ? 'bg-[#269B8D] text-[#080F13]'
+                  : 'border border-[#243840] bg-[#15262D] text-[#B3C0C5] hover:text-[#E8EFF1]'
+                  }`}
               >
                 {label}
               </button>

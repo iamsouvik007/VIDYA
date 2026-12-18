@@ -20,15 +20,29 @@ export default function KnowledgeQuestSidebarItem({
 
   return (
     <div className="relative pl-4 pt-1 pb-0.5">
+      {/* Upper vertical stem — white illuminated when Quest itself is selected */}
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute left-[6px] top-0 w-px bg-white/[0.08] ${
-          isLastInBranch ? 'h-[21px]' : 'bottom-0'
+        className={`pointer-events-none absolute left-[6px] top-0 w-px ${
+          isActive
+            ? 'h-[21px] tree-branch-active-line z-10'
+            : isLastInBranch
+              ? 'h-[21px] bg-[#293A48]'
+              : 'bottom-0 bg-[#293A48]'
         }`}
       />
+      {/* Lower muted continuation if anything ever follows */}
+      {isActive && !isLastInBranch && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[6px] top-[21px] bottom-0 w-px bg-[#293A48]"
+        />
+      )}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-[6px] top-0 w-[10px] h-[21px] rounded-bl-[7px] border-l border-b border-white/[0.08]"
+        className={`pointer-events-none absolute left-[6px] top-0 w-[10px] h-[21px] rounded-bl-[7px] border-l border-b ${
+          isActive ? 'tree-branch-active-arm z-10' : 'border-[#293A48]'
+        }`}
       />
 
       <button
@@ -37,18 +51,18 @@ export default function KnowledgeQuestSidebarItem({
         aria-current={isActive ? 'page' : undefined}
         className={`group w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left text-xs transition-colors duration-150 motion-reduce:transition-none cursor-pointer border ${
           isActive
-            ? 'bg-[#3B82F6]/[0.08] border-[#3B82F6]/35 border-l-2 border-l-[#3B82F6] text-[#F8FAFC]'
-            : 'bg-white/[0.02] border-white/[0.07] hover:bg-white/[0.04] hover:border-[#3B82F6]/30 text-[#CBD5E1]'
+            ? 'bg-[#182735] border-[#344653] border-l-2 border-l-[#E8EEF2] text-[#E8EEF2] shadow-[0_0_0_1px_rgba(155,138,229,0.16)]'
+            : 'bg-[#101B25]/80 border-[#293A48] hover:bg-[#131E29] hover:border-[#5368AA]/55 text-[#AEBBC5]'
         }`}
       >
         <div className="flex items-center gap-2 min-w-0">
           <span
             className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border ${
               isUnitCompleted
-                ? 'bg-[#34D399]/15 border-[#34D399]/45 text-[#6EE7B7]'
+                ? 'bg-[#78AE8D]/16 border-[#78AE8D]/45 text-[#78AE8D]'
                 : moduleUnlocked
-                ? 'bg-[#3B82F6]/12 border-[#3B82F6]/35 text-[#60A5FA]'
-                : 'bg-[#0F172A] border-white/[0.1] text-[#64748B]'
+                ? 'bg-[#5368AA]/18 border-[#5368AA]/45 text-[#8E9FE0]'
+                : 'bg-[#0C151D] border-[#293A48] text-[#647482]'
             }`}
           >
             {isUnitCompleted ? (
@@ -62,12 +76,16 @@ export default function KnowledgeQuestSidebarItem({
 
           <div className="min-w-0">
             <div className="flex items-center gap-1">
-              <Sparkles size={9.5} className="text-[#3B82F6] shrink-0" />
-              <span className="font-mono font-medium text-[10.5px] tracking-wider uppercase text-[#93C5FD]">
+              <Sparkles size={9.5} className="text-[#9B8AE5] shrink-0" />
+              <span
+                className={`font-mono font-medium text-[10.5px] tracking-wider uppercase ${
+                  isActive ? 'text-[#E8EEF2]' : 'text-[#8E9FE0]'
+                }`}
+              >
                 Knowledge Quest
               </span>
             </div>
-            <div className="text-[10px] font-mono text-[#64748B] truncate mt-0.5 tabular-nums">
+            <div className="text-[10px] font-mono text-[#82919D] truncate mt-0.5 tabular-nums">
               {moduleUnlocked
                 ? `${stagesPassedCount}/${totalStages} stages · mastery path`
                 : `Locked · complete lessons`}
@@ -78,10 +96,10 @@ export default function KnowledgeQuestSidebarItem({
         <span
           className={`shrink-0 px-1.5 py-0.5 rounded text-[9.5px] font-mono font-normal tabular-nums border ${
             isUnitCompleted
-              ? 'bg-[#34D399]/16 border-[#34D399]/40 text-[#6EE7B7]'
+              ? 'bg-[#78AE8D]/14 border-[#78AE8D]/38 text-[#78AE8D]'
               : moduleUnlocked
-              ? 'bg-[#3B82F6]/14 border-[#3B82F6]/35 text-[#93C5FD]'
-              : 'bg-[#070B14] border-[rgba(148,163,184,0.16)] text-[#64748B]'
+              ? 'bg-[#5368AA]/16 border-[#5368AA]/38 text-[#8E9FE0]'
+              : 'bg-[#080E14] border-[#293A48] text-[#647482]'
           }`}
         >
           {stagesPassedCount}/{totalStages}

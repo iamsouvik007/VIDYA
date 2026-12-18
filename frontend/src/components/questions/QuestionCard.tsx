@@ -50,7 +50,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   onJumpToCanonicalLesson,
 }) => {
   return (
-    <article className="overflow-hidden rounded-2xl border border-[#243840] bg-[#111F25] transition hover:border-[#30464D]">
+    <article className="overflow-hidden rounded-2xl border border-[#293A48] bg-[#131E29] transition hover:border-[#9B8AE5]/42">
       <div className="p-4 sm:p-5 space-y-3">
         {/* Top Metadata Strip */}
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -99,11 +99,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               type="button"
               onClick={onToggleBookmark}
               aria-label={isBookmarked ? 'Remove PYQ bookmark' : 'Bookmark PYQ'}
-              className={`rounded-lg border p-1.5 transition cursor-pointer ${
-                isBookmarked
-                  ? 'border-[#D1965C]/45 bg-[#D1965C]/14 text-[#D1965C]'
-                  : 'border-[#243840] bg-[#15262D] text-[#82939A] hover:text-[#E8EFF1]'
-              }`}
+              className={`rounded-lg border p-1.5 transition cursor-pointer ${isBookmarked
+                ? 'border-[#D1965C]/45 bg-[#D1965C]/14 text-[#D1965C]'
+                : 'border-[#243840] bg-[#15262D] text-[#82939A] hover:text-[#E8EFF1]'
+                }`}
             >
               <Bookmark className="h-4 w-4" fill={isBookmarked ? 'currentColor' : 'none'} />
             </button>

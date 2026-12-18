@@ -255,7 +255,7 @@ export default function WorkspacePage() {
       isOpen={assistantOpen}
       onOpenChange={setAssistantOpen}
     >
-      <div className="app-deep-slate h-screen bg-[#0A1216] text-[#E8EFF1] flex flex-col overflow-hidden antialiased selection:bg-[#269B8D]/28 selection:text-[#63C8B9]">
+      <div className="app-deep-slate h-screen bg-[#080E14] text-[#D5DEE4] flex flex-col overflow-hidden antialiased selection:bg-[#379E91]/28 selection:text-[#E8EEF2]">
         {isBookActive && (
           <BookModeReader
             key={`book-${activeLesson.id}`}
@@ -340,24 +340,24 @@ export default function WorkspacePage() {
                 onMouseLeave={handleWorkspacePointerLeave}
                 className="app-workspace-bg relative flex-1 min-w-0 overflow-y-auto overflow-x-hidden"
               >
-                {/* Very subtle pointer-follow ambient light (touch-disabled, zero rerenders) */}
+                {/* Very subtle pointer-follow violet/blue ambient wash (touch-disabled, zero rerenders) */}
                 <div
                   ref={pointerGlowRef}
                   aria-hidden="true"
                   className="pointer-events-none fixed inset-0 z-0 opacity-0 transition-opacity duration-500 motion-reduce:hidden"
                   style={{
                     background:
-                      'radial-gradient(620px circle at var(--glow-x, 50%) var(--glow-y, 35%), rgba(53, 180, 165, 0.036), rgba(49, 95, 131, 0.014) 46%, transparent 72%)',
+                      'radial-gradient(640px circle at var(--glow-x, 50%) var(--glow-y, 35%), rgba(155, 138, 229, 0.036), rgba(117, 168, 204, 0.018) 46%, transparent 72%)',
                   }}
                 />
 
-                {/* Sticky Row 2 Workspace Toolbar — Grouped 44px Controls */}
+                {/* Sticky Row 2 Multi-Accent Workspace Toolbar — 44px Controls */}
                 {!isQuestMode && (
-                  <div className="sticky top-0 z-30 border-b border-[#243840] bg-[#0A1419]/96 backdrop-blur-md">
+                  <div className="sticky top-0 z-30 border-b border-[#293A48] bg-[#09131A]/96 backdrop-blur-md">
                     {activeTab === 'theory' && (
-                      <div className="h-[2px] w-full bg-[#15262D]">
+                      <div className="h-[2px] w-full bg-[#131E29]">
                         <div
-                          className="h-full bg-gradient-to-r from-[#269B8D] to-[#35B4A5] transition-all duration-150 motion-reduce:transition-none"
+                          className="h-full bg-gradient-to-r from-[#379E91] via-[#63BFB2] to-[#9B8AE5] transition-all duration-150 motion-reduce:transition-none"
                           style={{ width: `${highestReadPct}%` }}
                         />
                       </div>
@@ -365,14 +365,14 @@ export default function WorkspacePage() {
 
                     <div className="flex w-full min-w-0 items-center justify-between gap-1.5 sm:gap-2.5 px-2.5 py-2 sm:px-6 lg:px-8">
                       {/* Left: Subtle Lesson & Scroll Indicator */}
-                      <div className="hidden sm:flex min-w-0 items-center gap-2 font-mono text-[11.5px] text-[#82939A]">
-                        <span className="truncate text-[#B3C0C5]">
+                      <div className="hidden sm:flex min-w-0 items-center gap-2 font-mono text-[11.5px] text-[#82919D]">
+                        <span className="truncate text-[#AEBBC5]">
                           {activeUnit.unitNumber} · L{activeLesson.lessonNumber}
                         </span>
                         {activeTab === 'theory' && (
                           <>
-                            <span className="text-[#30464D]">/</span>
-                            <span className="tabular-nums text-[#82939A]">
+                            <span className="text-[#344653]">/</span>
+                            <span className="tabular-nums text-[#82919D]">
                               {currentScrollPct}%
                               {persistedReading && persistedReading.totalBookPages > 1
                                 ? ` · p.${persistedReading.highestBookPage}/${persistedReading.totalBookPages}`
@@ -382,10 +382,10 @@ export default function WorkspacePage() {
                         )}
                       </div>
 
-                      {/* Right: Grouped Learning Mode Controls + Book Mode + Ask VIDYA */}
+                      {/* Right: Book Mode (Soft Blue) + 5 Modes + Ask VIDYA (Soft Turquoise) */}
                       <div className="flex flex-1 sm:flex-initial min-w-0 items-center justify-end gap-1.5 sm:gap-2 ml-auto">
                         {activeTab === 'theory' && (
-                          <div className="relative flex items-center pr-1.5 sm:pr-2 border-r border-[#243840] shrink-0">
+                          <div className="relative flex items-center pr-1.5 sm:pr-2 border-r border-[#293A48] shrink-0">
                             <button
                               type="button"
                               disabled={mdxLoading || Boolean(mdxError)}
@@ -395,9 +395,9 @@ export default function WorkspacePage() {
                               onFocus={() => setBookTooltipOpen(true)}
                               onBlur={() => setBookTooltipOpen(false)}
                               aria-label="Read in Book Mode"
-                              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#243840] bg-[#101E24] px-2.5 sm:px-3 text-[13px] font-medium text-[#B3C0C5] transition-colors hover:border-[#30464D] hover:bg-[#1A2D34] hover:text-[#63C8B9] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#35B4A5] disabled:opacity-40 cursor-pointer"
+                              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#75A8CC]/28 bg-[#101B25] px-2.5 sm:px-3 text-[13px] font-medium text-[#D5DEE4] transition-colors hover:border-[#75A8CC]/55 hover:bg-[#182735] hover:text-[#E8EEF2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#75A8CC] disabled:opacity-40 cursor-pointer"
                             >
-                              <BookOpen size={18} />
+                              <BookOpen size={18} className="text-[#75A8CC]" />
                               <span
                                 className={
                                   assistantOpen
@@ -411,7 +411,7 @@ export default function WorkspacePage() {
                             {bookTooltipOpen && (
                               <div
                                 role="tooltip"
-                                className="pointer-events-none absolute right-0 top-full z-40 mt-1.5 whitespace-nowrap rounded-lg border border-[#30464D] bg-[#15262D] px-2.5 py-1 text-[11px] font-medium text-[#E8EFF1] shadow-lg xl:hidden"
+                                className="pointer-events-none absolute right-0 top-full z-40 mt-1.5 whitespace-nowrap rounded-lg border border-[#344653] bg-[#09131A] px-2.5 py-1 text-[11px] font-medium text-[#E8EEF2] shadow-lg xl:hidden"
                               >
                                 Book Mode
                               </div>
@@ -427,7 +427,7 @@ export default function WorkspacePage() {
                           compact={assistantOpen}
                         />
 
-                        <div className="pl-1.5 sm:pl-2 border-l border-[#243840] shrink-0">
+                        <div className="pl-1.5 sm:pl-2 border-l border-[#293A48] shrink-0">
                           <AskVIDYAButton
                             variant="toolbar"
                             isOpen={assistantOpen}
@@ -441,13 +441,12 @@ export default function WorkspacePage() {
 
                 <div className="relative z-10 px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 pb-24">
                   <div
-                    className={`mx-auto w-full space-y-6 ${
-                      activeTab === 'theory' && !isQuestMode
-                        ? assistantOpen
-                          ? 'max-w-[1120px]'
-                          : 'max-w-[1360px]'
-                        : 'max-w-[1040px]'
-                    }`}
+                    className={`mx-auto w-full space-y-6 ${activeTab === 'theory' && !isQuestMode
+                      ? assistantOpen
+                        ? 'max-w-[1120px]'
+                        : 'max-w-[1360px]'
+                      : 'max-w-[1040px]'
+                      }`}
                   >
                     {activeQuestUnit ? (
                       <KnowledgeQuestPage
@@ -469,13 +468,13 @@ export default function WorkspacePage() {
                     ) : (
                       <>
                         {/* Clean Lesson Header (Unit Eyebrow + Title + 44px Mark Complete) */}
-                        <div className="pb-5 border-b border-[#243840]">
+                        <div className="pb-5 border-b border-[#293A48]">
                           <div className="flex flex-wrap items-start justify-between gap-4">
                             <div className="space-y-1.5 min-w-0">
-                              <div className="text-[11.5px] font-mono font-medium text-[#35B4A5]">
+                              <div className="text-[11.5px] font-mono font-medium text-[#75A8CC]">
                                 {activeUnit.unitNumber} · {activeUnit.title}
                               </div>
-                              <h1 className="font-display font-semibold text-[26px] sm:text-[32px] lg:text-[34px] leading-[1.2] text-[#E8EFF1] tracking-tight">
+                              <h1 className="font-display font-semibold text-[26px] sm:text-[32px] lg:text-[34px] leading-[1.2] text-[#E8EEF2] tracking-tight">
                                 Lesson {activeLesson.lessonNumber}: {activeLesson.title}
                               </h1>
                             </div>
@@ -486,10 +485,10 @@ export default function WorkspacePage() {
                                 disabled={isCompleting}
                                 aria-busy={isCompleting}
                                 onClick={handleToggleCompleteSafe}
-                                className={`inline-flex h-11 items-center gap-2 px-4 rounded-xl text-[13px] font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#35B4A5] disabled:opacity-75 cursor-pointer ${
+                                className={`inline-flex h-11 items-center gap-2 px-4 rounded-xl text-[13px] font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#78AE8D] disabled:opacity-75 cursor-pointer ${
                                   isCompleted
-                                    ? 'bg-[#269B8D]/16 border-[#35B4A5]/45 text-[#63C8B9] hover:bg-[#269B8D]/22'
-                                    : 'bg-[#15262D] border-[#30464D] text-[#E8EFF1] hover:border-[#269B8D]/55 hover:bg-[#1A2D34] hover:text-[#63C8B9]'
+                                    ? 'bg-[#78AE8D]/16 border-[#78AE8D]/48 text-[#96C7A9] hover:bg-[#78AE8D]/22'
+                                    : 'bg-[#131E29] border-[#344653] text-[#E8EEF2] hover:border-[#78AE8D]/50 hover:bg-[#182735] hover:text-[#96C7A9]'
                                 }`}
                               >
                                 {isCompleting ? (
@@ -498,7 +497,7 @@ export default function WorkspacePage() {
                                     className="animate-spin motion-reduce:animate-none"
                                   />
                                 ) : (
-                                  <CheckCircle2 size={18} />
+                                  <CheckCircle2 size={18} className={isCompleted ? 'text-[#78AE8D]' : 'text-[#78AE8D]/85'} />
                                 )}
                                 <span>
                                   {isCompleting
@@ -513,10 +512,10 @@ export default function WorkspacePage() {
                                 type="button"
                                 onClick={() => toggleBookmark(activeLesson.id)}
                                 aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark lesson'}
-                                className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#35B4A5] cursor-pointer sm:hidden ${
+                                className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A66C] cursor-pointer sm:hidden ${
                                   isBookmarked
-                                    ? 'bg-[#269B8D]/16 border-[#35B4A5]/45 text-[#63C8B9]'
-                                    : 'bg-[#101E24] border-[#243840] text-[#B3C0C5]'
+                                    ? 'bg-[#D9A66C]/15 border-[#D9A66C]/48 text-[#D9A66C]'
+                                    : 'bg-[#101B25] border-[#293A48] text-[#D9A66C]/80'
                                 }`}
                               >
                                 <Bookmark size={17} fill={isBookmarked ? 'currentColor' : 'none'} />
@@ -558,14 +557,14 @@ export default function WorkspacePage() {
                               />
                             )}
 
-                            <div className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-[#243840]">
+                            <div className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-[#293A48]">
                               {prevLesson ? (
                                 <button
                                   type="button"
                                   onClick={() => handleSelectLesson(prevLesson)}
-                                  className="inline-flex h-11 items-center gap-2 px-4 rounded-xl bg-[#111F25] hover:bg-[#1A2D34] text-[#E8EFF1] border border-[#243840] hover:border-[#30464D] text-[13px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#35B4A5] cursor-pointer"
+                                  className="inline-flex h-11 items-center gap-2 px-4 rounded-xl bg-[#131E29] hover:bg-[#1D2E3D] text-[#E8EEF2] border border-[#293A48] hover:border-[#344653] text-[13px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#63BFB2] cursor-pointer"
                                 >
-                                  <ArrowLeft size={16} />
+                                  <ArrowLeft size={16} className="text-[#AEBBC5]" />
                                   <span className="truncate max-w-[220px] sm:max-w-xs">
                                     Prev: {prevLesson.title}
                                   </span>
@@ -579,10 +578,10 @@ export default function WorkspacePage() {
                                   type="button"
                                   disabled={isCompleting}
                                   onClick={handleToggleCompleteSafe}
-                                  className={`inline-flex h-11 items-center gap-2 px-4 rounded-xl border text-[13px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#35B4A5] disabled:opacity-75 cursor-pointer ${
+                                  className={`inline-flex h-11 items-center gap-2 px-4 rounded-xl border text-[13px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#78AE8D] disabled:opacity-75 cursor-pointer ${
                                     isCompleted
-                                      ? 'bg-[#269B8D]/16 border-[#35B4A5]/45 text-[#63C8B9]'
-                                      : 'bg-[#111F25] border-[#30464D] text-[#E8EFF1] hover:border-[#269B8D]/55 hover:bg-[#1A2D34]'
+                                      ? 'bg-[#78AE8D]/16 border-[#78AE8D]/48 text-[#96C7A9]'
+                                      : 'bg-[#131E29] border-[#344653] text-[#E8EEF2] hover:border-[#78AE8D]/50 hover:bg-[#182735]'
                                   }`}
                                 >
                                   {isCompleting ? (
@@ -591,7 +590,7 @@ export default function WorkspacePage() {
                                       className="animate-spin motion-reduce:animate-none"
                                     />
                                   ) : (
-                                    <CheckCircle2 size={16} />
+                                    <CheckCircle2 size={16} className="text-[#78AE8D]" />
                                   )}
                                   <span>
                                     {isCompleting
@@ -606,7 +605,7 @@ export default function WorkspacePage() {
                                   <button
                                     type="button"
                                     onClick={() => handleSelectLesson(nextLesson)}
-                                    className="inline-flex h-11 items-center gap-2 px-4 rounded-xl bg-[#269B8D] hover:bg-[#35B4A5] text-[#080F13] font-semibold text-[13px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#63C8B9] cursor-pointer"
+                                    className="inline-flex h-11 items-center gap-2 px-4 rounded-xl bg-[#379E91] hover:bg-[#63BFB2] text-[#080E14] font-semibold text-[13px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#63BFB2] cursor-pointer"
                                   >
                                     <span className="truncate max-w-[220px] sm:max-w-xs">
                                       Next: {nextLesson.title}
@@ -617,9 +616,9 @@ export default function WorkspacePage() {
                                   <button
                                     type="button"
                                     onClick={() => handleSelectKnowledgeQuest(activeUnit)}
-                                    className="inline-flex h-11 items-center gap-2 px-4 rounded-xl bg-[#15262D] border border-[#269B8D]/50 hover:border-[#35B4A5] text-[#63C8B9] font-medium text-[13px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#35B4A5] cursor-pointer"
+                                    className="inline-flex h-11 items-center gap-2 px-4 rounded-xl bg-[#182136] border border-[#5368AA]/58 hover:border-[#9B8AE5]/65 text-[#A7B5EA] font-medium text-[13px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9B8AE5] cursor-pointer"
                                   >
-                                    <Trophy size={16} />
+                                    <Trophy size={16} className="text-[#9B8AE5]" />
                                     <span>Start {activeUnit.unitNumber} Quest</span>
                                   </button>
                                 )}

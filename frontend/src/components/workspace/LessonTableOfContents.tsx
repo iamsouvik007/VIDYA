@@ -79,7 +79,7 @@ export default function LessonTableOfContents({
 
   if (variant === 'compact') {
     return (
-      <div className="rounded-xl border border-[#243840] bg-[#111F25]">
+      <div className="rounded-xl border border-[#293A48] bg-[#101B25]">
         <button
           type="button"
           onClick={() => setCompactOpen((v) => !v)}
@@ -87,25 +87,25 @@ export default function LessonTableOfContents({
           className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs cursor-pointer"
         >
           <span className="flex items-center gap-2 min-w-0">
-            <ListChecks size={14} className="text-[#35B4A5] shrink-0" />
-            <span className="font-mono uppercase tracking-wider text-[10.5px] text-[#82939A] shrink-0">
+            <ListChecks size={14} className="text-[#9B8AE5] shrink-0" />
+            <span className="font-mono uppercase tracking-wider text-[10.5px] text-[#82919D] shrink-0">
               Contents ({sections.length}):
             </span>
-            <span className="truncate font-normal text-[#63C8B9]">
+            <span className="truncate font-normal text-[#E8EEF2]">
               {activeSection?.text}
             </span>
           </span>
           {compactOpen ? (
-            <ChevronUp size={14} className="text-[#B3C0C5] shrink-0" />
+            <ChevronUp size={14} className="text-[#AEBBC5] shrink-0" />
           ) : (
-            <ChevronDown size={14} className="text-[#B3C0C5] shrink-0" />
+            <ChevronDown size={14} className="text-[#AEBBC5] shrink-0" />
           )}
         </button>
 
         {compactOpen && (
           <nav
             aria-label="Lesson sections"
-            className="max-h-64 overflow-y-auto border-t border-[#243840] px-3 py-2 space-y-1"
+            className="max-h-64 overflow-y-auto border-t border-[#293A48] px-3 py-2 space-y-1"
           >
             {sections.map((sec) => {
               const isCurrent = sec.id === activeId;
@@ -118,13 +118,13 @@ export default function LessonTableOfContents({
                   aria-current={isCurrent ? 'location' : undefined}
                   className={`flex items-start gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors ${isSub ? 'pl-6 text-[11.5px]' : 'font-normal'
                     } ${isCurrent
-                      ? 'bg-[#15262D] text-[#63C8B9]'
-                      : 'text-[#B3C0C5] hover:bg-[#1A2D34] hover:text-[#E8EFF1]'
+                      ? 'bg-[#182735] text-[#E8EEF2] border border-[#9B8AE5]/32'
+                      : 'text-[#AEBBC5] hover:bg-[#131E29] hover:text-[#E8EEF2]'
                     }`}
                 >
                   <Hash
                     size={11}
-                    className={`mt-0.5 shrink-0 ${isCurrent ? 'text-[#35B4A5]' : 'text-[#627178]'}`}
+                    className={`mt-0.5 shrink-0 ${isCurrent ? 'text-[#9B8AE5]' : 'text-[#647482]'}`}
                   />
                   <span className="leading-snug">{sec.text}</span>
                 </a>
@@ -139,19 +139,19 @@ export default function LessonTableOfContents({
   return (
     <aside
       aria-label="On this page"
-      className="sticky top-[84px] rounded-2xl border border-[#243840] bg-[#0A1419] px-4 py-4 space-y-3 max-h-[calc(100vh-7.5rem)] overflow-y-auto"
+      className="sticky top-[84px] rounded-2xl border border-[#293A48] bg-[#0D1620] px-4 py-4 space-y-3 max-h-[calc(100vh-7.5rem)] overflow-y-auto shadow-[0_12px_28px_rgba(3,8,12,0.3)]"
     >
-      <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#243840]">
-        <div className="flex items-center gap-1.5 text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#B3C0C5]">
-          <ListChecks size={13} className="text-[#35B4A5]" />
+      <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#293A48]">
+        <div className="flex items-center gap-1.5 text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#AEBBC5]">
+          <ListChecks size={13} className="text-[#9B8AE5]" />
           <span>On This Page</span>
         </div>
-        <span className="font-mono text-[10px] text-[#82939A] tabular-nums">
+        <span className="font-mono text-[10px] text-[#82919D] tabular-nums">
           {sections.length}
         </span>
       </div>
 
-      <nav className="border-l border-[#243840] pl-3 space-y-1">
+      <nav className="border-l border-[#293A48] pl-3 space-y-1">
         {sections.map((sec) => {
           const isCurrent = sec.id === activeId;
           const isSub = sec.level === 3;
@@ -161,12 +161,10 @@ export default function LessonTableOfContents({
               href={`#${sec.id}`}
               onClick={(e) => handleJump(e, sec.id)}
               aria-current={isCurrent ? 'location' : undefined}
-              className={`block rounded-r-md border-l-2 -ml-[13px] py-1.5 pr-2 text-[12.5px] leading-[1.4] transition-colors duration-150 motion-reduce:transition-none ${
-                isSub ? 'pl-5 text-[11.5px] font-normal' : 'pl-3 font-medium'
-              } ${
-                isCurrent
-                  ? 'border-[#269B8D] bg-[#111F25] text-[#63C8B9]'
-                  : 'border-transparent text-[#82939A] hover:border-[#30464D] hover:text-[#E8EFF1]'
+              className={`block rounded-r-md border-l-2 -ml-[13px] py-1.5 pr-2 text-[12.5px] leading-[1.4] transition-colors duration-150 motion-reduce:transition-none ${isSub ? 'pl-5 text-[11.5px] font-normal' : 'pl-3 font-medium'
+                } ${isCurrent
+                  ? 'border-[#9B8AE5] bg-[#182735] text-[#E8EEF2]'
+                  : 'border-transparent text-[#82919D] hover:border-[#344653] hover:text-[#D5DEE4]'
                 }`}
             >
               {sec.text}
