@@ -15,34 +15,34 @@ export default function AIInsightPanel() {
           <Sparkles size={14} />
           <span>AI Insight</span>
         </div>
-        <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-[#0D1415]/90 text-[#F4A261] border border-[rgba(244,162,97,0.3)]">
+        <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-[#0F172A]/90 text-[#F4A261] border border-[rgba(244,162,97,0.3)]">
           Diagnostic
         </span>
       </div>
 
       <div className="space-y-2.5">
-        <div className="flex items-center justify-between p-3 rounded-xl bg-[#0D1415]/80">
-          <span className="text-xs font-mono text-[#A3B1B0]">Strength</span>
+        <div className="flex items-center justify-between p-3 rounded-xl bg-[#0F172A]/80">
+          <span className="text-xs font-mono text-[#94A3B8]">Strength</span>
           <span className="text-sm font-medium text-[#34D399]">CPU Scheduling</span>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-[#0D1415]/85 border border-[rgba(244,162,97,0.28)] space-y-2.5">
+        <div className="p-3.5 rounded-xl bg-[#0F172A]/85 border border-[rgba(244,162,97,0.28)] space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#F4A261]">
               <AlertTriangle size={13} />
               <span>Focus</span>
             </span>
-            <span className="text-sm font-medium text-[#F5F7F7]">Multi-Level Page Tables</span>
+            <span className="text-sm font-medium text-[#F8FAFC]">Multi-Level Page Tables</span>
           </div>
 
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-[11px] font-mono text-[#A3B1B0]">
+            <div className="flex items-center justify-between text-[11px] font-mono text-[#94A3B8]">
               <span>Recall: 64%</span>
-              <span className="text-[#36E0CC]">Target: 85%</span>
+              <span className="text-[#60A5FA]">Target: 85%</span>
             </div>
-            <div className="w-full h-1.5 rounded-full bg-[#192728] overflow-hidden relative">
+            <div className="w-full h-1.5 rounded-full bg-[#172033] overflow-hidden relative">
               <div className="h-full w-[64%] rounded-full bg-[#F4A261]" />
-              <div className="absolute top-0 bottom-0 w-0.5 bg-[#36E0CC]" style={{ left: '85%' }} aria-hidden="true" />
+              <div className="absolute top-0 bottom-0 w-0.5 bg-[#60A5FA]" style={{ left: '85%' }} aria-hidden="true" />
             </div>
           </div>
         </div>
@@ -50,7 +50,7 @@ export default function AIInsightPanel() {
 
       <Link
         to="/learn/operating-systems"
-        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] hover:brightness-105 text-[#080D0E] text-xs font-semibold transition-all shadow-[0_6px_20px_rgba(32,201,183,0.24)]"
+        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#60A5FA] hover:brightness-105 text-[#080B14] text-xs font-semibold transition-all shadow-[0_6px_20px_rgba(59,130,246,0.24)]"
       >
         <span>Start Focused Revision</span>
         <ArrowRight size={13} />

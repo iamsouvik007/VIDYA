@@ -56,18 +56,18 @@ const PRESETS: Record<
 };
 
 const PALETTE: Record<string, string> = {
-  P1: '#2D7D7B',
-  P2: '#6D98BC',
+  P1: '#2563EB',
+  P2: '#60A5FA',
   P3: '#A78BFA',
-  P4: '#72A386',
-  P5: '#CCA068',
-  P6: '#C07A8E',
+  P4: '#34D399',
+  P5: '#F59E0B',
+  P6: '#F87171',
   IDLE: '#334155',
 };
 
 function colorForPid(pid: string, index: number): string {
   if (PALETTE[pid]) return PALETTE[pid];
-  const fallback = ['#2D7D7B', '#6D98BC', '#A78BFA', '#72A386', '#CCA068', '#C07A8E'];
+  const fallback = ['#2563EB', '#60A5FA', '#A78BFA', '#34D399', '#F59E0B', '#F87171'];
   return fallback[index % fallback.length];
 }
 
@@ -197,17 +197,17 @@ export const CpuSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lesson
   const isPriorityMode = algorithm === 'priority' || algorithm === 'priority_preemptive';
 
   return (
-    <div className="my-5 rounded-xl border border-[#1C2633] bg-[#060A0E] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1C2633] pb-4">
+    <div className="my-5 rounded-xl border border-[#273449] bg-[#0B1120] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#273449] pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2D7D7B]/15 text-[#6FB2AE]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2563EB]/15 text-[#60A5FA]">
             <Cpu className="h-4 w-4" />
           </div>
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#2D7D7B]">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
               Interactive Simulator
             </div>
-            <h4 className="font-display text-base font-bold text-[#EEF2F6]">
+            <h4 className="font-display text-base font-bold text-[#F8FAFC]">
               CPU Scheduling &amp; Gantt Chart Analyzer
             </h4>
           </div>
@@ -219,7 +219,7 @@ export const CpuSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lesson
               key={key}
               type="button"
               onClick={() => applyPreset(key)}
-              className="rounded-lg border border-[#1C2633] bg-[#101722] px-2.5 py-1 text-xs text-[#95A2B0] transition hover:border-[#2D7D7B]/40 hover:text-[#EEF2F6] cursor-pointer"
+              className="rounded-lg border border-[#273449] bg-[#172033] px-2.5 py-1 text-xs text-[#94A3B8] transition hover:border-[#2563EB]/40 hover:text-[#F8FAFC] cursor-pointer"
             >
               {item.label}
             </button>
@@ -251,7 +251,7 @@ export const CpuSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lesson
               className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
                 algorithm === id
                   ? 'btn-metallic-teal shadow-sm'
-                  : 'border border-[#1C2633] bg-[#101722] text-[#95A2B0] hover:text-[#EEF2F6]'
+                  : 'border border-[#273449] bg-[#172033] text-[#94A3B8] hover:text-[#F8FAFC]'
               }`}
             >
               {label}
@@ -266,7 +266,7 @@ export const CpuSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lesson
             </span>
           )}
           {algorithm === 'rr' && (
-            <label className="flex items-center gap-2 rounded-xl border border-[#1C2633] bg-[#101722] px-3 py-1.5 text-xs text-[#95A2B0]">
+            <label className="flex items-center gap-2 rounded-xl border border-[#273449] bg-[#172033] px-3 py-1.5 text-xs text-[#94A3B8]">
               <span>Quantum q =</span>
               <input
                 type="number"
@@ -278,7 +278,7 @@ export const CpuSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lesson
                   setVisibleSteps(null);
                   setQuantum(Math.max(1, Math.min(20, Number(e.target.value) || 1)));
                 }}
-                className="w-12 rounded bg-[#060A0E] px-1.5 py-0.5 text-center font-mono text-[#6FB2AE] outline-none ring-1 ring-[#1C2633] focus:ring-[#2D7D7B]"
+                className="w-12 rounded bg-[#0B1120] px-1.5 py-0.5 text-center font-mono text-[#60A5FA] outline-none ring-1 ring-[#273449] focus:ring-[#2563EB]"
               />
             </label>
           )}
@@ -289,7 +289,7 @@ export const CpuSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lesson
       <div className="mt-4 overflow-x-auto">
         <table className="w-full min-w-[520px] text-left text-xs">
           <thead>
-            <tr className="border-b border-[#1C2633] text-[#748483]">
+            <tr className="border-b border-[#273449] text-[#748483]">
               <th className="py-2 pr-3">Process</th>
               <th className="py-2 pr-3">Arrival Time (AT)</th>
               <th className="py-2 pr-3">Burst Time (BT)</th>
@@ -303,7 +303,7 @@ export const CpuSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lesson
           </thead>
           <tbody className="divide-y divide-white/5 font-mono">
             {result.processes.map((proc, idx) => (
-              <tr key={proc.id} className="text-[#EEF2F6]">
+              <tr key={proc.id} className="text-[#F8FAFC]">
                 <td className="py-2 pr-3 font-semibold" style={{ color: colorForPid(proc.id, idx) }}>
                   {proc.id}
                 </td>
@@ -315,7 +315,7 @@ export const CpuSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lesson
                     aria-label={`${proc.id} Arrival Time`}
                     value={processes[idx]?.arrivalTime ?? proc.arrivalTime}
                     onChange={(e) => handleUpdate(idx, 'arrivalTime', e.target.value)}
-                    className="w-16 rounded bg-[#101722] px-2 py-1 text-[#EEF2F6] outline-none ring-1 ring-[#1C2633] focus:ring-[#2D7D7B]"
+                    className="w-16 rounded bg-[#172033] px-2 py-1 text-[#F8FAFC] outline-none ring-1 ring-[#273449] focus:ring-[#2563EB]"
                   />
                 </td>
                 <td className="py-2 pr-3">
@@ -326,7 +326,7 @@ export const CpuSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lesson
                     aria-label={`${proc.id} Burst Time`}
                     value={processes[idx]?.burstTime ?? proc.burstTime}
                     onChange={(e) => handleUpdate(idx, 'burstTime', e.target.value)}
-                    className="w-16 rounded bg-[#101722] px-2 py-1 text-[#EEF2F6] outline-none ring-1 ring-[#1C2633] focus:ring-[#2D7D7B]"
+                    className="w-16 rounded bg-[#172033] px-2 py-1 text-[#F8FAFC] outline-none ring-1 ring-[#273449] focus:ring-[#2563EB]"
                   />
                 </td>
                 <td className="py-2 pr-3">
@@ -337,12 +337,12 @@ export const CpuSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lesson
                     aria-label={`${proc.id} Priority`}
                     value={processes[idx]?.priority ?? proc.priority}
                     onChange={(e) => handleUpdate(idx, 'priority', e.target.value)}
-                    className="w-16 rounded bg-[#101722] px-2 py-1 text-[#EEF2F6] outline-none ring-1 ring-[#1C2633] focus:ring-[#2D7D7B]"
+                    className="w-16 rounded bg-[#172033] px-2 py-1 text-[#F8FAFC] outline-none ring-1 ring-[#273449] focus:ring-[#2563EB]"
                   />
                 </td>
-                <td className="py-2 pr-3 text-[#95A2B0]">{proc.completionTime}</td>
-                <td className="py-2 pr-3 text-[#6D98BC]">{proc.turnaroundTime}</td>
-                <td className="py-2 pr-3 text-[#72A386]">{proc.waitingTime}</td>
+                <td className="py-2 pr-3 text-[#94A3B8]">{proc.completionTime}</td>
+                <td className="py-2 pr-3 text-[#60A5FA]">{proc.turnaroundTime}</td>
+                <td className="py-2 pr-3 text-[#34D399]">{proc.waitingTime}</td>
                 <td className="py-2 pr-3 text-[#A78BFA]">{proc.responseTime}</td>
                 <td className="py-2 text-right">
                   <button
@@ -350,7 +350,7 @@ export const CpuSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lesson
                     onClick={() => handleRemoveProcess(idx)}
                     disabled={processes.length <= 1}
                     aria-label={`Remove ${proc.id}`}
-                    className="rounded p-1 text-[#748483] transition hover:bg-white/5 hover:text-[#C07A8E] disabled:opacity-30 cursor-pointer"
+                    className="rounded p-1 text-[#748483] transition hover:bg-white/5 hover:text-[#F87171] disabled:opacity-30 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -365,14 +365,14 @@ export const CpuSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lesson
             type="button"
             onClick={handleAddProcess}
             disabled={processes.length >= 6}
-            className="inline-flex items-center gap-1 rounded-lg border border-[#1C2633] bg-[#101722] px-2.5 py-1 text-xs text-[#95A2B0] hover:border-[#2D7D7B]/40 hover:text-[#EEF2F6] disabled:opacity-40 cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-lg border border-[#273449] bg-[#172033] px-2.5 py-1 text-xs text-[#94A3B8] hover:border-[#2563EB]/40 hover:text-[#F8FAFC] disabled:opacity-40 cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" /> Add Process
           </button>
           <button
             type="button"
             onClick={() => applyPreset('srtf')}
-            className="inline-flex items-center gap-1 rounded-lg border border-[#1C2633] bg-[#101722] px-2.5 py-1 text-xs text-[#95A2B0] hover:text-[#EEF2F6] cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-lg border border-[#273449] bg-[#172033] px-2.5 py-1 text-xs text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
           >
             <RotateCcw className="h-3 w-3" /> Reset Dataset
           </button>
@@ -380,17 +380,17 @@ export const CpuSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lesson
       </div>
 
       {/* Live Gantt Chart + Start/Pause/Step/Reset Playback */}
-      <div className="mt-5 rounded-xl border border-[#1C2633] bg-[#060A0E] p-4">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#95A2B0]">
-          <span className="flex items-center gap-1.5 font-medium text-[#EEF2F6]">
-            <Play className="h-3.5 w-3.5 text-[#2D7D7B]" /> Execution Gantt Timeline
+      <div className="mt-5 rounded-xl border border-[#273449] bg-[#0B1120] p-4">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#94A3B8]">
+          <span className="flex items-center gap-1.5 font-medium text-[#F8FAFC]">
+            <Play className="h-3.5 w-3.5 text-[#2563EB]" /> Execution Gantt Timeline
           </span>
 
           <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={handlePlayToggle}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#2D7D7B]/40 bg-[#101722] px-2.5 py-1 text-[11px] font-semibold text-[#6FB2AE] hover:bg-[#151E2C] cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#2563EB]/40 bg-[#172033] px-2.5 py-1 text-[11px] font-semibold text-[#60A5FA] hover:bg-[#1E293B] cursor-pointer"
             >
               {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
               <span>{playing ? 'Pause' : 'Play'}</span>
@@ -398,7 +398,7 @@ export const CpuSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lesson
             <button
               type="button"
               onClick={handleStep}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#1C2633] bg-[#101722] px-2.5 py-1 text-[11px] text-[#95A2B0] hover:text-[#EEF2F6] cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#273449] bg-[#172033] px-2.5 py-1 text-[11px] text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
             >
               <StepForward className="h-3 w-3" />
               <span>Step ({activeStepCount}/{totalSegments})</span>
@@ -409,7 +409,7 @@ export const CpuSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lesson
                 setPlaying(false);
                 setVisibleSteps(null);
               }}
-              className="rounded-lg border border-[#1C2633] bg-[#101722] px-2.5 py-1 text-[11px] text-[#95A2B0] hover:text-[#EEF2F6] cursor-pointer"
+              className="rounded-lg border border-[#273449] bg-[#172033] px-2.5 py-1 text-[11px] text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
             >
               Show All
             </button>
@@ -432,10 +432,10 @@ export const CpuSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lesson
                   }`}
                 >
                   <div
-                    className="flex h-10 items-center justify-center border-r border-[#060A0E] px-1 text-xs font-bold text-[#060A0E] first:rounded-l-lg last:rounded-r-lg"
+                    className="flex h-10 items-center justify-center border-r border-[#0B1120] px-1 text-xs font-bold text-[#0B1120] first:rounded-l-lg last:rounded-r-lg"
                     style={{
                       backgroundColor: seg.processId === 'IDLE' ? '#1E293B' : bg,
-                      color: seg.processId === 'IDLE' ? '#94A3B8' : '#060A0E',
+                      color: seg.processId === 'IDLE' ? '#94A3B8' : '#0B1120',
                     }}
                   >
                     {seg.processId}
@@ -453,35 +453,35 @@ export const CpuSchedulingSimulator: React.FC<{ lessonId?: string }> = ({ lesson
 
       {/* Metrics Summary */}
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-[#1C2633] bg-[#101722]/80 p-3">
+        <div className="rounded-xl border border-[#273449] bg-[#172033]/80 p-3">
           <div className="text-[11px] text-[#748483]">Avg Turnaround</div>
-          <div className="mt-0.5 font-mono text-lg font-bold text-[#6D98BC]">
+          <div className="mt-0.5 font-mono text-lg font-bold text-[#60A5FA]">
             {result.avgTurnaroundTime}
           </div>
         </div>
-        <div className="rounded-xl border border-[#1C2633] bg-[#101722]/80 p-3">
+        <div className="rounded-xl border border-[#273449] bg-[#172033]/80 p-3">
           <div className="text-[11px] text-[#748483]">Avg Waiting</div>
-          <div className="mt-0.5 font-mono text-lg font-bold text-[#72A386]">
+          <div className="mt-0.5 font-mono text-lg font-bold text-[#34D399]">
             {result.avgWaitingTime}
           </div>
         </div>
-        <div className="rounded-xl border border-[#1C2633] bg-[#101722]/80 p-3">
+        <div className="rounded-xl border border-[#273449] bg-[#172033]/80 p-3">
           <div className="text-[11px] text-[#748483]">Avg Response</div>
           <div className="mt-0.5 font-mono text-lg font-bold text-[#A78BFA]">
             {result.avgResponseTime}
           </div>
         </div>
-        <div className="rounded-xl border border-[#1C2633] bg-[#101722]/80 p-3">
+        <div className="rounded-xl border border-[#273449] bg-[#172033]/80 p-3">
           <div className="text-[11px] text-[#748483]">CPU Utilization</div>
-          <div className="mt-0.5 font-mono text-lg font-bold text-[#2D7D7B]">
+          <div className="mt-0.5 font-mono text-lg font-bold text-[#2563EB]">
             {result.cpuUtilizationPct}%
           </div>
         </div>
       </div>
 
       {/* Algorithm Preemption & Execution Summary */}
-      <div className="mt-3 rounded-xl border border-[rgba(32,201,183,0.2)] bg-[#0A1112] px-3.5 py-2.5 text-xs text-[#CBD3DC]">
-        <strong className="font-mono text-[10.5px] uppercase tracking-wider text-[#6FB2AE]">
+      <div className="mt-3 rounded-xl border border-[rgba(59,130,246,0.2)] bg-[#0A1112] px-3.5 py-2.5 text-xs text-[#CBD5E1]">
+        <strong className="font-mono text-[10.5px] uppercase tracking-wider text-[#60A5FA]">
           Active Scheduling Behavior:{' '}
         </strong>
         {ALGO_BEHAVIOR_NOTE[algorithm]}

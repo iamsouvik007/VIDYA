@@ -28,15 +28,15 @@ const COLOR_STYLES: Record<
   }
 > = {
   teal: {
-    bg: 'bg-[#142021]/90 backdrop-blur-md',
-    border: 'border-[rgba(32,201,183,0.26)]',
-    borderHover: 'group-hover:border-[#36E0CC]/60',
-    glow: 'from-[#20C9B7]/18 via-[#0D9488]/8 to-transparent',
-    topHighlight: 'via-[#36E0CC]/35',
-    innerShadow: 'shadow-[inset_0_1px_1px_0_rgba(128,232,218,0.14)]',
+    bg: 'bg-[#111827]/90 backdrop-blur-md',
+    border: 'border-[rgba(59,130,246,0.26)]',
+    borderHover: 'group-hover:border-[#60A5FA]/60',
+    glow: 'from-[#3B82F6]/18 via-[#2563EB]/8 to-transparent',
+    topHighlight: 'via-[#60A5FA]/35',
+    innerShadow: 'shadow-[inset_0_1px_1px_0_rgba(147,197,253,0.14)]',
   },
   cyan: {
-    bg: 'bg-[#0D1415]/92 backdrop-blur-md',
+    bg: 'bg-[#0F172A]/92 backdrop-blur-md',
     border: 'border-[rgba(56,189,248,0.24)]',
     borderHover: 'group-hover:border-[#38BDF8]/60',
     glow: 'from-[#38BDF8]/18 via-[#0284C7]/8 to-transparent',
@@ -52,12 +52,12 @@ const COLOR_STYLES: Record<
     innerShadow: 'shadow-[inset_0_1px_1px_0_rgba(129,140,248,0.16)]',
   },
   graphite: {
-    bg: 'bg-[#101819]/92 backdrop-blur-md',
+    bg: 'bg-[#0F172A]/92 backdrop-blur-md',
     border: 'border-[rgba(56,189,248,0.22)]',
     borderHover: 'group-hover:border-[#38BDF8]/55',
-    glow: 'from-[#38BDF8]/16 via-[#20C9B7]/8 to-transparent',
+    glow: 'from-[#38BDF8]/16 via-[#3B82F6]/8 to-transparent',
     topHighlight: 'via-[#38BDF8]/30',
-    innerShadow: 'shadow-[inset_0_1px_1px_0_rgba(150,190,185,0.12)]',
+    innerShadow: 'shadow-[inset_0_1px_1px_0_rgba(148,163,184,0.12)]',
   },
   violet: {
     bg: 'bg-[#151224]/92 backdrop-blur-md',
@@ -95,7 +95,7 @@ export default function LiquidGlassCard({
 
   return (
     <div
-      className={`group relative rounded-3xl border ${styles.border} ${styles.borderHover} ${styles.bg} ${styles.innerShadow} p-6 sm:p-8 flex flex-col justify-between overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.65)] transition-all duration-300 ${hoverEffect ? 'hover:-translate-y-0.5 hover:shadow-[0_26px_60px_rgba(0,0,0,0.8)]' : ''
+      className={`group relative rounded-3xl border ${styles.border} ${styles.borderHover} ${styles.bg} ${styles.innerShadow} p-6 sm:p-8 flex flex-col justify-between overflow-hidden shadow-[0_20px_50px_rgba(2,6,23,0.65)] transition-all duration-300 ${hoverEffect ? 'hover:-translate-y-0.5 hover:shadow-[0_26px_60px_rgba(2,6,23,0.8)]' : ''
         } ${className}`}
     >
       <div

@@ -118,31 +118,31 @@ export const QuestionBank: React.FC<QuestionBankProps> = ({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-[#9687DC]/30 bg-[#0B1017] p-5">
+      <div className="rounded-2xl border border-[#8B5CF6]/30 bg-[#111827] p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-md border border-[#9687DC]/36 bg-[#9687DC]/14 px-2 py-0.5 text-[10.5px] font-mono font-medium uppercase tracking-wider text-[#B8ADEA]">
+            <div className="inline-flex items-center gap-1.5 rounded-md border border-[#8B5CF6]/36 bg-[#8B5CF6]/14 px-2 py-0.5 text-[10.5px] font-mono font-medium uppercase tracking-wider text-[#C4B5FD]">
               <GraduationCap className="h-3 w-3" />
               <span>MAKAUT &amp; WBUT Master PYQ Bank · {unit.unitNumber}</span>
             </div>
-            <h2 className="mt-2 font-display text-lg font-semibold text-[#EEF2F6]">
+            <h2 className="mt-2 font-display text-lg font-semibold text-[#F8FAFC]">
               Questions &amp; Exam Answers — {lesson.title}
             </h2>
-            <p className="mt-1 text-xs text-[#6C7A89]">
+            <p className="mt-1 text-xs text-[#94A3B8]">
               All canonical PYQs &amp; syllabus practice answers mapped to this topic, preserving exam years, marks, and repetition records.
             </p>
           </div>
 
           <div className="flex flex-wrap gap-2.5">
-            <div className="rounded-xl border border-[#1C2633] bg-[#060A0E] px-3 py-1.5 text-right">
-              <div className="text-[10px] text-[#6C7A89]">Scope Pool</div>
-              <div className="font-mono text-xs font-medium text-[#B8ADEA] tabular-nums">
+            <div className="rounded-xl border border-[#273449] bg-[#0B1120] px-3 py-1.5 text-right">
+              <div className="text-[10px] text-[#94A3B8]">Scope Pool</div>
+              <div className="font-mono text-xs font-medium text-[#C4B5FD] tabular-nums">
                 {pool.length} Qs ({repeatedCount} Repeated)
               </div>
             </div>
-            <div className="rounded-xl border border-[#1C2633] bg-[#060A0E] px-3 py-1.5 text-right">
-              <div className="text-[10px] text-[#6C7A89]">Studied / Mastered</div>
-              <div className="font-mono text-xs font-medium text-[#6D98BC] tabular-nums">
+            <div className="rounded-xl border border-[#273449] bg-[#0B1120] px-3 py-1.5 text-right">
+              <div className="text-[10px] text-[#94A3B8]">Studied / Mastered</div>
+              <div className="font-mono text-xs font-medium text-[#60A5FA] tabular-nums">
                 {studiedOrMasteredCount} / {pool.length}
               </div>
             </div>
@@ -180,7 +180,7 @@ export const QuestionBank: React.FC<QuestionBankProps> = ({
       </div>
 
       {filteredQuestions.length === 0 ? (
-        <div className="rounded-2xl border border-[#1C2633] bg-[#0B1017] p-8 text-center text-sm text-[#95A2B0]">
+        <div className="rounded-2xl border border-[#273449] bg-[#111827] p-8 text-center text-sm text-[#94A3B8]">
           No questions match these filters. Try clearing filters or switching to Full {unit.unitNumber} / All OS PYQs.
         </div>
       ) : (

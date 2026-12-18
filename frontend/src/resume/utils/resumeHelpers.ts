@@ -74,7 +74,7 @@ export function createEmptyResume(name = 'Untitled Resume'): ResumeDocument {
     id: createId('resume'),
     name: name.trim() || 'Untitled Resume',
     template: 'modern',
-    accentColor: '#0D9488',
+    accentColor: '#2563EB',
     visibility: 'private',
     personalInfo: createEmptyPersonalInfo(),
     summary: '',
@@ -103,7 +103,7 @@ export function normalizeResume(input: Partial<ResumeDocument>): ResumeDocument 
       input.template === 'minimal'
         ? input.template
         : 'modern',
-    accentColor: input.accentColor || '#0D9488',
+    accentColor: input.accentColor || '#2563EB',
     visibility: input.visibility === 'public' ? 'public' : 'private',
     personalInfo: {
       ...base.personalInfo,

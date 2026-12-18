@@ -7,7 +7,7 @@ export default function HowItWorksJourney() {
   return (
     <section
       id="how-it-works"
-      className="py-20 sm:py-28 relative bg-[#080D0E] border-t border-[rgba(150,190,185,0.13)] scroll-mt-24 overflow-hidden"
+      className="py-20 sm:py-28 relative bg-[#080B14] border-t border-[rgba(148,163,184,0.13)] scroll-mt-24 overflow-hidden"
     >
       <svg
         className="absolute inset-0 w-full h-full pointer-events-none opacity-[0.07]"
@@ -18,7 +18,7 @@ export default function HowItWorksJourney() {
           cy="52%"
           r="380"
           fill="none"
-          stroke="#20C9B7"
+          stroke="#3B82F6"
           strokeWidth="0.75"
           strokeDasharray="4 8"
         />

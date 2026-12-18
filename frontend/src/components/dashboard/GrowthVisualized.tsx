@@ -9,13 +9,13 @@ export default function GrowthVisualized() {
   return (
     <section
       id="analytics"
-      className="py-20 sm:py-28 relative bg-[#080D0E] border-t border-[rgba(150,190,185,0.13)] scroll-mt-24 overflow-hidden"
+      className="py-20 sm:py-28 relative bg-[#080B14] border-t border-[rgba(148,163,184,0.13)] scroll-mt-24 overflow-hidden"
     >
       <div
         className="absolute top-12 right-0 w-[640px] h-[440px] pointer-events-none opacity-55"
         style={{
           background:
-            'radial-gradient(circle, rgba(32, 201, 183, 0.08) 0%, transparent 68%)',
+            'radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 68%)',
         }}
         aria-hidden="true"
       />
@@ -35,16 +35,16 @@ export default function GrowthVisualized() {
 
           <Link
             to="/dashboard"
-            className="inline-flex items-center gap-2 self-start lg:self-end px-4 py-2.5 rounded-xl bg-[#0D1415] hover:bg-[#142021] border border-[rgba(150,190,185,0.18)] hover:border-[rgba(32,201,183,0.42)] text-xs font-mono text-[#F5F7F7] transition-colors shrink-0"
+            className="inline-flex items-center gap-2 self-start lg:self-end px-4 py-2.5 rounded-xl bg-[#0F172A] hover:bg-[#111827] border border-[rgba(148,163,184,0.18)] hover:border-[rgba(59,130,246,0.42)] text-xs font-mono text-[#F8FAFC] transition-colors shrink-0"
           >
             <span>Explore Student Dashboard</span>
-            <ArrowUpRight size={14} className="text-[#20C9B7]" />
+            <ArrowUpRight size={14} className="text-[#3B82F6]" />
           </Link>
         </div>
 
         <Suspense
           fallback={
-            <div className="h-[560px] rounded-3xl bg-[#0D1415]/80 border border-[rgba(150,190,185,0.13)] animate-pulse" />
+            <div className="h-[560px] rounded-3xl bg-[#0F172A]/80 border border-[rgba(148,163,184,0.13)] animate-pulse" />
           }
         >
           <AnalyticsDashboard />

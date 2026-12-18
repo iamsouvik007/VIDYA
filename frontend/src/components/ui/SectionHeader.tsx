@@ -20,7 +20,7 @@ export default function SectionHeader({
   title,
   accentTitle,
   subtitle,
-  subtitleClassName = 'text-[#A3B1B0]',
+  subtitleClassName = 'text-[#94A3B8]',
   align = 'left',
   rightSlot,
   className = '',
@@ -48,20 +48,20 @@ export default function SectionHeader({
         className={`flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-12 mb-12 sm:mb-14 ${className}`}
       >
         <div className="max-w-2xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D1415] border border-[rgba(32,201,183,0.28)] text-[11px] font-mono tracking-[0.14em] uppercase text-[#20C9B7]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F172A] border border-[rgba(59,130,246,0.28)] text-[11px] font-mono tracking-[0.14em] uppercase text-[#3B82F6]">
             {eyebrowIcon}
             <span>{eyebrow}</span>
           </div>
 
           <h2
             style={headingStyle}
-            className="font-display font-bold text-[#F5F7F7] tracking-[-0.03em] leading-[1.06]"
+            className="font-display font-bold text-[#F8FAFC] tracking-[-0.03em] leading-[1.06]"
           >
             {title}
             {accentTitle && (
               <>
                 {' '}
-                <span className="bg-gradient-to-r from-[#20C9B7] to-[#36E0CC] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#3B82F6] to-[#60A5FA] bg-clip-text text-transparent">
                   {accentTitle}
                 </span>
               </>
@@ -92,20 +92,20 @@ export default function SectionHeader({
       className={`flex flex-col ${isCentered ? 'items-center text-center mx-auto max-w-3xl' : 'items-start text-left max-w-2xl'
         } mb-12 sm:mb-14 ${className}`}
     >
-      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D1415] border border-[rgba(32,201,183,0.28)] text-[11px] font-mono tracking-[0.14em] uppercase text-[#20C9B7] mb-4">
+      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F172A] border border-[rgba(59,130,246,0.28)] text-[11px] font-mono tracking-[0.14em] uppercase text-[#3B82F6] mb-4">
         {eyebrowIcon}
         <span>{eyebrow}</span>
       </div>
 
       <h2
         style={headingStyle}
-        className="font-display font-bold text-[#F5F7F7] tracking-[-0.03em] leading-[1.06]"
+        className="font-display font-bold text-[#F8FAFC] tracking-[-0.03em] leading-[1.06]"
       >
         {title}
         {accentTitle && (
           <>
             {' '}
-            <span className="bg-gradient-to-r from-[#20C9B7] to-[#36E0CC] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#3B82F6] to-[#60A5FA] bg-clip-text text-transparent">
               {accentTitle}
             </span>
           </>

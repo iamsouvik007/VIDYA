@@ -65,7 +65,7 @@ export default function QuestPath({
         : 'Let’s conquer the next stage!';
 
   return (
-    <div className="relative rounded-3xl bg-gradient-to-b from-[#0B1017] via-[#06090D] to-[#05080C] border border-[#1C2633] px-3 sm:px-8 py-6 overflow-hidden">
+    <div className="relative rounded-3xl bg-gradient-to-b from-[#111827] via-[#0B1120] to-[#080B14] border border-[#273449] px-3 sm:px-8 py-6 overflow-hidden">
       {/* Mobile-friendly Compact Mascot Greeting Bar */}
       <div className="sm:hidden mb-4 flex justify-center">
         <QuestMascot

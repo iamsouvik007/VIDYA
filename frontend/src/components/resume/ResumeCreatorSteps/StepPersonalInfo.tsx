@@ -100,14 +100,14 @@ export default function StepPersonalInfo({
   };
 
   const inputBase =
-    'w-full h-10 rounded-xl border bg-[#060A0E] px-3 text-sm text-[#EEF2F6] placeholder-[#4E5A68] focus:outline-none transition-colors';
+    'w-full h-10 rounded-xl border bg-[#0B1120] px-3 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:outline-none transition-colors';
 
   return (
     <div className="space-y-5">
       {/* Profile Photograph */}
-      <div className="rounded-xl border border-[#1C2633] bg-[#0B1017] p-4 space-y-3">
+      <div className="rounded-xl border border-[#273449] bg-[#111827] p-4 space-y-3">
         <div className="flex flex-wrap items-center gap-4">
-          <div className="relative h-16 w-16 rounded-full overflow-hidden border border-[#273545] bg-[#060A0E] shrink-0 flex items-center justify-center">
+          <div className="relative h-16 w-16 rounded-full overflow-hidden border border-[#334155] bg-[#0B1120] shrink-0 flex items-center justify-center">
             {previewUrl ? (
               <img
                 src={previewUrl}
@@ -115,15 +115,15 @@ export default function StepPersonalInfo({
                 className="h-full w-full object-cover object-top"
               />
             ) : (
-              <User size={22} className="text-[#4E5A68]" />
+              <User size={22} className="text-[#64748B]" />
             )}
           </div>
 
           <div className="min-w-0 flex-1 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold text-[#EEF2F6]">Profile Photograph</span>
+              <span className="text-xs font-semibold text-[#F8FAFC]">Profile Photograph</span>
               {!supportsPhoto && (
-                <span className="rounded border border-[#CCA068]/32 bg-[#CCA068]/10 px-1.5 py-0.2 text-[9.5px] font-mono text-[#DDB788]">
+                <span className="rounded border border-[#F59E0B]/32 bg-[#F59E0B]/10 px-1.5 py-0.2 text-[9.5px] font-mono text-[#FCD34D]">
                   Shown on Minimal Image template
                 </span>
               )}
@@ -139,9 +139,9 @@ export default function StepPersonalInfo({
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#273545] bg-[#101722] px-3 text-xs font-medium text-[#EEF2F6] hover:border-[#6FB2AE]/55 cursor-pointer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#334155] bg-[#172033] px-3 text-xs font-medium text-[#F8FAFC] hover:border-[#60A5FA]/55 cursor-pointer"
               >
-                <Camera size={12.5} className="text-[#6FB2AE]" />
+                <Camera size={12.5} className="text-[#60A5FA]" />
                 <span>{profileImage ? 'Replace Photo' : 'Upload Photo'}</span>
               </button>
 
@@ -149,7 +149,7 @@ export default function StepPersonalInfo({
                 <button
                   type="button"
                   onClick={handleRemovePhoto}
-                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#1C2633] bg-[#060A0E] px-2.5 text-xs text-[#95A2B0] hover:border-[#C07A8E]/45 hover:text-[#D89FB0] cursor-pointer"
+                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#273449] bg-[#0B1120] px-2.5 text-xs text-[#94A3B8] hover:border-[#F87171]/45 hover:text-[#FCA5A5] cursor-pointer"
                 >
                   <Trash2 size={12} />
                   <span>Remove</span>
@@ -160,18 +160,18 @@ export default function StepPersonalInfo({
                 type="button"
                 disabled
                 title="Requires an image-processing backend service configured in backend/."
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#1C2633] bg-[#090E14] px-2.5 text-[11px] text-[#6C7A89] cursor-not-allowed"
+                className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#273449] bg-[#0F172A] px-2.5 text-[11px] text-[#94A3B8] cursor-not-allowed"
               >
                 <Lock size={10.5} />
                 <span>Remove BG (Service Required)</span>
               </button>
             </div>
             {profileImage && (
-              <p className="text-[10.5px] font-mono text-[#6C7A89]">
+              <p className="text-[10.5px] font-mono text-[#94A3B8]">
                 {profileImage.fileName} · {formatBytes(profileImage.sizeBytes)} · Stored in IndexedDB
               </p>
             )}
-            {photoError && <p className="text-xs text-[#D89FB0]">{photoError}</p>}
+            {photoError && <p className="text-xs text-[#FCA5A5]">{photoError}</p>}
           </div>
         </div>
       </div>
@@ -179,9 +179,9 @@ export default function StepPersonalInfo({
       {/* Contact & Headline Fields */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="sm:col-span-2 space-y-1.5">
-          <label htmlFor="pi-fullName" className="flex items-center gap-1.5 text-xs font-medium text-[#CBD3DC]">
-            <User size={13} className="text-[#6FB2AE]" />
-            <span>Full Name <span className="text-[#C07A8E]">*</span></span>
+          <label htmlFor="pi-fullName" className="flex items-center gap-1.5 text-xs font-medium text-[#CBD5E1]">
+            <User size={13} className="text-[#60A5FA]" />
+            <span>Full Name <span className="text-[#F87171]">*</span></span>
           </label>
           <input
             id="pi-fullName"
@@ -189,13 +189,13 @@ export default function StepPersonalInfo({
             value={personalInfo.fullName}
             onChange={(e) => setField('fullName', e.target.value)}
             placeholder="e.g. Aarav Sen"
-            className={`${inputBase} ${errors.fullName ? 'border-[#C07A8E]/65' : 'border-[#1C2633] focus:border-[#6FB2AE]'}`}
+            className={`${inputBase} ${errors.fullName ? 'border-[#F87171]/65' : 'border-[#273449] focus:border-[#60A5FA]'}`}
           />
-          {errors.fullName && <p className="text-[11px] text-[#D89FB0]">{errors.fullName}</p>}
+          {errors.fullName && <p className="text-[11px] text-[#FCA5A5]">{errors.fullName}</p>}
         </div>
 
         <div className="sm:col-span-2 space-y-1.5">
-          <label htmlFor="pi-title" className="text-xs font-medium text-[#CBD3DC]">
+          <label htmlFor="pi-title" className="text-xs font-medium text-[#CBD5E1]">
             Professional Title
           </label>
           <input
@@ -204,14 +204,14 @@ export default function StepPersonalInfo({
             value={personalInfo.professionalTitle}
             onChange={(e) => setField('professionalTitle', e.target.value)}
             placeholder="e.g. Computer Science Undergraduate · Full-Stack Engineer"
-            className={`${inputBase} border-[#1C2633] focus:border-[#6FB2AE]`}
+            className={`${inputBase} border-[#273449] focus:border-[#60A5FA]`}
           />
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="pi-email" className="flex items-center gap-1.5 text-xs font-medium text-[#CBD3DC]">
-            <Mail size={13} className="text-[#6D98BC]" />
-            <span>Email Address <span className="text-[#C07A8E]">*</span></span>
+          <label htmlFor="pi-email" className="flex items-center gap-1.5 text-xs font-medium text-[#CBD5E1]">
+            <Mail size={13} className="text-[#60A5FA]" />
+            <span>Email Address <span className="text-[#F87171]">*</span></span>
           </label>
           <input
             id="pi-email"
@@ -219,14 +219,14 @@ export default function StepPersonalInfo({
             value={personalInfo.email}
             onChange={(e) => setField('email', e.target.value)}
             placeholder="name@example.com"
-            className={`${inputBase} ${errors.email ? 'border-[#C07A8E]/65' : 'border-[#1C2633] focus:border-[#6FB2AE]'}`}
+            className={`${inputBase} ${errors.email ? 'border-[#F87171]/65' : 'border-[#273449] focus:border-[#60A5FA]'}`}
           />
-          {errors.email && <p className="text-[11px] text-[#D89FB0]">{errors.email}</p>}
+          {errors.email && <p className="text-[11px] text-[#FCA5A5]">{errors.email}</p>}
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="pi-phone" className="flex items-center gap-1.5 text-xs font-medium text-[#CBD3DC]">
-            <Phone size={13} className="text-[#72A386]" />
+          <label htmlFor="pi-phone" className="flex items-center gap-1.5 text-xs font-medium text-[#CBD5E1]">
+            <Phone size={13} className="text-[#34D399]" />
             <span>Phone Number</span>
           </label>
           <input
@@ -235,13 +235,13 @@ export default function StepPersonalInfo({
             value={personalInfo.phone}
             onChange={(e) => setField('phone', e.target.value)}
             placeholder="+91 98765 43210"
-            className={`${inputBase} border-[#1C2633] focus:border-[#6FB2AE]`}
+            className={`${inputBase} border-[#273449] focus:border-[#60A5FA]`}
           />
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="pi-location" className="flex items-center gap-1.5 text-xs font-medium text-[#CBD3DC]">
-            <MapPin size={13} className="text-[#CCA068]" />
+          <label htmlFor="pi-location" className="flex items-center gap-1.5 text-xs font-medium text-[#CBD5E1]">
+            <MapPin size={13} className="text-[#F59E0B]" />
             <span>Location</span>
           </label>
           <input
@@ -250,13 +250,13 @@ export default function StepPersonalInfo({
             value={personalInfo.location}
             onChange={(e) => setField('location', e.target.value)}
             placeholder="Kolkata, India"
-            className={`${inputBase} border-[#1C2633] focus:border-[#6FB2AE]`}
+            className={`${inputBase} border-[#273449] focus:border-[#60A5FA]`}
           />
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="pi-linkedin" className="flex items-center gap-1.5 text-xs font-medium text-[#CBD3DC]">
-            <Link2 size={13} className="text-[#6D98BC]" />
+          <label htmlFor="pi-linkedin" className="flex items-center gap-1.5 text-xs font-medium text-[#CBD5E1]">
+            <Link2 size={13} className="text-[#60A5FA]" />
             <span>LinkedIn Profile</span>
           </label>
           <input
@@ -265,14 +265,14 @@ export default function StepPersonalInfo({
             value={personalInfo.linkedin}
             onChange={(e) => setField('linkedin', e.target.value)}
             placeholder="linkedin.com/in/username"
-            className={`${inputBase} ${errors.linkedin ? 'border-[#C07A8E]/65' : 'border-[#1C2633] focus:border-[#6FB2AE]'}`}
+            className={`${inputBase} ${errors.linkedin ? 'border-[#F87171]/65' : 'border-[#273449] focus:border-[#60A5FA]'}`}
           />
-          {errors.linkedin && <p className="text-[11px] text-[#D89FB0]">{errors.linkedin}</p>}
+          {errors.linkedin && <p className="text-[11px] text-[#FCA5A5]">{errors.linkedin}</p>}
         </div>
 
         <div className="sm:col-span-2 space-y-1.5">
-          <label htmlFor="pi-website" className="flex items-center gap-1.5 text-xs font-medium text-[#CBD3DC]">
-            <Globe size={13} className="text-[#9687DC]" />
+          <label htmlFor="pi-website" className="flex items-center gap-1.5 text-xs font-medium text-[#CBD5E1]">
+            <Globe size={13} className="text-[#8B5CF6]" />
             <span>Personal Website / Portfolio / GitHub</span>
           </label>
           <input
@@ -281,9 +281,9 @@ export default function StepPersonalInfo({
             value={personalInfo.website}
             onChange={(e) => setField('website', e.target.value)}
             placeholder="github.com/username or yoursite.dev"
-            className={`${inputBase} ${errors.website ? 'border-[#C07A8E]/65' : 'border-[#1C2633] focus:border-[#6FB2AE]'}`}
+            className={`${inputBase} ${errors.website ? 'border-[#F87171]/65' : 'border-[#273449] focus:border-[#60A5FA]'}`}
           />
-          {errors.website && <p className="text-[11px] text-[#D89FB0]">{errors.website}</p>}
+          {errors.website && <p className="text-[11px] text-[#FCA5A5]">{errors.website}</p>}
         </div>
       </div>
     </div>

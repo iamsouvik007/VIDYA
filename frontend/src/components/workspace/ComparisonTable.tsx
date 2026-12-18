@@ -8,11 +8,11 @@ interface ComparisonTableProps {
 }
 
 const COLUMN_HEADER_ACCENTS = [
-  'text-[#8CC8C4]',
-  'text-[#9687DC]',
-  'text-[#6D98BC]',
-  'text-[#72A386]',
-  'text-[#CCA068]',
+  'text-[#93C5FD]',
+  'text-[#8B5CF6]',
+  'text-[#60A5FA]',
+  'text-[#34D399]',
+  'text-[#F59E0B]',
 ];
 
 /**
@@ -26,11 +26,11 @@ export default function ComparisonTable({
   renderCell,
 }: ComparisonTableProps) {
   return (
-    <div className="my-5 rounded-xl border border-[#1C2633] overflow-hidden bg-[#060A0E]">
+    <div className="my-5 rounded-xl border border-[#273449] overflow-hidden bg-[#0B1120]">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-[14px] sm:text-[15px]">
           <thead>
-            <tr className="bg-[#0B1017] border-b border-[#1C2633]">
+            <tr className="bg-[#111827] border-b border-[#273449]">
               {headers.map((head, hIdx) => {
                 const headerColor =
                   COLUMN_HEADER_ACCENTS[hIdx % COLUMN_HEADER_ACCENTS.length];
@@ -51,12 +51,12 @@ export default function ComparisonTable({
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-[#1C2633]/90">
+          <tbody className="divide-y divide-[#273449]/90">
             {rows.map((row, rIdx) => (
               <tr
                 key={rIdx}
-                className={`${rIdx % 2 === 0 ? 'bg-[#060A0E]' : 'bg-[#090E14]'
-                  } hover:bg-[#101722] transition-colors`}
+                className={`${rIdx % 2 === 0 ? 'bg-[#0B1120]' : 'bg-[#0F172A]'
+                  } hover:bg-[#172033] transition-colors`}
               >
                 {row.map((cell, cIdx) => {
                   const isNumericCell =
@@ -66,7 +66,7 @@ export default function ComparisonTable({
                   return (
                     <td
                       key={cIdx}
-                      className={`px-4 py-3 leading-[1.6] ${cIdx === 0 ? 'font-medium text-[#EEF2F6]' : 'text-[#95A2B0]'
+                      className={`px-4 py-3 leading-[1.6] ${cIdx === 0 ? 'font-medium text-[#F8FAFC]' : 'text-[#94A3B8]'
                         } ${alignments[cIdx] === 'right'
                           ? 'text-right font-mono tabular-nums'
                           : alignments[cIdx] === 'center'

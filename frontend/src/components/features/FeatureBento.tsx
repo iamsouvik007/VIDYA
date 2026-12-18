@@ -25,13 +25,13 @@ export default function FeatureBento() {
   return (
     <section
       id="features"
-      className="py-20 sm:py-28 relative bg-[#080D0E] border-t border-[rgba(150,190,185,0.13)] scroll-mt-24 overflow-hidden"
+      className="py-20 sm:py-28 relative bg-[#080B14] border-t border-[rgba(148,163,184,0.13)] scroll-mt-24 overflow-hidden"
     >
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[980px] h-[380px] pointer-events-none opacity-70"
         style={{
           background:
-            'radial-gradient(ellipse at top, rgba(32, 201, 183, 0.1) 0%, transparent 70%)',
+            'radial-gradient(ellipse at top, rgba(59, 130, 246, 0.1) 0%, transparent 70%)',
         }}
         aria-hidden="true"
       />
@@ -52,11 +52,11 @@ export default function FeatureBento() {
                 return (
                   <React.Fragment key={pillar.label}>
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.07] text-[11px] font-mono font-bold text-[#DCE6E5]">
-                      <Icon size={11} className="text-[#5EEAD4]" />
+                      <Icon size={11} className="text-[#93C5FD]" />
                       <span>{pillar.label}</span>
                     </span>
                     {idx < ECOSYSTEM_PILLARS.length - 1 && (
-                      <ArrowRight size={11} className="text-[#5EEAD4]/75 shrink-0" aria-hidden="true" />
+                      <ArrowRight size={11} className="text-[#93C5FD]/75 shrink-0" aria-hidden="true" />
                     )}
                   </React.Fragment>
                 );

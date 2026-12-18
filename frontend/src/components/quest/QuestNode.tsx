@@ -47,12 +47,12 @@ export default function QuestNode({
 
   const surfaceClasses =
     state === 'perfect'
-      ? 'bg-gradient-to-br from-[#1E293B] via-[#111C32] to-[#231F36] border-[#F4A261] text-[#FCD34D] shadow-[0_0_28px_rgba(244,162,97,0.3),0_12px_28px_rgba(0,0,0,0.45)]'
+      ? 'bg-gradient-to-br from-[#1E293B] via-[#111C32] to-[#231F36] border-[#F4A261] text-[#FCD34D] shadow-[0_0_28px_rgba(244,162,97,0.3),0_12px_28px_rgba(2,6,23,0.45)]'
       : state === 'completed'
-      ? 'bg-gradient-to-br from-[#0F292E] via-[#0F172A] to-[#080D1A] border-[#34D399] text-[#6EE7B7] shadow-[0_0_22px_rgba(52,211,153,0.22),0_10px_24px_rgba(0,0,0,0.4)]'
+      ? 'bg-gradient-to-br from-[#0F292E] via-[#0F172A] to-[#080D1A] border-[#34D399] text-[#6EE7B7] shadow-[0_0_22px_rgba(52,211,153,0.22),0_10px_24px_rgba(2,6,23,0.4)]'
       : state === 'current'
-      ? 'bg-gradient-to-br from-[#1E3A8A] via-[#111C32] to-[#1E1B4B] border-[#60A5FA] text-[#93C5FD] shadow-[0_0_32px_rgba(96,165,250,0.34),0_12px_28px_rgba(0,0,0,0.48)]'
-      : 'bg-[#0F172A] border-[rgba(148,163,184,0.2)] text-[#64748B] shadow-[0_8px_20px_rgba(0,0,0,0.32)]';
+      ? 'bg-gradient-to-br from-[#1E3A8A] via-[#111C32] to-[#1E1B4B] border-[#60A5FA] text-[#93C5FD] shadow-[0_0_32px_rgba(96,165,250,0.34),0_12px_28px_rgba(2,6,23,0.48)]'
+      : 'bg-[#0F172A] border-[rgba(148,163,184,0.2)] text-[#64748B] shadow-[0_8px_20px_rgba(2,6,23,0.32)]';
 
   const accuracy = progress?.bestAccuracy ?? 0;
   const ringRadius = 46;

@@ -28,12 +28,12 @@ function StructuredLearningPreview({ wide }: { wide?: boolean }) {
   ];
 
   return (
-    <div className="rounded-xl border border-[#2DD4BF]/30 bg-[#050E0D]/92 p-3.5 sm:p-4 shadow-[0_16px_34px_rgba(2,6,23,0.68)]">
+    <div className="rounded-xl border border-[#60A5FA]/30 bg-[#080B14]/92 p-3.5 sm:p-4 shadow-[0_16px_34px_rgba(2,6,23,0.68)]">
       <div className={wide ? 'grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch' : 'space-y-3'}>
         {/* Left: Operating Systems Curriculum List */}
         <div className={wide ? 'lg:col-span-6 space-y-2' : 'space-y-2'}>
-          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#1D3834]/85 font-mono text-[10.5px]">
-            <span className="inline-flex items-center gap-1.5 text-[#2DD4BF] font-semibold truncate">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#273449]/85 font-mono text-[10.5px]">
+            <span className="inline-flex items-center gap-1.5 text-[#60A5FA] font-semibold truncate">
               <BookOpen size={12} className="shrink-0" />
               <span className="truncate">Operating Systems · Unit 02</span>
             </span>
@@ -46,23 +46,23 @@ function StructuredLearningPreview({ wide }: { wide?: boolean }) {
                 key={item.label}
                 className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[11.5px] border transition-colors ${
                   item.active
-                    ? 'bg-[#0F2A27] border-[#2DD4BF]/55 text-[#F8FAFC] shadow-[0_0_18px_rgba(45,212,191,0.14)]'
+                    ? 'bg-[#172033] border-[#60A5FA]/55 text-[#F8FAFC] shadow-[0_0_18px_rgba(59,130,246,0.14)]'
                     : 'bg-[#081514] border-transparent text-[#94A3B8]'
                 }`}
               >
                 <span className="flex items-center gap-2 min-w-0">
                   {item.done ? (
-                    <CheckCircle2 size={12} className="text-[#2DD4BF] shrink-0" />
+                    <CheckCircle2 size={12} className="text-[#60A5FA] shrink-0" />
                   ) : (
                     <Circle
                       size={12}
-                      className={item.active ? 'text-[#5EEAD4] shrink-0' : 'text-[#475569] shrink-0'}
+                      className={item.active ? 'text-[#93C5FD] shrink-0' : 'text-[#475569] shrink-0'}
                     />
                   )}
                   <span className="truncate font-medium">{item.label}</span>
                 </span>
                 {item.active && (
-                  <span className="px-1.5 py-0.5 rounded bg-[#2DD4BF]/18 border border-[#2DD4BF]/40 font-mono text-[9.5px] text-[#5EEAD4] shrink-0">
+                  <span className="px-1.5 py-0.5 rounded bg-[#60A5FA]/18 border border-[#60A5FA]/40 font-mono text-[9.5px] text-[#93C5FD] shrink-0">
                     Active
                   </span>
                 )}
@@ -75,26 +75,26 @@ function StructuredLearningPreview({ wide }: { wide?: boolean }) {
         <div
           className={`${
             wide ? 'lg:col-span-6' : ''
-          } rounded-lg bg-[#081312] border border-[#1D3834] p-3 flex flex-col justify-between gap-3`}
+          } rounded-lg bg-[#0F172A] border border-[#273449] p-3 flex flex-col justify-between gap-3`}
         >
           <div className="space-y-2.5">
             <div className="flex items-center justify-between font-mono text-[10px]">
               <span className="text-[#94A3B8] uppercase tracking-wider">CS-301 · Lesson 11</span>
-              <span className="text-[#2DD4BF] font-semibold">Diagram + Book Mode</span>
+              <span className="text-[#60A5FA] font-semibold">Diagram + Book Mode</span>
             </div>
 
-            <div className="rounded-lg bg-[#0B1C1A] border border-[#1D3834] p-2.5 space-y-2">
+            <div className="rounded-lg bg-[#111827] border border-[#273449] p-2.5 space-y-2">
               <div className="text-[11.5px] font-medium text-[#F8FAFC]">
                 Ready Queue → Dispatch Gantt
               </div>
               <div className="grid grid-cols-4 gap-1.5 font-mono text-[9.5px] text-center">
-                <span className="py-1.5 rounded bg-[#14B8A6]/25 border border-[#2DD4BF]/35 text-[#5EEAD4]">
+                <span className="py-1.5 rounded bg-[#2563EB]/25 border border-[#60A5FA]/35 text-[#93C5FD]">
                   P1 4ms
                 </span>
-                <span className="py-1.5 rounded bg-[#2DD4BF]/30 border border-[#5EEAD4]/50 text-[#F8FAFC]">
+                <span className="py-1.5 rounded bg-[#60A5FA]/30 border border-[#93C5FD]/50 text-[#F8FAFC]">
                   P2 2ms
                 </span>
-                <span className="py-1.5 rounded bg-[#0D9488]/30 border border-[#2DD4BF]/35 text-[#5EEAD4]">
+                <span className="py-1.5 rounded bg-[#2563EB]/30 border border-[#60A5FA]/35 text-[#93C5FD]">
                   P3 3ms
                 </span>
                 <span className="py-1.5 rounded bg-[#0F172A] border border-[#334155] text-[#CBD5E1]">
@@ -107,10 +107,10 @@ function StructuredLearningPreview({ wide }: { wide?: boolean }) {
           <div className="space-y-1.5">
             <div className="flex items-center justify-between font-mono text-[10px] text-[#94A3B8]">
               <span>Unit 02 Progress</span>
-              <span className="text-[#2DD4BF] font-semibold">68%</span>
+              <span className="text-[#60A5FA] font-semibold">68%</span>
             </div>
-            <div className="h-1.5 rounded-full bg-[#0D1B19] border border-[#1D3834]/80 overflow-hidden">
-              <div className="h-full w-[68%] rounded-full bg-gradient-to-r from-[#14B8A6] to-[#5EEAD4]" />
+            <div className="h-1.5 rounded-full bg-[#111827] border border-[#273449]/80 overflow-hidden">
+              <div className="h-full w-[68%] rounded-full bg-gradient-to-r from-[#2563EB] to-[#93C5FD]" />
             </div>
           </div>
         </div>
@@ -253,7 +253,7 @@ function CodingPracticePreview() {
               <span className="text-[#475569] select-none w-3">1</span>
               <span>
                 <span className="text-[#38BDF8]">SELECT</span> unit_id,{' '}
-                <span className="text-[#5EEAD4]">AVG</span>(score)
+                <span className="text-[#93C5FD]">AVG</span>(score)
               </span>
             </div>
             <div className="flex items-baseline gap-3 whitespace-nowrap overflow-hidden">
@@ -412,14 +412,14 @@ function RoadmapBuilderPreview() {
             markerHeight="5"
             orient="auto"
           >
-            <path d="M 0 0 L 6 3 L 0 6 z" fill="#2DD4BF" />
+            <path d="M 0 0 L 6 3 L 0 6 z" fill="#60A5FA" />
           </marker>
         </defs>
 
         <path
           d="M 70 60 C 94 60, 96 28, 116 28"
           fill="none"
-          stroke="#2DD4BF"
+          stroke="#60A5FA"
           strokeWidth="1.7"
           markerEnd="url(#rm-arrow-teal)"
         />
@@ -447,15 +447,15 @@ function RoadmapBuilderPreview() {
         />
 
         {/* Completed Node */}
-        <rect x="6" y="44" width="64" height="32" rx="8" fill="#0D2224" stroke="#2DD4BF" strokeWidth="1.4" />
-        <circle cx="62" cy="52" r="2.8" fill="#2DD4BF" />
-        <text x="36" y="64" textAnchor="middle" fill="#5EEAD4" fontSize="10" fontFamily="monospace">
+        <rect x="6" y="44" width="64" height="32" rx="8" fill="#172033" stroke="#60A5FA" strokeWidth="1.4" />
+        <circle cx="62" cy="52" r="2.8" fill="#60A5FA" />
+        <text x="36" y="64" textAnchor="middle" fill="#93C5FD" fontSize="10" fontFamily="monospace">
           OS Core
         </text>
 
         {/* Completed Prereq Branch */}
-        <rect x="118" y="12" width="72" height="32" rx="8" fill="#0D2224" stroke="#14B8A6" strokeWidth="1.3" />
-        <circle cx="182" cy="20" r="2.8" fill="#2DD4BF" />
+        <rect x="118" y="12" width="72" height="32" rx="8" fill="#172033" stroke="#2563EB" strokeWidth="1.3" />
+        <circle cx="182" cy="20" r="2.8" fill="#60A5FA" />
         <text x="152" y="32" textAnchor="middle" fill="#CBD5E1" fontSize="10" fontFamily="monospace">
           IPC Sync
         </text>
@@ -616,7 +616,7 @@ function AssessmentsPreview() {
               </span>
               {isSelected &&
                 (opt.correct ? (
-                  <Check size={12} className="text-[#5EEAD4] shrink-0" />
+                  <Check size={12} className="text-[#93C5FD] shrink-0" />
                 ) : (
                   <XCircle size={12} className="text-[#E879F9] shrink-0" />
                 ))}
@@ -626,7 +626,7 @@ function AssessmentsPreview() {
       </div>
 
       <div className="flex items-center justify-between font-mono text-[9.5px] pt-0.5">
-        <span className={picked.correct ? 'text-[#5EEAD4]' : 'text-[#F0ABFC]'}>
+        <span className={picked.correct ? 'text-[#93C5FD]' : 'text-[#F0ABFC]'}>
           {picked.correct ? 'Correct · Explanation ready' : 'Hint: Try FIFO order'}
         </span>
         <span className="text-[#64748B]">Interactive</span>
@@ -643,29 +643,29 @@ function ProjectsPreview() {
   ];
 
   return (
-    <div className="rounded-xl border border-[#5EEAD4]/28 bg-[#071212]/95 p-3.5 space-y-3 shadow-[0_16px_32px_rgba(2,6,23,0.68)]">
+    <div className="rounded-xl border border-[#34D399]/28 bg-[#0B1120]/95 p-3.5 space-y-3 shadow-[0_16px_32px_rgba(2,6,23,0.68)]">
       <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
-        <span className="inline-flex items-center gap-1.5 text-[#5EEAD4] font-semibold truncate">
+        <span className="inline-flex items-center gap-1.5 text-[#34D399] font-semibold truncate">
           <FileCode2 size={12} className="shrink-0" />
           <span className="truncate">Custom UNIX Shell Build</span>
         </span>
-        <span className="px-2 py-0.5 rounded bg-[#0F2623] border border-[#1D3834] text-[#CBD5E1] shrink-0">
+        <span className="px-2 py-0.5 rounded bg-[#0F2420] border border-[#273449] text-[#CBD5E1] shrink-0">
           Milestone 2 / 4
         </span>
       </div>
 
-      <div className="h-1.5 rounded-full bg-[#0D1B19] border border-[#1D3834]/80 overflow-hidden">
-        <div className="h-full w-1/2 rounded-full bg-gradient-to-r from-[#14B8A6] via-[#22D3EE] to-[#5EEAD4]" />
+      <div className="h-1.5 rounded-full bg-[#111827] border border-[#273449]/80 overflow-hidden">
+        <div className="h-full w-1/2 rounded-full bg-gradient-to-r from-[#22C55E] via-[#22D3EE] to-[#34D399]" />
       </div>
 
       <div className="space-y-1.5">
         {tasks.map((task) => (
           <div
             key={task.label}
-            className="flex items-center gap-2 rounded-lg bg-[#081716] border border-[#1D3834]/80 px-2.5 py-1.5 text-[11.5px]"
+            className="flex items-center gap-2 rounded-lg bg-[#0F172A] border border-[#273449]/80 px-2.5 py-1.5 text-[11.5px]"
           >
             {task.done ? (
-              <CheckCircle2 size={12} className="text-[#5EEAD4] shrink-0" />
+              <CheckCircle2 size={12} className="text-[#34D399] shrink-0" />
             ) : (
               <Circle size={12} className="text-[#22D3EE]/70 shrink-0" />
             )}
@@ -681,7 +681,7 @@ function ProjectsPreview() {
           {['C', 'POSIX', 'Linux'].map((tag) => (
             <span
               key={tag}
-              className="px-2 py-0.5 rounded bg-[#0D1B19] border border-[#1D3834]"
+              className="px-2 py-0.5 rounded bg-[#111827] border border-[#273449]"
             >
               {tag}
             </span>

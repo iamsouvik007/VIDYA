@@ -36,11 +36,11 @@ function StageProductPreview({ stage }: { stage: WorkflowStageItem }) {
         return (
           <div className="space-y-3">
             <div className="flex items-center justify-between text-[11px] font-mono">
-              <span className="inline-flex items-center gap-1.5 text-[#5EEAD4] font-semibold">
+              <span className="inline-flex items-center gap-1.5 text-[#93C5FD] font-semibold">
                 <Compass size={12} />
                 <span>Operating Systems · CS-301</span>
               </span>
-              <span className="px-2 py-0.5 rounded-full bg-[#102523] border border-[#14B8A6]/35 text-[#5EEAD4] text-[10px]">
+              <span className="px-2 py-0.5 rounded-full bg-[#172033] border border-[#2563EB]/35 text-[#93C5FD] text-[10px]">
                 Active · 6 Units
               </span>
             </div>
@@ -55,12 +55,12 @@ function StageProductPreview({ stage }: { stage: WorkflowStageItem }) {
                 <div
                   key={node.label}
                   className={`rounded-lg px-2.5 py-2 border ${idx === 1
-                    ? 'bg-[#102523] border-[#2DD4BF]/50 text-[#F8FAFC]'
-                    : 'bg-[#071112] border-[#1D3834]/80 text-[#CBD5E1]'
+                    ? 'bg-[#172033] border-[#60A5FA]/50 text-[#F8FAFC]'
+                    : 'bg-[#071112] border-[#273449]/80 text-[#CBD5E1]'
                     }`}
                 >
                   <div className="truncate font-medium">{node.label}</div>
-                  <div className="text-[9.5px] mt-0.5 text-[#5EEAD4]">{node.state}</div>
+                  <div className="text-[9.5px] mt-0.5 text-[#93C5FD]">{node.state}</div>
                 </div>
               ))}
             </div>
@@ -75,29 +75,29 @@ function StageProductPreview({ stage }: { stage: WorkflowStageItem }) {
         return (
           <div className="space-y-3">
             <div className="flex items-center justify-between text-[11px] font-mono">
-              <span className="inline-flex items-center gap-1.5 text-[#5EEAD4] font-semibold">
+              <span className="inline-flex items-center gap-1.5 text-[#93C5FD] font-semibold">
                 <BookOpen size={12} />
                 <span>Unit 02 · Lesson 11: SJF &amp; SRTF</span>
               </span>
               <span className="text-[#94A3B8] text-[10px]">Theory + Book Mode</span>
             </div>
 
-            <div className="rounded-lg bg-[#071112] border border-[#1D3834] p-2.5 space-y-2">
+            <div className="rounded-lg bg-[#071112] border border-[#273449] p-2.5 space-y-2">
               <div className="flex items-center justify-between text-[10px] font-mono text-[#94A3B8]">
                 <span>Inline Gantt Diagram</span>
-                <span className="text-[#2DD4BF]">Preemptive Trace</span>
+                <span className="text-[#60A5FA]">Preemptive Trace</span>
               </div>
               <div className="grid grid-cols-4 gap-1.5 font-mono text-[10px] text-center">
-                <div className="py-1.5 rounded bg-[#0D9488]/30 border border-[#14B8A6]/45 text-[#F8FAFC]">
+                <div className="py-1.5 rounded bg-[#2563EB]/30 border border-[#2563EB]/45 text-[#F8FAFC]">
                   P1 · 0–2ms
                 </div>
-                <div className="py-1.5 rounded bg-[#14B8A6]/35 border border-[#2DD4BF]/55 text-[#F8FAFC]">
+                <div className="py-1.5 rounded bg-[#2563EB]/35 border border-[#60A5FA]/55 text-[#F8FAFC]">
                   P2 · 2–6ms
                 </div>
-                <div className="py-1.5 rounded bg-[#0D9488]/25 border border-[#14B8A6]/35 text-[#CBD5E1]">
+                <div className="py-1.5 rounded bg-[#2563EB]/25 border border-[#2563EB]/35 text-[#CBD5E1]">
                   P1 · 6–9ms
                 </div>
-                <div className="py-1.5 rounded bg-[#102523] border border-[#1D3834] text-[#94A3B8]">
+                <div className="py-1.5 rounded bg-[#172033] border border-[#273449] text-[#94A3B8]">
                   P3 · 9–12ms
                 </div>
               </div>
@@ -124,7 +124,7 @@ function StageProductPreview({ stage }: { stage: WorkflowStageItem }) {
               <div className="rounded-lg bg-[#071115] border border-[#22D3EE]/35 p-2.5 space-y-1.5">
                 <div className="flex items-center justify-between text-[9.5px]">
                   <span className="text-[#67E8F9] font-semibold">OS Scheduler Lab</span>
-                  <span className="text-[#5EEAD4]">Live</span>
+                  <span className="text-[#93C5FD]">Live</span>
                 </div>
                 <div className="text-[#F8FAFC]">Queue: P1 → P3 → P2</div>
                 <div className="text-[9.5px] text-[#94A3B8]">Avg Turnaround: 6.4 ms</div>
@@ -162,9 +162,9 @@ function StageProductPreview({ stage }: { stage: WorkflowStageItem }) {
               <div className="text-[11.5px] font-medium text-[#F8FAFC]">
                 Which page replacement policy exhibits Belady&apos;s Anomaly?
               </div>
-              <div className="flex items-center justify-between rounded-md bg-[#102523] border border-[#2DD4BF]/45 px-2.5 py-1.5 text-[11px] text-[#F8FAFC]">
+              <div className="flex items-center justify-between rounded-md bg-[#172033] border border-[#60A5FA]/45 px-2.5 py-1.5 text-[11px] text-[#F8FAFC]">
                 <span>B. FIFO Page Replacement</span>
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#5EEAD4]">
+                <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#93C5FD]">
                   <CheckCircle2 size={11} />
                   <span>Verified</span>
                 </span>
@@ -195,8 +195,8 @@ function StageProductPreview({ stage }: { stage: WorkflowStageItem }) {
                 <div className="text-[9.5px] text-[#94A3B8]">Flashcards + Lesson Notes</div>
               </div>
 
-              <div className="rounded-lg bg-[#0B1717] border border-[#14B8A6]/35 p-2.5 space-y-1">
-                <div className="text-[9.5px] text-[#5EEAD4]">Recommended Next</div>
+              <div className="rounded-lg bg-[#0B1717] border border-[#2563EB]/35 p-2.5 space-y-1">
+                <div className="text-[9.5px] text-[#93C5FD]">Recommended Next</div>
                 <div className="text-[#F8FAFC] font-semibold">Unit 05 · Lesson 08</div>
                 <div className="text-[9.5px] text-[#94A3B8]">Closes gap before Unit 06</div>
               </div>
@@ -249,7 +249,7 @@ export default function WorkflowDetailPanel({
       id={`workflow-panel-${activeStage.id}`}
       role="tabpanel"
       aria-labelledby={`workflow-tab-${activeStage.id}`}
-      className="border-t border-[#1D3834]/80 bg-[#060E12]/85 p-6 sm:p-8 lg:p-9 relative"
+      className="border-t border-[#273449]/80 bg-[#060E12]/85 p-6 sm:p-8 lg:p-9 relative"
     >
       {/* Subtle Top Accent Hairline Synchronized with Active Stage */}
       <div
@@ -297,7 +297,7 @@ export default function WorkflowDetailPanel({
               </p>
 
               {/* Explicit Expected Outcome Callout */}
-              <div className="rounded-xl bg-[#0A1718]/90 border border-[#1D3834] px-4 py-3 text-xs sm:text-[13.5px] text-[#F8FAFC]">
+              <div className="rounded-xl bg-[#0A1718]/90 border border-[#273449] px-4 py-3 text-xs sm:text-[13.5px] text-[#F8FAFC]">
                 <span className="font-mono font-semibold mr-2" style={{ color: theme.textColor }}>
                   Outcome:
                 </span>
@@ -318,8 +318,8 @@ export default function WorkflowDetailPanel({
                     onClick={() => onSelectStage(idx)}
                     aria-label={`Select Stage ${s.num}: ${s.title}`}
                     className={`px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold border transition-colors cursor-pointer ${selected
-                      ? 'text-[#050C0C]'
-                      : 'bg-[#091416] border-[#1D3834] text-[#94A3B8] hover:text-[#F8FAFC]'
+                      ? 'text-[#080B14]'
+                      : 'bg-[#0F172A] border-[#273449] text-[#94A3B8] hover:text-[#F8FAFC]'
                       }`}
                     style={
                       selected
@@ -341,7 +341,7 @@ export default function WorkflowDetailPanel({
                 <button
                   type="button"
                   onClick={onToggleAutoPlay}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#091416] hover:bg-[#102523] border border-[#1D3834] text-[11px] font-mono text-[#CBD5E1] hover:text-[#F8FAFC] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F172A] hover:bg-[#172033] border border-[#273449] text-[11px] font-mono text-[#CBD5E1] hover:text-[#F8FAFC] transition-colors cursor-pointer"
                   aria-label={isAutoPlaying ? 'Pause workflow tour' : 'Play workflow tour'}
                 >
                   {isAutoPlaying ? <Pause size={12} /> : <Play size={12} />}
@@ -353,7 +353,7 @@ export default function WorkflowDetailPanel({
                 type="button"
                 onClick={() => onSelectStage((activeIdx - 1 + stages.length) % stages.length)}
                 aria-label="Previous workflow stage"
-                className="w-8 h-8 rounded-lg bg-[#091416] hover:bg-[#102523] border border-[#1D3834] text-[#94A3B8] hover:text-[#F8FAFC] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-[#0F172A] hover:bg-[#172033] border border-[#273449] text-[#94A3B8] hover:text-[#F8FAFC] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ArrowLeft size={14} />
               </button>
@@ -362,7 +362,7 @@ export default function WorkflowDetailPanel({
                 type="button"
                 onClick={() => onSelectStage((activeIdx + 1) % stages.length)}
                 aria-label="Next workflow stage"
-                className="w-8 h-8 rounded-lg bg-[#102523] hover:brightness-110 border text-[#F8FAFC] flex items-center justify-center transition-all cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-[#172033] hover:brightness-110 border text-[#F8FAFC] flex items-center justify-center transition-all cursor-pointer"
                 style={{ borderColor: theme.borderColor }}
               >
                 <ArrowRight size={14} />

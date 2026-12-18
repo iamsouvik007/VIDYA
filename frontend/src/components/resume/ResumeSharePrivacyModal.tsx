@@ -33,16 +33,16 @@ export default function ResumeSharePrivacyModal({
       aria-label="Resume Privacy and Sharing"
     >
       <div
-        className="fixed inset-0 bg-[#04070F]/82 backdrop-blur-xs"
+        className="fixed inset-0 bg-[#080B14]/82 backdrop-blur-xs"
         onClick={onClose}
       />
-      <div className="relative z-10 w-full max-w-lg rounded-2xl border border-[#1C2633] bg-[#0B1017] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.75)] space-y-5">
+      <div className="relative z-10 w-full max-w-lg rounded-2xl border border-[#273449] bg-[#111827] p-6 shadow-[0_24px_60px_rgba(2,6,23,0.75)] space-y-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#6FB2AE]">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#60A5FA]">
               Privacy &amp; Sharing
             </span>
-            <h3 className="mt-1 font-display text-lg font-semibold text-[#EEF2F6]">
+            <h3 className="mt-1 font-display text-lg font-semibold text-[#F8FAFC]">
               {resume.name}
             </h3>
           </div>
@@ -50,7 +50,7 @@ export default function ResumeSharePrivacyModal({
             type="button"
             onClick={onClose}
             aria-label="Close privacy settings"
-            className="p-1.5 rounded-lg text-[#6C7A89] hover:text-[#EEF2F6] hover:bg-[#151E2C] cursor-pointer"
+            className="p-1.5 rounded-lg text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#1E293B] cursor-pointer"
           >
             <X size={16} />
           </button>
@@ -62,15 +62,15 @@ export default function ResumeSharePrivacyModal({
             onClick={() => handleApply('private')}
             className={`rounded-xl border p-4 text-left transition-colors cursor-pointer ${
               selected === 'private'
-                ? 'border-[#6FB2AE]/55 bg-[#0C1D24]'
-                : 'border-[#1C2633] bg-[#060A0E] hover:border-[#273545]'
+                ? 'border-[#60A5FA]/55 bg-[#142442]'
+                : 'border-[#273449] bg-[#0B1120] hover:border-[#334155]'
             }`}
           >
             <div className="flex items-center gap-2">
-              <Lock size={15} className={selected === 'private' ? 'text-[#8CC8C4]' : 'text-[#6C7A89]'} />
-              <span className="font-display text-sm font-semibold text-[#EEF2F6]">Private</span>
+              <Lock size={15} className={selected === 'private' ? 'text-[#93C5FD]' : 'text-[#94A3B8]'} />
+              <span className="font-display text-sm font-semibold text-[#F8FAFC]">Private</span>
             </div>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#95A2B0]">
+            <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#94A3B8]">
               Stored locally only. Blocked from any public share URL route.
             </p>
           </button>
@@ -80,37 +80,37 @@ export default function ResumeSharePrivacyModal({
             onClick={() => handleApply('public')}
             className={`rounded-xl border p-4 text-left transition-colors cursor-pointer ${
               selected === 'public'
-                ? 'border-[#6D98BC]/55 bg-[#0E1722]'
-                : 'border-[#1C2633] bg-[#060A0E] hover:border-[#273545]'
+                ? 'border-[#60A5FA]/55 bg-[#0E1722]'
+                : 'border-[#273449] bg-[#0B1120] hover:border-[#334155]'
             }`}
           >
             <div className="flex items-center gap-2">
-              <Globe size={15} className={selected === 'public' ? 'text-[#96B9D6]' : 'text-[#6C7A89]'} />
-              <span className="font-display text-sm font-semibold text-[#EEF2F6]">
+              <Globe size={15} className={selected === 'public' ? 'text-[#93C5FD]' : 'text-[#94A3B8]'} />
+              <span className="font-display text-sm font-semibold text-[#F8FAFC]">
                 Public (Pending Sync)
               </span>
             </div>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#95A2B0]">
+            <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#94A3B8]">
               Preference saved now. Live public links activate once server storage is connected.
             </p>
           </button>
         </div>
 
         {!backendReady && (
-          <div className="rounded-xl border border-[#CCA068]/36 bg-[#141210] p-4 flex items-start gap-2.5 text-xs leading-relaxed text-[#CBD3DC]">
-            <ShieldAlert size={16} className="text-[#CCA068] shrink-0 mt-0.5" />
+          <div className="rounded-xl border border-[#F59E0B]/36 bg-[#141210] p-4 flex items-start gap-2.5 text-xs leading-relaxed text-[#CBD5E1]">
+            <ShieldAlert size={16} className="text-[#F59E0B] shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <div className="font-semibold text-[#DDB788]">
+              <div className="font-semibold text-[#FCD34D]">
                 Server-side storage is not configured yet
               </div>
-              <p className="text-[#95A2B0]">
-                Your resumes currently live inside this browser&rsquo;s IndexedDB. VIDYA does not generate fake shareable URLs. Once a persistent backend API is added under <code className="font-mono text-[#CBD3DC]">backend/</code>, public read-only links with revocation will activate automatically for resumes marked Public.
+              <p className="text-[#94A3B8]">
+                Your resumes currently live inside this browser&rsquo;s IndexedDB. VIDYA does not generate fake shareable URLs. Once a persistent backend API is added under <code className="font-mono text-[#CBD5E1]">backend/</code>, public read-only links with revocation will activate automatically for resumes marked Public.
               </p>
             </div>
           </div>
         )}
 
-        <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#1C2633]">
+        <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#273449]">
           <button
             type="button"
             onClick={onClose}

@@ -42,7 +42,7 @@ export default function StepProjects({ entries, onChange }: StepProjectsProps) {
   };
 
   const inputCls =
-    'w-full h-9 rounded-lg border border-[#1C2633] bg-[#060A0E] px-3 text-xs text-[#EEF2F6] placeholder-[#4E5A68] focus:border-[#6FB2AE] focus:outline-none';
+    'w-full h-9 rounded-lg border border-[#273449] bg-[#0B1120] px-3 text-xs text-[#F8FAFC] placeholder-[#64748B] focus:border-[#60A5FA] focus:outline-none';
 
   return (
     <div className="space-y-4">
@@ -56,9 +56,9 @@ export default function StepProjects({ entries, onChange }: StepProjectsProps) {
       </button>
 
       {entries.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-[#273545] bg-[#0B1017] p-6 text-center space-y-2">
-          <p className="text-xs font-medium text-[#CBD3DC]">No projects added yet</p>
-          <p className="text-[11.5px] text-[#6C7A89]">
+        <div className="rounded-xl border border-dashed border-[#334155] bg-[#111827] p-6 text-center space-y-2">
+          <p className="text-xs font-medium text-[#CBD5E1]">No projects added yet</p>
+          <p className="text-[11.5px] text-[#94A3B8]">
             Highlight personal, hackathon, academic, or open-source builds with stack and links.
           </p>
         </div>
@@ -67,10 +67,10 @@ export default function StepProjects({ entries, onChange }: StepProjectsProps) {
           {entries.map((prj, idx) => (
             <div
               key={prj.id}
-              className="rounded-xl border border-[#1C2633] bg-[#0B1017] p-4 space-y-3"
+              className="rounded-xl border border-[#273449] bg-[#111827] p-4 space-y-3"
             >
-              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#1C2633]">
-                <span className="font-mono text-[10.5px] uppercase tracking-wider text-[#9687DC] font-semibold">
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#273449]">
+                <span className="font-mono text-[10.5px] uppercase tracking-wider text-[#8B5CF6] font-semibold">
                   Project #{idx + 1}{prj.name ? ` · ${prj.name}` : ''}
                 </span>
                 <div className="flex items-center gap-1">
@@ -79,7 +79,7 @@ export default function StepProjects({ entries, onChange }: StepProjectsProps) {
                     disabled={idx === 0}
                     onClick={() => onChange(moveArrayItem(entries, idx, idx - 1))}
                     aria-label="Move project up"
-                    className="p-1 rounded border border-[#1C2633] text-[#6C7A89] hover:text-[#EEF2F6] disabled:opacity-30 cursor-pointer"
+                    className="p-1 rounded border border-[#273449] text-[#94A3B8] hover:text-[#F8FAFC] disabled:opacity-30 cursor-pointer"
                   >
                     <ArrowUp size={12} />
                   </button>
@@ -88,7 +88,7 @@ export default function StepProjects({ entries, onChange }: StepProjectsProps) {
                     disabled={idx === entries.length - 1}
                     onClick={() => onChange(moveArrayItem(entries, idx, idx + 1))}
                     aria-label="Move project down"
-                    className="p-1 rounded border border-[#1C2633] text-[#6C7A89] hover:text-[#EEF2F6] disabled:opacity-30 cursor-pointer"
+                    className="p-1 rounded border border-[#273449] text-[#94A3B8] hover:text-[#F8FAFC] disabled:opacity-30 cursor-pointer"
                   >
                     <ArrowDown size={12} />
                   </button>
@@ -96,7 +96,7 @@ export default function StepProjects({ entries, onChange }: StepProjectsProps) {
                     type="button"
                     onClick={() => removeEntry(prj.id)}
                     aria-label="Delete project entry"
-                    className="p-1 rounded border border-[#1C2633] text-[#6C7A89] hover:border-[#C07A8E]/45 hover:text-[#D89FB0] cursor-pointer"
+                    className="p-1 rounded border border-[#273449] text-[#94A3B8] hover:border-[#F87171]/45 hover:text-[#FCA5A5] cursor-pointer"
                   >
                     <Trash2 size={12} />
                   </button>
@@ -105,7 +105,7 @@ export default function StepProjects({ entries, onChange }: StepProjectsProps) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-[11px] text-[#95A2B0]">Project Name</label>
+                  <label className="text-[11px] text-[#94A3B8]">Project Name</label>
                   <input
                     type="text"
                     value={prj.name}
@@ -115,7 +115,7 @@ export default function StepProjects({ entries, onChange }: StepProjectsProps) {
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] text-[#95A2B0]">Category / Type</label>
+                  <label className="text-[11px] text-[#94A3B8]">Category / Type</label>
                   <input
                     type="text"
                     value={prj.category}
@@ -127,31 +127,31 @@ export default function StepProjects({ entries, onChange }: StepProjectsProps) {
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] text-[#95A2B0]">Description</label>
+                <label className="text-[11px] text-[#94A3B8]">Description</label>
                 <textarea
                   rows={3}
                   value={prj.description}
                   onChange={(e) => updateEntry(prj.id, { description: e.target.value })}
                   placeholder="Describe the problem solved, architecture, and measurable outcome..."
-                  className="w-full rounded-lg border border-[#1C2633] bg-[#060A0E] p-2.5 text-xs leading-relaxed text-[#EEF2F6] placeholder-[#4E5A68] focus:border-[#6FB2AE] focus:outline-none"
+                  className="w-full rounded-lg border border-[#273449] bg-[#0B1120] p-2.5 text-xs leading-relaxed text-[#F8FAFC] placeholder-[#64748B] focus:border-[#60A5FA] focus:outline-none"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-[11px] text-[#95A2B0]">Technologies Used</label>
+                <label className="text-[11px] text-[#94A3B8]">Technologies Used</label>
                 {prj.technologies.length > 0 && (
                   <div className="flex flex-wrap gap-1.5">
                     {prj.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="inline-flex items-center gap-1 rounded-md border border-[#9687DC]/32 bg-[#141323] px-2 py-0.5 text-[11px] font-mono text-[#B8ADEA]"
+                        className="inline-flex items-center gap-1 rounded-md border border-[#8B5CF6]/32 bg-[#141323] px-2 py-0.5 text-[11px] font-mono text-[#C4B5FD]"
                       >
                         <span>{tech}</span>
                         <button
                           type="button"
                           onClick={() => removeTech(prj.id, tech)}
                           aria-label={`Remove ${tech}`}
-                          className="text-[#6C7A89] hover:text-[#D89FB0] cursor-pointer"
+                          className="text-[#94A3B8] hover:text-[#FCA5A5] cursor-pointer"
                         >
                           <X size={11} />
                         </button>
@@ -178,7 +178,7 @@ export default function StepProjects({ entries, onChange }: StepProjectsProps) {
                   <button
                     type="button"
                     onClick={() => addTech(prj.id)}
-                    className="h-9 px-3 rounded-lg border border-[#273545] bg-[#101722] text-xs font-medium text-[#EEF2F6] hover:border-[#6FB2AE]/55 shrink-0 cursor-pointer"
+                    className="h-9 px-3 rounded-lg border border-[#334155] bg-[#172033] text-xs font-medium text-[#F8FAFC] hover:border-[#60A5FA]/55 shrink-0 cursor-pointer"
                   >
                     Add
                   </button>
@@ -187,7 +187,7 @@ export default function StepProjects({ entries, onChange }: StepProjectsProps) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-[11px] text-[#95A2B0]">Live URL (optional)</label>
+                  <label className="text-[11px] text-[#94A3B8]">Live URL (optional)</label>
                   <input
                     type="url"
                     value={prj.projectUrl}
@@ -197,7 +197,7 @@ export default function StepProjects({ entries, onChange }: StepProjectsProps) {
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] text-[#95A2B0]">GitHub Link (optional)</label>
+                  <label className="text-[11px] text-[#94A3B8]">GitHub Link (optional)</label>
                   <input
                     type="url"
                     value={prj.githubUrl}

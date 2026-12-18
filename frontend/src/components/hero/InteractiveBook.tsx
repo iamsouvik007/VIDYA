@@ -38,7 +38,7 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
         className="absolute -inset-8 sm:-inset-12 rounded-full pointer-events-none -z-10 blur-3xl opacity-80"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(32, 201, 183, 0.22) 0%, rgba(13, 148, 136, 0.08) 50%, transparent 75%)',
+            'radial-gradient(ellipse at center, rgba(59, 130, 246, 0.22) 0%, rgba(37, 99, 235, 0.08) 50%, transparent 75%)',
         }}
         aria-hidden="true"
       />
@@ -60,12 +60,12 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
             transformStyle: 'preserve-3d',
             transform: 'rotateX(13deg)',
             boxShadow:
-              '0 32px 75px -15px rgba(0, 0, 0, 0.95), 0 0 35px rgba(32, 201, 183, 0.16)',
+              '0 32px 75px -15px rgba(0, 0, 0, 0.95), 0 0 35px rgba(59, 130, 246, 0.16)',
           }}
         >
           {/* Outer Hardcover Backing */}
           <div
-            className="absolute -inset-2.5 sm:-inset-3.5 rounded-2xl bg-[#080E10] border border-[rgba(150,190,185,0.18)] -z-10"
+            className="absolute -inset-2.5 sm:-inset-3.5 rounded-2xl bg-[#080E10] border border-[rgba(148,163,184,0.18)] -z-10"
             style={{
               boxShadow:
                 'inset 0 1px 2px rgba(255, 255, 255, 0.12), 0 24px 52px rgba(0, 0, 0, 0.92)',
@@ -93,17 +93,17 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
           >
             <div className="pt-3 sm:pt-4 px-4 sm:px-6 flex items-center justify-between text-[8px] sm:text-[9px] font-mono tracking-widest text-[#5C5570] uppercase font-semibold">
               <span className="flex items-center gap-1.5">
-                <Cpu size={10} className="text-[#0D9488]" />
+                <Cpu size={10} className="text-[#2563EB]" />
                 Vidya // OS Core
               </span>
               <span>Vol. 01</span>
             </div>
 
-            <div className="absolute left-6 sm:left-9 top-8 bottom-5 w-px bg-[rgba(13,148,136,0.30)]" />
+            <div className="absolute left-6 sm:left-9 top-8 bottom-5 w-px bg-[rgba(37,99,235,0.30)]" />
 
             <div className="pt-2 sm:pt-3.5 px-8 sm:px-11 space-y-3 sm:space-y-4">
               {[...Array(6)].map((_, i) => (
-                <div key={i} className="h-px bg-[rgba(13,148,136,0.14)] w-full" />
+                <div key={i} className="h-px bg-[rgba(37,99,235,0.14)] w-full" />
               ))}
             </div>
 
@@ -116,15 +116,15 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
               </p>
 
               <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[8.5px] sm:text-[9px] font-mono text-[#243538]">
-                <span className="px-1.5 py-0.5 rounded bg-[#0D9488]/15 text-[#0F766E] font-bold border border-[#0D9488]/30">
+                <span className="px-1.5 py-0.5 rounded bg-[#2563EB]/15 text-[#1D4ED8] font-bold border border-[#2563EB]/30">
                   PCB States
                 </span>
-                <ArrowRight size={9} className="text-[#0D9488] shrink-0" />
-                <span className="px-1.5 py-0.5 rounded bg-[#0D9488]/15 text-[#0F766E] font-bold border border-[#0D9488]/30">
+                <ArrowRight size={9} className="text-[#2563EB] shrink-0" />
+                <span className="px-1.5 py-0.5 rounded bg-[#2563EB]/15 text-[#1D4ED8] font-bold border border-[#2563EB]/30">
                   Context Switch
                 </span>
-                <ArrowRight size={9} className="text-[#0D9488] shrink-0" />
-                <span className="px-1.5 py-0.5 rounded bg-[#0D9488]/15 text-[#0F766E] font-bold border border-[#0D9488]/30">
+                <ArrowRight size={9} className="text-[#2563EB] shrink-0" />
+                <span className="px-1.5 py-0.5 rounded bg-[#2563EB]/15 text-[#1D4ED8] font-bold border border-[#2563EB]/30">
                   O(1) Dispatcher
                 </span>
               </div>
@@ -146,13 +146,13 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
             }}
           >
             <div className="pt-3 sm:pt-4 px-4 sm:px-6 flex items-center justify-between text-[8px] sm:text-[9px] font-mono tracking-widest text-[#5C5570] uppercase font-semibold">
-              <span className="text-[#0D9488] font-bold">Career Readiness</span>
+              <span className="text-[#2563EB] font-bold">Career Readiness</span>
               <span>Pg. 06</span>
             </div>
 
             <div className="pt-2 sm:pt-3.5 px-6 sm:px-8 space-y-3 sm:space-y-4">
               {[...Array(6)].map((_, i) => (
-                <div key={i} className="h-px bg-[rgba(13,148,136,0.14)] w-full" />
+                <div key={i} className="h-px bg-[rgba(37,99,235,0.14)] w-full" />
               ))}
             </div>
 
@@ -167,10 +167,10 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
               <div className="mt-2.5 space-y-1.5">
                 <div className="flex items-center justify-between text-[9px] font-mono text-[#38484B]">
                   <span>Algorithmic & System Mastery</span>
-                  <span className="font-bold text-[#0D9488]">100%</span>
+                  <span className="font-bold text-[#2563EB]">100%</span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-[#141A1B]/15 overflow-hidden">
-                  <div className="h-full w-full rounded-full bg-gradient-to-r from-[#0D9488] to-[#20C9B7]" />
+                  <div className="h-full w-full rounded-full bg-gradient-to-r from-[#2563EB] to-[#3B82F6]" />
                 </div>
               </div>
             </div>
@@ -204,13 +204,13 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
               }}
             >
               <div className="pt-3 sm:pt-4 px-4 sm:px-6 flex items-center justify-between text-[8px] sm:text-[9px] font-mono tracking-widest text-[#5C5570] uppercase font-semibold">
-                <span className="text-[#0D9488] font-bold">JavaScript & Systems</span>
+                <span className="text-[#2563EB] font-bold">JavaScript & Systems</span>
                 <span>Pg. 04</span>
               </div>
 
               <div className="pt-2 sm:pt-3.5 px-6 sm:px-8 space-y-3 sm:space-y-4">
                 {[...Array(6)].map((_, i) => (
-                  <div key={i} className="h-px bg-[rgba(13,148,136,0.14)] w-full" />
+                  <div key={i} className="h-px bg-[rgba(37,99,235,0.14)] w-full" />
                 ))}
               </div>
 
@@ -223,11 +223,11 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
                 </p>
 
                 <div className="mt-2 flex items-center gap-1.5 text-[8.5px] font-mono text-[#243538]">
-                  <span className="px-1.5 py-0.5 rounded bg-[#0D9488]/15 text-[#0F766E] font-bold border border-[#0D9488]/30">
+                  <span className="px-1.5 py-0.5 rounded bg-[#2563EB]/15 text-[#1D4ED8] font-bold border border-[#2563EB]/30">
                     Event Loop
                   </span>
                   <span className="inline-flex items-center gap-1 text-[#5C5570]">
-                    <Zap size={9} className="text-[#0D9488]" /> Non-blocking I/O
+                    <Zap size={9} className="text-[#2563EB]" /> Non-blocking I/O
                   </span>
                 </div>
               </div>
@@ -249,15 +249,15 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
               }}
             >
               <div className="pt-3 sm:pt-4 px-4 sm:px-6 flex items-center justify-between text-[8px] sm:text-[9px] font-mono tracking-widest text-[#5C5570] uppercase font-semibold">
-                <span className="text-[#0D9488] font-bold">Interview Mastery</span>
+                <span className="text-[#2563EB] font-bold">Interview Mastery</span>
                 <span>Pg. 05</span>
               </div>
 
-              <div className="absolute left-6 sm:left-9 top-8 bottom-5 w-px bg-[rgba(13,148,136,0.30)]" />
+              <div className="absolute left-6 sm:left-9 top-8 bottom-5 w-px bg-[rgba(37,99,235,0.30)]" />
 
               <div className="pt-2 sm:pt-3.5 px-8 sm:px-11 space-y-3 sm:space-y-4">
                 {[...Array(6)].map((_, i) => (
-                  <div key={i} className="h-px bg-[rgba(13,148,136,0.14)] w-full" />
+                  <div key={i} className="h-px bg-[rgba(37,99,235,0.14)] w-full" />
                 ))}
               </div>
 
@@ -271,11 +271,11 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
 
                 <div className="mt-2 space-y-1 text-[9.5px] font-mono text-[#243538]">
                   <div className="flex items-center gap-1.5">
-                    <CheckCircle2 size={10} className="text-[#0D9488] shrink-0" />
+                    <CheckCircle2 size={10} className="text-[#2563EB] shrink-0" />
                     <span>First-Principles Decomposition</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <CheckCircle2 size={10} className="text-[#0D9488] shrink-0" />
+                    <CheckCircle2 size={10} className="text-[#2563EB] shrink-0" />
                     <span>CAP Theorem Trade-Offs</span>
                   </div>
                 </div>
@@ -311,8 +311,8 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
               }}
             >
               <div className="pt-3 sm:pt-4 px-4 sm:px-6 flex items-center justify-between text-[8px] sm:text-[9px] font-mono tracking-widest text-[#5C5570] uppercase font-semibold">
-                <span className="text-[#0D9488] font-bold">DSA & Complexity</span>
-                <span className="inline-flex items-center gap-0.5 text-[#0D9488] font-bold">
+                <span className="text-[#2563EB] font-bold">DSA & Complexity</span>
+                <span className="inline-flex items-center gap-0.5 text-[#2563EB] font-bold">
                   <span>Pg. 02</span>
                   <ChevronRight size={9} />
                 </span>
@@ -320,7 +320,7 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
 
               <div className="pt-2 sm:pt-3.5 px-6 sm:px-8 space-y-3 sm:space-y-4">
                 {[...Array(6)].map((_, i) => (
-                  <div key={i} className="h-px bg-[rgba(13,148,136,0.14)] w-full" />
+                  <div key={i} className="h-px bg-[rgba(37,99,235,0.14)] w-full" />
                 ))}
               </div>
 
@@ -335,18 +335,18 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
                 <svg className="w-28 sm:w-34 h-2 mt-1" viewBox="0 0 120 8" fill="none" aria-hidden="true">
                   <path
                     d="M2 4C35 2 85 6 118 3"
-                    stroke="#20C9B7"
+                    stroke="#3B82F6"
                     strokeWidth="2.4"
                     strokeLinecap="round"
                   />
                 </svg>
 
                 <div className="mt-2 flex items-center gap-1.5 text-[8.5px] font-mono text-[#243538]">
-                  <span className="px-1.5 py-0.5 rounded bg-[#0D9488]/15 text-[#0F766E] font-bold border border-[#0D9488]/30">
+                  <span className="px-1.5 py-0.5 rounded bg-[#2563EB]/15 text-[#1D4ED8] font-bold border border-[#2563EB]/30">
                     O(1) Access
                   </span>
-                  <ArrowRight size={9} className="text-[#0D9488] shrink-0" />
-                  <span className="px-1.5 py-0.5 rounded bg-[#0D9488]/15 text-[#0F766E] font-bold border border-[#0D9488]/30">
+                  <ArrowRight size={9} className="text-[#2563EB] shrink-0" />
+                  <span className="px-1.5 py-0.5 rounded bg-[#2563EB]/15 text-[#1D4ED8] font-bold border border-[#2563EB]/30">
                     Tree Traversal
                   </span>
                 </div>
@@ -369,15 +369,15 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
               }}
             >
               <div className="pt-3 sm:pt-4 px-4 sm:px-6 flex items-center justify-between text-[8px] sm:text-[9px] font-mono tracking-widest text-[#5C5570] uppercase font-semibold">
-                <span className="text-[#0D9488] font-bold">DBMS & Architecture</span>
+                <span className="text-[#2563EB] font-bold">DBMS & Architecture</span>
                 <span>Pg. 03</span>
               </div>
 
-              <div className="absolute left-6 sm:left-9 top-8 bottom-5 w-px bg-[rgba(13,148,136,0.30)]" />
+              <div className="absolute left-6 sm:left-9 top-8 bottom-5 w-px bg-[rgba(37,99,235,0.30)]" />
 
               <div className="pt-2 sm:pt-3.5 px-8 sm:px-11 space-y-3 sm:space-y-4">
                 {[...Array(6)].map((_, i) => (
-                  <div key={i} className="h-px bg-[rgba(13,148,136,0.14)] w-full" />
+                  <div key={i} className="h-px bg-[rgba(37,99,235,0.14)] w-full" />
                 ))}
               </div>
 
@@ -391,11 +391,11 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
 
                 <div className="mt-2 space-y-1 text-[9.5px] font-mono text-[#243538]">
                   <div className="flex items-center gap-1.5">
-                    <CheckCircle2 size={10} className="text-[#0D9488] shrink-0" />
+                    <CheckCircle2 size={10} className="text-[#2563EB] shrink-0" />
                     <span>ACID Isolation Levels</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <CheckCircle2 size={10} className="text-[#0D9488] shrink-0" />
+                    <CheckCircle2 size={10} className="text-[#2563EB] shrink-0" />
                     <span>Indexed Clustered Scans</span>
                   </div>
                 </div>
@@ -484,18 +484,18 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
       </div>
 
       {/* Interactive Book Controls Bar */}
-      <div className="mt-3.5 flex items-center justify-between px-3 text-xs text-[#A3B1B0]">
+      <div className="mt-3.5 flex items-center justify-between px-3 text-xs text-[#94A3B8]">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={togglePause}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D1415] border border-[rgba(150,190,185,0.16)] text-[#A3B1B0] hover:text-[#F5F7F7] hover:border-[rgba(32,201,183,0.45)] transition-colors text-[11px] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0F172A] border border-[rgba(148,163,184,0.16)] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[rgba(59,130,246,0.45)] transition-colors text-[11px] cursor-pointer"
             aria-label={isPaused ? 'Play book turn animation' : 'Pause book turn animation'}
           >
             {isPaused ? (
-              <Play size={10} className="text-[#20C9B7]" />
+              <Play size={10} className="text-[#3B82F6]" />
             ) : (
-              <Pause size={10} className="text-[#20C9B7]" />
+              <Pause size={10} className="text-[#3B82F6]" />
             )}
             <span>{isPaused ? 'Resume Flip' : 'Pause'}</span>
           </button>
@@ -503,7 +503,7 @@ export default function InteractiveBook({ className = '' }: InteractiveBookProps
           <button
             type="button"
             onClick={handleManualTurn}
-            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#0D1415] border border-[rgba(150,190,185,0.16)] text-[#A3B1B0] hover:text-[#F5F7F7] hover:border-[rgba(32,201,183,0.45)] transition-colors text-[11px] cursor-pointer"
+            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#0F172A] border border-[rgba(148,163,184,0.16)] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[rgba(59,130,246,0.45)] transition-colors text-[11px] cursor-pointer"
             aria-label="Re-trigger book flip animation"
           >
             <RotateCcw size={10} />

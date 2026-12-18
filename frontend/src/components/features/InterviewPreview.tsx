@@ -63,23 +63,23 @@ const SCENARIOS: InterviewScenario[] = [
 const WAVEFORM_BARS = [
   { h: 16, c: '#34D399' },
   { h: 28, c: '#6EE7B7' },
-  { h: 22, c: '#20C9B7' },
+  { h: 22, c: '#3B82F6' },
   { h: 38, c: '#34D399' },
-  { h: 30, c: '#5EEAD4' },
+  { h: 30, c: '#93C5FD' },
   { h: 18, c: '#7DD3FC' },
   { h: 40, c: '#6EE7B7' },
   { h: 42, c: '#34D399' },
-  { h: 26, c: '#20C9B7' },
-  { h: 20, c: '#5EEAD4' },
+  { h: 26, c: '#3B82F6' },
+  { h: 20, c: '#93C5FD' },
   { h: 34, c: '#34D399' },
   { h: 16, c: '#6EE7B7' },
   { h: 30, c: '#7DD3FC' },
-  { h: 22, c: '#20C9B7' },
+  { h: 22, c: '#3B82F6' },
   { h: 34, c: '#6EE7B7' },
-  { h: 18, c: '#5EEAD4' },
+  { h: 18, c: '#93C5FD' },
   { h: 28, c: '#34D399' },
   { h: 36, c: '#6EE7B7' },
-  { h: 22, c: '#20C9B7' },
+  { h: 22, c: '#3B82F6' },
   { h: 16, c: '#34D399' },
 ];
 
@@ -99,7 +99,7 @@ export default function InterviewPreview() {
             <Mic size={18} />
           </div>
           <div>
-            <h3 className="text-[20px] sm:text-[22px] font-display font-bold text-[#F5F7F7] tracking-[-0.025em] leading-tight">
+            <h3 className="text-[20px] sm:text-[22px] font-display font-bold text-[#F8FAFC] tracking-[-0.025em] leading-tight">
               Interview & Career Preparation
             </h3>
             <p className="mt-1.5 text-[13.5px] sm:text-[14px] font-bold text-[#CBD8D7] leading-snug">
@@ -119,7 +119,7 @@ export default function InterviewPreview() {
               className={`px-3 py-1.5 rounded-full text-[11px] font-mono font-semibold border transition-all cursor-pointer ${
                 idx === scenarioIdx
                   ? 'bg-[#34D399]/16 text-[#6EE7B7] border-[#6EE7B7]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
-                  : 'bg-white/[0.03] text-[#839594] border-white/[0.08] hover:text-[#F5F7F7]'
+                  : 'bg-white/[0.03] text-[#839594] border-white/[0.08] hover:text-[#F8FAFC]'
               }`}
             >
               {item.label}
@@ -140,14 +140,14 @@ export default function InterviewPreview() {
       </div>
 
       {/* Right Dominant Recessed Voice Studio Preview (7 cols) */}
-      <div className="lg:col-span-7 rounded-2xl bg-[#070B0C]/88 border border-white/[0.075] shadow-[inset_0_2px_12px_rgba(0,0,0,0.45)] p-4 sm:p-5 space-y-4">
+      <div className="lg:col-span-7 rounded-2xl bg-[#070B0C]/88 border border-white/[0.075] shadow-[inset_0_2px_12px_rgba(2,6,23,0.45)] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.07]">
           <div className="flex items-center gap-2.5 text-xs font-mono">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#34D399]/14 text-[#6EE7B7] border border-[#6EE7B7]/30 font-semibold">
               <Volume2 size={12} />
               <span>{isPlaying ? 'LIVE' : 'PAUSED'}</span>
             </span>
-            <span className="font-medium text-[#F5F7F7] truncate">{scenario.speaker}</span>
+            <span className="font-medium text-[#F8FAFC] truncate">{scenario.speaker}</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -163,7 +163,7 @@ export default function InterviewPreview() {
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] text-sm font-semibold text-[#F5F7F7]">
+        <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] text-sm font-semibold text-[#F8FAFC]">
           <span className="font-mono font-bold text-[#6EE7B7] mr-2">Prompt:</span>
           {scenario.prompt}
         </div>
@@ -190,7 +190,7 @@ export default function InterviewPreview() {
             </div>
 
             <div className="text-right font-mono shrink-0">
-              <div className="text-base font-bold text-[#F5F7F7] tabular-nums">{scenario.score}</div>
+              <div className="text-base font-bold text-[#F8FAFC] tabular-nums">{scenario.score}</div>
               <div className="text-[11px] text-[#6EE7B7] font-semibold">
                 {scenario.readiness}
               </div>
@@ -203,8 +203,8 @@ export default function InterviewPreview() {
                 key={metric.label}
                 className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.065] space-y-1.5 font-mono"
               >
-                <div className="text-[11px] text-[#A3B1B0] font-medium truncate">{metric.label}</div>
-                <div className="text-sm font-bold text-[#F5F7F7] tabular-nums">{metric.value}%</div>
+                <div className="text-[11px] text-[#94A3B8] font-medium truncate">{metric.label}</div>
+                <div className="text-sm font-bold text-[#F8FAFC] tabular-nums">{metric.value}%</div>
                 <div className="w-full h-1.5 rounded-full bg-white/[0.08] overflow-hidden">
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-[#059669] to-[#6EE7B7] transition-all duration-500"

@@ -18,7 +18,7 @@ export interface JourneyStageConfig {
 /**
  * Semantic Stage Color Mapping:
  * 01 DISCOVER -> Violet (#A78BFA) — AI assessment & baseline knowledge
- * 02 LEARN    -> Teal   (#20C9B7) — Brand courses, modules & learning progression
+ * 02 LEARN    -> Teal   (#3B82F6) — Brand courses, modules & learning progression
  * 03 PRACTICE -> Blue   (#38BDF8) — Coding, SQL & problem-solving
  * 04 IMPROVE  -> Green  (#34D399) — Evaluation, revision & mastery
  */
@@ -44,9 +44,9 @@ export const JOURNEY_STAGES: JourneyStageConfig[] = [
     subtitle: 'Structured Courses & Roadmaps',
     description:
       'Progress through structured systems modules and interactive concept explainers prioritized by your roadmap.',
-    accent: '#20C9B7',
-    accentSoft: 'rgba(32, 201, 183, 0.14)',
-    borderAccent: 'rgba(32, 201, 183, 0.45)',
+    accent: '#3B82F6',
+    accentSoft: 'rgba(59, 130, 246, 0.14)',
+    borderAccent: 'rgba(59, 130, 246, 0.45)',
     icon: BookOpen,
   },
   {

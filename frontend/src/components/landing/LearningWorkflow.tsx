@@ -40,14 +40,14 @@ export default function LearningWorkflow() {
   return (
     <section
       id="how-it-works"
-      className="py-20 sm:py-28 lg:py-32 relative bg-[#080D16] border-t border-[#1E293B] scroll-mt-28 overflow-x-clip"
+      className="py-20 sm:py-28 lg:py-32 relative bg-[#0B1120] border-t border-[#1E293B] scroll-mt-28 overflow-x-clip"
     >
       {/* Subtle Architectural Grid Backdrop */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.22] z-0"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(29, 56, 52, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(29, 56, 52, 0.35) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(39, 52, 73, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(39, 52, 73, 0.35) 1px, transparent 1px)',
           backgroundSize: '52px 52px',
           maskImage: 'radial-gradient(ellipse 82% 72% at 50% 48%, black 30%, transparent 100%)',
           WebkitMaskImage:
@@ -61,7 +61,7 @@ export default function LearningWorkflow() {
         className="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 w-[1080px] h-[340px] rounded-full blur-[150px] opacity-18 z-0"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(45, 212, 191, 0.28) 0%, rgba(139, 92, 246, 0.22) 55%, transparent 80%)',
+            'radial-gradient(ellipse at center, rgba(59, 130, 246, 0.28) 0%, rgba(139, 92, 246, 0.22) 55%, transparent 80%)',
         }}
         aria-hidden="true"
       />
@@ -74,8 +74,8 @@ export default function LearningWorkflow() {
         {/* Header Row */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D1B19]/90 border border-[#1D3834] text-[11px] font-mono tracking-[0.16em] uppercase text-[#2DD4BF]">
-              <RotateCcw size={12} className="text-[#5EEAD4]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111827]/90 border border-[#273449] text-[11px] font-mono tracking-[0.16em] uppercase text-[#60A5FA]">
+              <RotateCcw size={12} className="text-[#93C5FD]" />
               <span>HOW VIDYA WORKS</span>
             </div>
 
@@ -84,7 +84,7 @@ export default function LearningWorkflow() {
               style={{ fontSize: 'clamp(2.35rem, 4.2vw, 3.6rem)' }}
             >
               One continuous loop from{' '}
-              <span className="text-[#2DD4BF]">concept to mastery.</span>
+              <span className="text-[#60A5FA]">concept to mastery.</span>
             </h2>
 
             <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-2xl">
@@ -92,9 +92,9 @@ export default function LearningWorkflow() {
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#0D1B19]/80 border border-[#1D3834] text-[11px] font-mono text-[#CBD5E1] shrink-0 self-start lg:self-auto">
-            <span className="md:hidden text-[#5EEAD4]">Tap any stage to inspect</span>
-            <span className="hidden md:inline text-[#5EEAD4]">Click or use ← → keys</span>
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#111827]/80 border border-[#273449] text-[11px] font-mono text-[#CBD5E1] shrink-0 self-start lg:self-auto">
+            <span className="md:hidden text-[#93C5FD]">Tap any stage to inspect</span>
+            <span className="hidden md:inline text-[#93C5FD]">Click or use ← → keys</span>
             <span className="text-[#334155]">·</span>
             <span className="text-[#94A3B8]">5 Connected Stages</span>
           </div>
@@ -102,7 +102,7 @@ export default function LearningWorkflow() {
 
         {/* Unified Interactive Workflow Board: Pathway + Integrated Stage Showcase */}
         <div
-          className="rounded-[22px] border border-[#1D3834]/90 bg-gradient-to-b from-[#091416]/95 via-[#071014]/96 to-[#060C10]/98 shadow-[inset_0_1px_0_rgba(248,250,252,0.06),0_26px_70px_rgba(2,6,23,0.65)] overflow-hidden"
+          className="rounded-[22px] border border-[#273449]/90 bg-gradient-to-b from-[#0F172A]/95 via-[#0B1120]/96 to-[#080B14]/98 shadow-[inset_0_1px_0_rgba(248,250,252,0.06),0_26px_70px_rgba(2,6,23,0.65)] overflow-hidden"
           onMouseEnter={() => setIsHoveredOrFocused(true)}
           onMouseLeave={() => setIsHoveredOrFocused(false)}
           onFocusCapture={() => setIsHoveredOrFocused(true)}

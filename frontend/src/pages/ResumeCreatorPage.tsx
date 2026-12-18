@@ -211,9 +211,9 @@ export default function ResumeCreatorPage() {
 
   if (loading) {
     return (
-      <div className="app-deep-slate min-h-screen app-workspace-bg flex items-center justify-center p-6 text-[#95A2B0]">
+      <div className="app-deep-slate min-h-screen app-workspace-bg flex items-center justify-center p-6 text-[#94A3B8]">
         <div className="flex items-center gap-2.5 font-mono text-xs">
-          <Loader2 size={16} className="animate-spin text-[#6FB2AE]" />
+          <Loader2 size={16} className="animate-spin text-[#60A5FA]" />
           <span>Loading Resume Creator…</span>
         </div>
       </div>
@@ -223,14 +223,14 @@ export default function ResumeCreatorPage() {
   if (missing || !resume) {
     return (
       <div className="app-deep-slate min-h-screen app-workspace-bg flex items-center justify-center p-6">
-        <div className="max-w-md w-full rounded-2xl border border-[#1C2633] bg-[#0B1017] p-7 text-center space-y-4">
-          <div className="mx-auto w-11 h-11 rounded-xl bg-[#1B1218] border border-[#C07A8E]/40 flex items-center justify-center text-[#C07A8E]">
+        <div className="max-w-md w-full rounded-2xl border border-[#273449] bg-[#111827] p-7 text-center space-y-4">
+          <div className="mx-auto w-11 h-11 rounded-xl bg-[#1B1218] border border-[#F87171]/40 flex items-center justify-center text-[#F87171]">
             <AlertCircle size={20} />
           </div>
-          <h1 className="font-display text-lg font-semibold text-[#EEF2F6]">
+          <h1 className="font-display text-lg font-semibold text-[#F8FAFC]">
             Resume not found
           </h1>
-          <p className="text-xs leading-relaxed text-[#95A2B0]">
+          <p className="text-xs leading-relaxed text-[#94A3B8]">
             This resume may have been deleted or created in a different browser profile. Resumes are saved locally inside this browser&rsquo;s IndexedDB.
           </p>
           <Link
@@ -255,7 +255,7 @@ export default function ResumeCreatorPage() {
   const renderSaveIndicator = () => {
     if (saveStatus === 'saving') {
       return (
-        <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#8CC8C4]">
+        <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#93C5FD]">
           <Loader2 size={12} className="animate-spin" />
           <span>Saving…</span>
         </span>
@@ -263,22 +263,22 @@ export default function ResumeCreatorPage() {
     }
     if (saveStatus === 'unsaved') {
       return (
-        <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#DDB788]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#CCA068]" />
+        <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#FCD34D]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
           <span>Unsaved</span>
         </span>
       );
     }
     if (saveStatus === 'failed') {
       return (
-        <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#E4B8C4]">
+        <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#FCA5A5]">
           <AlertCircle size={12} />
           <span>Save failed</span>
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#94C0A6]">
+      <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#6EE7B7]">
         <CheckCircle2 size={12} />
         <span>Saved</span>
       </span>
@@ -286,15 +286,15 @@ export default function ResumeCreatorPage() {
   };
 
   return (
-    <div className="app-deep-slate min-h-screen app-workspace-bg text-[#CBD3DC] flex flex-col antialiased">
+    <div className="app-deep-slate min-h-screen app-workspace-bg text-[#CBD5E1] flex flex-col antialiased">
       {/* Top Studio Toolbar */}
-      <header className="sticky top-0 z-30 border-b border-[#1A2832] bg-[#050A0E]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[#1E293B] bg-[#080B14]/95 backdrop-blur-md">
         <div className="px-3 sm:px-5 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
           {/* Left: Back + Resume Name + Completeness */}
           <div className="flex items-center gap-2.5 min-w-0 w-full md:w-auto md:flex-1">
             <Link
               to="/resume"
-              className="inline-flex h-9 w-9 sm:w-auto sm:px-3 items-center justify-center gap-1.5 rounded-lg border border-[#1C2633] bg-[#0B1017] text-xs font-medium text-[#95A2B0] hover:text-[#EEF2F6] hover:border-[#273545] shrink-0"
+              className="inline-flex h-9 w-9 sm:w-auto sm:px-3 items-center justify-center gap-1.5 rounded-lg border border-[#273449] bg-[#111827] text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#334155] shrink-0"
               aria-label="Back to Resume Studio"
             >
               <ArrowLeft size={14} />
@@ -308,22 +308,22 @@ export default function ResumeCreatorPage() {
                 updateResume((prev) => ({ ...prev, name: e.target.value }))
               }
               aria-label="Resume name"
-              className="h-9 min-w-0 flex-1 md:max-w-[260px] rounded-lg border border-transparent hover:border-[#1C2633] focus:border-[#6FB2AE] bg-transparent focus:bg-[#060A0E] px-2.5 font-display text-sm font-semibold text-[#EEF2F6] focus:outline-none truncate"
+              className="h-9 min-w-0 flex-1 md:max-w-[260px] rounded-lg border border-transparent hover:border-[#273449] focus:border-[#60A5FA] bg-transparent focus:bg-[#0B1120] px-2.5 font-display text-sm font-semibold text-[#F8FAFC] focus:outline-none truncate"
             />
 
-            <div className="hidden xl:flex items-center gap-2 pl-2 border-l border-[#1A2832] shrink-0">
-              <div className="w-20 h-1.5 rounded-full bg-[#101722] overflow-hidden">
+            <div className="hidden xl:flex items-center gap-2 pl-2 border-l border-[#1E293B] shrink-0">
+              <div className="w-20 h-1.5 rounded-full bg-[#172033] overflow-hidden">
                 <div
                   className="h-full bar-metallic-teal transition-all duration-300"
                   style={{ width: `${overallPct}%` }}
                 />
               </div>
-              <span className="font-mono text-[10.5px] text-[#8CC8C4] tabular-nums">
+              <span className="font-mono text-[10.5px] text-[#93C5FD] tabular-nums">
                 {overallPct}%
               </span>
             </div>
 
-            <div className="hidden md:flex pl-2 border-l border-[#1A2832] shrink-0">
+            <div className="hidden md:flex pl-2 border-l border-[#1E293B] shrink-0">
               {renderSaveIndicator()}
             </div>
           </div>
@@ -335,18 +335,18 @@ export default function ResumeCreatorPage() {
                 type="button"
                 onClick={() => persistNow()}
                 aria-label="Save changes"
-                className="inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-lg border border-[#1C2633] bg-[#0B1017] px-2.5 sm:px-3 text-xs font-medium text-[#CBD3DC] hover:text-[#EEF2F6] hover:border-[#273545] cursor-pointer"
+                className="inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-lg border border-[#273449] bg-[#111827] px-2.5 sm:px-3 text-xs font-medium text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#334155] cursor-pointer"
               >
-                <Save size={13} className="text-[#6FB2AE]" />
+                <Save size={13} className="text-[#60A5FA]" />
                 <span className="hidden sm:inline">Save Changes</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleOpenAnalyzer}
-                className="inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-lg border border-[#273545] bg-[#101722] px-2.5 sm:px-3 text-xs font-medium text-[#CBD3DC] hover:border-[#6D98BC]/55 hover:text-[#EEF2F6] cursor-pointer"
+                className="inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-lg border border-[#334155] bg-[#172033] px-2.5 sm:px-3 text-xs font-medium text-[#CBD5E1] hover:border-[#60A5FA]/55 hover:text-[#F8FAFC] cursor-pointer"
               >
-                <FileSearch size={13} className="text-[#96B9D6]" />
+                <FileSearch size={13} className="text-[#93C5FD]" />
                 <span>Analyze</span>
               </button>
 
@@ -355,12 +355,12 @@ export default function ResumeCreatorPage() {
                 onClick={() => setPrivacyOpen(true)}
                 aria-label={`Privacy: ${resume.visibility}`}
                 title={`Visibility: ${resume.visibility}`}
-                className="inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-lg border border-[#1C2633] bg-[#0B1017] px-2.5 text-xs font-medium text-[#CBD3DC] hover:border-[#273545] cursor-pointer"
+                className="inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-lg border border-[#273449] bg-[#111827] px-2.5 text-xs font-medium text-[#CBD5E1] hover:border-[#334155] cursor-pointer"
               >
                 {resume.visibility === 'public' ? (
-                  <Globe size={13} className="text-[#96B9D6]" />
+                  <Globe size={13} className="text-[#93C5FD]" />
                 ) : (
-                  <Lock size={13} className="text-[#6C7A89]" />
+                  <Lock size={13} className="text-[#94A3B8]" />
                 )}
                 <span className="hidden lg:inline capitalize">{resume.visibility}</span>
               </button>
@@ -370,7 +370,7 @@ export default function ResumeCreatorPage() {
                 onClick={() => exportResumeAsJson(resume)}
                 title="Export JSON backup"
                 aria-label="Export JSON backup"
-                className="inline-flex h-8 sm:h-9 w-8 sm:w-9 items-center justify-center rounded-lg border border-[#1C2633] bg-[#0B1017] text-[#95A2B0] hover:text-[#EEF2F6] hover:border-[#273545] cursor-pointer"
+                className="inline-flex h-8 sm:h-9 w-8 sm:w-9 items-center justify-center rounded-lg border border-[#273449] bg-[#111827] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#334155] cursor-pointer"
               >
                 <FileJson size={14} />
               </button>
@@ -390,14 +390,14 @@ export default function ResumeCreatorPage() {
 
         {/* Mobile Edit / Preview Toggle */}
         <div className="lg:hidden px-3 pb-2.5 flex items-center justify-between gap-2">
-          <div className="inline-flex flex-1 rounded-xl border border-[#1C2633] bg-[#060A0E] p-1">
+          <div className="inline-flex flex-1 rounded-xl border border-[#273449] bg-[#0B1120] p-1">
             <button
               type="button"
               onClick={() => setMobilePane('edit')}
               className={`flex-1 inline-flex items-center justify-center gap-1.5 h-8 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 mobilePane === 'edit'
-                  ? 'bg-[#0C1D24] text-[#8CC8C4] border border-[#2D7D7B]/45'
-                  : 'text-[#6C7A89] border border-transparent'
+                  ? 'bg-[#142442] text-[#93C5FD] border border-[#2563EB]/45'
+                  : 'text-[#94A3B8] border border-transparent'
               }`}
             >
               <PenSquare size={13} />
@@ -408,8 +408,8 @@ export default function ResumeCreatorPage() {
               onClick={() => setMobilePane('preview')}
               className={`flex-1 inline-flex items-center justify-center gap-1.5 h-8 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 mobilePane === 'preview'
-                  ? 'bg-[#0C1D24] text-[#8CC8C4] border border-[#2D7D7B]/45'
-                  : 'text-[#6C7A89] border border-transparent'
+                  ? 'bg-[#142442] text-[#93C5FD] border border-[#2563EB]/45'
+                  : 'text-[#94A3B8] border border-transparent'
               }`}
             >
               <Eye size={13} />
@@ -420,7 +420,7 @@ export default function ResumeCreatorPage() {
         </div>
 
         {exportNotice && (
-          <div className="px-4 py-2 border-t border-[#C07A8E]/35 bg-[#1B1218] text-xs text-[#E4B8C4]">
+          <div className="px-4 py-2 border-t border-[#F87171]/35 bg-[#1B1218] text-xs text-[#FCA5A5]">
             {exportNotice}
           </div>
         )}
@@ -433,7 +433,7 @@ export default function ResumeCreatorPage() {
           aria-label="Resume Editor"
           className={`${
             mobilePane === 'edit' ? 'flex' : 'hidden'
-          } lg:flex flex-col border-b lg:border-b-0 lg:border-r border-[#1A2832] bg-[#070B14] min-w-0`}
+          } lg:flex flex-col border-b lg:border-b-0 lg:border-r border-[#1E293B] bg-[#070B14] min-w-0`}
         >
           <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
             {/* Compact Template & Accent Toggle */}
@@ -442,14 +442,14 @@ export default function ResumeCreatorPage() {
                 type="button"
                 aria-expanded={pickerOpen}
                 onClick={() => setPickerOpen((v) => !v)}
-                className="w-full flex items-center justify-between gap-3 rounded-xl border border-[#1C2633] bg-[#0B1017] hover:border-[#273545] px-3.5 py-2.5 text-left transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between gap-3 rounded-xl border border-[#273449] bg-[#111827] hover:border-[#334155] px-3.5 py-2.5 text-left transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <LayoutTemplate size={15} className="text-[#6FB2AE] shrink-0" />
-                  <span className="text-xs font-semibold text-[#EEF2F6]">
+                  <LayoutTemplate size={15} className="text-[#60A5FA] shrink-0" />
+                  <span className="text-xs font-semibold text-[#F8FAFC]">
                     Template &amp; Accent
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-md border border-[#1C2633] bg-[#060A0E] px-2 py-0.5 text-[10.5px] font-mono text-[#95A2B0]">
+                  <span className="inline-flex items-center gap-1.5 rounded-md border border-[#273449] bg-[#0B1120] px-2 py-0.5 text-[10.5px] font-mono text-[#94A3B8]">
                     <span
                       className="h-2.5 w-2.5 rounded-full border border-white/25"
                       style={{ backgroundColor: resume.accentColor }}
@@ -458,9 +458,9 @@ export default function ResumeCreatorPage() {
                   </span>
                 </div>
                 {pickerOpen ? (
-                  <ChevronUp size={15} className="text-[#6C7A89] shrink-0" />
+                  <ChevronUp size={15} className="text-[#94A3B8] shrink-0" />
                 ) : (
-                  <ChevronDown size={15} className="text-[#6C7A89] shrink-0" />
+                  <ChevronDown size={15} className="text-[#94A3B8] shrink-0" />
                 )}
               </button>
 
@@ -481,12 +481,12 @@ export default function ResumeCreatorPage() {
             {/* 6-Step Progress Navigation */}
             <nav aria-label="Resume sections" className="space-y-2.5">
               <div className="flex items-center justify-between text-[10.5px] font-mono">
-                <span className="uppercase tracking-wider text-[#6C7A89]">
+                <span className="uppercase tracking-wider text-[#94A3B8]">
                   Step {activeIdx + 1} of {CREATOR_STEPS.length}
                 </span>
-                <span className="text-[#8CC8C4] tabular-nums">{overallPct}% complete</span>
+                <span className="text-[#93C5FD] tabular-nums">{overallPct}% complete</span>
               </div>
-              <div className="h-1 rounded-full bg-[#101722] overflow-hidden">
+              <div className="h-1 rounded-full bg-[#172033] overflow-hidden">
                 <div
                   className="h-full bar-metallic-teal transition-all duration-300"
                   style={{ width: `${overallPct}%` }}
@@ -504,15 +504,15 @@ export default function ResumeCreatorPage() {
                       aria-current={isActive ? 'step' : undefined}
                       className={`rounded-lg border px-2 py-2 text-center transition-colors cursor-pointer ${
                         isActive
-                          ? 'border-[#6FB2AE]/60 bg-[#0C1D24] text-[#E2F4F2]'
+                          ? 'border-[#60A5FA]/60 bg-[#142442] text-[#F8FAFC]'
                           : done
-                            ? 'border-[#72A386]/32 bg-[#0A1312] text-[#94C0A6] hover:border-[#72A386]/55'
-                            : 'border-[#1C2633] bg-[#0B1017] text-[#6C7A89] hover:text-[#CBD3DC] hover:border-[#273545]'
+                            ? 'border-[#34D399]/32 bg-[#0A1312] text-[#6EE7B7] hover:border-[#34D399]/55'
+                            : 'border-[#273449] bg-[#111827] text-[#94A3B8] hover:text-[#CBD5E1] hover:border-[#334155]'
                       }`}
                     >
                       <div className="flex items-center justify-center gap-1 font-mono text-[10px]">
                         {done && !isActive ? (
-                          <Check size={10.5} className="text-[#72A386]" />
+                          <Check size={10.5} className="text-[#34D399]" />
                         ) : (
                           <span>{step.index + 1}</span>
                         )}
@@ -527,12 +527,12 @@ export default function ResumeCreatorPage() {
             </nav>
 
             {/* Active Step Form Card */}
-            <div className="rounded-2xl border border-[#1C2633] bg-[#0B1017] p-4 sm:p-5 space-y-5">
-              <div className="pb-3.5 border-b border-[#1C2633]">
-                <h1 className="font-display text-lg font-semibold text-[#EEF2F6]">
+            <div className="rounded-2xl border border-[#273449] bg-[#111827] p-4 sm:p-5 space-y-5">
+              <div className="pb-3.5 border-b border-[#273449]">
+                <h1 className="font-display text-lg font-semibold text-[#F8FAFC]">
                   {activeStepMeta.label}
                 </h1>
-                <p className="mt-1 text-xs text-[#95A2B0]">{activeStepMeta.description}</p>
+                <p className="mt-1 text-xs text-[#94A3B8]">{activeStepMeta.description}</p>
               </div>
 
               {activeStep === 'personal' && (
@@ -598,12 +598,12 @@ export default function ResumeCreatorPage() {
           </div>
 
           {/* Step Navigation Footer */}
-          <div className="sticky bottom-0 z-10 border-t border-[#1A2832] bg-[#050A0E]/95 backdrop-blur-md px-4 sm:px-5 py-3 flex items-center justify-between gap-2">
+          <div className="sticky bottom-0 z-10 border-t border-[#1E293B] bg-[#080B14]/95 backdrop-blur-md px-4 sm:px-5 py-3 flex items-center justify-between gap-2">
             <button
               type="button"
               disabled={activeIdx === 0}
               onClick={() => handleSelectStep(CREATOR_STEPS[activeIdx - 1].id)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#1C2633] bg-[#0B1017] px-3.5 text-xs font-medium text-[#CBD3DC] hover:text-[#EEF2F6] hover:border-[#273545] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#273449] bg-[#111827] px-3.5 text-xs font-medium text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#334155] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
             >
               <ArrowLeft size={13.5} />
               <span>Previous</span>
@@ -612,9 +612,9 @@ export default function ResumeCreatorPage() {
             <button
               type="button"
               onClick={() => persistNow()}
-              className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#273545] bg-[#101722] px-3.5 text-xs font-medium text-[#CBD3DC] hover:text-[#EEF2F6] cursor-pointer"
+              className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#334155] bg-[#172033] px-3.5 text-xs font-medium text-[#CBD5E1] hover:text-[#F8FAFC] cursor-pointer"
             >
-              <Save size={13} className="text-[#6FB2AE]" />
+              <Save size={13} className="text-[#60A5FA]" />
               <span>Save Changes</span>
             </button>
 
@@ -647,7 +647,7 @@ export default function ResumeCreatorPage() {
             mobilePane === 'preview' ? 'block' : 'hidden'
           } lg:block resume-paper-frame overflow-y-auto overflow-x-auto p-4 sm:p-6 xl:p-8 min-w-0`}
         >
-          <div className="max-w-[794px] mx-auto mb-3 flex items-center justify-between gap-2 text-[10.5px] font-mono text-[#6C7A89]">
+          <div className="max-w-[794px] mx-auto mb-3 flex items-center justify-between gap-2 text-[10.5px] font-mono text-[#94A3B8]">
             <span>
               Live A4 Document Preview · {activeTemplate.name}
             </span>

@@ -64,36 +64,36 @@ const BLUE_SYSTEM_PATTERN =
   /\b(kernel|syscall|system call|virtual memory|address space|process|thread|scheduler|context switch|interrupt|paging|descriptor|user mode|kernel mode|cpu|ram|register|cache|queue|memory|stack|heap|page|frame|hardware|fork|exec|wait|mmap|open|read|write|exit|strace)\b/i;
 
 const HIGHLIGHTER_CHIPS = [
-  'bg-[#2D7D7B]/16 border-[#6FB2AE]/30 text-[#8CC8C4]',
-  'bg-[#6D98BC]/14 border-[#6D98BC]/28 text-[#96B9D6]',
-  'bg-[#9687DC]/14 border-[#9687DC]/28 text-[#B8ADEA]',
+  'bg-[#2563EB]/16 border-[#60A5FA]/30 text-[#93C5FD]',
+  'bg-[#60A5FA]/14 border-[#60A5FA]/28 text-[#93C5FD]',
+  'bg-[#8B5CF6]/14 border-[#8B5CF6]/28 text-[#C4B5FD]',
   'bg-[#4C5E9B]/18 border-[#8A9AD8]/30 text-[#A6B3E5]',
-  'bg-[#CCA068]/14 border-[#CCA068]/30 text-[#DDB788]',
-  'bg-[#72A386]/14 border-[#72A386]/30 text-[#94C0A6]',
+  'bg-[#F59E0B]/14 border-[#F59E0B]/30 text-[#FCD34D]',
+  'bg-[#34D399]/14 border-[#34D399]/30 text-[#6EE7B7]',
 ] as const;
 
 const BOLD_ACCENTS = [
-  'text-[#8CC8C4]',
-  'text-[#96B9D6]',
-  'text-[#B8ADEA]',
+  'text-[#93C5FD]',
+  'text-[#93C5FD]',
+  'text-[#C4B5FD]',
   'text-[#A6B3E5]',
-  'text-[#DDB788]',
-  'text-[#94C0A6]',
+  'text-[#FCD34D]',
+  'text-[#6EE7B7]',
 ] as const;
 
 const SUBHEADING_ACCENTS = [
-  { text: 'text-[#8CC8C4]', bar: 'bg-[#6FB2AE]' },
-  { text: 'text-[#96B9D6]', bar: 'bg-[#6D98BC]' },
-  { text: 'text-[#B8ADEA]', bar: 'bg-[#9687DC]' },
-  { text: 'text-[#DDB788]', bar: 'bg-[#CCA068]' },
-  { text: 'text-[#94C0A6]', bar: 'bg-[#72A386]' },
+  { text: 'text-[#93C5FD]', bar: 'bg-[#60A5FA]' },
+  { text: 'text-[#93C5FD]', bar: 'bg-[#60A5FA]' },
+  { text: 'text-[#C4B5FD]', bar: 'bg-[#8B5CF6]' },
+  { text: 'text-[#FCD34D]', bar: 'bg-[#F59E0B]' },
+  { text: 'text-[#6EE7B7]', bar: 'bg-[#34D399]' },
   { text: 'text-[#A6B3E5]', bar: 'bg-[#4C5E9B]' },
 ] as const;
 
 const LIST_MARKERS = [
-  'marker:text-[#6FB2AE]',
-  'marker:text-[#6D98BC]',
-  'marker:text-[#9687DC]',
+  'marker:text-[#60A5FA]',
+  'marker:text-[#60A5FA]',
+  'marker:text-[#8B5CF6]',
 ] as const;
 
 function hashToken(input: string): number {
@@ -106,48 +106,48 @@ function hashToken(input: string): number {
 
 function getHighlighterChipClass(raw: string): string {
   if (CRITICAL_PATTERN.test(raw)) {
-    return 'bg-[#C07A8E]/14 border-[#C07A8E]/34 text-[#D89FB0]';
+    return 'bg-[#F87171]/14 border-[#F87171]/34 text-[#FCA5A5]';
   }
   if (WARNING_AMBER_PATTERN.test(raw)) {
-    return 'bg-[#CCA068]/14 border-[#CCA068]/32 text-[#DDB788]';
+    return 'bg-[#F59E0B]/14 border-[#F59E0B]/32 text-[#FCD34D]';
   }
   if (SUCCESS_GREEN_PATTERN.test(raw)) {
-    return 'bg-[#72A386]/14 border-[#72A386]/32 text-[#94C0A6]';
+    return 'bg-[#34D399]/14 border-[#34D399]/32 text-[#6EE7B7]';
   }
   if (VIOLET_CONCEPT_PATTERN.test(raw)) {
-    return 'bg-[#9687DC]/14 border-[#9687DC]/32 text-[#B8ADEA]';
+    return 'bg-[#8B5CF6]/14 border-[#8B5CF6]/32 text-[#C4B5FD]';
   }
   if (BLUE_SYSTEM_PATTERN.test(raw) || raw.includes('()')) {
-    return 'bg-[#6D98BC]/14 border-[#6D98BC]/32 text-[#96B9D6]';
+    return 'bg-[#60A5FA]/14 border-[#60A5FA]/32 text-[#93C5FD]';
   }
   return HIGHLIGHTER_CHIPS[hashToken(raw) % HIGHLIGHTER_CHIPS.length];
 }
 
 function getBoldAccentClass(raw: string): string {
-  if (CRITICAL_PATTERN.test(raw)) return 'text-[#D89FB0]';
-  if (WARNING_AMBER_PATTERN.test(raw)) return 'text-[#DDB788]';
-  if (SUCCESS_GREEN_PATTERN.test(raw)) return 'text-[#94C0A6]';
-  if (VIOLET_CONCEPT_PATTERN.test(raw)) return 'text-[#B8ADEA]';
-  if (BLUE_SYSTEM_PATTERN.test(raw)) return 'text-[#96B9D6]';
+  if (CRITICAL_PATTERN.test(raw)) return 'text-[#FCA5A5]';
+  if (WARNING_AMBER_PATTERN.test(raw)) return 'text-[#FCD34D]';
+  if (SUCCESS_GREEN_PATTERN.test(raw)) return 'text-[#6EE7B7]';
+  if (VIOLET_CONCEPT_PATTERN.test(raw)) return 'text-[#C4B5FD]';
+  if (BLUE_SYSTEM_PATTERN.test(raw)) return 'text-[#93C5FD]';
   return BOLD_ACCENTS[hashToken(raw) % BOLD_ACCENTS.length];
 }
 
 function getSubheadingTone(text: string, fallbackIndex: number): { text: string; bar: string } {
   const lower = text.toLowerCase();
   if (/mistake|misconception|pitfall|warning|deadlock|problem|trap|risk/.test(lower)) {
-    return { text: 'text-[#D89FB0]', bar: 'bg-[#C07A8E]' };
+    return { text: 'text-[#FCA5A5]', bar: 'bg-[#F87171]' };
   }
   if (/important|note|limit|cost|overhead|constraint|rule|prerequisite/.test(lower)) {
-    return { text: 'text-[#DDB788]', bar: 'bg-[#CCA068]' };
+    return { text: 'text-[#FCD34D]', bar: 'bg-[#F59E0B]' };
   }
   if (/summary|recap|takeaway|exam|key|benefit|advantage|why /.test(lower)) {
-    return { text: 'text-[#94C0A6]', bar: 'bg-[#72A386]' };
+    return { text: 'text-[#6EE7B7]', bar: 'bg-[#34D399]' };
   }
   if (/intuition|analogy|example|scenario|walkthrough|real-world|transition/.test(lower)) {
-    return { text: 'text-[#B8ADEA]', bar: 'bg-[#9687DC]' };
+    return { text: 'text-[#C4B5FD]', bar: 'bg-[#8B5CF6]' };
   }
   if (/model|state|pcb|memory|hardware|architecture|detail|how /.test(lower)) {
-    return { text: 'text-[#96B9D6]', bar: 'bg-[#6D98BC]' };
+    return { text: 'text-[#93C5FD]', bar: 'bg-[#60A5FA]' };
   }
   return SUBHEADING_ACCENTS[Math.abs(fallbackIndex) % SUBHEADING_ACCENTS.length];
 }
@@ -198,7 +198,7 @@ function renderNestedInline(text: string, keyPrefix: string, inheritColor = fals
       parts.push(
         <span
           key={`${keyPrefix}-m-${key++}`}
-          className={`font-mono text-[0.92em] font-semibold ${inheritColor ? '' : 'text-[#6D98BC]'}`}
+          className={`font-mono text-[0.92em] font-semibold ${inheritColor ? '' : 'text-[#60A5FA]'}`}
         >
           {formatLatexMath(token.slice(2, -2))}
         </span>
@@ -229,7 +229,7 @@ function renderNestedInline(text: string, keyPrefix: string, inheritColor = fals
             href={safeHref}
             target={safeHref.startsWith('http') ? '_blank' : undefined}
             rel={safeHref.startsWith('http') ? 'noreferrer noopener' : undefined}
-            className="text-[#6FB2AE] underline underline-offset-4 hover:text-[#8CC8C4] transition-colors"
+            className="text-[#60A5FA] underline underline-offset-4 hover:text-[#93C5FD] transition-colors"
           >
             {label}
           </a>
@@ -266,7 +266,7 @@ export function renderInline(text: string): React.ReactNode[] {
 
     if (token.startsWith('\\(') && token.endsWith('\\)')) {
       parts.push(
-        <span key={key++} className="font-mono text-[0.92em] font-semibold text-[#6D98BC]">
+        <span key={key++} className="font-mono text-[0.92em] font-semibold text-[#60A5FA]">
           {formatLatexMath(token.slice(2, -2))}
         </span>
       );
@@ -282,7 +282,7 @@ export function renderInline(text: string): React.ReactNode[] {
       const inner = token.slice(1, -1);
       const tokenKey = `i-${key++}`;
       parts.push(
-        <em key={tokenKey} className="italic text-[#95A2B0]">
+        <em key={tokenKey} className="italic text-[#94A3B8]">
           {renderNestedInline(inner, tokenKey, true)}
         </em>
       );
@@ -313,7 +313,7 @@ export function renderInline(text: string): React.ReactNode[] {
             href={safeHref}
             target={safeHref.startsWith('http') ? '_blank' : undefined}
             rel={safeHref.startsWith('http') ? 'noreferrer noopener' : undefined}
-            className="text-[#6FB2AE] underline underline-offset-4 hover:text-[#8CC8C4] transition-colors"
+            className="text-[#60A5FA] underline underline-offset-4 hover:text-[#93C5FD] transition-colors"
           >
             {renderNestedInline(label, tokenKey, true)}
           </a>
@@ -538,25 +538,25 @@ export function MathEquationCard({ tex }: { tex: string }) {
       .trim();
 
   return (
-    <div className="my-5 px-5 py-4 rounded-xl bg-[#060A0E] border border-[#1C2633] overflow-x-auto">
-      <div className="text-[10px] font-mono font-medium uppercase tracking-wider text-[#6D98BC] mb-2">
+    <div className="my-5 px-5 py-4 rounded-xl bg-[#0B1120] border border-[#273449] overflow-x-auto">
+      <div className="text-[10px] font-mono font-medium uppercase tracking-wider text-[#60A5FA] mb-2">
         Formula
       </div>
       {fracMatch ? (
-        <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-[14px] sm:text-base text-[#EEF2F6]">
+        <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-[14px] sm:text-base text-[#F8FAFC]">
           {fracMatch[1] && (
-            <span className="text-[#6FB2AE] font-bold">{cleanTex(fracMatch[1])}</span>
+            <span className="text-[#60A5FA] font-bold">{cleanTex(fracMatch[1])}</span>
           )}
           <div className="inline-flex flex-col items-center text-center px-2">
-            <span className="pb-1 border-b border-[#6D98BC]/60 text-[#EEF2F6] font-semibold">
+            <span className="pb-1 border-b border-[#60A5FA]/60 text-[#F8FAFC] font-semibold">
               {cleanTex(fracMatch[2])}
             </span>
-            <span className="pt-1 text-[#95A2B0]">{cleanTex(fracMatch[3])}</span>
+            <span className="pt-1 text-[#94A3B8]">{cleanTex(fracMatch[3])}</span>
           </div>
-          {fracMatch[4] && <span className="text-[#6FB2AE]">{cleanTex(fracMatch[4])}</span>}
+          {fracMatch[4] && <span className="text-[#60A5FA]">{cleanTex(fracMatch[4])}</span>}
         </div>
       ) : (
-        <div className="text-center font-mono text-[14px] sm:text-base font-semibold text-[#8CC8C4] tracking-wide whitespace-pre-wrap">
+        <div className="text-center font-mono text-[14px] sm:text-base font-semibold text-[#93C5FD] tracking-wide whitespace-pre-wrap">
           {cleanTex(tex)}
         </div>
       )}
@@ -598,9 +598,9 @@ export function FigureImage({
   const [failed, setFailed] = useState(false);
 
   return (
-    <figure className="my-5 rounded-xl bg-[#0B1017] border border-[#1C2633] overflow-hidden">
+    <figure className="my-5 rounded-xl bg-[#111827] border border-[#273449] overflow-hidden">
       {!failed ? (
-        <div className="bg-[#060A0E] p-3 sm:p-5 flex items-center justify-center">
+        <div className="bg-[#0B1120] p-3 sm:p-5 flex items-center justify-center">
           <img
             src={src}
             alt={alt}
@@ -610,12 +610,12 @@ export function FigureImage({
           />
         </div>
       ) : (
-        <div className="p-5 text-center text-xs font-mono text-[#6C7A89]">
+        <div className="p-5 text-center text-xs font-mono text-[#94A3B8]">
           Diagram reference image unavailable offline: {alt}
         </div>
       )}
       {(caption || alt) && (
-        <figcaption className="px-4 py-3 border-t border-[#1C2633] text-xs sm:text-[13px] text-[#95A2B0] italic text-center">
+        <figcaption className="px-4 py-3 border-t border-[#273449] text-xs sm:text-[13px] text-[#94A3B8] italic text-center">
           {caption ?? alt}
         </figcaption>
       )}
@@ -643,34 +643,34 @@ export interface SectionTheme {
 
 const SECTION_THEME_CYCLE: SectionTheme[] = [
   {
-    barClass: 'bg-[#2D7D7B]',
-    cardBorderClass: 'border-[#2D7D7B]/34 hover:border-[#6FB2AE]/46',
+    barClass: 'bg-[#2563EB]',
+    cardBorderClass: 'border-[#2563EB]/34 hover:border-[#60A5FA]/46',
     glassVariantClass: 'app-glass-intro',
-    titleTextClass: 'text-[#EEF2F6]',
-    iconBoxClass: 'border-[#2D7D7B]/40 bg-[#2D7D7B]/14 text-[#6FB2AE]',
+    titleTextClass: 'text-[#F8FAFC]',
+    iconBoxClass: 'border-[#2563EB]/40 bg-[#2563EB]/14 text-[#60A5FA]',
     iconKind: 'book',
   },
   {
-    barClass: 'bg-[#6D98BC]',
-    cardBorderClass: 'border-[#6D98BC]/26 hover:border-[#6D98BC]/44',
+    barClass: 'bg-[#60A5FA]',
+    cardBorderClass: 'border-[#60A5FA]/26 hover:border-[#60A5FA]/44',
     glassVariantClass: 'app-glass-concept',
-    titleTextClass: 'text-[#EEF2F6]',
-    iconBoxClass: 'border-[#6D98BC]/32 bg-[#6D98BC]/12 text-[#96B9D6]',
+    titleTextClass: 'text-[#F8FAFC]',
+    iconBoxClass: 'border-[#60A5FA]/32 bg-[#60A5FA]/12 text-[#93C5FD]',
     iconKind: 'layers',
   },
   {
-    barClass: 'bg-[#9687DC]',
-    cardBorderClass: 'border-[#9687DC]/26 hover:border-[#9687DC]/44',
+    barClass: 'bg-[#8B5CF6]',
+    cardBorderClass: 'border-[#8B5CF6]/26 hover:border-[#8B5CF6]/44',
     glassVariantClass: 'app-glass-detail',
-    titleTextClass: 'text-[#EEF2F6]',
-    iconBoxClass: 'border-[#9687DC]/32 bg-[#9687DC]/12 text-[#B8ADEA]',
+    titleTextClass: 'text-[#F8FAFC]',
+    iconBoxClass: 'border-[#8B5CF6]/32 bg-[#8B5CF6]/12 text-[#C4B5FD]',
     iconKind: 'cpu',
   },
   {
     barClass: 'bg-[#4C5E9B]',
     cardBorderClass: 'border-[#4C5E9B]/38 hover:border-[#8A9AD8]/46',
     glassVariantClass: 'app-glass-example',
-    titleTextClass: 'text-[#EEF2F6]',
+    titleTextClass: 'text-[#F8FAFC]',
     iconBoxClass: 'border-[#4C5E9B]/42 bg-[#4C5E9B]/16 text-[#9BAAE0]',
     iconKind: 'sparkles',
   },
@@ -683,31 +683,31 @@ export function getSectionHeadingAccent(text: string, sectionIndex = 0): Section
   }
   if (/mistake|misunderstanding|starvation|pitfall|convoy|trap|warning|deadlock|error|risk/.test(lower)) {
     return {
-      barClass: 'bg-[#C07A8E]',
-      cardBorderClass: 'border-[#C07A8E]/30 hover:border-[#C07A8E]/48',
+      barClass: 'bg-[#F87171]',
+      cardBorderClass: 'border-[#F87171]/30 hover:border-[#F87171]/48',
       glassVariantClass: 'app-glass-warning',
-      titleTextClass: 'text-[#EEF2F6]',
-      iconBoxClass: 'border-[#C07A8E]/34 bg-[#C07A8E]/12 text-[#D89FB0]',
+      titleTextClass: 'text-[#F8FAFC]',
+      iconBoxClass: 'border-[#F87171]/34 bg-[#F87171]/12 text-[#FCA5A5]',
       iconKind: 'alert',
     };
   }
   if (/important|note|limit|constraint|rule|property|criteria/.test(lower)) {
     return {
-      barClass: 'bg-[#CCA068]',
-      cardBorderClass: 'border-[#CCA068]/28 hover:border-[#CCA068]/46',
+      barClass: 'bg-[#F59E0B]',
+      cardBorderClass: 'border-[#F59E0B]/28 hover:border-[#F59E0B]/46',
       glassVariantClass: 'app-glass-note',
-      titleTextClass: 'text-[#EEF2F6]',
-      iconBoxClass: 'border-[#CCA068]/32 bg-[#CCA068]/12 text-[#DDB788]',
+      titleTextClass: 'text-[#F8FAFC]',
+      iconBoxClass: 'border-[#F59E0B]/32 bg-[#F59E0B]/12 text-[#FCD34D]',
       iconKind: 'alert',
     };
   }
   if (/summary|recap|takeaway|exam|revision|conclusion/.test(lower)) {
     return {
-      barClass: 'bg-[#72A386]',
-      cardBorderClass: 'border-[#72A386]/28 hover:border-[#72A386]/46',
+      barClass: 'bg-[#34D399]',
+      cardBorderClass: 'border-[#34D399]/28 hover:border-[#34D399]/46',
       glassVariantClass: 'app-glass-success',
-      titleTextClass: 'text-[#EEF2F6]',
-      iconBoxClass: 'border-[#72A386]/32 bg-[#72A386]/12 text-[#94C0A6]',
+      titleTextClass: 'text-[#F8FAFC]',
+      iconBoxClass: 'border-[#34D399]/32 bg-[#34D399]/12 text-[#6EE7B7]',
       iconKind: 'check',
     };
   }
@@ -824,7 +824,7 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
             <button
               type="button"
               onClick={() => onExpandVisual(block)}
-              className="rounded-lg border border-[#273545] bg-[#0B1017]/95 px-2.5 py-1 text-[10.5px] font-mono text-[#6FB2AE] hover:border-[#6FB2AE]/60 hover:text-[#8CC8C4] transition-colors cursor-pointer"
+              className="rounded-lg border border-[#334155] bg-[#111827]/95 px-2.5 py-1 text-[10.5px] font-mono text-[#60A5FA] hover:border-[#60A5FA]/60 hover:text-[#93C5FD] transition-colors cursor-pointer"
             >
               Expand Diagram
             </button>
@@ -843,7 +843,7 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
             <button
               type="button"
               onClick={() => onExpandVisual(block)}
-              className="rounded-lg border border-[#273545] bg-[#0B1017]/95 px-2.5 py-1 text-[10.5px] font-mono text-[#6FB2AE] hover:border-[#6FB2AE]/60 hover:text-[#8CC8C4] transition-colors cursor-pointer"
+              className="rounded-lg border border-[#334155] bg-[#111827]/95 px-2.5 py-1 text-[10.5px] font-mono text-[#60A5FA] hover:border-[#60A5FA]/60 hover:text-[#93C5FD] transition-colors cursor-pointer"
             >
               Expand Simulator
             </button>
@@ -877,9 +877,9 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
       return (
         <div
           id={block.id}
-          className={`${bookMode ? 'pt-2 pb-2 mt-1' : 'pt-7 pb-2.5 mt-3'} border-b border-[#1C2633] flex flex-wrap items-center justify-between gap-2 scroll-mt-24`}
+          className={`${bookMode ? 'pt-2 pb-2 mt-1' : 'pt-7 pb-2.5 mt-3'} border-b border-[#273449] flex flex-wrap items-center justify-between gap-2 scroll-mt-24`}
         >
-          <h2 className="flex items-center gap-2.5 font-display font-semibold text-[21px] sm:text-[24px] lg:text-[26px] leading-[1.24] text-[#EEF2F6] tracking-tight">
+          <h2 className="flex items-center gap-2.5 font-display font-semibold text-[21px] sm:text-[24px] lg:text-[26px] leading-[1.24] text-[#F8FAFC] tracking-tight">
             <span
               aria-hidden="true"
               className={`w-1 h-5 sm:h-6 rounded-full shrink-0 ${accent.barClass}`}
@@ -913,7 +913,7 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
   }
 
   if (block.type === 'hr') {
-    return <hr className="my-5 border-t border-[#1C2633]" />;
+    return <hr className="my-5 border-t border-[#273449]" />;
   }
 
   if (block.type === 'blockquote') {
@@ -967,7 +967,7 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
     return (
       <ListTag
         start={block.ordered ? block.startIndex : undefined}
-        className={`my-3.5 ${bookMode ? '' : 'max-w-[900px]'} pl-6 space-y-2 text-[15.5px] sm:text-[16.5px] text-[#CBD3DC] leading-[1.74] ${block.ordered ? 'list-decimal' : 'list-disc'
+        className={`my-3.5 ${bookMode ? '' : 'max-w-[900px]'} pl-6 space-y-2 text-[15.5px] sm:text-[16.5px] text-[#CBD5E1] leading-[1.74] ${block.ordered ? 'list-decimal' : 'list-disc'
           } ${LIST_MARKERS[index % LIST_MARKERS.length]} marker:font-semibold`}
       >
         {block.items.map((item, iIdx) => (
@@ -1014,7 +1014,7 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
   }
 
   return (
-    <p className={`py-1.5 ${bookMode ? '' : 'max-w-[900px]'} text-[15.5px] sm:text-[16.5px] text-[#CBD3DC] leading-[1.76]`}>
+    <p className={`py-1.5 ${bookMode ? '' : 'max-w-[900px]'} text-[15.5px] sm:text-[16.5px] text-[#CBD5E1] leading-[1.76]`}>
       {renderInline(block.text)}
     </p>
   );

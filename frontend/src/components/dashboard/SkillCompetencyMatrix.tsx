@@ -33,11 +33,11 @@ export default function SkillCompetencyMatrix({ inView }: SkillCompetencyMatrixP
 
   return (
     <div className="rounded-2xl glass-l1 p-5 sm:p-6 space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[rgba(150,190,185,0.11)]">
-        <h3 className="text-xs font-mono font-semibold uppercase tracking-[0.14em] text-[#F5F7F7]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[rgba(148,163,184,0.11)]">
+        <h3 className="text-xs font-mono font-semibold uppercase tracking-[0.14em] text-[#F8FAFC]">
           Skill Competency Matrix
         </h3>
-        <span className="text-xs font-mono text-[#20C9B7]">Verified Mastery</span>
+        <span className="text-xs font-mono text-[#3B82F6]">Verified Mastery</span>
       </div>
 
       <div className="space-y-1.5" role="listbox" aria-label="Skill competency domains">
@@ -48,14 +48,14 @@ export default function SkillCompetencyMatrix({ inView }: SkillCompetencyMatrixP
               ? 'text-[#34D399]'
               : skill.status === 'In Progress'
               ? 'text-[#38BDF8]'
-              : 'text-[#20C9B7]';
+              : 'text-[#3B82F6]';
 
           const barGradient =
             skill.status === 'Mastered'
               ? 'from-[#10B981] to-[#34D399]'
               : skill.status === 'In Progress'
               ? 'from-[#0284C7] to-[#38BDF8]'
-              : 'from-[#0D9488] to-[#36E0CC]';
+              : 'from-[#2563EB] to-[#60A5FA]';
 
           return (
             <button
@@ -66,11 +66,11 @@ export default function SkillCompetencyMatrix({ inView }: SkillCompetencyMatrixP
               onClick={() => setSelectedId(skill.id)}
               onMouseEnter={() => setSelectedId(skill.id)}
               className={`w-full text-left px-3 py-2.5 rounded-xl transition-colors cursor-pointer ${
-                isSelected ? 'bg-[#142021]/90' : 'bg-transparent hover:bg-white/[0.03]'
+                isSelected ? 'bg-[#111827]/90' : 'bg-transparent hover:bg-white/[0.03]'
               }`}
             >
               <div className="flex items-center justify-between gap-3 text-[13px] font-mono mb-2">
-                <span className="text-[#F5F7F7] font-medium truncate">{skill.name}</span>
+                <span className="text-[#F8FAFC] font-medium truncate">{skill.name}</span>
                 <div className="flex items-center gap-2.5 shrink-0">
                   <span className={`hidden sm:inline text-[11px] ${statusColor}`}>
                     {skill.status}
@@ -79,13 +79,13 @@ export default function SkillCompetencyMatrix({ inView }: SkillCompetencyMatrixP
                     {skill.trend === 'up' ? <ArrowUpRight size={12} /> : <Minus size={12} />}
                     {skill.delta}
                   </span>
-                  <span className="text-xs font-bold text-[#F5F7F7] tabular-nums w-9 text-right">
+                  <span className="text-xs font-bold text-[#F8FAFC] tabular-nums w-9 text-right">
                     {skill.level}%
                   </span>
                 </div>
               </div>
 
-              <div className="w-full h-1.5 rounded-full bg-[#192728] overflow-hidden">
+              <div className="w-full h-1.5 rounded-full bg-[#172033] overflow-hidden">
                 <motion.div
                   initial={reducedMotion ? { width: `${skill.level}%` } : { width: 0 }}
                   animate={inView || reducedMotion ? { width: `${skill.level}%` } : { width: 0 }}
@@ -102,9 +102,9 @@ export default function SkillCompetencyMatrix({ inView }: SkillCompetencyMatrixP
         })}
       </div>
 
-      <div className="px-3.5 py-2.5 rounded-xl bg-[#080D0E]/70 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-        <span className="text-[#20C9B7] font-semibold">{activeSkill.name}</span>
-        <span className="text-[#A3B1B0]">{activeSkill.focusNote}</span>
+      <div className="px-3.5 py-2.5 rounded-xl bg-[#080B14]/70 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+        <span className="text-[#3B82F6] font-semibold">{activeSkill.name}</span>
+        <span className="text-[#94A3B8]">{activeSkill.focusNote}</span>
       </div>
     </div>
   );

@@ -189,7 +189,7 @@ export default function StageChallenge({
       </div>
 
       {/* Main Centered Interactive Challenge Card */}
-      <div className="rounded-3xl bg-[#080D1A] border border-[rgba(148,163,184,0.16)] p-5 sm:p-8 shadow-[0_18px_48px_rgba(0,0,0,0.34)]">
+      <div className="rounded-3xl bg-[#080D1A] border border-[rgba(148,163,184,0.16)] p-5 sm:p-8 shadow-[0_18px_48px_rgba(2,6,23,0.34)]">
         <ChallengeTask
           task={currentTask}
           draft={draft}

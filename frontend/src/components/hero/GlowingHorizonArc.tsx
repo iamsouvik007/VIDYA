@@ -13,39 +13,39 @@ export default function GlowingHorizonArc() {
       >
         <defs>
           <linearGradient id="arcCoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#0D9488" stopOpacity="0" />
-            <stop offset="20%" stopColor="#0D9488" stopOpacity="0.25" />
-            <stop offset="38%" stopColor="#20C9B7" stopOpacity="0.85" />
+            <stop offset="0%" stopColor="#2563EB" stopOpacity="0" />
+            <stop offset="20%" stopColor="#2563EB" stopOpacity="0.25" />
+            <stop offset="38%" stopColor="#3B82F6" stopOpacity="0.85" />
             <stop offset="50%" stopColor="#E6FFFA" stopOpacity="1" />
-            <stop offset="62%" stopColor="#20C9B7" stopOpacity="0.85" />
-            <stop offset="80%" stopColor="#0D9488" stopOpacity="0.25" />
-            <stop offset="100%" stopColor="#0D9488" stopOpacity="0" />
+            <stop offset="62%" stopColor="#3B82F6" stopOpacity="0.85" />
+            <stop offset="80%" stopColor="#2563EB" stopOpacity="0.25" />
+            <stop offset="100%" stopColor="#2563EB" stopOpacity="0" />
           </linearGradient>
 
           <linearGradient id="arcMidGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#0D9488" stopOpacity="0" />
-            <stop offset="25%" stopColor="#0D9488" stopOpacity="0.30" />
-            <stop offset="42%" stopColor="#36E0CC" stopOpacity="0.75" />
-            <stop offset="50%" stopColor="#80E8DA" stopOpacity="0.95" />
-            <stop offset="58%" stopColor="#36E0CC" stopOpacity="0.75" />
-            <stop offset="75%" stopColor="#0D9488" stopOpacity="0.30" />
-            <stop offset="100%" stopColor="#0D9488" stopOpacity="0" />
+            <stop offset="0%" stopColor="#2563EB" stopOpacity="0" />
+            <stop offset="25%" stopColor="#2563EB" stopOpacity="0.30" />
+            <stop offset="42%" stopColor="#60A5FA" stopOpacity="0.75" />
+            <stop offset="50%" stopColor="#93C5FD" stopOpacity="0.95" />
+            <stop offset="58%" stopColor="#60A5FA" stopOpacity="0.75" />
+            <stop offset="75%" stopColor="#2563EB" stopOpacity="0.30" />
+            <stop offset="100%" stopColor="#2563EB" stopOpacity="0" />
           </linearGradient>
 
           <linearGradient id="arcBloomGrad" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#042F2E" stopOpacity="0" />
-            <stop offset="28%" stopColor="#0F766E" stopOpacity="0.25" />
-            <stop offset="45%" stopColor="#0D9488" stopOpacity="0.55" />
-            <stop offset="50%" stopColor="#20C9B7" stopOpacity="0.75" />
-            <stop offset="55%" stopColor="#0D9488" stopOpacity="0.55" />
-            <stop offset="72%" stopColor="#0F766E" stopOpacity="0.25" />
+            <stop offset="28%" stopColor="#1D4ED8" stopOpacity="0.25" />
+            <stop offset="45%" stopColor="#2563EB" stopOpacity="0.55" />
+            <stop offset="50%" stopColor="#3B82F6" stopOpacity="0.75" />
+            <stop offset="55%" stopColor="#2563EB" stopOpacity="0.55" />
+            <stop offset="72%" stopColor="#1D4ED8" stopOpacity="0.25" />
             <stop offset="100%" stopColor="#042F2E" stopOpacity="0" />
           </linearGradient>
 
           <radialGradient id="subHorizonLight" cx="50%" cy="40%" r="55%">
-            <stop offset="0%" stopColor="#20C9B7" stopOpacity="0.20" />
-            <stop offset="35%" stopColor="#0D9488" stopOpacity="0.08" />
-            <stop offset="70%" stopColor="#080D0E" stopOpacity="0" />
+            <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.20" />
+            <stop offset="35%" stopColor="#2563EB" stopOpacity="0.08" />
+            <stop offset="70%" stopColor="#080B14" stopOpacity="0" />
           </radialGradient>
 
           <filter id="arcWideBlur" x="-20%" y="-100%" width="140%" height="300%">

@@ -34,7 +34,7 @@ export default function SkillDependencyGraph() {
             <GitBranch size={18} />
           </div>
           <div className="min-w-0">
-            <h3 className="text-[19px] sm:text-[21px] font-display font-bold text-[#F5F7F7] tracking-[-0.025em] leading-tight">
+            <h3 className="text-[19px] sm:text-[21px] font-display font-bold text-[#F8FAFC] tracking-[-0.025em] leading-tight">
               Personalized Roadmaps
             </h3>
             <p className="mt-1 text-[13px] sm:text-[13.5px] font-bold text-[#CBD8D7] leading-snug">
@@ -50,7 +50,7 @@ export default function SkillDependencyGraph() {
       </div>
 
       {/* Recessed Product Instrument Canvas */}
-      <div className="rounded-2xl bg-[#070B0C]/88 border border-white/[0.075] shadow-[inset_0_2px_12px_rgba(0,0,0,0.45)] p-4 sm:p-5 space-y-4 flex-1 flex flex-col justify-between">
+      <div className="rounded-2xl bg-[#070B0C]/88 border border-white/[0.075] shadow-[inset_0_2px_12px_rgba(2,6,23,0.45)] p-4 sm:p-5 space-y-4 flex-1 flex flex-col justify-between">
         <div className="flex items-center justify-between text-xs font-mono">
           <span className="inline-flex items-center gap-1.5 text-[#7DD3FC] font-semibold tracking-wide">
             <Network size={13} className="shrink-0" />
@@ -175,7 +175,7 @@ export default function SkillDependencyGraph() {
                     x={node.x}
                     y={node.y - 2}
                     textAnchor="middle"
-                    fill="#F5F7F7"
+                    fill="#F8FAFC"
                     fontSize="11.5"
                     fontWeight="600"
                     fontFamily="Inter, sans-serif"
@@ -207,7 +207,7 @@ export default function SkillDependencyGraph() {
         {/* Synchronized Track Mastery Bar */}
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs font-mono">
-            <span className="font-semibold text-[#F5F7F7]">{activeNode.label}</span>
+            <span className="font-semibold text-[#F8FAFC]">{activeNode.label}</span>
             <span className="text-[#7DD3FC] font-semibold tabular-nums">
               {activeNode.progressPct}% Mastery
             </span>

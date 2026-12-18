@@ -29,12 +29,12 @@ const ACCENT_MAP: Record<
   }
 > = {
   teal: {
-    spotlight: 'rgba(45, 212, 191, 0.11)',
-    ambientBottom: 'rgba(13, 148, 136, 0.06)',
+    spotlight: 'rgba(59, 130, 246, 0.11)',
+    ambientBottom: 'rgba(37, 99, 235, 0.06)',
     borderBase: 'border-white/[0.085]',
-    borderHover: 'hover:border-[rgba(94,234,212,0.34)]',
-    topLine: 'via-[#5EEAD4]/55',
-    hoverShadow: 'hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_28px_64px_-12px_rgba(0,0,0,0.65),0_0_32px_-8px_rgba(32,201,183,0.14)]',
+    borderHover: 'hover:border-[rgba(147,197,253,0.34)]',
+    topLine: 'via-[#93C5FD]/55',
+    hoverShadow: 'hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_28px_64px_-12px_rgba(2,6,23,0.65),0_0_32px_-8px_rgba(59,130,246,0.14)]',
   },
   blue: {
     spotlight: 'rgba(56, 189, 248, 0.11)',
@@ -42,7 +42,7 @@ const ACCENT_MAP: Record<
     borderBase: 'border-white/[0.085]',
     borderHover: 'hover:border-[rgba(125,211,252,0.34)]',
     topLine: 'via-[#7DD3FC]/55',
-    hoverShadow: 'hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_28px_64px_-12px_rgba(0,0,0,0.65),0_0_32px_-8px_rgba(56,189,248,0.14)]',
+    hoverShadow: 'hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_28px_64px_-12px_rgba(2,6,23,0.65),0_0_32px_-8px_rgba(56,189,248,0.14)]',
   },
   violet: {
     spotlight: 'rgba(167, 139, 250, 0.11)',
@@ -50,7 +50,7 @@ const ACCENT_MAP: Record<
     borderBase: 'border-white/[0.085]',
     borderHover: 'hover:border-[rgba(196,181,253,0.34)]',
     topLine: 'via-[#C4B5FD]/55',
-    hoverShadow: 'hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_28px_64px_-12px_rgba(0,0,0,0.65),0_0_32px_-8px_rgba(167,139,250,0.14)]',
+    hoverShadow: 'hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_28px_64px_-12px_rgba(2,6,23,0.65),0_0_32px_-8px_rgba(167,139,250,0.14)]',
   },
   green: {
     spotlight: 'rgba(52, 211, 153, 0.11)',
@@ -58,7 +58,7 @@ const ACCENT_MAP: Record<
     borderBase: 'border-white/[0.085]',
     borderHover: 'hover:border-[rgba(110,231,183,0.34)]',
     topLine: 'via-[#6EE7B7]/55',
-    hoverShadow: 'hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_28px_64px_-12px_rgba(0,0,0,0.65),0_0_32px_-8px_rgba(52,211,153,0.14)]',
+    hoverShadow: 'hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_28px_64px_-12px_rgba(2,6,23,0.65),0_0_32px_-8px_rgba(52,211,153,0.14)]',
   },
   amber: {
     spotlight: 'rgba(244, 162, 97, 0.10)',
@@ -66,7 +66,7 @@ const ACCENT_MAP: Record<
     borderBase: 'border-white/[0.085]',
     borderHover: 'hover:border-[rgba(253,186,116,0.32)]',
     topLine: 'via-[#FCD34D]/45',
-    hoverShadow: 'hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_28px_64px_-12px_rgba(0,0,0,0.65),0_0_32px_-8px_rgba(244,162,97,0.12)]',
+    hoverShadow: 'hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_28px_64px_-12px_rgba(2,6,23,0.65),0_0_32px_-8px_rgba(244,162,97,0.12)]',
   },
 };
 
@@ -89,7 +89,7 @@ export default function FeatureCard({
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={`group relative rounded-[24px] border ${style.borderBase} ${style.borderHover} p-5 sm:p-6 lg:p-7 flex flex-col justify-between overflow-hidden transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_20px_50px_-14px_rgba(0,0,0,0.55)] ${style.hoverShadow} ${className}`}
+      className={`group relative rounded-[24px] border ${style.borderBase} ${style.borderHover} p-5 sm:p-6 lg:p-7 flex flex-col justify-between overflow-hidden transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_20px_50px_-14px_rgba(2,6,23,0.55)] ${style.hoverShadow} ${className}`}
       style={{
         background:
           'linear-gradient(160deg, rgba(20, 32, 34, 0.72) 0%, rgba(11, 17, 19, 0.88) 55%, rgba(8, 13, 14, 0.94) 100%)',

@@ -44,7 +44,7 @@ export default function ResumeDocumentPreview({
   className = '',
 }: ResumeDocumentPreviewProps) {
   const photoUrl = useProfileImageUrl(resume.profileImage?.blobKey);
-  const accent = resume.accentColor || '#0D9488';
+  const accent = resume.accentColor || '#2563EB';
   const info = resume.personalInfo;
 
   const hasContact = Boolean(

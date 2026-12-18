@@ -82,7 +82,7 @@ export default function ProgressShowcase() {
   return (
     <section
       id="analytics"
-      className="py-24 sm:py-32 relative bg-[#080D1A] border-t border-[#1E293B] scroll-mt-28 overflow-x-clip"
+      className="py-24 sm:py-32 relative bg-[#0B1120] border-t border-[#1E293B] scroll-mt-28 overflow-x-clip"
     >
       {/* Side Edge Vignette on Background Layer */}
       <div className="lp-edge-vignette pointer-events-none absolute inset-0 z-[1]" aria-hidden="true" />
@@ -91,7 +91,7 @@ export default function ProgressShowcase() {
         {/* Header Row */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div className="max-w-2xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F172A] border border-[#1E293B] text-[11px] font-mono tracking-[0.14em] uppercase text-[#36E0CC]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F172A] border border-[#1E293B] text-[11px] font-mono tracking-[0.14em] uppercase text-[#60A5FA]">
               <BarChart2 size={12} />
               <span>LEARNING ANALYTICS</span>
             </div>
@@ -101,7 +101,7 @@ export default function ProgressShowcase() {
               style={{ fontSize: 'clamp(2.2rem, 3.7vw, 3.25rem)' }}
             >
               Measure conceptual progress{' '}
-              <span className="text-[#36E0CC]">without guesswork.</span>
+              <span className="text-[#60A5FA]">without guesswork.</span>
             </h2>
 
             <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
@@ -115,10 +115,10 @@ export default function ProgressShowcase() {
             </span>
             <Link
               to="/dashboard"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#111C32] border border-[#334155] hover:border-[#20C9B7]/55 text-xs font-medium text-[#F8FAFC] transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#172033] border border-[#334155] hover:border-[#3B82F6]/55 text-xs font-medium text-[#F8FAFC] transition-colors"
             >
               <span>Open Live Dashboard</span>
-              <ArrowRight size={13} className="text-[#36E0CC]" />
+              <ArrowRight size={13} className="text-[#60A5FA]" />
             </Link>
           </div>
         </div>
@@ -129,7 +129,7 @@ export default function ProgressShowcase() {
           <div className="lg:col-span-7 rounded-2xl bg-[#0F172A] border border-[#1E293B] p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-[0_20px_50px_rgba(2,6,23,0.55)]">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="text-[11px] font-mono uppercase tracking-wider text-[#36E0CC]">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-[#60A5FA]">
                   Learning Activity
                 </div>
                 <div className="font-display font-bold text-lg text-[#F8FAFC] mt-0.5">
@@ -145,7 +145,7 @@ export default function ProgressShowcase() {
                     onClick={() => setWindowKey(win)}
                     className={`px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold transition-colors cursor-pointer ${
                       windowKey === win
-                        ? 'bg-[#20C9B7] text-[#080D0E]'
+                        ? 'bg-[#3B82F6] text-[#F8FAFC]'
                         : 'text-[#64748B] hover:text-[#CBD5E1]'
                     }`}
                   >
@@ -159,8 +159,8 @@ export default function ProgressShowcase() {
               <svg viewBox={`0 0 ${chartW} ${chartH}`} className="w-full h-40">
                 <defs>
                   <linearGradient id="lp-chart-fill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#20C9B7" stopOpacity="0.30" />
-                    <stop offset="100%" stopColor="#20C9B7" stopOpacity="0" />
+                    <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.30" />
+                    <stop offset="100%" stopColor="#3B82F6" stopOpacity="0" />
                   </linearGradient>
                 </defs>
 
@@ -181,7 +181,7 @@ export default function ProgressShowcase() {
                 <path
                   d={linePath}
                   fill="none"
-                  stroke="#36E0CC"
+                  stroke="#60A5FA"
                   strokeWidth="2.4"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -189,7 +189,7 @@ export default function ProgressShowcase() {
 
                 {coords.map((pt) => (
                   <g key={pt.label}>
-                    <circle cx={pt.x} cy={pt.y} r="4" fill="#070B14" stroke="#80E8DA" strokeWidth="2" />
+                    <circle cx={pt.x} cy={pt.y} r="4" fill="#070B14" stroke="#93C5FD" strokeWidth="2" />
                     <text
                       x={pt.x}
                       y={chartH - 4}
@@ -207,7 +207,7 @@ export default function ProgressShowcase() {
 
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#94A3B8]">
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
-                <Layers size={12} className="text-[#36E0CC]" />
+                <Layers size={12} className="text-[#60A5FA]" />
                 <span>Window: {activeSeries.lessonsLabel}</span>
               </span>
               <span className="font-mono text-[11px] text-[#64748B]">
@@ -222,7 +222,7 @@ export default function ProgressShowcase() {
             <div className="rounded-2xl bg-[#0F172A] border border-[#1E293B] p-5 space-y-4">
               <div className="flex items-center justify-between border-b border-[#1E293B] pb-3">
                 <div className="flex items-center gap-2 font-display font-bold text-sm text-[#F8FAFC]">
-                  <BookOpen size={15} className="text-[#36E0CC]" />
+                  <BookOpen size={15} className="text-[#60A5FA]" />
                   <span>Subject &amp; Skill Progression</span>
                 </div>
                 <span className="font-mono text-[10px] text-[#64748B]">Sample</span>
@@ -233,13 +233,13 @@ export default function ProgressShowcase() {
                   <div key={row.name} className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <span className="font-medium text-[#F8FAFC] truncate">{row.name}</span>
-                      <span className="font-mono text-[11px] text-[#80E8DA] shrink-0">
+                      <span className="font-mono text-[11px] text-[#93C5FD] shrink-0">
                         {row.active ? `${row.pct}%` : 'Coming Soon'}
                       </span>
                     </div>
                     <div className="h-1.5 w-full rounded-full bg-[#020617] border border-[#1E293B] overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#0D9488] to-[#36E0CC]"
+                        className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-[#60A5FA]"
                         style={{ width: `${row.pct}%` }}
                       />
                     </div>
@@ -250,14 +250,14 @@ export default function ProgressShowcase() {
             </div>
 
             {/* Recommended Next Topic Card */}
-            <div className="flex-1 rounded-2xl bg-gradient-to-br from-[#111C32] via-[#0F172A] to-[#080D1A] border border-[#20C9B7]/35 p-5 flex flex-col justify-between gap-4">
+            <div className="flex-1 rounded-2xl bg-gradient-to-br from-[#172033] via-[#0F172A] to-[#0B1120] border border-[#3B82F6]/35 p-5 flex flex-col justify-between gap-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-[10.5px] font-mono">
-                  <span className="inline-flex items-center gap-1.5 text-[#80E8DA] uppercase font-bold">
+                  <span className="inline-flex items-center gap-1.5 text-[#93C5FD] uppercase font-bold">
                     <Compass size={12} />
                     <span>Recommended Next Topic</span>
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[#36E0CC]">
+                  <span className="inline-flex items-center gap-1 text-[#60A5FA]">
                     <CheckCircle2 size={11} /> Ready
                   </span>
                 </div>
@@ -272,12 +272,12 @@ export default function ProgressShowcase() {
 
               <Link
                 to="/learn/operating-systems?lesson=os-u02-l11"
-                className="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#070B14] hover:bg-[#0F172A] border border-[#334155] hover:border-[#36E0CC] text-xs font-semibold text-[#F8FAFC] transition-colors group"
+                className="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#070B14] hover:bg-[#0F172A] border border-[#334155] hover:border-[#60A5FA] text-xs font-semibold text-[#F8FAFC] transition-colors group"
               >
                 <span>Open Lesson 11</span>
                 <ArrowRight
                   size={13}
-                  className="text-[#36E0CC] transition-transform group-hover:translate-x-0.5"
+                  className="text-[#60A5FA] transition-transform group-hover:translate-x-0.5"
                 />
               </Link>
             </div>

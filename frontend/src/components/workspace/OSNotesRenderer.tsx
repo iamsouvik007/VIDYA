@@ -82,7 +82,7 @@ export default function OSNotesRenderer({
         >
           {lesson.syllabusTopics.length > 0 && (
             <div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3 relative z-10">
-              <div className="flex items-center gap-1.5 text-[11px] font-mono font-medium uppercase tracking-wider text-[#6FB2AE] shrink-0 pt-0.5">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono font-medium uppercase tracking-wider text-[#60A5FA] shrink-0 pt-0.5">
                 <BookOpen size={13} />
                 <span>Syllabus</span>
               </div>
@@ -90,7 +90,7 @@ export default function OSNotesRenderer({
                 {lesson.syllabusTopics.map((topic) => (
                   <span
                     key={topic}
-                    className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#0B1017]/92 border border-[#1C2633] text-[11.5px] font-normal text-[#95A2B0]"
+                    className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#111827]/92 border border-[#273449] text-[11.5px] font-normal text-[#94A3B8]"
                   >
                     {topic}
                   </span>
@@ -100,8 +100,8 @@ export default function OSNotesRenderer({
           )}
 
           {lesson.coreConcepts.length > 0 && (
-            <div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3 pt-2.5 border-t border-[#1C2633] relative z-10">
-              <div className="flex items-center gap-1.5 text-[11px] font-mono font-medium uppercase tracking-wider text-[#6D98BC] shrink-0 pt-0.5">
+            <div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3 pt-2.5 border-t border-[#273449] relative z-10">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono font-medium uppercase tracking-wider text-[#60A5FA] shrink-0 pt-0.5">
                 <Layers size={13} />
                 <span>Concepts</span>
               </div>
@@ -109,7 +109,7 @@ export default function OSNotesRenderer({
                 {lesson.coreConcepts.map((concept) => (
                   <span
                     key={concept}
-                    className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#101722]/95 border border-[#273545] text-[11.5px] font-mono font-normal text-[#EEF2F6]"
+                    className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#172033]/95 border border-[#334155] text-[11.5px] font-mono font-normal text-[#F8FAFC]"
                   >
                     {concept}
                   </span>
@@ -152,7 +152,7 @@ export default function OSNotesRenderer({
                 className={`app-glass ${theme.glassVariantClass} rounded-[18px] sm:rounded-[20px] px-5 py-5 sm:px-7 sm:py-6 lg:px-8 lg:py-7 space-y-2.5 transition-colors duration-200 scroll-mt-24`}
               >
                 {group.heading && (
-                  <div className="relative z-10 flex items-center gap-3 pb-3 mb-2 border-b border-[#1C2633]">
+                  <div className="relative z-10 flex items-center gap-3 pb-3 mb-2 border-b border-[#273449]">
                     <span
                       className={`inline-flex w-8 h-8 rounded-lg border items-center justify-center shrink-0 ${theme.iconBoxClass}`}
                       aria-hidden="true"

@@ -28,26 +28,26 @@ interface VariantTheme {
 const CALLOUT_THEMES: Record<CalloutVariant, VariantTheme> = {
   concept: {
     label: 'Core Concept',
-    accentHex: '#6D98BC',
-    badgeClass: 'text-[#96B9D6]',
-    surfaceClass: 'bg-[#090F17] border border-[#6D98BC]/26 hover:border-[#6D98BC]/44',
-    borderLeftClass: 'border-l-2 border-l-[#6D98BC]',
+    accentHex: '#60A5FA',
+    badgeClass: 'text-[#93C5FD]',
+    surfaceClass: 'bg-[#090F17] border border-[#60A5FA]/26 hover:border-[#60A5FA]/44',
+    borderLeftClass: 'border-l-2 border-l-[#60A5FA]',
     Icon: Lightbulb,
   },
   takeaway: {
     label: 'Key Takeaway',
-    accentHex: '#72A386',
-    badgeClass: 'text-[#94C0A6]',
-    surfaceClass: 'bg-[#08100F] border border-[#72A386]/26 hover:border-[#72A386]/44',
-    borderLeftClass: 'border-l-2 border-l-[#72A386]',
+    accentHex: '#34D399',
+    badgeClass: 'text-[#6EE7B7]',
+    surfaceClass: 'bg-[#08100F] border border-[#34D399]/26 hover:border-[#34D399]/44',
+    borderLeftClass: 'border-l-2 border-l-[#34D399]',
     Icon: CheckCircle2,
   },
   warning: {
     label: 'Common Mistake',
-    accentHex: '#C07A8E',
-    badgeClass: 'text-[#D89FB0]',
-    surfaceClass: 'bg-[#120D14] border border-[#C07A8E]/28 hover:border-[#C07A8E]/46',
-    borderLeftClass: 'border-l-2 border-l-[#C07A8E]',
+    accentHex: '#F87171',
+    badgeClass: 'text-[#FCA5A5]',
+    surfaceClass: 'bg-[#120D14] border border-[#F87171]/28 hover:border-[#F87171]/46',
+    borderLeftClass: 'border-l-2 border-l-[#F87171]',
     Icon: AlertTriangle,
   },
   technical: {
@@ -60,18 +60,18 @@ const CALLOUT_THEMES: Record<CalloutVariant, VariantTheme> = {
   },
   interview: {
     label: 'Interview Tip',
-    accentHex: '#9687DC',
-    badgeClass: 'text-[#B8ADEA]',
-    surfaceClass: 'bg-[#0E0D19] border border-[#9687DC]/28 hover:border-[#9687DC]/46',
-    borderLeftClass: 'border-l-2 border-l-[#9687DC]',
+    accentHex: '#8B5CF6',
+    badgeClass: 'text-[#C4B5FD]',
+    surfaceClass: 'bg-[#0E0D19] border border-[#8B5CF6]/28 hover:border-[#8B5CF6]/46',
+    borderLeftClass: 'border-l-2 border-l-[#8B5CF6]',
     Icon: GraduationCap,
   },
   example: {
     label: 'Real-World Example',
-    accentHex: '#CCA068',
-    badgeClass: 'text-[#DDB788]',
-    surfaceClass: 'bg-[#110F12] border border-[#CCA068]/26 hover:border-[#CCA068]/44',
-    borderLeftClass: 'border-l-2 border-l-[#CCA068]',
+    accentHex: '#F59E0B',
+    badgeClass: 'text-[#FCD34D]',
+    surfaceClass: 'bg-[#110F12] border border-[#F59E0B]/26 hover:border-[#F59E0B]/44',
+    borderLeftClass: 'border-l-2 border-l-[#F59E0B]',
     Icon: Sparkles,
   },
 };
@@ -103,7 +103,7 @@ export function LessonCallout({ variant, title, children }: LessonCalloutProps) 
           <span>{title ?? theme.label}</span>
         </span>
       </div>
-      <div className="space-y-2 text-[15px] sm:text-[15.5px] text-[#CBD3DC] leading-[1.72]">
+      <div className="space-y-2 text-[15px] sm:text-[15.5px] text-[#CBD5E1] leading-[1.72]">
         {children}
       </div>
     </aside>

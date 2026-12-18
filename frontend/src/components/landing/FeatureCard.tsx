@@ -24,7 +24,7 @@ export default function FeatureCard({ feature }: FeatureCardProps) {
   return (
     <article
       style={cardStyle}
-      className={`lp-feature-card ${spanClass} group relative h-full min-h-[416px] lg:min-h-[428px] flex flex-col rounded-[18px] overflow-hidden transition-transform duration-300 ease-out hover:-translate-y-0.5 focus-within:-translate-y-0.5 focus-within:ring-2 focus-within:ring-[#2DD4BF]/70`}
+      className={`lp-feature-card ${spanClass} group relative h-full min-h-[416px] lg:min-h-[428px] flex flex-col rounded-[18px] overflow-hidden transition-transform duration-300 ease-out hover:-translate-y-0.5 focus-within:-translate-y-0.5 focus-within:ring-2 focus-within:ring-[#60A5FA]/70`}
     >
       {/* Minimal dark-transparent surface + slightly stronger 1px tinted border that softly fades over the lower ~24% */}
       <div

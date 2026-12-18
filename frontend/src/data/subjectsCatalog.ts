@@ -35,7 +35,7 @@ export const SUBJECTS_CATALOG: SubjectItem[] = [
     status: 'unlocked',
     path: '/learn/operating-systems',
     colorVariant: 'teal',
-    accentColor: '#20C9B7',
+    accentColor: '#3B82F6',
   },
   {
     id: 'dbms',

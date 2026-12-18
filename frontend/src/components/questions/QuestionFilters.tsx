@@ -70,10 +70,10 @@ export const QuestionFilters: React.FC<QuestionFiltersProps> = ({
   verificationCountInPool,
 }) => {
   return (
-    <div className="space-y-3 border-t border-[#243840] pt-4 mt-4">
+    <div className="space-y-3 border-t border-[#273449] pt-4 mt-4">
       {/* Row 1: Scope + Search + Quick Toggles */}
       <div className="flex flex-wrap items-center gap-2.5">
-        <div className="flex rounded-xl border border-[#243840] bg-[#0D181D] p-1 text-xs">
+        <div className="flex rounded-xl border border-[#273449] bg-[#0F172A] p-1 text-xs">
           {(
             [
               ['lesson', 'This Lesson'],
@@ -86,8 +86,8 @@ export const QuestionFilters: React.FC<QuestionFiltersProps> = ({
               type="button"
               onClick={() => onScopeChange(id)}
               className={`rounded-lg px-3 py-1 font-medium transition cursor-pointer ${scope === id
-                ? 'bg-[#269B8D] text-[#080F13]'
-                : 'text-[#B3C0C5] hover:text-[#E8EFF1]'
+                ? 'bg-[#2563EB] text-[#080F13]'
+                : 'text-[#CBD5E1] hover:text-[#F8FAFC]'
                 }`}
             >
               {label}
@@ -100,7 +100,7 @@ export const QuestionFilters: React.FC<QuestionFiltersProps> = ({
           onClick={onToggleRepeated}
           className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${onlyRepeated
             ? 'border-[#D1965C]/45 bg-[#D1965C]/12 text-[#D1965C]'
-            : 'border-[#243840] bg-[#15262D] text-[#B3C0C5] hover:text-[#E8EFF1]'
+            : 'border-[#273449] bg-[#15262D] text-[#CBD5E1] hover:text-[#F8FAFC]'
             }`}
         >
           <Repeat className="h-3.5 w-3.5" /> Repeated
@@ -110,8 +110,8 @@ export const QuestionFilters: React.FC<QuestionFiltersProps> = ({
           type="button"
           onClick={onToggleBookmarked}
           className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${onlyBookmarked
-            ? 'border-[#269B8D]/50 bg-[#269B8D]/16 text-[#63C8B9]'
-            : 'border-[#243840] bg-[#15262D] text-[#B3C0C5] hover:text-[#E8EFF1]'
+            ? 'border-[#2563EB]/50 bg-[#2563EB]/16 text-[#60A5FA]'
+            : 'border-[#273449] bg-[#15262D] text-[#CBD5E1] hover:text-[#F8FAFC]'
             }`}
         >
           <Bookmark className="h-3.5 w-3.5" /> Bookmarked
@@ -123,7 +123,7 @@ export const QuestionFilters: React.FC<QuestionFiltersProps> = ({
             onClick={onToggleNeedsVerification}
             className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${onlyNeedsVerification
               ? 'border-[#C97B8A]/50 bg-[#C97B8A]/14 text-[#DF9AA7]'
-              : 'border-[#243840] bg-[#15262D] text-[#B3C0C5] hover:text-[#E8EFF1]'
+              : 'border-[#273449] bg-[#15262D] text-[#CBD5E1] hover:text-[#F8FAFC]'
               }`}
           >
             <AlertTriangle className="h-3.5 w-3.5" /> Verify ({verificationCountInPool})
@@ -131,29 +131,29 @@ export const QuestionFilters: React.FC<QuestionFiltersProps> = ({
         )}
 
         <div className="relative ml-auto min-w-[210px] flex-1 sm:flex-initial">
-          <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#82939A]" />
+          <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#94A3B8]" />
           <input
             type="text"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search PYQ, ID, year or topic..."
-            className="w-full rounded-xl border border-[#243840] bg-[#0D181D] py-1.5 pl-8 pr-3 text-xs text-[#E8EFF1] placeholder:text-[#627178] focus:border-[#269B8D] focus:outline-none"
+            className="w-full rounded-xl border border-[#273449] bg-[#0F172A] py-1.5 pl-8 pr-3 text-xs text-[#F8FAFC] placeholder:text-[#627178] focus:border-[#2563EB] focus:outline-none"
           />
         </div>
       </div>
 
       {/* Row 2: Group, Type, Exam Year, Study Status */}
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <div className="flex items-center gap-1 rounded-xl border border-[#243840] bg-[#0D181D] px-2 py-1">
-          <span className="text-[10.5px] font-mono text-[#82939A] pr-1">Group:</span>
+        <div className="flex items-center gap-1 rounded-xl border border-[#273449] bg-[#0F172A] px-2 py-1">
+          <span className="text-[10.5px] font-mono text-[#94A3B8] pr-1">Group:</span>
           {(['All', 'A', 'B', 'C'] as const).map((g) => (
             <button
               key={g}
               type="button"
               onClick={() => onGroupFilterChange(g)}
               className={`rounded-md px-2 py-0.5 text-[11px] font-semibold transition cursor-pointer ${groupFilter === g
-                ? 'bg-[#269B8D]/22 text-[#63C8B9]'
-                : 'text-[#B3C0C5] hover:text-[#E8EFF1]'
+                ? 'bg-[#2563EB]/22 text-[#60A5FA]'
+                : 'text-[#CBD5E1] hover:text-[#F8FAFC]'
                 }`}
             >
               {g === 'All' ? 'All' : `Grp ${g}`}
@@ -165,7 +165,7 @@ export const QuestionFilters: React.FC<QuestionFiltersProps> = ({
           aria-label="Filter by question type"
           value={typeFilter}
           onChange={(e) => onTypeFilterChange(e.target.value as 'All' | PYQQuestionType)}
-          className="rounded-xl border border-[#243840] bg-[#0D181D] px-2.5 py-1.5 text-xs text-[#E8EFF1] outline-none focus:border-[#269B8D]"
+          className="rounded-xl border border-[#273449] bg-[#0F172A] px-2.5 py-1.5 text-xs text-[#F8FAFC] outline-none focus:border-[#2563EB]"
         >
           <option value="All">Type: All Types</option>
           {availableTypes.map((t) => (
@@ -180,7 +180,7 @@ export const QuestionFilters: React.FC<QuestionFiltersProps> = ({
             aria-label="Filter by exam year"
             value={yearFilter}
             onChange={(e) => onYearFilterChange(e.target.value)}
-            className="rounded-xl border border-[#243840] bg-[#0D181D] px-2.5 py-1.5 text-xs text-[#E8EFF1] outline-none focus:border-[#269B8D]"
+            className="rounded-xl border border-[#273449] bg-[#0F172A] px-2.5 py-1.5 text-xs text-[#F8FAFC] outline-none focus:border-[#2563EB]"
           >
             <option value="All">Year: All Papers</option>
             {availableYears.map((yr) => (
@@ -195,7 +195,7 @@ export const QuestionFilters: React.FC<QuestionFiltersProps> = ({
           aria-label="Filter by study status"
           value={statusFilter}
           onChange={(e) => onStatusFilterChange(e.target.value as 'All' | PYQStudyStatus)}
-          className="rounded-xl border border-[#243840] bg-[#0D181D] px-2.5 py-1.5 text-xs text-[#E8EFF1] outline-none focus:border-[#269B8D]"
+          className="rounded-xl border border-[#273449] bg-[#0F172A] px-2.5 py-1.5 text-xs text-[#F8FAFC] outline-none focus:border-[#2563EB]"
         >
           <option value="All">Status: All</option>
           <option value="unsolved">Unsolved / New</option>

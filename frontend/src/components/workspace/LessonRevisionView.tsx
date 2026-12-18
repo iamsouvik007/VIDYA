@@ -87,17 +87,17 @@ export default function LessonRevisionView({
   return (
     <div className="space-y-6">
       {/* Top Status & Revision Progress — Indigo Revision Identity */}
-      <div className="rounded-2xl border border-[#4C5E9B]/42 bg-[#0B1017] p-5">
+      <div className="rounded-2xl border border-[#4C5E9B]/42 bg-[#111827] p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full border border-[#4C5E9B]/48 bg-[#4C5E9B]/18 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#A6B3E5]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Active Recall &amp; Spaced Repetition</span>
             </div>
-            <h2 className="mt-2 font-display text-xl font-semibold text-[#EEF2F6]">
+            <h2 className="mt-2 font-display text-xl font-semibold text-[#F8FAFC]">
               Revision Lab — {lesson.title}
             </h2>
-            <p className="mt-0.5 text-xs text-[#6C7A89]">
+            <p className="mt-0.5 text-xs text-[#94A3B8]">
               Flashcards Known: {knownCardsCount}/{bundle.flashcards.length} · Needs Review: {needsReviewCount}
             </p>
           </div>
@@ -106,7 +106,7 @@ export default function LessonRevisionView({
             type="button"
             onClick={() => onMarkRevised(lesson.id)}
             className={`inline-flex h-10 items-center gap-2 rounded-xl px-4 text-xs font-semibold transition cursor-pointer ${isRevised
-              ? 'border border-[#78AE8D]/48 bg-[#78AE8D]/16 text-[#96C7A9]'
+              ? 'border border-[#34D399]/48 bg-[#34D399]/16 text-[#96C7A9]'
               : 'bg-[#5368AA] text-[#F1F5F9] hover:bg-[#647AC0]'
               }`}
           >
@@ -118,16 +118,16 @@ export default function LessonRevisionView({
 
       {/* Interactive Flashcards */}
       {activeFlashcard && (
-        <section className="rounded-2xl border border-[#5368AA]/38 bg-[#131E29] p-5">
+        <section className="rounded-2xl border border-[#5368AA]/38 bg-[#111827] p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
-            <h3 className="font-display text-base font-semibold text-[#E8EFF1]">
+            <h3 className="font-display text-base font-semibold text-[#F8FAFC]">
               Flashcards ({cardIndex + 1} / {bundle.flashcards.length})
             </h3>
             <div className="flex items-center gap-2">
               {flashcardReviews[activeFlashcard.id]?.status && (
                 <span
                   className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${flashcardReviews[activeFlashcard.id].status === 'known'
-                    ? 'border-[#35B4A5]/40 bg-[#269B8D]/14 text-[#63C8B9]'
+                    ? 'border-[#3B82F6]/40 bg-[#2563EB]/14 text-[#60A5FA]'
                     : 'border-[#D1965C]/40 bg-[#D1965C]/12 text-[#D1965C]'
                     }`}
                 >
@@ -139,7 +139,7 @@ export default function LessonRevisionView({
               <button
                 type="button"
                 onClick={handleShuffle}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#243840] bg-[#15262D] px-2.5 py-1.5 text-xs text-[#B3C0C5] hover:text-[#E8EFF1] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#273449] bg-[#15262D] px-2.5 py-1.5 text-xs text-[#CBD5E1] hover:text-[#F8FAFC] cursor-pointer"
               >
                 <Shuffle className="h-3.5 w-3.5" /> Shuffle
               </button>
@@ -149,12 +149,12 @@ export default function LessonRevisionView({
           <button
             type="button"
             onClick={() => setFlipped((f) => !f)}
-            className="flex min-h-[168px] w-full flex-col items-center justify-center rounded-2xl border border-[#30464D] bg-gradient-to-br from-[#15262D] to-[#0D181D] p-6 text-center transition hover:border-[#269B8D]/55 cursor-pointer"
+            className="flex min-h-[168px] w-full flex-col items-center justify-center rounded-2xl border border-[#30464D] bg-gradient-to-br from-[#15262D] to-[#0F172A] p-6 text-center transition hover:border-[#2563EB]/55 cursor-pointer"
           >
-            <span className="mb-2 rounded-md border border-[#243840] bg-[#0B1519] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#82939A]">
+            <span className="mb-2 rounded-md border border-[#273449] bg-[#0B1519] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#94A3B8]">
               {flipped ? 'Answer Back — Click to Flip' : 'Prompt Front — Click to Reveal'}
             </span>
-            <p className="font-display text-base font-semibold leading-relaxed text-[#E8EFF1] sm:text-lg">
+            <p className="font-display text-base font-semibold leading-relaxed text-[#F8FAFC] sm:text-lg">
               {flipped ? activeFlashcard.back : activeFlashcard.front}
             </p>
             <RotateCw className="mt-4 h-4 w-4 text-[#8E9FE0]" />
@@ -169,7 +169,7 @@ export default function LessonRevisionView({
                   setFlipped(false);
                 }}
                 disabled={cardIndex === 0}
-                className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#243840] bg-[#15262D] px-3 text-xs text-[#B3C0C5] hover:text-[#E8EFF1] disabled:opacity-40 cursor-pointer"
+                className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#273449] bg-[#15262D] px-3 text-xs text-[#CBD5E1] hover:text-[#F8FAFC] disabled:opacity-40 cursor-pointer"
               >
                 <ChevronLeft className="h-3.5 w-3.5" /> Prev
               </button>
@@ -180,7 +180,7 @@ export default function LessonRevisionView({
                   setFlipped(false);
                 }}
                 disabled={cardIndex >= bundle.flashcards.length - 1}
-                className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#243840] bg-[#15262D] px-3 text-xs text-[#B3C0C5] hover:text-[#E8EFF1] disabled:opacity-40 cursor-pointer"
+                className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#273449] bg-[#15262D] px-3 text-xs text-[#CBD5E1] hover:text-[#F8FAFC] disabled:opacity-40 cursor-pointer"
               >
                 Next <ChevronRight className="h-3.5 w-3.5" />
               </button>
@@ -209,7 +209,7 @@ export default function LessonRevisionView({
                     setFlipped(false);
                   }
                 }}
-                className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#35B4A5]/45 bg-[#269B8D]/16 px-3 text-xs font-semibold text-[#63C8B9] hover:bg-[#269B8D]/24 cursor-pointer"
+                className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#3B82F6]/45 bg-[#2563EB]/16 px-3 text-xs font-semibold text-[#60A5FA] hover:bg-[#2563EB]/24 cursor-pointer"
               >
                 <CheckCircle2 className="h-3.5 w-3.5" /> Mark Known
               </button>
@@ -220,25 +220,25 @@ export default function LessonRevisionView({
 
       {/* Quick Summary & Formulas */}
       <div className="grid gap-5 md:grid-cols-2">
-        <section className="rounded-2xl border border-[#78AE8D]/28 bg-[#131E29] p-5">
+        <section className="rounded-2xl border border-[#34D399]/28 bg-[#111827] p-5">
           <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-[#96C7A9]">
             Quick Revision Summary
           </h3>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#D5DEE4] marker:text-[#78AE8D]">
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#D5DEE4] marker:text-[#34D399]">
             {bundle.quickSummary.map((pt, i) => (
               <li key={i}>{pt}</li>
             ))}
           </ul>
         </section>
 
-        <section className="rounded-2xl border border-[#D1965C]/28 bg-[#111F25] p-5">
+        <section className="rounded-2xl border border-[#D1965C]/28 bg-[#111827] p-5">
           <h3 className="flex items-center gap-1.5 font-display text-sm font-semibold uppercase tracking-wider text-[#D1965C]">
             <AlertTriangle className="h-4 w-4" />
             <span>Formulas &amp; Common Pitfalls</span>
           </h3>
           <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#D2DCDF]">
             {bundle.formulasAndMistakes.map((item, i) => (
-              <li key={i} className="rounded-lg border border-[#243840] bg-[#15262D] px-3 py-2 text-xs">
+              <li key={i} className="rounded-lg border border-[#273449] bg-[#15262D] px-3 py-2 text-xs">
                 {item}
               </li>
             ))}
@@ -252,22 +252,22 @@ export default function LessonRevisionView({
           {bundle.comparisons.map((cmp) => (
             <div
               key={cmp.title}
-              className="overflow-hidden rounded-2xl border border-[#243840] bg-[#111F25] p-5"
+              className="overflow-hidden rounded-2xl border border-[#273449] bg-[#111827] p-5"
             >
-              <h3 className="font-display text-base font-semibold text-[#E8EFF1]">{cmp.title}</h3>
+              <h3 className="font-display text-base font-semibold text-[#F8FAFC]">{cmp.title}</h3>
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full min-w-[420px] text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#243840] text-[#82939A]">
+                    <tr className="border-b border-[#273449] text-[#94A3B8]">
                       <th className="py-2 pr-3">Aspect</th>
-                      <th className="py-2 pr-3 text-[#63C8B9]">{cmp.leftHeading}</th>
-                      <th className="py-2 text-[#4FA7BD]">{cmp.rightHeading}</th>
+                      <th className="py-2 pr-3 text-[#60A5FA]">{cmp.leftHeading}</th>
+                      <th className="py-2 text-[#22D3EE]">{cmp.rightHeading}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#243840]/70 text-[#B3C0C5]">
+                  <tbody className="divide-y divide-[#273449]/70 text-[#CBD5E1]">
                     {cmp.rows.map((r) => (
                       <tr key={r.aspect}>
-                        <td className="py-2 pr-3 font-semibold text-[#E8EFF1]">{r.aspect}</td>
+                        <td className="py-2 pr-3 font-semibold text-[#F8FAFC]">{r.aspect}</td>
                         <td className="py-2 pr-3">{r.left}</td>
                         <td className="py-2">{r.right}</td>
                       </tr>
@@ -285,8 +285,8 @@ export default function LessonRevisionView({
 
       {/* Active Recall Self-Check */}
       {bundle.activeRecall.length > 0 && (
-        <section className="rounded-2xl border border-[#243840] bg-[#111F25] p-5">
-          <h3 className="font-display text-base font-semibold text-[#E8EFF1]">
+        <section className="rounded-2xl border border-[#273449] bg-[#111827] p-5">
+          <h3 className="font-display text-base font-semibold text-[#F8FAFC]">
             Active Recall Prompts
           </h3>
           <div className="mt-3 space-y-2.5">
@@ -295,10 +295,10 @@ export default function LessonRevisionView({
               return (
                 <div
                   key={item.id}
-                  className="rounded-xl border border-[#243840] bg-[#15262D] p-3.5"
+                  className="rounded-xl border border-[#273449] bg-[#15262D] p-3.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-sm font-medium text-[#E8EFF1]">{item.question}</p>
+                    <p className="text-sm font-medium text-[#F8FAFC]">{item.question}</p>
                     <button
                       type="button"
                       onClick={() =>
@@ -307,14 +307,14 @@ export default function LessonRevisionView({
                           [item.id]: !prev[item.id],
                         }))
                       }
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#269B8D]/40 bg-[#269B8D]/12 px-2.5 py-1 text-xs font-semibold text-[#63C8B9] cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#2563EB]/40 bg-[#2563EB]/12 px-2.5 py-1 text-xs font-semibold text-[#60A5FA] cursor-pointer"
                     >
                       <Eye className="h-3.5 w-3.5" />
                       <span>{revealed ? 'Hide Answer' : 'Reveal Answer'}</span>
                     </button>
                   </div>
                   {revealed && (
-                    <p className="mt-2.5 border-t border-[#243840] pt-2.5 text-xs leading-relaxed text-[#63C8B9]">
+                    <p className="mt-2.5 border-t border-[#273449] pt-2.5 text-xs leading-relaxed text-[#60A5FA]">
                       {item.answer}
                     </p>
                   )}
@@ -326,9 +326,9 @@ export default function LessonRevisionView({
       )}
 
       {/* Searchable Terms Glossary */}
-      <section className="rounded-2xl border border-[#243840] bg-[#111F25] p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#243840] pb-3">
-          <h3 className="font-display text-base font-semibold text-[#E8EFF1]">
+      <section className="rounded-2xl border border-[#273449] bg-[#111827] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#273449] pb-3">
+          <h3 className="font-display text-base font-semibold text-[#F8FAFC]">
             Key Terms &amp; Glossary
           </h3>
           <div className="flex flex-wrap items-center gap-2">
@@ -344,21 +344,21 @@ export default function LessonRevisionView({
                 type="button"
                 onClick={() => setGlossaryScope(id)}
                 className={`rounded-lg px-2.5 py-1 text-xs font-medium transition cursor-pointer ${glossaryScope === id
-                  ? 'bg-[#269B8D] text-[#080F13]'
-                  : 'border border-[#243840] bg-[#15262D] text-[#B3C0C5] hover:text-[#E8EFF1]'
+                  ? 'bg-[#2563EB] text-[#080F13]'
+                  : 'border border-[#273449] bg-[#15262D] text-[#CBD5E1] hover:text-[#F8FAFC]'
                   }`}
               >
                 {label}
               </button>
             ))}
             <div className="relative">
-              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#82939A]" />
+              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#94A3B8]" />
               <input
                 type="text"
                 value={glossarySearch}
                 onChange={(e) => setGlossarySearch(e.target.value)}
                 placeholder="Filter terms..."
-                className="rounded-xl border border-[#243840] bg-[#0D181D] py-1 pl-8 pr-3 text-xs text-[#E8EFF1] placeholder:text-[#627178] focus:border-[#269B8D] focus:outline-none"
+                className="rounded-xl border border-[#273449] bg-[#0F172A] py-1 pl-8 pr-3 text-xs text-[#F8FAFC] placeholder:text-[#627178] focus:border-[#2563EB] focus:outline-none"
               />
             </div>
           </div>
@@ -368,10 +368,10 @@ export default function LessonRevisionView({
           {glossaryPool.map((g, idx) => (
             <div
               key={`${g.term}-${idx}`}
-              className="rounded-xl border border-[#243840] bg-[#15262D] p-3"
+              className="rounded-xl border border-[#273449] bg-[#15262D] p-3"
             >
-              <div className="text-xs font-semibold text-[#63C8B9]">{g.term}</div>
-              <p className="mt-1 text-xs leading-relaxed text-[#B3C0C5]">{g.definition}</p>
+              <div className="text-xs font-semibold text-[#60A5FA]">{g.term}</div>
+              <p className="mt-1 text-xs leading-relaxed text-[#CBD5E1]">{g.definition}</p>
             </div>
           ))}
         </div>

@@ -24,7 +24,7 @@ export const ExamReferenceList: React.FC<ExamReferenceListProps> = ({
               isVidya
                 ? 'border-[#A78BFA]/35 bg-[#A78BFA]/10 text-[#C4B5FD]'
                 : ref.university === 'MAKAUT'
-                ? 'border-[#2D7D7B]/35 bg-[#2D7D7B]/10 text-[#5EEAD4]'
+                ? 'border-[#2563EB]/35 bg-[#2563EB]/10 text-[#93C5FD]'
                 : 'border-[#38BDF8]/30 bg-[#38BDF8]/10 text-[#7DD3FC]'
             }`}
           >

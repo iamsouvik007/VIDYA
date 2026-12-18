@@ -87,22 +87,22 @@ export default function AnalyticsDashboard() {
       className="relative rounded-3xl glass-l2 p-5 sm:p-7 lg:p-8 space-y-6 overflow-hidden"
     >
       <div
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#20C9B7]/45 to-transparent pointer-events-none"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#3B82F6]/45 to-transparent pointer-events-none"
         aria-hidden="true"
       />
 
       {/* Dashboard Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[rgba(150,190,185,0.12)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[rgba(148,163,184,0.12)]">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#080D0E]/80 border border-[rgba(32,201,183,0.24)] text-[11px] font-mono uppercase tracking-[0.12em] text-[#20C9B7]">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#080B14]/80 border border-[rgba(59,130,246,0.24)] text-[11px] font-mono uppercase tracking-[0.12em] text-[#3B82F6]">
             <Activity size={12} className="shrink-0" />
             <span>Demo Telemetry</span>
           </span>
-          <span className="text-xs font-mono text-[#A3B1B0]">Sample Student Profile</span>
+          <span className="text-xs font-mono text-[#94A3B8]">Sample Student Profile</span>
         </div>
 
         <div
-          className="inline-flex items-center p-0.5 rounded-lg bg-[#080D0E]/80 border border-[rgba(150,190,185,0.14)]"
+          className="inline-flex items-center p-0.5 rounded-lg bg-[#080B14]/80 border border-[rgba(148,163,184,0.14)]"
           role="tablist"
           aria-label="Analytics timeframe"
         >
@@ -118,8 +118,8 @@ export default function AnalyticsDashboard() {
               }}
               className={`px-3 py-1 rounded-md text-xs font-mono transition-colors cursor-pointer ${
                 range === item
-                  ? 'bg-[#142021] text-[#36E0CC] font-semibold'
-                  : 'text-[#748483] hover:text-[#F5F7F7]'
+                  ? 'bg-[#111827] text-[#60A5FA] font-semibold'
+                  : 'text-[#748483] hover:text-[#F8FAFC]'
               }`}
             >
               {item}
@@ -135,7 +135,7 @@ export default function AnalyticsDashboard() {
           value={18}
           suffix="days"
           sublabel="Weekly rhythm"
-          accentColor="#20C9B7"
+          accentColor="#3B82F6"
           icon={<Flame size={16} />}
           inView={isInView}
           delay={0}
@@ -144,7 +144,7 @@ export default function AnalyticsDashboard() {
               {[1, 1, 1, 1, 1, 1, 1].map((_, i) => (
                 <span
                   key={i}
-                  className="w-1.5 h-5 rounded-full bg-[#20C9B7]"
+                  className="w-1.5 h-5 rounded-full bg-[#3B82F6]"
                   style={{ opacity: 0.42 + i * 0.09 }}
                 />
               ))}
@@ -193,7 +193,7 @@ export default function AnalyticsDashboard() {
                 cy="21"
                 r={ringR}
                 fill="none"
-                stroke="rgba(150,190,185,0.14)"
+                stroke="rgba(148, 163, 184, 0.14)"
                 strokeWidth="4"
               />
               <motion.circle
@@ -229,7 +229,7 @@ export default function AnalyticsDashboard() {
               <path
                 d="M 6 22 A 16 16 0 0 1 38 22"
                 fill="none"
-                stroke="rgba(150,190,185,0.16)"
+                stroke="rgba(148, 163, 184, 0.16)"
                 strokeWidth="4"
                 strokeLinecap="round"
               />
@@ -259,13 +259,13 @@ export default function AnalyticsDashboard() {
           {/* Weekly Learning Activity Chart */}
           <div className="rounded-2xl glass-l1 p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-xs font-mono font-semibold uppercase tracking-[0.14em] text-[#F5F7F7]">
+              <h3 className="text-xs font-mono font-semibold uppercase tracking-[0.14em] text-[#F8FAFC]">
                 Weekly Learning Activity
               </h3>
 
-              <div className="px-3 py-1 rounded-lg bg-[#080D0E]/80 font-mono text-xs">
+              <div className="px-3 py-1 rounded-lg bg-[#080B14]/80 font-mono text-xs">
                 <span className="text-[#748483] mr-2">{activePoint.label}:</span>
-                <span className="text-[#36E0CC] font-bold">{activePoint.hours}h</span>
+                <span className="text-[#60A5FA] font-bold">{activePoint.hours}h</span>
                 <span className="text-[#748483] mx-1.5">·</span>
                 <span className="text-[#A78BFA] font-semibold">{activePoint.retention}%</span>
               </div>
@@ -280,8 +280,8 @@ export default function AnalyticsDashboard() {
               >
                 <defs>
                   <linearGradient id="velocity-fill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#20C9B7" stopOpacity="0.24" />
-                    <stop offset="100%" stopColor="#20C9B7" stopOpacity="0" />
+                    <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.24" />
+                    <stop offset="100%" stopColor="#3B82F6" stopOpacity="0" />
                   </linearGradient>
                 </defs>
 
@@ -292,7 +292,7 @@ export default function AnalyticsDashboard() {
                     y1={chartH * ratio}
                     x2={chartW - padX}
                     y2={chartH * ratio}
-                    stroke="rgba(150,190,185,0.08)"
+                    stroke="rgba(148, 163, 184, 0.08)"
                     strokeDasharray="3 4"
                   />
                 ))}
@@ -303,7 +303,7 @@ export default function AnalyticsDashboard() {
                   key={range}
                   d={linePath}
                   fill="none"
-                  stroke="#36E0CC"
+                  stroke="#60A5FA"
                   strokeWidth="2.2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -322,15 +322,15 @@ export default function AnalyticsDashboard() {
                         cx={pt.x}
                         cy={pt.y}
                         r={isActive ? 5 : 3.5}
-                        fill={isActive ? '#36E0CC' : '#080D0E'}
-                        stroke="#36E0CC"
+                        fill={isActive ? '#60A5FA' : '#080B14'}
+                        stroke="#60A5FA"
                         strokeWidth="2"
                       />
                       <text
                         x={pt.x}
                         y={chartH - 2}
                         textAnchor="middle"
-                        fill={isActive ? '#F5F7F7' : '#748483'}
+                        fill={isActive ? '#F8FAFC' : '#748483'}
                         fontSize="10.5"
                         fontFamily="JetBrains Mono, monospace"
                       >

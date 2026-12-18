@@ -20,7 +20,7 @@ export default function MasteryTrial({
   alreadyClaimed,
 }: MasteryTrialProps) {
   return (
-    <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#111C32] via-[#0F172A] to-[#1D1631] border border-[rgba(52,211,153,0.48)] p-6 sm:p-8 text-center space-y-4 shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
+    <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#111C32] via-[#0F172A] to-[#1D1631] border border-[rgba(52,211,153,0.48)] p-6 sm:p-8 text-center space-y-4 shadow-[0_24px_60px_rgba(2,6,23,0.5)]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 -top-12 h-40 opacity-50"

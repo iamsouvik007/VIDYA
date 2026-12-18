@@ -181,7 +181,7 @@ export const LearningModeCapsule: React.FC<LearningModeCapsuleProps> = ({
                       aria-hidden="true"
                       className={`inline-flex h-5 min-w-[20px] items-center justify-center rounded-md border px-1.5 font-mono text-[11px] font-semibold leading-none tabular-nums ${isActive
                         ? mode.badgeActiveClass
-                        : 'bg-[#0B1017] text-[#95A2B0] border-[#1C2633]'
+                        : 'bg-[#111827] text-[#94A3B8] border-[#273449]'
                         }`}
                     >
                       {mode.count}
@@ -193,7 +193,7 @@ export const LearningModeCapsule: React.FC<LearningModeCapsuleProps> = ({
               {showTooltip && (
                 <div
                   role="tooltip"
-                  className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-[#273545] bg-[#05080C] px-2.5 py-1 text-[11px] font-medium text-[#EEF2F6] shadow-lg"
+                  className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-[#334155] bg-[#080B14] px-2.5 py-1 text-[11px] font-medium text-[#F8FAFC] shadow-lg"
                 >
                   {fullLabel}
                 </div>
@@ -208,7 +208,7 @@ export const LearningModeCapsule: React.FC<LearningModeCapsuleProps> = ({
         <nav
           aria-label="Primary lesson modes"
           role="tablist"
-          className="inline-flex items-center gap-1 rounded-[12px] border border-[#1C2633] bg-[#040608] p-1"
+          className="inline-flex items-center gap-1 rounded-[12px] border border-[#273449] bg-[#080B14] p-1"
         >
           {primaryMobileModes.map((mode) => {
             const Icon = mode.icon;
@@ -225,14 +225,14 @@ export const LearningModeCapsule: React.FC<LearningModeCapsuleProps> = ({
                 aria-label={fullLabel}
                 onClick={() => onSelectTab(mode.id)}
                 className={`flex h-11 min-w-[44px] items-center justify-center gap-1 rounded-[9px] px-2 text-xs font-medium transition-colors cursor-pointer ${isActive
-                  ? `${mode.activeBgClass} border ${mode.activeBorderClass} text-[#EEF2F6]`
-                  : 'text-[#95A2B0] hover:bg-[#0B1017]'
+                  ? `${mode.activeBgClass} border ${mode.activeBorderClass} text-[#F8FAFC]`
+                  : 'text-[#94A3B8] hover:bg-[#111827]'
                   }`}
               >
                 <Icon size={18} className={mode.iconColorClass} />
                 <span className="text-[11.5px]">{mode.shortLabel}</span>
                 {mode.count !== undefined && (
-                  <span className="rounded bg-[#0B1017] border border-[#1C2633] px-1.5 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums text-[#95A2B0]">
+                  <span className="rounded bg-[#111827] border border-[#273449] px-1.5 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums text-[#94A3B8]">
                     {mode.count}
                   </span>
                 )}
@@ -249,8 +249,8 @@ export const LearningModeCapsule: React.FC<LearningModeCapsuleProps> = ({
             aria-haspopup="menu"
             aria-label="More lesson tools (Revision, Questions & Answers, My Notes)"
             className={`inline-flex h-11 w-11 items-center justify-center rounded-[11px] border transition-colors cursor-pointer ${mobileMoreOpen || isOverflowActive
-              ? 'bg-[#101722] border-[#9687DC]/45 text-[#EEF2F6]'
-              : 'bg-[#0B1017] border-[#1C2633] text-[#95A2B0] hover:bg-[#101722]'
+              ? 'bg-[#172033] border-[#8B5CF6]/45 text-[#F8FAFC]'
+              : 'bg-[#111827] border-[#273449] text-[#94A3B8] hover:bg-[#172033]'
               }`}
           >
             <MoreHorizontal size={19} />
@@ -260,7 +260,7 @@ export const LearningModeCapsule: React.FC<LearningModeCapsuleProps> = ({
             <div
               role="menu"
               aria-label="Additional lesson modes"
-              className="absolute right-0 top-full z-50 mt-2 w-60 rounded-2xl border border-[#273545] bg-[#070B10] p-2 space-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.88)]"
+              className="absolute right-0 top-full z-50 mt-2 w-60 rounded-2xl border border-[#334155] bg-[#0B1120] p-2 space-y-1 shadow-[0_20px_50px_rgba(2,6,23,0.88)]"
             >
               {overflowMobileModes.map((mode) => {
                 const Icon = mode.icon;
@@ -276,8 +276,8 @@ export const LearningModeCapsule: React.FC<LearningModeCapsuleProps> = ({
                       setMobileMoreOpen(false);
                     }}
                     className={`flex w-full h-11 items-center justify-between gap-2 rounded-xl px-3 text-xs font-medium transition-colors cursor-pointer ${isActive
-                      ? `${mode.activeBgClass} border ${mode.activeBorderClass} text-[#EEF2F6]`
-                      : 'text-[#95A2B0] hover:bg-[#101722] hover:text-[#EEF2F6]'
+                      ? `${mode.activeBgClass} border ${mode.activeBorderClass} text-[#F8FAFC]`
+                      : 'text-[#94A3B8] hover:bg-[#172033] hover:text-[#F8FAFC]'
                       }`}
                   >
                     <span className="flex items-center gap-2.5">
@@ -288,7 +288,7 @@ export const LearningModeCapsule: React.FC<LearningModeCapsuleProps> = ({
                       <span
                         className={`rounded-md border px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums ${isActive
                           ? mode.badgeActiveClass
-                          : 'bg-[#0B1017] border-[#1C2633] text-[#95A2B0]'
+                          : 'bg-[#111827] border-[#273449] text-[#94A3B8]'
                           }`}
                       >
                         {mode.count}

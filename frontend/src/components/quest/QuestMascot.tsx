@@ -138,7 +138,7 @@ export default function QuestMascot({
         </svg>
       </motion.div>
 
-      <div className="max-w-[230px] rounded-2xl bg-[#0F172A]/95 backdrop-blur-md border border-[rgba(59,130,246,0.28)] px-3.5 py-2.5 shadow-[0_12px_28px_rgba(0,0,0,0.35)]">
+      <div className="max-w-[230px] rounded-2xl bg-[#0F172A]/95 backdrop-blur-md border border-[rgba(59,130,246,0.28)] px-3.5 py-2.5 shadow-[0_12px_28px_rgba(2,6,23,0.35)]">
         <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#3B82F6] mb-0.5">
           Vidi · Study Companion
         </div>

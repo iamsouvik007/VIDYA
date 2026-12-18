@@ -29,7 +29,7 @@ export default function LearningCoursePreview() {
             <BookOpen size={17} />
           </div>
           <div className="min-w-0">
-            <h3 className="text-[18px] sm:text-[20px] font-display font-bold text-[#F5F7F7] tracking-[-0.025em] leading-tight">
+            <h3 className="text-[18px] sm:text-[20px] font-display font-bold text-[#F8FAFC] tracking-[-0.025em] leading-tight">
               Structured CS Learning
             </h3>
             <p className="mt-1 text-[13px] font-bold text-[#CBD8D7] leading-snug">
@@ -49,12 +49,12 @@ export default function LearningCoursePreview() {
       </div>
 
       {/* Recessed Product Instrument Canvas */}
-      <div className="rounded-2xl bg-[#070B0C]/88 border border-white/[0.075] shadow-[inset_0_2px_12px_rgba(0,0,0,0.45)] p-4 sm:p-5 space-y-4 flex-1 flex flex-col justify-between">
+      <div className="rounded-2xl bg-[#070B0C]/88 border border-white/[0.075] shadow-[inset_0_2px_12px_rgba(2,6,23,0.45)] p-4 sm:p-5 space-y-4 flex-1 flex flex-col justify-between">
         {/* Clean Cohesive Emerald Curriculum Banner */}
         <div className="p-3.5 rounded-xl bg-[#0B1714] border border-[#34D399]/24 flex items-center justify-between">
           <div>
             <div className="text-[11px] font-mono text-[#6EE7B7] font-semibold">CS-301 · CURRICULUM</div>
-            <div className="text-base font-display font-bold text-[#F5F7F7] mt-0.5">
+            <div className="text-base font-display font-bold text-[#F8FAFC] mt-0.5">
               Operating Systems
             </div>
           </div>
@@ -77,8 +77,8 @@ export default function LearningCoursePreview() {
                 onClick={() => setActiveId(mod.id)}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#0F201C] border-[#34D399]/38 text-[#F5F7F7] shadow-[inset_0_1px_0_rgba(110,231,183,0.12)]'
-                    : 'bg-white/[0.025] border-white/[0.07] text-[#A3B1B0] hover:border-white/[0.16]'
+                    ? 'bg-[#0F201C] border-[#34D399]/38 text-[#F8FAFC] shadow-[inset_0_1px_0_rgba(110,231,183,0.12)]'
+                    : 'bg-white/[0.025] border-white/[0.07] text-[#94A3B8] hover:border-white/[0.16]'
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">

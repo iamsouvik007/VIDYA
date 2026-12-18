@@ -46,7 +46,7 @@ export default function StepExperience({ entries, onChange }: StepExperienceProp
   };
 
   const inputCls =
-    'w-full h-9 rounded-lg border border-[#1C2633] bg-[#060A0E] px-3 text-xs text-[#EEF2F6] placeholder-[#4E5A68] focus:border-[#6FB2AE] focus:outline-none disabled:opacity-45';
+    'w-full h-9 rounded-lg border border-[#273449] bg-[#0B1120] px-3 text-xs text-[#F8FAFC] placeholder-[#64748B] focus:border-[#60A5FA] focus:outline-none disabled:opacity-45';
 
   return (
     <div className="space-y-4">
@@ -65,9 +65,9 @@ export default function StepExperience({ entries, onChange }: StepExperienceProp
             <button
               type="button"
               onClick={() => onChange(sortExperienceChronologically(entries))}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#1C2633] bg-[#0B1017] px-3 text-xs text-[#95A2B0] hover:text-[#EEF2F6] hover:border-[#273545] cursor-pointer"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#273449] bg-[#111827] px-3 text-xs text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#334155] cursor-pointer"
             >
-              <CalendarClock size={13} className="text-[#6D98BC]" />
+              <CalendarClock size={13} className="text-[#60A5FA]" />
               <span>Sort Chronologically</span>
             </button>
           )}
@@ -81,9 +81,9 @@ export default function StepExperience({ entries, onChange }: StepExperienceProp
       </div>
 
       {entries.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-[#273545] bg-[#0B1017] p-6 text-center space-y-2">
-          <p className="text-xs font-medium text-[#CBD3DC]">No experience entries yet</p>
-          <p className="text-[11.5px] text-[#6C7A89]">
+        <div className="rounded-xl border border-dashed border-[#334155] bg-[#111827] p-6 text-center space-y-2">
+          <p className="text-xs font-medium text-[#CBD5E1]">No experience entries yet</p>
+          <p className="text-[11.5px] text-[#94A3B8]">
             Add internships, full-time roles, research assistantships, or freelance engineering work.
           </p>
         </div>
@@ -92,10 +92,10 @@ export default function StepExperience({ entries, onChange }: StepExperienceProp
           {entries.map((entry, idx) => (
             <div
               key={entry.id}
-              className="rounded-xl border border-[#1C2633] bg-[#0B1017] p-4 space-y-3"
+              className="rounded-xl border border-[#273449] bg-[#111827] p-4 space-y-3"
             >
-              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#1C2633]">
-                <span className="font-mono text-[10.5px] uppercase tracking-wider text-[#6FB2AE] font-semibold">
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#273449]">
+                <span className="font-mono text-[10.5px] uppercase tracking-wider text-[#60A5FA] font-semibold">
                   Role #{idx + 1}{entry.company ? ` · ${entry.company}` : ''}
                 </span>
                 <div className="flex items-center gap-1">
@@ -104,7 +104,7 @@ export default function StepExperience({ entries, onChange }: StepExperienceProp
                     disabled={idx === 0}
                     onClick={() => onChange(moveArrayItem(entries, idx, idx - 1))}
                     aria-label="Move experience up"
-                    className="p-1 rounded border border-[#1C2633] text-[#6C7A89] hover:text-[#EEF2F6] disabled:opacity-30 cursor-pointer"
+                    className="p-1 rounded border border-[#273449] text-[#94A3B8] hover:text-[#F8FAFC] disabled:opacity-30 cursor-pointer"
                   >
                     <ArrowUp size={12} />
                   </button>
@@ -113,7 +113,7 @@ export default function StepExperience({ entries, onChange }: StepExperienceProp
                     disabled={idx === entries.length - 1}
                     onClick={() => onChange(moveArrayItem(entries, idx, idx + 1))}
                     aria-label="Move experience down"
-                    className="p-1 rounded border border-[#1C2633] text-[#6C7A89] hover:text-[#EEF2F6] disabled:opacity-30 cursor-pointer"
+                    className="p-1 rounded border border-[#273449] text-[#94A3B8] hover:text-[#F8FAFC] disabled:opacity-30 cursor-pointer"
                   >
                     <ArrowDown size={12} />
                   </button>
@@ -121,7 +121,7 @@ export default function StepExperience({ entries, onChange }: StepExperienceProp
                     type="button"
                     onClick={() => removeEntry(entry.id)}
                     aria-label="Delete experience entry"
-                    className="p-1 rounded border border-[#1C2633] text-[#6C7A89] hover:border-[#C07A8E]/45 hover:text-[#D89FB0] cursor-pointer"
+                    className="p-1 rounded border border-[#273449] text-[#94A3B8] hover:border-[#F87171]/45 hover:text-[#FCA5A5] cursor-pointer"
                   >
                     <Trash2 size={12} />
                   </button>
@@ -130,7 +130,7 @@ export default function StepExperience({ entries, onChange }: StepExperienceProp
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-[11px] text-[#95A2B0]">Job Title</label>
+                  <label className="text-[11px] text-[#94A3B8]">Job Title</label>
                   <input
                     type="text"
                     value={entry.jobTitle}
@@ -140,7 +140,7 @@ export default function StepExperience({ entries, onChange }: StepExperienceProp
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] text-[#95A2B0]">Company Name</label>
+                  <label className="text-[11px] text-[#94A3B8]">Company Name</label>
                   <input
                     type="text"
                     value={entry.company}
@@ -150,7 +150,7 @@ export default function StepExperience({ entries, onChange }: StepExperienceProp
                   />
                 </div>
                 <div className="space-y-1 sm:col-span-2">
-                  <label className="text-[11px] text-[#95A2B0]">Location (optional)</label>
+                  <label className="text-[11px] text-[#94A3B8]">Location (optional)</label>
                   <input
                     type="text"
                     value={entry.location}
@@ -160,7 +160,7 @@ export default function StepExperience({ entries, onChange }: StepExperienceProp
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] text-[#95A2B0]">Start Date</label>
+                  <label className="text-[11px] text-[#94A3B8]">Start Date</label>
                   <input
                     type="month"
                     value={/^\d{4}-\d{2}$/.test(entry.startDate) ? entry.startDate : ''}
@@ -168,13 +168,13 @@ export default function StepExperience({ entries, onChange }: StepExperienceProp
                     className={inputCls}
                   />
                   {entry.startDate && !/^\d{4}-\d{2}$/.test(entry.startDate) && (
-                    <span className="text-[10px] font-mono text-[#6C7A89]">
+                    <span className="text-[10px] font-mono text-[#94A3B8]">
                       Parsed: {entry.startDate}
                     </span>
                   )}
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] text-[#95A2B0]">End Date</label>
+                  <label className="text-[11px] text-[#94A3B8]">End Date</label>
                   <input
                     type="month"
                     disabled={entry.currentlyWorking}
@@ -183,14 +183,14 @@ export default function StepExperience({ entries, onChange }: StepExperienceProp
                     className={inputCls}
                   />
                   {entry.endDate && !entry.currentlyWorking && !/^\d{4}-\d{2}$/.test(entry.endDate) && (
-                    <span className="text-[10px] font-mono text-[#6C7A89]">
+                    <span className="text-[10px] font-mono text-[#94A3B8]">
                       Parsed: {entry.endDate}
                     </span>
                   )}
                 </div>
               </div>
 
-              <label className="inline-flex items-center gap-2 text-xs text-[#CBD3DC] cursor-pointer select-none">
+              <label className="inline-flex items-center gap-2 text-xs text-[#CBD5E1] cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={entry.currentlyWorking}
@@ -200,24 +200,24 @@ export default function StepExperience({ entries, onChange }: StepExperienceProp
                       endDate: e.target.checked ? '' : entry.endDate,
                     })
                   }
-                  className="accent-[#6FB2AE]"
+                  className="accent-[#60A5FA]"
                 />
                 <span>Currently working here (displays &ldquo;Present&rdquo;)</span>
               </label>
 
               <div className="space-y-1">
-                <label className="text-[11px] text-[#95A2B0]">Role Overview / Description</label>
+                <label className="text-[11px] text-[#94A3B8]">Role Overview / Description</label>
                 <textarea
                   rows={2}
                   value={entry.description}
                   onChange={(e) => updateEntry(entry.id, { description: e.target.value })}
                   placeholder="Brief 1-sentence context on the team or system you worked on..."
-                  className="w-full rounded-lg border border-[#1C2633] bg-[#060A0E] p-2.5 text-xs leading-relaxed text-[#EEF2F6] placeholder-[#4E5A68] focus:border-[#6FB2AE] focus:outline-none"
+                  className="w-full rounded-lg border border-[#273449] bg-[#0B1120] p-2.5 text-xs leading-relaxed text-[#F8FAFC] placeholder-[#64748B] focus:border-[#60A5FA] focus:outline-none"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-[11px] text-[#95A2B0]">
+                <label className="text-[11px] text-[#94A3B8]">
                   Responsibilities &amp; Achievements (Bullet Points)
                 </label>
 
@@ -226,14 +226,14 @@ export default function StepExperience({ entries, onChange }: StepExperienceProp
                     {entry.achievements.map((b, bIdx) => (
                       <li
                         key={bIdx}
-                        className="flex items-start justify-between gap-2 rounded-lg border border-[#1C2633] bg-[#060A0E] px-3 py-2 text-xs text-[#CBD3DC]"
+                        className="flex items-start justify-between gap-2 rounded-lg border border-[#273449] bg-[#0B1120] px-3 py-2 text-xs text-[#CBD5E1]"
                       >
                         <span className="leading-snug">• {b}</span>
                         <button
                           type="button"
                           onClick={() => removeBullet(entry.id, bIdx)}
                           aria-label="Remove achievement bullet"
-                          className="text-[#6C7A89] hover:text-[#D89FB0] shrink-0 cursor-pointer"
+                          className="text-[#94A3B8] hover:text-[#FCA5A5] shrink-0 cursor-pointer"
                         >
                           <X size={13} />
                         </button>
@@ -261,7 +261,7 @@ export default function StepExperience({ entries, onChange }: StepExperienceProp
                   <button
                     type="button"
                     onClick={() => addBullet(entry.id)}
-                    className="h-9 px-3 rounded-lg border border-[#273545] bg-[#101722] text-xs font-medium text-[#EEF2F6] hover:border-[#6FB2AE]/55 shrink-0 cursor-pointer"
+                    className="h-9 px-3 rounded-lg border border-[#334155] bg-[#172033] text-xs font-medium text-[#F8FAFC] hover:border-[#60A5FA]/55 shrink-0 cursor-pointer"
                   >
                     Add
                   </button>

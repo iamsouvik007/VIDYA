@@ -7,14 +7,14 @@ export default function FeatureBoard() {
   return (
     <section
       id="features"
-      className="py-20 sm:py-28 lg:py-32 relative bg-[#070D11] border-t border-[#1E293B] scroll-mt-28 overflow-x-clip"
+      className="py-20 sm:py-28 lg:py-32 relative bg-[#080B14] border-t border-[#1E293B] scroll-mt-28 overflow-x-clip"
     >
       {/* Top Deep-Teal Atmospheric Light */}
       <div
         className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[1120px] h-[420px] rounded-full blur-[150px] opacity-20 z-0"
         style={{
           background:
-            'radial-gradient(ellipse at top, rgba(45, 212, 191, 0.32) 0%, rgba(167, 139, 250, 0.12) 48%, transparent 76%)',
+            'radial-gradient(ellipse at top, rgba(59, 130, 246, 0.32) 0%, rgba(167, 139, 250, 0.12) 48%, transparent 76%)',
         }}
         aria-hidden="true"
       />
@@ -27,8 +27,8 @@ export default function FeatureBoard() {
         {/* Editorial Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D1B19]/90 border border-[#1D3834] text-[11px] font-mono tracking-[0.16em] uppercase text-[#2DD4BF]">
-              <Layers size={12} className="text-[#5EEAD4]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111827]/90 border border-[#273449] text-[11px] font-mono tracking-[0.16em] uppercase text-[#60A5FA]">
+              <Layers size={12} className="text-[#93C5FD]" />
               <span>The VIDYA Ecosystem</span>
             </div>
 
@@ -37,7 +37,7 @@ export default function FeatureBoard() {
               style={{ fontSize: 'clamp(2.35rem, 4.2vw, 3.6rem)' }}
             >
               Everything you need{' '}
-              <span className="text-[#2DD4BF]">to grow.</span>
+              <span className="text-[#60A5FA]">to grow.</span>
             </h2>
 
             <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-2xl">
@@ -45,9 +45,9 @@ export default function FeatureBoard() {
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-3 px-4 py-2 rounded-xl bg-[#0D1B19]/80 border border-[#1D3834] text-[11px] font-mono text-[#CBD5E1] shrink-0 self-start lg:self-auto">
-            <span className="inline-flex items-center gap-1.5 text-[#5EEAD4]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF]" />
+          <div className="inline-flex items-center gap-3 px-4 py-2 rounded-xl bg-[#111827]/80 border border-[#273449] text-[11px] font-mono text-[#CBD5E1] shrink-0 self-start lg:self-auto">
+            <span className="inline-flex items-center gap-1.5 text-[#93C5FD]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
               <span>2 Live Modules</span>
             </span>
             <span className="text-[#334155]">·</span>

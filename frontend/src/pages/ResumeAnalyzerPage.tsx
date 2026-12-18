@@ -104,19 +104,19 @@ export default function ResumeAnalyzerPage() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {loading ? (
-          <div className="py-24 flex items-center justify-center gap-2.5 font-mono text-xs text-[#95A2B0]">
-            <Loader2 size={16} className="animate-spin text-[#6FB2AE]" />
+          <div className="py-24 flex items-center justify-center gap-2.5 font-mono text-xs text-[#94A3B8]">
+            <Loader2 size={16} className="animate-spin text-[#60A5FA]" />
             <span>Running local heuristic analysis…</span>
           </div>
         ) : !resume || !report ? (
-          <div className="max-w-md mx-auto my-12 rounded-2xl border border-[#1C2633] bg-[#0B1017] p-7 text-center space-y-4">
-            <div className="mx-auto w-11 h-11 rounded-xl bg-[#1B1218] border border-[#C07A8E]/40 flex items-center justify-center text-[#C07A8E]">
+          <div className="max-w-md mx-auto my-12 rounded-2xl border border-[#273449] bg-[#111827] p-7 text-center space-y-4">
+            <div className="mx-auto w-11 h-11 rounded-xl bg-[#1B1218] border border-[#F87171]/40 flex items-center justify-center text-[#F87171]">
               <AlertCircle size={20} />
             </div>
-            <h1 className="font-display text-lg font-semibold text-[#EEF2F6]">
+            <h1 className="font-display text-lg font-semibold text-[#F8FAFC]">
               Resume not found
             </h1>
-            <p className="text-xs leading-relaxed text-[#95A2B0]">
+            <p className="text-xs leading-relaxed text-[#94A3B8]">
               We couldn&rsquo;t find this resume inside your browser&rsquo;s local storage. Return to Resume Studio to pick a saved resume or upload a new PDF/DOCX.
             </p>
             <Link
@@ -130,25 +130,25 @@ export default function ResumeAnalyzerPage() {
         ) : (
           <>
             {/* Top Bar */}
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#1A2832]">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#1E293B]">
               <div className="space-y-1.5 min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-mono">
                   <Link
                     to="/resume"
-                    className="inline-flex items-center gap-1 text-[#6C7A89] hover:text-[#EEF2F6]"
+                    className="inline-flex items-center gap-1 text-[#94A3B8] hover:text-[#F8FAFC]"
                   >
                     <ArrowLeft size={12} />
                     <span>Resume Studio</span>
                   </Link>
-                  <span className="text-[#4E5A68]">/</span>
-                  <span className="text-[#6FB2AE] uppercase tracking-wider font-semibold">
+                  <span className="text-[#64748B]">/</span>
+                  <span className="text-[#60A5FA] uppercase tracking-wider font-semibold">
                     Local Analyzer
                   </span>
-                  <span className="rounded border border-[#1C2633] bg-[#0B1017] px-2 py-0.5 text-[#95A2B0]">
+                  <span className="rounded border border-[#273449] bg-[#111827] px-2 py-0.5 text-[#94A3B8]">
                     {templateName}
                   </span>
                 </div>
-                <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#EEF2F6] truncate">
+                <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#F8FAFC] truncate">
                   {resume.name}
                 </h1>
               </div>
@@ -157,25 +157,25 @@ export default function ResumeAnalyzerPage() {
                 <button
                   type="button"
                   onClick={handleRunAnalysis}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#1C2633] bg-[#0B1017] px-3.5 text-xs font-medium text-[#CBD3DC] hover:border-[#273545] hover:text-[#EEF2F6] cursor-pointer"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#273449] bg-[#111827] px-3.5 text-xs font-medium text-[#CBD5E1] hover:border-[#334155] hover:text-[#F8FAFC] cursor-pointer"
                 >
-                  <RefreshCw size={13} className="text-[#6FB2AE]" />
+                  <RefreshCw size={13} className="text-[#60A5FA]" />
                   <span>Re-run Analysis</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setUploadOpen(true)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#1C2633] bg-[#0B1017] px-3.5 text-xs font-medium text-[#CBD3DC] hover:border-[#6D98BC]/55 hover:text-[#EEF2F6] cursor-pointer"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#273449] bg-[#111827] px-3.5 text-xs font-medium text-[#CBD5E1] hover:border-[#60A5FA]/55 hover:text-[#F8FAFC] cursor-pointer"
                 >
-                  <Upload size={13} className="text-[#96B9D6]" />
+                  <Upload size={13} className="text-[#93C5FD]" />
                   <span>Upload Another</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleDownloadPdf}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#273545] bg-[#101722] px-3.5 text-xs font-medium text-[#EEF2F6] hover:border-[#6FB2AE]/55 cursor-pointer"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#334155] bg-[#172033] px-3.5 text-xs font-medium text-[#F8FAFC] hover:border-[#60A5FA]/55 cursor-pointer"
                 >
                   <Download size={13.5} />
                   <span>PDF</span>
@@ -193,7 +193,7 @@ export default function ResumeAnalyzerPage() {
             </div>
 
             {exportError && (
-              <div className="rounded-xl border border-[#C07A8E]/40 bg-[#1B1218] px-4 py-2.5 text-xs text-[#E4B8C4]">
+              <div className="rounded-xl border border-[#F87171]/40 bg-[#1B1218] px-4 py-2.5 text-xs text-[#FCA5A5]">
                 {exportError}
               </div>
             )}

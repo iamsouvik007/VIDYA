@@ -7,14 +7,14 @@ export default function HeroBackground() {
       aria-hidden="true"
     >
       {/* 1. Deep Midnight Obsidian Canvas */}
-      <div className="absolute inset-0 z-0 bg-[#080D0E]" />
+      <div className="absolute inset-0 z-0 bg-[#080B14]" />
 
       {/* 2. Precision Architectural Grid */}
       <div
         className="absolute inset-0 z-0 opacity-[0.055]"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(150,190,185,0.28) 1px, transparent 1px), linear-gradient(90deg, rgba(150,190,185,0.28) 1px, transparent 1px)',
+            'linear-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.28) 1px, transparent 1px)',
           backgroundSize: '56px 56px',
         }}
       />
@@ -23,7 +23,7 @@ export default function HeroBackground() {
       <div
         className="absolute z-0 top-1/4 right-[4%] w-[680px] h-[520px] rounded-full blur-[140px] opacity-25"
         style={{
-          background: 'radial-gradient(circle, #0D9488 0%, #20C9B7 28%, transparent 70%)',
+          background: 'radial-gradient(circle, #2563EB 0%, #3B82F6 28%, transparent 70%)',
         }}
       />
 
@@ -32,14 +32,14 @@ export default function HeroBackground() {
         className="absolute z-0 -top-32 left-1/2 -translate-x-1/2 w-[800px] h-[220px] rounded-full blur-[120px] opacity-16"
         style={{
           background:
-            'radial-gradient(ellipse at center, #20C9B7 0%, #0D9488 40%, transparent 75%)',
+            'radial-gradient(ellipse at center, #3B82F6 0%, #2563EB 40%, transparent 75%)',
         }}
       />
 
       {/* 5. Minimal Distant Knowledge Constellation Nodes */}
-      <div className="absolute z-0 top-[18%] left-[12%] w-1.5 h-1.5 rounded-full bg-[#20C9B7] opacity-40 animate-pulse-glow" />
+      <div className="absolute z-0 top-[18%] left-[12%] w-1.5 h-1.5 rounded-full bg-[#3B82F6] opacity-40 animate-pulse-glow" />
       <div className="absolute z-0 top-[42%] left-[6%] w-1 h-1 rounded-full bg-[#38BDF8] opacity-30" />
-      <div className="absolute z-0 top-[15%] right-[22%] w-1.5 h-1.5 rounded-full bg-[#36E0CC] opacity-45 animate-pulse-glow" />
+      <div className="absolute z-0 top-[15%] right-[22%] w-1.5 h-1.5 rounded-full bg-[#60A5FA] opacity-45 animate-pulse-glow" />
       <div className="absolute z-0 top-[65%] right-[10%] w-1 h-1 rounded-full bg-[#A78BFA] opacity-30" />
 
       {/* 6. Delicate Connected Faint Orbital Arcs */}
@@ -49,7 +49,7 @@ export default function HeroBackground() {
           cy="48%"
           r="420"
           fill="none"
-          stroke="rgba(150,190,185,0.35)"
+          stroke="rgba(148, 163, 184, 0.35)"
           strokeWidth="0.75"
           strokeDasharray="3 6"
         />
@@ -58,7 +58,7 @@ export default function HeroBackground() {
           cy="48%"
           r="680"
           fill="none"
-          stroke="rgba(150,190,185,0.22)"
+          stroke="rgba(148, 163, 184, 0.22)"
           strokeWidth="0.75"
           strokeDasharray="4 8"
         />
@@ -78,7 +78,7 @@ export default function HeroBackground() {
             lineHeight: 0.86,
             color: 'transparent',
             backgroundImage:
-              'linear-gradient(180deg, rgba(54, 224, 204, 0.105) 0%, rgba(32, 201, 183, 0.042) 60%, rgba(8, 13, 14, 0.01) 100%)',
+              'linear-gradient(180deg, rgba(96, 165, 250, 0.105) 0%, rgba(59, 130, 246, 0.042) 60%, rgba(8, 13, 14, 0.01) 100%)',
             WebkitBackgroundClip: 'text',
             backgroundClip: 'text',
             filter: 'drop-shadow(0 12px 32px rgba(0, 0, 0, 0.55))',

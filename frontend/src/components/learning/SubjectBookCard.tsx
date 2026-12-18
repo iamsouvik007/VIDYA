@@ -55,7 +55,7 @@ export default function SubjectBookCard({
       <Link
         to={subject.path}
         aria-label={`Open ${subject.title} (${subject.code})`}
-        className="vidya-book-wrap block h-full focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#35B4A5] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0D181D] rounded-xl"
+        className="vidya-book-wrap block h-full focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0F172A] rounded-xl"
       >
         {bookBody}
       </Link>
@@ -67,7 +67,7 @@ export default function SubjectBookCard({
       type="button"
       onClick={() => onLockedClick?.(subject)}
       aria-label={`${subject.title} (${subject.code}) — Coming Soon`}
-      className="vidya-book-wrap block w-full h-full text-left cursor-not-allowed focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#4FA7BD] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0D181D] rounded-xl opacity-90 hover:opacity-100 transition-opacity"
+      className="vidya-book-wrap block w-full h-full text-left cursor-not-allowed focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#22D3EE] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0F172A] rounded-xl opacity-90 hover:opacity-100 transition-opacity"
     >
       {bookBody}
     </button>

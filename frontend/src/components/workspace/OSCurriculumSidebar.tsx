@@ -77,7 +77,7 @@ function CurriculumLesson({
           {!isLastInBranch && (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute left-[6px] top-[19px] bottom-0 w-px bg-[#1C2633]"
+              className="pointer-events-none absolute left-[6px] top-[19px] bottom-0 w-px bg-[#273449]"
             />
           )}
         </>
@@ -85,21 +85,21 @@ function CurriculumLesson({
         <span
           aria-hidden="true"
           className={`pointer-events-none absolute left-[6px] top-0 w-px ${isLastInBranch ? 'h-[19px]' : 'bottom-0'
-            } ${isOnActivePath ? 'tree-branch-active-line z-10' : 'bg-[#1C2633]'}`}
+            } ${isOnActivePath ? 'tree-branch-active-line z-10' : 'bg-[#273449]'}`}
         />
       )}
 
       {/* Curved horizontal connector arm into row */}
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute left-[6px] top-0 w-[10px] h-[19px] rounded-bl-[7px] border-l border-b ${isActive ? 'tree-branch-active-arm z-10' : 'border-[#1C2633]'
+        className={`pointer-events-none absolute left-[6px] top-0 w-[10px] h-[19px] rounded-bl-[7px] border-l border-b ${isActive ? 'tree-branch-active-arm z-10' : 'border-[#273449]'
           }`}
       />
 
       <div
         className={`group relative flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-lg text-[12px] transition-all duration-150 motion-reduce:transition-none ${isActive
-          ? 'bg-[#0C1D24] text-[#E2F4F2] border border-[#2D7D7B]/48 border-l-2 border-l-[#6FB2AE] shadow-[0_0_0_1px_rgba(111,178,174,0.14),0_8px_20px_rgba(0,0,0,0.46)]'
-          : 'border border-transparent text-[#6C7A89] hover:bg-[#0A131A] hover:border-[#1B2B36] hover:text-[#E2F4F2]'
+          ? 'bg-[#142442] text-[#F8FAFC] border border-[#2563EB]/48 border-l-2 border-l-[#60A5FA] shadow-[0_0_0_1px_rgba(96,165,250,0.14),0_8px_20px_rgba(2,6,23,0.46)]'
+          : 'border border-transparent text-[#94A3B8] hover:bg-[#0F172A] hover:border-[#273449] hover:text-[#F8FAFC]'
           }`}
       >
         <button
@@ -113,12 +113,12 @@ function CurriculumLesson({
           <span className="min-w-0 flex-1">
             <span
               className={`block leading-[1.38] ${isActive
-                ? 'font-semibold text-[#E2F4F2]'
-                : 'font-normal text-[#9BAAB8] group-hover:text-[#E2F4F2]'
+                ? 'font-semibold text-[#F8FAFC]'
+                : 'font-normal text-[#9BAAB8] group-hover:text-[#F8FAFC]'
                 }`}
             >
               <span
-                className={`font-mono text-[10px] mr-1.5 tabular-nums ${isActive ? 'text-[#8CC8C4]' : 'text-[#566675]'
+                className={`font-mono text-[10px] mr-1.5 tabular-nums ${isActive ? 'text-[#93C5FD]' : 'text-[#566675]'
                   }`}
               >
                 {lesson.lessonNumber}.
@@ -126,14 +126,14 @@ function CurriculumLesson({
               {lesson.title}
             </span>
 
-            <span className="mt-1 flex flex-wrap items-center gap-2 text-[10px] font-mono text-[#6C7A89]">
+            <span className="mt-1 flex flex-wrap items-center gap-2 text-[10px] font-mono text-[#94A3B8]">
               <span className="inline-flex items-center gap-1">
-                <Clock size={9.5} className={isActive ? 'text-[#6FB2AE]' : 'text-[#526270]'} />
+                <Clock size={9.5} className={isActive ? 'text-[#60A5FA]' : 'text-[#64748B]'} />
                 <span className="tabular-nums">{lesson.estimatedMinutes} min</span>
               </span>
 
               {quizRecord && (
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-[#0A131A] border border-[#CCA068]/32 text-[9.5px] text-[#CCA068] tabular-nums">
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-[#0F172A] border border-[#F59E0B]/32 text-[9.5px] text-[#F59E0B] tabular-nums">
                   Quiz {quizRecord.bestAccuracy}%
                 </span>
               )}
@@ -153,10 +153,10 @@ function CurriculumLesson({
             onToggleBookmark();
           }}
           className={`p-1 rounded-md shrink-0 transition-colors cursor-pointer ${isBookmarked
-            ? 'text-[#CCA068] bg-[#CCA068]/10'
+            ? 'text-[#F59E0B] bg-[#F59E0B]/10'
             : isActive
-              ? 'text-[#6C7A89] opacity-80 hover:text-[#CCA068] hover:bg-[#CCA068]/10'
-              : 'text-[#526270] opacity-0 group-hover:opacity-100 hover:text-[#CCA068] hover:bg-[#CCA068]/10'
+              ? 'text-[#94A3B8] opacity-80 hover:text-[#F59E0B] hover:bg-[#F59E0B]/10'
+              : 'text-[#64748B] opacity-0 group-hover:opacity-100 hover:text-[#F59E0B] hover:bg-[#F59E0B]/10'
             }`}
         >
           <Bookmark size={12} fill={isBookmarked ? 'currentColor' : 'none'} />
@@ -230,7 +230,7 @@ function CurriculumModule({
     <div className="relative pl-4">
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute left-[6px] top-0 w-px bg-[#1C2633] ${isLastModule && !isExpanded ? 'h-[18px]' : isLastModule ? 'bottom-3' : 'bottom-0'
+        className={`pointer-events-none absolute left-[6px] top-0 w-px bg-[#273449] ${isLastModule && !isExpanded ? 'h-[18px]' : isLastModule ? 'bottom-3' : 'bottom-0'
           }`}
       />
 
@@ -248,8 +248,8 @@ function CurriculumModule({
           className={`pointer-events-none absolute -left-[12.5px] top-[15px] w-1.5 h-1.5 rounded-full transition-colors z-10 ${isActiveModule
             ? 'tree-dot-active'
             : isExpanded
-              ? 'bg-[#6FB2AE]/70'
-              : 'bg-[#273545]'
+              ? 'bg-[#60A5FA]/70'
+              : 'bg-[#334155]'
             }`}
         />
 
@@ -258,9 +258,9 @@ function CurriculumModule({
           onClick={onToggleExpand}
           aria-expanded={isExpanded}
           className={`group/unit relative w-full px-2.5 py-2.5 rounded-xl flex flex-col gap-2 text-left transition-all duration-150 cursor-pointer border overflow-hidden ${isActiveModule
-            ? 'bg-[#0A1920] border-[#2D7D7B]/44 shadow-[inset_0_1px_0_rgba(140,200,196,0.10),0_8px_20px_rgba(0,0,0,0.34)]'
+            ? 'bg-[#0A1920] border-[#2563EB]/44 shadow-[inset_0_1px_0_rgba(147,197,253,0.10),0_8px_20px_rgba(2,6,23,0.34)]'
             : isExpanded
-              ? 'bg-[#090F1D] border-[#1B253A] hover:border-[#2D7D7B]/34'
+              ? 'bg-[#090F1D] border-[#1B253A] hover:border-[#2563EB]/34'
               : 'bg-[#070B16]/60 border-transparent hover:bg-[#0A101E] hover:border-[#1B253A]'
             }`}
         >
@@ -268,12 +268,12 @@ function CurriculumModule({
             <div className="flex items-start gap-2.5 min-w-0">
               <span
                 className={`mt-0.5 w-6 h-6 rounded-md border flex items-center justify-center shrink-0 transition-colors ${isActiveModule
-                  ? 'bg-[#2D7D7B]/16 border-[#6FB2AE]/40 text-[#8CC8C4]'
+                  ? 'bg-[#2563EB]/16 border-[#60A5FA]/40 text-[#93C5FD]'
                   : allModCompleted
-                    ? 'bg-[#72A386]/12 border-[#72A386]/36 text-[#72A386]'
+                    ? 'bg-[#34D399]/12 border-[#34D399]/36 text-[#34D399]'
                     : isExpanded
-                      ? 'bg-[#6FB2AE]/10 border-[#6FB2AE]/28 text-[#6FB2AE]'
-                      : 'bg-[#0A101E] border-[#192236] text-[#6C7A89] group-hover/unit:text-[#6FB2AE] group-hover/unit:border-[#2D7D7B]/32'
+                      ? 'bg-[#60A5FA]/10 border-[#60A5FA]/28 text-[#60A5FA]'
+                      : 'bg-[#0A101E] border-[#192236] text-[#94A3B8] group-hover/unit:text-[#60A5FA] group-hover/unit:border-[#2563EB]/32'
                   }`}
               >
                 {isExpanded ? <FolderOpen size={13} /> : <Folder size={13} />}
@@ -282,17 +282,17 @@ function CurriculumModule({
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <span
-                    className={`text-[9.5px] font-mono font-semibold uppercase tracking-[0.08em] leading-none ${isActiveModule ? 'text-[#6FB2AE]' : 'text-[#6C7A89]'
+                    className={`text-[9.5px] font-mono font-semibold uppercase tracking-[0.08em] leading-none ${isActiveModule ? 'text-[#60A5FA]' : 'text-[#94A3B8]'
                       }`}
                   >
                     {moduleItem.unitNumber}
                   </span>
                   <span
                     className={`inline-flex items-center px-1.5 py-0.2 rounded-full border text-[9.5px] font-mono font-medium tabular-nums ${allModCompleted
-                      ? 'bg-[#72A386]/12 border-[#72A386]/34 text-[#94C0A6]'
+                      ? 'bg-[#34D399]/12 border-[#34D399]/34 text-[#6EE7B7]'
                       : isActiveModule
-                        ? 'bg-[#2D7D7B]/14 border-[#6FB2AE]/34 text-[#8CC8C4]'
-                        : 'bg-[#060A15] border-[#192236] text-[#6C7A89]'
+                        ? 'bg-[#2563EB]/14 border-[#60A5FA]/34 text-[#93C5FD]'
+                        : 'bg-[#060A15] border-[#192236] text-[#94A3B8]'
                       }`}
                   >
                     {modCompleted}/{moduleItem.lessons.length}
@@ -300,8 +300,8 @@ function CurriculumModule({
                 </div>
                 <span
                   className={`font-display font-semibold text-[12.5px] leading-snug tracking-[-0.01em] block mt-1 ${isActiveModule
-                    ? 'text-[#E2F4F2]'
-                    : 'text-[#CBD3DC] group-hover/unit:text-[#E2F4F2]'
+                    ? 'text-[#F8FAFC]'
+                    : 'text-[#CBD5E1] group-hover/unit:text-[#F8FAFC]'
                     }`}
                 >
                   {moduleItem.title}
@@ -313,9 +313,9 @@ function CurriculumModule({
               size={14}
               className={`shrink-0 mt-1 transition-transform duration-150 motion-reduce:transition-none ${isExpanded
                 ? isActiveModule
-                  ? 'rotate-180 text-[#8CC8C4]'
-                  : 'rotate-180 text-[#6FB2AE]'
-                : 'rotate-0 text-[#5C6D7C] group-hover/unit:text-[#6FB2AE]'
+                  ? 'rotate-180 text-[#93C5FD]'
+                  : 'rotate-180 text-[#60A5FA]'
+                : 'rotate-0 text-[#5C6D7C] group-hover/unit:text-[#60A5FA]'
                 }`}
             />
           </div>
@@ -323,7 +323,7 @@ function CurriculumModule({
           {/* Subtle per-unit progress hairline */}
           <div className="w-full h-[2px] rounded-full bg-[#12202A] overflow-hidden">
             <div
-              className={`h-full rounded-full transition-all duration-300 ${allModCompleted ? 'bg-[#72A386]' : 'bar-metallic-teal'
+              className={`h-full rounded-full transition-all duration-300 ${allModCompleted ? 'bg-[#34D399]' : 'bar-metallic-teal'
                 }`}
               style={{ width: `${modProgressPct}%` }}
             />
@@ -456,11 +456,11 @@ export default function OSCurriculumSidebar({
 
   const sidebarContent = (
     <div className="app-learn-sidebar flex flex-col h-full select-none">
-      <div className="px-3.5 pt-3.5 pb-3.5 border-b border-[#1A2832] space-y-3">
+      <div className="px-3.5 pt-3.5 pb-3.5 border-b border-[#1E293B] space-y-3">
         <div className="flex items-center justify-between gap-2">
           <Link
             to="/learn"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#7C8E9E] hover:text-[#EEF2F6] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#7C8E9E] hover:text-[#F8FAFC] transition-colors"
           >
             <ArrowLeft size={13.5} />
             <span>Subjects</span>
@@ -472,7 +472,7 @@ export default function OSCurriculumSidebar({
               onClick={handleToggleAllModules}
               aria-label={allExpanded ? 'Collapse all units' : 'Expand all units'}
               title={allExpanded ? 'Collapse all units' : 'Expand all units'}
-              className="p-1.5 rounded-lg text-[#6C7A89] hover:text-[#6FB2AE] hover:bg-[#0B1120] transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-[#94A3B8] hover:text-[#60A5FA] hover:bg-[#0B1120] transition-colors cursor-pointer"
             >
               <ChevronsUpDown size={13.5} />
             </button>
@@ -482,7 +482,7 @@ export default function OSCurriculumSidebar({
               onClick={() => searchInputRef.current?.focus()}
               aria-label="Focus lesson search"
               title="Search lessons"
-              className="p-1.5 rounded-lg text-[#6C7A89] hover:text-[#6FB2AE] hover:bg-[#0B151D] transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-[#94A3B8] hover:text-[#60A5FA] hover:bg-[#0B151D] transition-colors cursor-pointer"
             >
               <Search size={13.5} />
             </button>
@@ -492,7 +492,7 @@ export default function OSCurriculumSidebar({
                 type="button"
                 onClick={onCloseMobile}
                 aria-label="Close curriculum menu"
-                className="lg:hidden p-1.5 rounded-lg text-[#6C7A89] hover:text-[#EEF2F6] hover:bg-[#0B151D] cursor-pointer"
+                className="lg:hidden p-1.5 rounded-lg text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#0B151D] cursor-pointer"
               >
                 <X size={14} />
               </button>
@@ -500,27 +500,27 @@ export default function OSCurriculumSidebar({
           </div>
         </div>
 
-        <div className="rounded-xl bg-[#0A131A]/90 border border-[#1B2B36] p-3 space-y-2.5 shadow-[inset_0_1px_0_rgba(238,242,246,0.035)]">
+        <div className="rounded-xl bg-[#0F172A]/90 border border-[#273449] p-3 space-y-2.5 shadow-[inset_0_1px_0_rgba(248,250,252,0.035)]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#0E1D22] border border-[#2D7D7B]/45 flex items-center justify-center text-[#6FB2AE] shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-[#0E1D22] border border-[#2563EB]/45 flex items-center justify-center text-[#60A5FA] shrink-0">
               <Layers size={15} />
             </div>
 
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="font-display font-semibold text-[14px] text-[#EEF2F6] truncate">
+                <h2 className="font-display font-semibold text-[14px] text-[#F8FAFC] truncate">
                   {manifest.title}
                 </h2>
-                <span className="shrink-0 inline-flex items-center px-1.5 py-0.5 rounded bg-[#060C11] text-[#95A2B0] border border-[#1E2E3A] text-[9.5px] font-mono font-medium">
+                <span className="shrink-0 inline-flex items-center px-1.5 py-0.5 rounded bg-[#060C11] text-[#94A3B8] border border-[#1E2E3A] text-[9.5px] font-mono font-medium">
                   {manifest.subjectCode}
                 </span>
               </div>
 
               <div className="flex items-center justify-between text-[10px] font-mono font-normal mt-0.5">
-                <span className="text-[#6C7A89] tabular-nums">
+                <span className="text-[#94A3B8] tabular-nums">
                   {completedCount} / {totalLessons} completed
                 </span>
-                <span className="text-[#72A386] font-semibold tabular-nums">{progressPct}%</span>
+                <span className="text-[#34D399] font-semibold tabular-nums">{progressPct}%</span>
               </div>
             </div>
           </div>
@@ -536,7 +536,7 @@ export default function OSCurriculumSidebar({
         <div className="relative">
           <Search
             size={13}
-            className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#6C7A89]"
+            className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#94A3B8]"
           />
           <input
             ref={searchInputRef}
@@ -545,14 +545,14 @@ export default function OSCurriculumSidebar({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search lessons..."
             aria-label="Search Operating Systems lessons and quests"
-            className="w-full pl-8 pr-7 py-2 rounded-lg bg-[#080E1B] border border-[#192236] text-xs font-normal text-[#EEF2F6] placeholder-[#4E5E6D] focus:outline-hidden focus:border-[#6FB2AE] transition-colors"
+            className="w-full pl-8 pr-7 py-2 rounded-lg bg-[#080E1B] border border-[#192236] text-xs font-normal text-[#F8FAFC] placeholder-[#4E5E6D] focus:outline-hidden focus:border-[#60A5FA] transition-colors"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#6C7A89] hover:text-[#EEF2F6] cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
             >
               <X size={12} />
             </button>
@@ -565,7 +565,7 @@ export default function OSCurriculumSidebar({
         className="flex-1 overflow-y-auto px-2.5 py-3 space-y-1.5"
       >
         <div className="flex items-center justify-between px-2 pb-1">
-          <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.14em] text-[#6C7A89]">
+          <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.14em] text-[#94A3B8]">
             Curriculum Units
           </span>
           <span className="text-[10px] font-mono text-[#5C6D7C] tabular-nums">
@@ -574,7 +574,7 @@ export default function OSCurriculumSidebar({
         </div>
 
         {filteredModules.length === 0 ? (
-          <div className="py-8 px-3 text-center text-xs text-[#6C7A89]">
+          <div className="py-8 px-3 text-center text-xs text-[#94A3B8]">
             No lessons match &ldquo;{searchQuery}&rdquo;.
           </div>
         ) : (
@@ -617,9 +617,9 @@ export default function OSCurriculumSidebar({
       <div className="p-3 border-t border-[#192236] space-y-2">
         <Link
           to="/learn"
-          className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#0A101E] hover:bg-[#10182C] border border-[#192236] hover:border-[#273545] text-xs font-medium text-[#CBD3DC] hover:text-[#EEF2F6] transition-colors shadow-[inset_0_1px_0_rgba(238,242,246,0.04)]"
+          className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#0A101E] hover:bg-[#10182C] border border-[#192236] hover:border-[#334155] text-xs font-medium text-[#CBD5E1] hover:text-[#F8FAFC] transition-colors shadow-[inset_0_1px_0_rgba(248,250,252,0.04)]"
         >
-          <LayoutGrid size={14} className="text-[#6D98BC]" />
+          <LayoutGrid size={14} className="text-[#60A5FA]" />
           <span>All Subjects</span>
         </Link>
       </div>
@@ -628,7 +628,7 @@ export default function OSCurriculumSidebar({
 
   return (
     <>
-      <aside className="hidden lg:flex w-[296px] xl:w-[308px] shrink-0 border-r border-[#1A2832] h-full overflow-hidden">
+      <aside className="hidden lg:flex w-[296px] xl:w-[308px] shrink-0 border-r border-[#1E293B] h-full overflow-hidden">
         {sidebarContent}
       </aside>
 
@@ -640,10 +640,10 @@ export default function OSCurriculumSidebar({
           aria-label="Operating Systems Curriculum Navigation"
         >
           <div
-            className="fixed inset-0 bg-[#04070A]/85 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#080B14]/85 backdrop-blur-xs"
             onClick={onCloseMobile}
           />
-          <div className="relative w-80 max-w-[88vw] h-full border-r border-[#1A2832] shadow-2xl z-10 overflow-hidden">
+          <div className="relative w-80 max-w-[88vw] h-full border-r border-[#1E293B] shadow-2xl z-10 overflow-hidden">
             {sidebarContent}
           </div>
         </div>

@@ -37,7 +37,7 @@ export default function ChatHeader() {
               onClick={clearMessages}
               title="Clear conversation"
               aria-label="Clear conversation"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-transparent text-[#6C7A89] transition-colors hover:border-[#1C2633] hover:bg-[#0B1017] hover:text-[#EEF2F6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9687DC] cursor-pointer"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-transparent text-[#94A3B8] transition-colors hover:border-[#273449] hover:bg-[#111827] hover:text-[#F8FAFC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] cursor-pointer"
             >
               <Trash2 size={16} />
             </button>
@@ -47,7 +47,7 @@ export default function ChatHeader() {
             onClick={close}
             title="Close Ask VIDYA (Esc)"
             aria-label="Close Ask VIDYA panel"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-transparent text-[#95A2B0] transition-colors hover:border-[#1C2633] hover:bg-[#0B1017] hover:text-[#EEF2F6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9687DC] cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-transparent text-[#94A3B8] transition-colors hover:border-[#273449] hover:bg-[#111827] hover:text-[#F8FAFC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -62,11 +62,11 @@ export default function ChatHeader() {
               CS-301 · L{lesson.lessonNumber} · {activeTab.toUpperCase()}
             </span>
           </span>
-          <span className="shrink-0 text-[#6C7A89]">Lesson Context</span>
+          <span className="shrink-0 text-[#94A3B8]">Lesson Context</span>
         </div>
-        <p className="mt-1 text-[11.5px] leading-snug text-[#6C7A89]">
+        <p className="mt-1 text-[11.5px] leading-snug text-[#94A3B8]">
           Live LLM chat requires an authenticated endpoint in{' '}
-          <code className="font-mono text-[11px] text-[#95A2B0]">backend/</code>. Verified note excerpts remain available below.
+          <code className="font-mono text-[11px] text-[#94A3B8]">backend/</code>. Verified note excerpts remain available below.
         </p>
       </div>
     </div>

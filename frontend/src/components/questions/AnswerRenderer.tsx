@@ -20,13 +20,13 @@ interface AnswerRendererProps {
 }
 
 const SectionBlock: React.FC<{ section: PYQAnswerSection }> = ({ section }) => (
-  <div className="rounded-xl border border-[#243840] bg-[#111F25] p-4">
-    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#243840] pb-2">
-      <h4 className="font-display text-xs font-semibold tracking-wide text-[#63C8B9]">
+  <div className="rounded-xl border border-[#273449] bg-[#111827] p-4">
+    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#273449] pb-2">
+      <h4 className="font-display text-xs font-semibold tracking-wide text-[#60A5FA]">
         {section.heading}
       </h4>
       {section.badge && (
-        <span className="rounded-md border border-[#269B8D]/30 bg-[#269B8D]/12 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#63C8B9]">
+        <span className="rounded-md border border-[#2563EB]/30 bg-[#2563EB]/12 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#60A5FA]">
           {section.badge}
         </span>
       )}
@@ -41,7 +41,7 @@ const SectionBlock: React.FC<{ section: PYQAnswerSection }> = ({ section }) => (
     )}
 
     {section.numberedPoints && section.numberedPoints.length > 0 && (
-      <ol className="mt-2.5 list-decimal space-y-1.5 pl-5 text-xs leading-relaxed text-[#E8EFF1] marker:font-mono marker:font-semibold marker:text-[#35B4A5]">
+      <ol className="mt-2.5 list-decimal space-y-1.5 pl-5 text-xs leading-relaxed text-[#F8FAFC] marker:font-mono marker:font-semibold marker:text-[#3B82F6]">
         {section.numberedPoints.map((pt, idx) => (
           <li key={idx}>{pt}</li>
         ))}
@@ -49,7 +49,7 @@ const SectionBlock: React.FC<{ section: PYQAnswerSection }> = ({ section }) => (
     )}
 
     {section.bullets && section.bullets.length > 0 && (
-      <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-[#B3C0C5] marker:text-[#4FA7BD]">
+      <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-[#CBD5E1] marker:text-[#22D3EE]">
         {section.bullets.map((b, idx) => (
           <li key={idx}>{b}</li>
         ))}
@@ -63,10 +63,10 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
   const [showSimulator, setShowSimulator] = useState(false);
 
   return (
-    <div className="space-y-4 border-t border-[#243840] bg-[#0D181D] p-5 text-sm leading-relaxed text-[#D2DCDF]">
+    <div className="space-y-4 border-t border-[#273449] bg-[#0F172A] p-5 text-sm leading-relaxed text-[#D2DCDF]">
       {/* Neutral Verification Notice for incomplete / ambiguous paper transcriptions */}
       {(pyq.requiresVerification || pyq.missingSourceData) && pyq.verificationNote && (
-        <div className="rounded-xl border border-[#D1965C]/40 bg-[#D1965C]/10 p-3.5 text-xs text-[#E8EFF1]">
+        <div className="rounded-xl border border-[#D1965C]/40 bg-[#D1965C]/10 p-3.5 text-xs text-[#F8FAFC]">
           <div className="flex items-center gap-1.5 font-mono font-semibold uppercase tracking-wider text-[#D1965C]">
             <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
             <span>
@@ -81,11 +81,11 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
 
       {/* Group A Direct Answer */}
       {answer.directAnswer && (
-        <div className="rounded-xl border border-[#35B4A5]/35 bg-[#269B8D]/12 p-3.5">
-          <div className="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#63C8B9]">
+        <div className="rounded-xl border border-[#3B82F6]/35 bg-[#2563EB]/12 p-3.5">
+          <div className="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#60A5FA]">
             Direct Examination Answer
           </div>
-          <div className="mt-1 font-display text-sm font-semibold text-[#E8EFF1]">
+          <div className="mt-1 font-display text-sm font-semibold text-[#F8FAFC]">
             {answer.directAnswer}
           </div>
         </div>
@@ -93,11 +93,11 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
 
       {/* 1. Core Definition / Introduction */}
       <div className="rounded-xl border border-[#30464D] bg-[#15262D] p-3.5">
-        <div className="flex items-center gap-1.5 text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#4FA7BD]">
+        <div className="flex items-center gap-1.5 text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#22D3EE]">
           <BookOpen className="h-3.5 w-3.5 shrink-0" />
           <span>1. Definition &amp; Introduction</span>
         </div>
-        <p className="mt-1.5 text-xs leading-relaxed text-[#E8EFF1] sm:text-[13px]">
+        <p className="mt-1.5 text-xs leading-relaxed text-[#F8FAFC] sm:text-[13px]">
           {answer.definition}
         </p>
       </div>
@@ -109,7 +109,7 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
             <Lightbulb className="h-3.5 w-3.5 shrink-0" />
             <span>Easy Memory Hook / Quick Revision Trick</span>
           </div>
-          <p className="mt-1 font-medium text-[#E8EFF1]">{answer.memoryTrick}</p>
+          <p className="mt-1 font-medium text-[#F8FAFC]">{answer.memoryTrick}</p>
         </div>
       )}
 
@@ -123,10 +123,10 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
       ) : (
         answer.explanation.length > 0 && (
           <div>
-            <div className="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#4FA7BD]">
+            <div className="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#22D3EE]">
               Detailed Explanation
             </div>
-            <ul className="mt-2 list-disc space-y-2 pl-5 text-xs leading-relaxed marker:text-[#35B4A5] sm:text-[13px]">
+            <ul className="mt-2 list-disc space-y-2 pl-5 text-xs leading-relaxed marker:text-[#3B82F6] sm:text-[13px]">
               {answer.explanation.map((pt, idx) => (
                 <li key={idx}>{pt}</li>
               ))}
@@ -141,7 +141,7 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
           <div className="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#8EC5E8]">
             Step-by-Step Working Mechanism
           </div>
-          <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-xs leading-relaxed text-[#E8EFF1] marker:font-mono marker:font-semibold marker:text-[#4FA7BD]">
+          <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-xs leading-relaxed text-[#F8FAFC] marker:font-mono marker:font-semibold marker:text-[#22D3EE]">
             {answer.steps.map((step, idx) => (
               <li key={idx}>{step}</li>
             ))}
@@ -155,21 +155,21 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
           {answer.subparts.map((sub, idx) => (
             <div
               key={idx}
-              className="space-y-2.5 rounded-xl border border-[#243840] bg-[#111F25] p-4"
+              className="space-y-2.5 rounded-xl border border-[#273449] bg-[#111827] p-4"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#243840] pb-2">
-                <span className="font-display text-xs font-semibold text-[#63C8B9]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#273449] pb-2">
+                <span className="font-display text-xs font-semibold text-[#60A5FA]">
                   {sub.label}
                 </span>
                 {sub.marks !== undefined && (
-                  <span className="rounded border border-[#269B8D]/30 bg-[#269B8D]/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#63C8B9]">
+                  <span className="rounded border border-[#2563EB]/30 bg-[#2563EB]/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#60A5FA]">
                     {sub.marks} Marks
                   </span>
                 )}
               </div>
 
               {sub.definition && (
-                <p className="rounded-lg border border-[#30464D] bg-[#15262D] px-3 py-2 text-xs text-[#E8EFF1]">
+                <p className="rounded-lg border border-[#30464D] bg-[#15262D] px-3 py-2 text-xs text-[#F8FAFC]">
                   <strong className="text-[#8EC5E8]">Definition: </strong>
                   {sub.definition}
                 </p>
@@ -182,7 +182,7 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
                   ))}
                 </div>
               ) : (
-                <ul className="list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-[#D2DCDF] marker:text-[#35B4A5]">
+                <ul className="list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-[#D2DCDF] marker:text-[#3B82F6]">
                   {sub.content.map((line, lIdx) => (
                     <li key={lIdx}>{line}</li>
                   ))}
@@ -190,10 +190,10 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
               )}
 
               {sub.table && (
-                <div className="overflow-x-auto rounded-lg border border-[#243840] bg-[#0B1519] p-2.5">
+                <div className="overflow-x-auto rounded-lg border border-[#273449] bg-[#0B1519] p-2.5">
                   <table className="w-full min-w-[420px] text-left text-xs">
                     <thead>
-                      <tr className="border-b border-[#243840] text-[#63C8B9]">
+                      <tr className="border-b border-[#273449] text-[#60A5FA]">
                         {sub.table.headers.map((h) => (
                           <th key={h} className="px-3 py-2 font-semibold">
                             {h}
@@ -201,7 +201,7 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#243840]/60 text-[#D2DCDF]">
+                    <tbody className="divide-y divide-[#273449]/60 text-[#D2DCDF]">
                       {sub.table.rows.map((row, rIdx) => (
                         <tr key={rIdx}>
                           {row.map((cell, cIdx) => (
@@ -227,7 +227,7 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
       {/* Formulas */}
       {answer.formulas && answer.formulas.length > 0 && (
         <div className="rounded-xl border border-[#315F83]/45 bg-[#0B1519] p-3.5 font-mono text-xs text-[#8EC5E8]">
-          <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-[#4FA7BD]">
+          <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-[#22D3EE]">
             Key Formulas &amp; Conditions
           </div>
           <div className="space-y-1">
@@ -240,10 +240,10 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
 
       {/* Structured Comparison Table */}
       {answer.table && (
-        <div className="overflow-x-auto rounded-xl border border-[#243840] bg-[#0B1519] p-3">
+        <div className="overflow-x-auto rounded-xl border border-[#273449] bg-[#0B1519] p-3">
           <table className="w-full min-w-[440px] text-left text-xs">
             <thead>
-              <tr className="border-b border-[#243840] text-[#63C8B9]">
+              <tr className="border-b border-[#273449] text-[#60A5FA]">
                 {answer.table.headers.map((h) => (
                   <th key={h} className="px-3 py-2 font-semibold">
                     {h}
@@ -251,7 +251,7 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#243840]/60 text-[#D2DCDF]">
+            <tbody className="divide-y divide-[#273449]/60 text-[#D2DCDF]">
               {answer.table.rows.map((row, rIdx) => (
                 <tr key={rIdx}>
                   {row.map((cell, cIdx) => (
@@ -273,32 +273,32 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
 
       {/* Complete 7-Point Numerical Working */}
       {answer.numericalWorking && (
-        <div className="space-y-3 rounded-xl border border-[#269B8D]/35 bg-[#101E24] p-4">
-          <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#63C8B9]">
+        <div className="space-y-3 rounded-xl border border-[#2563EB]/35 bg-[#101E24] p-4">
+          <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#60A5FA]">
             <Calculator className="h-3.5 w-3.5" />
             <span>Step-by-Step Numerical Solution</span>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 text-xs">
-            <div className="rounded-lg border border-[#243840] bg-[#0B1519] p-3">
-              <div className="font-semibold text-[#B3C0C5]">Given Data:</div>
-              <ul className="mt-1 list-disc space-y-1 pl-4 font-mono text-[11px] text-[#E8EFF1]">
+            <div className="rounded-lg border border-[#273449] bg-[#0B1519] p-3">
+              <div className="font-semibold text-[#CBD5E1]">Given Data:</div>
+              <ul className="mt-1 list-disc space-y-1 pl-4 font-mono text-[11px] text-[#F8FAFC]">
                 {answer.numericalWorking.givenData.map((g, i) => (
                   <li key={i}>{g}</li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-lg border border-[#243840] bg-[#0B1519] p-3">
-              <div className="font-semibold text-[#B3C0C5]">Required &amp; Algorithm:</div>
-              <p className="mt-1 text-[#E8EFF1]">{answer.numericalWorking.required}</p>
+            <div className="rounded-lg border border-[#273449] bg-[#0B1519] p-3">
+              <div className="font-semibold text-[#CBD5E1]">Required &amp; Algorithm:</div>
+              <p className="mt-1 text-[#F8FAFC]">{answer.numericalWorking.required}</p>
               <p className="mt-1 font-mono text-[11px] text-[#8EC5E8]">
                 {answer.numericalWorking.formulaOrAlgorithm}
               </p>
             </div>
           </div>
 
-          <div className="rounded-lg border border-[#243840] bg-[#0B1519] p-3 font-mono text-xs text-[#D2DCDF]">
-            <div className="mb-1.5 font-sans text-[11px] font-semibold text-[#B3C0C5]">
+          <div className="rounded-lg border border-[#273449] bg-[#0B1519] p-3 font-mono text-xs text-[#D2DCDF]">
+            <div className="mb-1.5 font-sans text-[11px] font-semibold text-[#CBD5E1]">
               Calculation Trace:
             </div>
             <div className="space-y-1.5">
@@ -308,12 +308,12 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
             </div>
           </div>
 
-          <div className="flex flex-col gap-1.5 rounded-lg border border-[#35B4A5]/35 bg-[#269B8D]/12 p-3 text-xs">
-            <div className="flex items-center gap-1.5 font-semibold text-[#63C8B9]">
+          <div className="flex flex-col gap-1.5 rounded-lg border border-[#3B82F6]/35 bg-[#2563EB]/12 p-3 text-xs">
+            <div className="flex items-center gap-1.5 font-semibold text-[#60A5FA]">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               <span>Final Answer: {answer.numericalWorking.finalAnswer}</span>
             </div>
-            <div className="text-[11px] text-[#B3C0C5]">
+            <div className="text-[11px] text-[#CBD5E1]">
               <strong>Verification Check: </strong>
               {answer.numericalWorking.verification}
             </div>
@@ -330,7 +330,7 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
           <button
             type="button"
             onClick={() => setShowSimulator((v) => !v)}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#269B8D]/45 bg-[#15262D] px-3.5 py-2 text-xs font-semibold text-[#63C8B9] transition hover:bg-[#1A2D34]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#2563EB]/45 bg-[#15262D] px-3.5 py-2 text-xs font-semibold text-[#60A5FA] transition hover:bg-[#1E293B]"
           >
             <Play className="h-3.5 w-3.5" />
             <span>
@@ -346,12 +346,12 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
         (answer.disadvantages && answer.disadvantages.length > 0)) && (
           <div className="grid gap-3 sm:grid-cols-2">
             {answer.advantages && answer.advantages.length > 0 && (
-              <div className="rounded-xl border border-[#35B4A5]/28 bg-[#101E24] p-3.5">
-                <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#63C8B9]">
+              <div className="rounded-xl border border-[#3B82F6]/28 bg-[#101E24] p-3.5">
+                <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#60A5FA]">
                   <ThumbsUp className="h-3.5 w-3.5 shrink-0" />
                   <span>Advantages</span>
                 </div>
-                <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-[#D2DCDF] marker:text-[#35B4A5]">
+                <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-[#D2DCDF] marker:text-[#3B82F6]">
                   {answer.advantages.map((adv, i) => (
                     <li key={i}>{adv}</li>
                   ))}
@@ -378,10 +378,10 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
       {/* Applications */}
       {answer.applications && answer.applications.length > 0 && (
         <div className="rounded-xl border border-[#315F83]/35 bg-[#101E24] p-3.5 text-xs">
-          <div className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#4FA7BD]">
+          <div className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#22D3EE]">
             Practical OS Applications
           </div>
-          <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[#D2DCDF] marker:text-[#4FA7BD]">
+          <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[#D2DCDF] marker:text-[#22D3EE]">
             {answer.applications.map((app, i) => (
               <li key={i}>{app}</li>
             ))}
@@ -391,14 +391,14 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
 
       {/* Key Points & Common Mistakes */}
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-xl border border-[#243840] bg-[#111F25] p-3.5">
-          <div className="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#63C8B9]">
+        <div className="rounded-xl border border-[#273449] bg-[#111827] p-3.5">
+          <div className="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#60A5FA]">
             Examination Key Points
           </div>
-          <ul className="mt-1.5 space-y-1 text-xs text-[#B3C0C5]">
+          <ul className="mt-1.5 space-y-1 text-xs text-[#CBD5E1]">
             {answer.keyPoints.map((kp, i) => (
               <li key={i} className="flex items-start gap-2">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#35B4A5]" />
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3B82F6]" />
                 <span>{kp}</span>
               </li>
             ))}
@@ -421,8 +421,8 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
 
       {/* Mark-Aligned Exam Writing Tip */}
       {answer.examTip && (
-        <div className="rounded-xl border border-[#269B8D]/30 bg-[#269B8D]/10 p-3 text-xs text-[#D2DCDF]">
-          <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#63C8B9]">
+        <div className="rounded-xl border border-[#2563EB]/30 bg-[#2563EB]/10 p-3 text-xs text-[#D2DCDF]">
+          <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#60A5FA]">
             <Award className="h-3.5 w-3.5 shrink-0" />
             <span>How to Score Full Marks</span>
           </div>
@@ -430,8 +430,8 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
         </div>
       )}
 
-      <div className="border-t border-[#243840] pt-3 text-xs italic text-[#B3C0C5]">
-        <strong className="not-italic text-[#63C8B9]">Conclusion: </strong>
+      <div className="border-t border-[#273449] pt-3 text-xs italic text-[#CBD5E1]">
+        <strong className="not-italic text-[#60A5FA]">Conclusion: </strong>
         {answer.conclusion}
       </div>
     </div>

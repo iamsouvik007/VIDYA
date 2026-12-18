@@ -75,7 +75,7 @@ export default function LearningWorkspaceHeader({
             onClick={onToggleSidebar}
             title={sidebarOpen ? 'Hide curriculum sidebar' : 'Show curriculum sidebar'}
             aria-label={sidebarOpen ? 'Hide curriculum sidebar' : 'Show curriculum sidebar'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-[11px] bg-[#0B1017] hover:bg-[#101722] text-[#95A2B0] hover:text-[#EEF2F6] border border-[#1C2633] hover:border-[#273545] transition-colors cursor-pointer shrink-0"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[11px] bg-[#111827] hover:bg-[#172033] text-[#94A3B8] hover:text-[#F8FAFC] border border-[#273449] hover:border-[#334155] transition-colors cursor-pointer shrink-0"
           >
             {sidebarOpen ? <PanelLeftClose size={19} /> : <PanelLeftOpen size={19} />}
           </button>
@@ -83,7 +83,7 @@ export default function LearningWorkspaceHeader({
 
         <Link to="/" className="flex items-center gap-2 shrink-0">
           <VidyaLogo size={22} showWordmark={true} wordmarkHeight={14} />
-          <span className="hidden sm:inline-block px-2 py-0.5 rounded-md bg-[#0B1017] border border-[#1C2633] text-[10px] font-mono font-medium tracking-wider uppercase text-[#6C7A89]">
+          <span className="hidden sm:inline-block px-2 py-0.5 rounded-md bg-[#111827] border border-[#273449] text-[10px] font-mono font-medium tracking-wider uppercase text-[#94A3B8]">
             Workspace
           </span>
         </Link>
@@ -91,16 +91,16 @@ export default function LearningWorkspaceHeader({
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="hidden md:flex items-center gap-1.5 text-[11.5px] font-mono font-normal pl-3 border-l border-[#1C2633] min-w-0"
+          className="hidden md:flex items-center gap-1.5 text-[11.5px] font-mono font-normal pl-3 border-l border-[#273449] min-w-0"
         >
-          <Link to="/dashboard" className="text-[#6C7A89] hover:text-[#EEF2F6] transition-colors shrink-0">
+          <Link to="/dashboard" className="text-[#94A3B8] hover:text-[#F8FAFC] transition-colors shrink-0">
             Dashboard
           </Link>
-          <ChevronRight size={12} className="text-[#4E5A68] shrink-0" />
-          <Link to="/learn" className="text-[#6C7A89] hover:text-[#EEF2F6] transition-colors shrink-0">
+          <ChevronRight size={12} className="text-[#64748B] shrink-0" />
+          <Link to="/learn" className="text-[#94A3B8] hover:text-[#F8FAFC] transition-colors shrink-0">
             Learn
           </Link>
-          <ChevronRight size={12} className="text-[#4E5A68] shrink-0" />
+          <ChevronRight size={12} className="text-[#64748B] shrink-0" />
           <button
             type="button"
             onClick={onSelectSubjectOverview}
@@ -108,10 +108,10 @@ export default function LearningWorkspaceHeader({
           >
             {subjectTitle}
           </button>
-          <ChevronRight size={12} className="text-[#4E5A68] shrink-0 hidden xl:block" />
-          <span className="text-[#6C7A89] truncate hidden xl:block max-w-[155px]">{moduleTitle}</span>
-          <ChevronRight size={12} className="text-[#4E5A68] shrink-0" />
-          <span className="text-[#EEF2F6] font-medium truncate max-w-[180px] lg:max-w-[230px]">
+          <ChevronRight size={12} className="text-[#64748B] shrink-0 hidden xl:block" />
+          <span className="text-[#94A3B8] truncate hidden xl:block max-w-[155px]">{moduleTitle}</span>
+          <ChevronRight size={12} className="text-[#64748B] shrink-0" />
+          <span className="text-[#F8FAFC] font-medium truncate max-w-[180px] lg:max-w-[230px]">
             {lessonTitle}
           </span>
         </nav>
@@ -192,7 +192,7 @@ export default function LearningWorkspaceHeader({
           {hoveredTip === 'focus' && (
             <div
               role="tooltip"
-              className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-[#273545] bg-[#05080C] px-2.5 py-1 text-[11px] font-medium text-[#EEF2F6] shadow-lg"
+              className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-[#334155] bg-[#080B14] px-2.5 py-1 text-[11px] font-medium text-[#F8FAFC] shadow-lg"
             >
               {focusMode ? 'Exit focus mode' : 'Focus mode'}
             </div>
@@ -208,7 +208,7 @@ export default function LearningWorkspaceHeader({
             onFocus={() => setHoveredTip('site')}
             onBlur={() => setHoveredTip((c) => (c === 'site' ? null : c))}
             aria-label="Back to Public Website"
-            className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 px-2.5 sm:px-3.5 rounded-[11px] bg-[#0B1017] hover:bg-[#101722] border border-[#1C2633] hover:border-[#273545] text-xs font-medium text-[#95A2B0] hover:text-[#EEF2F6] transition-colors"
+            className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 px-2.5 sm:px-3.5 rounded-[11px] bg-[#111827] hover:bg-[#172033] border border-[#273449] hover:border-[#334155] text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors"
           >
             <ArrowLeft size={18} />
             <span className="hidden md:inline">Site</span>
@@ -216,7 +216,7 @@ export default function LearningWorkspaceHeader({
           {hoveredTip === 'site' && (
             <div
               role="tooltip"
-              className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-[#273545] bg-[#05080C] px-2.5 py-1 text-[11px] font-medium text-[#EEF2F6] shadow-lg"
+              className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-[#334155] bg-[#080B14] px-2.5 py-1 text-[11px] font-medium text-[#F8FAFC] shadow-lg"
             >
               Back to Public Website
             </div>
@@ -232,14 +232,14 @@ export default function LearningWorkspaceHeader({
             onFocus={() => setHoveredTip('profile')}
             onBlur={() => setHoveredTip((c) => (c === 'profile' ? null : c))}
             aria-label="Student Dashboard Profile"
-            className="inline-flex h-11 w-11 rounded-[11px] bg-[#0B1017] hover:bg-[#101722] border border-[#1C2633] hover:border-[#9687DC]/45 items-center justify-center text-[#9687DC] transition-colors"
+            className="inline-flex h-11 w-11 rounded-[11px] bg-[#111827] hover:bg-[#172033] border border-[#273449] hover:border-[#8B5CF6]/45 items-center justify-center text-[#8B5CF6] transition-colors"
           >
             <User size={18} />
           </Link>
           {hoveredTip === 'profile' && (
             <div
               role="tooltip"
-              className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-[#273545] bg-[#05080C] px-2.5 py-1 text-[11px] font-medium text-[#EEF2F6] shadow-lg"
+              className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-[#334155] bg-[#080B14] px-2.5 py-1 text-[11px] font-medium text-[#F8FAFC] shadow-lg"
             >
               Student Dashboard
             </div>

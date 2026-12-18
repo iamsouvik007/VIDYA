@@ -73,10 +73,10 @@ export default function TemplateAccentPicker({
   onSelectAccent,
 }: TemplateAccentPickerProps) {
   return (
-    <div className="rounded-xl border border-[#1C2633] bg-[#0B1017] p-4 space-y-4">
+    <div className="rounded-xl border border-[#273449] bg-[#111827] p-4 space-y-4">
       <div className="space-y-2.5">
-        <div className="flex items-center gap-1.5 text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#95A2B0]">
-          <LayoutTemplate size={12.5} className="text-[#6FB2AE]" />
+        <div className="flex items-center gap-1.5 text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#94A3B8]">
+          <LayoutTemplate size={12.5} className="text-[#60A5FA]" />
           <span>Template</span>
         </div>
 
@@ -91,19 +91,19 @@ export default function TemplateAccentPicker({
                 onClick={() => onSelectTemplate(tpl.id)}
                 className={`relative flex items-start gap-2.5 rounded-xl border p-2.5 text-left transition-colors cursor-pointer ${
                   active
-                    ? 'border-[#6FB2AE]/55 bg-[#0C1D24]'
-                    : 'border-[#1C2633] bg-[#060A0E] hover:border-[#273545]'
+                    ? 'border-[#60A5FA]/55 bg-[#142442]'
+                    : 'border-[#273449] bg-[#0B1120] hover:border-[#334155]'
                 }`}
               >
                 <MiniTemplateThumbnail id={tpl.id} accent={accentColor} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="font-display text-xs font-semibold text-[#EEF2F6]">
+                    <span className="font-display text-xs font-semibold text-[#F8FAFC]">
                       {tpl.name}
                     </span>
-                    {active && <Check size={12.5} className="text-[#8CC8C4] shrink-0" />}
+                    {active && <Check size={12.5} className="text-[#93C5FD] shrink-0" />}
                   </div>
-                  <p className="mt-0.5 text-[10.5px] leading-snug text-[#6C7A89] line-clamp-2">
+                  <p className="mt-0.5 text-[10.5px] leading-snug text-[#94A3B8] line-clamp-2">
                     {tpl.description}
                   </p>
                 </div>
@@ -113,13 +113,13 @@ export default function TemplateAccentPicker({
         </div>
       </div>
 
-      <div className="pt-3 border-t border-[#1C2633] space-y-2.5">
+      <div className="pt-3 border-t border-[#273449] space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#95A2B0]">
-            <Palette size={12.5} className="text-[#6D98BC]" />
+          <span className="inline-flex items-center gap-1.5 text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#94A3B8]">
+            <Palette size={12.5} className="text-[#60A5FA]" />
             <span>Accent Colour</span>
           </span>
-          <span className="font-mono text-[10px] text-[#6C7A89] uppercase">{accentColor}</span>
+          <span className="font-mono text-[10px] text-[#94A3B8] uppercase">{accentColor}</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -135,7 +135,7 @@ export default function TemplateAccentPicker({
                 onClick={() => onSelectAccent(swatch.hex)}
                 className={`relative h-7 w-7 rounded-full border transition-transform cursor-pointer flex items-center justify-center ${
                   active
-                    ? 'scale-110 border-[#EEF2F6] ring-2 ring-[#6FB2AE]/45'
+                    ? 'scale-110 border-[#F8FAFC] ring-2 ring-[#60A5FA]/45'
                     : 'border-white/20 hover:scale-105'
                 }`}
                 style={{ backgroundColor: swatch.hex }}

@@ -41,7 +41,7 @@ export default function StagePreview({
       aria-modal="true"
       aria-label={`Stage ${stage.stageNumber}: ${stage.displayName}`}
     >
-      <div className="relative w-full max-w-lg rounded-3xl bg-gradient-to-br from-[#111C32] via-[#080D1A] to-[#070B14] border border-[rgba(59,130,246,0.34)] p-6 sm:p-7 shadow-[0_32px_80px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.08)] space-y-5">
+      <div className="relative w-full max-w-lg rounded-3xl bg-gradient-to-br from-[#111C32] via-[#080D1A] to-[#070B14] border border-[rgba(59,130,246,0.34)] p-6 sm:p-7 shadow-[0_32px_80px_rgba(2,6,23,0.68),inset_0_1px_0_rgba(255,255,255,0.08)] space-y-5">
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">

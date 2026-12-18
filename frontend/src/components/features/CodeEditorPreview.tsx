@@ -26,8 +26,8 @@ const SNIPPETS: Record<TabKey, EditorSnippet> = {
         content: (
           <>
             <span className="text-[#7DD3FC]">get</span>(key:{' '}
-            <span className="text-[#5EEAD4]">K</span>):{' '}
-            <span className="text-[#5EEAD4]">V</span> |{' '}
+            <span className="text-[#93C5FD]">K</span>):{' '}
+            <span className="text-[#93C5FD]">V</span> |{' '}
             <span className="text-[#C4B5FD]">null</span> {'{'}
           </>
         ),
@@ -37,7 +37,7 @@ const SNIPPETS: Record<TabKey, EditorSnippet> = {
         content: (
           <span className="pl-3">
             <span className="text-[#7DD3FC]">const</span> node ={' '}
-            <span className="text-[#F5F7F7]">this</span>.map.
+            <span className="text-[#F8FAFC]">this</span>.map.
             <span className="text-[#7DD3FC]">get</span>(key);
           </span>
         ),
@@ -56,7 +56,7 @@ const SNIPPETS: Record<TabKey, EditorSnippet> = {
         num: 4,
         content: (
           <span className="pl-3">
-            <span className="text-[#F5F7F7]">this</span>.
+            <span className="text-[#F8FAFC]">this</span>.
             <span className="text-[#7DD3FC]">promoteToHead</span>(node);
           </span>
         ),
@@ -82,7 +82,7 @@ const SNIPPETS: Record<TabKey, EditorSnippet> = {
         num: 2,
         content: (
           <span className="pl-3">
-            <span className="text-[#5EEAD4]">COUNT</span>(s.id){' '}
+            <span className="text-[#93C5FD]">COUNT</span>(s.id){' '}
             <span className="text-[#7DD3FC]">AS</span> solved
           </span>
         ),
@@ -157,7 +157,7 @@ export default function CodeEditorPreview() {
             <Code2 size={17} />
           </div>
           <div className="min-w-0">
-            <h3 className="text-[18px] sm:text-[20px] font-display font-bold text-[#F5F7F7] tracking-[-0.025em] leading-tight">
+            <h3 className="text-[18px] sm:text-[20px] font-display font-bold text-[#F8FAFC] tracking-[-0.025em] leading-tight">
               Coding & SQL Practice
             </h3>
             <p className="mt-1 text-[13px] font-bold text-[#CBD8D7] leading-snug">
@@ -168,7 +168,7 @@ export default function CodeEditorPreview() {
       </div>
 
       {/* Recessed Sandbox Instrument Canvas */}
-      <div className="rounded-2xl bg-[#070B0C]/90 border border-white/[0.075] shadow-[inset_0_2px_12px_rgba(0,0,0,0.45)] overflow-hidden flex-1 flex flex-col justify-between">
+      <div className="rounded-2xl bg-[#070B0C]/90 border border-white/[0.075] shadow-[inset_0_2px_12px_rgba(2,6,23,0.45)] overflow-hidden flex-1 flex flex-col justify-between">
         {/* Minimal Monochrome IDE Top Chrome */}
         <div className="flex items-center justify-between px-3.5 py-2.5 bg-white/[0.025] border-b border-white/[0.06]">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -196,7 +196,7 @@ export default function CodeEditorPreview() {
                     className={`px-2.5 py-1 rounded-md text-[11px] font-mono font-medium transition-colors cursor-pointer ${
                       isSelected
                         ? 'bg-[#38BDF8]/12 text-[#7DD3FC] border border-[#7DD3FC]/28'
-                        : 'text-[#839594] hover:text-[#F5F7F7] border border-transparent'
+                        : 'text-[#839594] hover:text-[#F8FAFC] border border-transparent'
                     }`}
                   >
                     {item.filename}
@@ -218,16 +218,16 @@ export default function CodeEditorPreview() {
         </div>
 
         {/* Code Body */}
-        <div className="p-4 font-mono text-xs leading-[1.7] text-[#A3B1B0] space-y-0.5 bg-[#050809] overflow-x-auto flex-1">
+        <div className="p-4 font-mono text-xs leading-[1.7] text-[#94A3B8] space-y-0.5 bg-[#050809] overflow-x-auto flex-1">
           {snippet.lines.map((line) => (
             <div key={line.num} className="flex items-center gap-3 whitespace-nowrap">
               <span className="text-[#4B5B5B] select-none w-3 text-right tabular-nums">{line.num}</span>
-              <span className="text-[#F5F7F7]">{line.content}</span>
+              <span className="text-[#F8FAFC]">{line.content}</span>
             </div>
           ))}
           <div className="flex items-center gap-3 whitespace-nowrap">
             <span className="text-[#4B5B5B] select-none w-3 text-right tabular-nums">5</span>
-            <span className="text-[#5EEAD4]">
+            <span className="text-[#93C5FD]">
               {snippet.typedLine.slice(0, effectiveChars)}
               {!reducedMotion && (
                 <span
@@ -240,7 +240,7 @@ export default function CodeEditorPreview() {
           {activeTab === 'ts' && (
             <div className="flex items-center gap-3 whitespace-nowrap">
               <span className="text-[#4B5B5B] select-none w-3 text-right tabular-nums">6</span>
-              <span className="text-[#F5F7F7]">{'}'}</span>
+              <span className="text-[#F8FAFC]">{'}'}</span>
             </div>
           )}
         </div>

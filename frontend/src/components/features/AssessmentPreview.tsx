@@ -68,7 +68,7 @@ export default function AssessmentPreview() {
             <Target size={17} />
           </div>
           <div className="min-w-0">
-            <h3 className="text-[18px] sm:text-[20px] font-display font-bold text-[#F5F7F7] tracking-[-0.025em] leading-tight">
+            <h3 className="text-[18px] sm:text-[20px] font-display font-bold text-[#F8FAFC] tracking-[-0.025em] leading-tight">
               Adaptive Assessments
             </h3>
             <p className="mt-1 text-[13px] font-bold text-[#CBD8D7] leading-snug">
@@ -83,7 +83,7 @@ export default function AssessmentPreview() {
       </div>
 
       {/* Recessed Product Instrument Canvas */}
-      <div className="rounded-2xl bg-[#070B0C]/88 border border-white/[0.075] shadow-[inset_0_2px_12px_rgba(0,0,0,0.45)] p-4 sm:p-5 space-y-3.5 flex-1 flex flex-col justify-between">
+      <div className="rounded-2xl bg-[#070B0C]/88 border border-white/[0.075] shadow-[inset_0_2px_12px_rgba(2,6,23,0.45)] p-4 sm:p-5 space-y-3.5 flex-1 flex flex-col justify-between">
         {/* Difficulty Progression Stepper */}
         <div
           className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-black/35 border border-white/[0.06]"
@@ -101,7 +101,7 @@ export default function AssessmentPreview() {
                 onClick={() => setTierIdx(idx)}
                 className={`py-1.5 px-2 rounded-lg text-[11px] font-mono font-semibold transition-all cursor-pointer border ${
                   active
-                    ? 'bg-[#A78BFA]/16 text-[#F5F7F7] border-[#C4B5FD]/35'
+                    ? 'bg-[#A78BFA]/16 text-[#F8FAFC] border-[#C4B5FD]/35'
                     : 'text-[#839594] border-transparent hover:text-[#CBD8D7]'
                 }`}
               >
@@ -140,7 +140,7 @@ export default function AssessmentPreview() {
               />
             </svg>
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-sm font-display font-bold text-[#F5F7F7] tabular-nums">
+              <span className="text-sm font-display font-bold text-[#F8FAFC] tabular-nums">
                 {tier.score}%
               </span>
             </div>
@@ -150,7 +150,7 @@ export default function AssessmentPreview() {
             {tier.topics.map((topic) => (
               <div key={topic.name} className="space-y-1">
                 <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-[#F5F7F7] font-medium truncate flex items-center gap-1.5">
+                  <span className="text-[#F8FAFC] font-medium truncate flex items-center gap-1.5">
                     {topic.flag && <AlertTriangle size={11} className="text-[#FB7185] shrink-0" />}
                     <span className="truncate">{topic.name}</span>
                   </span>
@@ -174,7 +174,7 @@ export default function AssessmentPreview() {
         {/* Harmonic Violet Recommendation Footer */}
         <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#A78BFA]/[0.08] border border-[#C4B5FD]/22 text-[11px] font-mono">
           <span className="text-[#C4B5FD] font-bold shrink-0">AI Focus</span>
-          <span className="text-[#F5F7F7] font-medium truncate ml-2">{tier.recommendation}</span>
+          <span className="text-[#F8FAFC] font-medium truncate ml-2">{tier.recommendation}</span>
         </div>
       </div>
     </div>

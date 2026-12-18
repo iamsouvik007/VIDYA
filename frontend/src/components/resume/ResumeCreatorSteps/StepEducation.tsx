@@ -20,7 +20,7 @@ export default function StepEducation({ entries, onChange }: StepEducationProps)
   const removeEntry = (id: string) => onChange(entries.filter((ed) => ed.id !== id));
 
   const inputCls =
-    'w-full h-9 rounded-lg border border-[#1C2633] bg-[#060A0E] px-3 text-xs text-[#EEF2F6] placeholder-[#4E5A68] focus:border-[#6FB2AE] focus:outline-none disabled:opacity-45';
+    'w-full h-9 rounded-lg border border-[#273449] bg-[#0B1120] px-3 text-xs text-[#F8FAFC] placeholder-[#64748B] focus:border-[#60A5FA] focus:outline-none disabled:opacity-45';
 
   return (
     <div className="space-y-4">
@@ -34,9 +34,9 @@ export default function StepEducation({ entries, onChange }: StepEducationProps)
       </button>
 
       {entries.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-[#273545] bg-[#0B1017] p-6 text-center space-y-2">
-          <p className="text-xs font-medium text-[#CBD3DC]">No education entries yet</p>
-          <p className="text-[11.5px] text-[#6C7A89]">
+        <div className="rounded-xl border border-dashed border-[#334155] bg-[#111827] p-6 text-center space-y-2">
+          <p className="text-xs font-medium text-[#CBD5E1]">No education entries yet</p>
+          <p className="text-[11.5px] text-[#94A3B8]">
             Add your degree, university, expected graduation year, and optional GPA/coursework.
           </p>
         </div>
@@ -45,10 +45,10 @@ export default function StepEducation({ entries, onChange }: StepEducationProps)
           {entries.map((ed, idx) => (
             <div
               key={ed.id}
-              className="rounded-xl border border-[#1C2633] bg-[#0B1017] p-4 space-y-3"
+              className="rounded-xl border border-[#273449] bg-[#111827] p-4 space-y-3"
             >
-              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#1C2633]">
-                <span className="font-mono text-[10.5px] uppercase tracking-wider text-[#6D98BC] font-semibold">
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#273449]">
+                <span className="font-mono text-[10.5px] uppercase tracking-wider text-[#60A5FA] font-semibold">
                   Education #{idx + 1}{ed.institution ? ` · ${ed.institution}` : ''}
                 </span>
                 <div className="flex items-center gap-1">
@@ -57,7 +57,7 @@ export default function StepEducation({ entries, onChange }: StepEducationProps)
                     disabled={idx === 0}
                     onClick={() => onChange(moveArrayItem(entries, idx, idx - 1))}
                     aria-label="Move education up"
-                    className="p-1 rounded border border-[#1C2633] text-[#6C7A89] hover:text-[#EEF2F6] disabled:opacity-30 cursor-pointer"
+                    className="p-1 rounded border border-[#273449] text-[#94A3B8] hover:text-[#F8FAFC] disabled:opacity-30 cursor-pointer"
                   >
                     <ArrowUp size={12} />
                   </button>
@@ -66,7 +66,7 @@ export default function StepEducation({ entries, onChange }: StepEducationProps)
                     disabled={idx === entries.length - 1}
                     onClick={() => onChange(moveArrayItem(entries, idx, idx + 1))}
                     aria-label="Move education down"
-                    className="p-1 rounded border border-[#1C2633] text-[#6C7A89] hover:text-[#EEF2F6] disabled:opacity-30 cursor-pointer"
+                    className="p-1 rounded border border-[#273449] text-[#94A3B8] hover:text-[#F8FAFC] disabled:opacity-30 cursor-pointer"
                   >
                     <ArrowDown size={12} />
                   </button>
@@ -74,7 +74,7 @@ export default function StepEducation({ entries, onChange }: StepEducationProps)
                     type="button"
                     onClick={() => removeEntry(ed.id)}
                     aria-label="Delete education entry"
-                    className="p-1 rounded border border-[#1C2633] text-[#6C7A89] hover:border-[#C07A8E]/45 hover:text-[#D89FB0] cursor-pointer"
+                    className="p-1 rounded border border-[#273449] text-[#94A3B8] hover:border-[#F87171]/45 hover:text-[#FCA5A5] cursor-pointer"
                   >
                     <Trash2 size={12} />
                   </button>
@@ -83,7 +83,7 @@ export default function StepEducation({ entries, onChange }: StepEducationProps)
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="sm:col-span-2 space-y-1">
-                  <label className="text-[11px] text-[#95A2B0]">Institution Name</label>
+                  <label className="text-[11px] text-[#94A3B8]">Institution Name</label>
                   <input
                     type="text"
                     value={ed.institution}
@@ -93,7 +93,7 @@ export default function StepEducation({ entries, onChange }: StepEducationProps)
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] text-[#95A2B0]">Degree</label>
+                  <label className="text-[11px] text-[#94A3B8]">Degree</label>
                   <input
                     type="text"
                     value={ed.degree}
@@ -103,7 +103,7 @@ export default function StepEducation({ entries, onChange }: StepEducationProps)
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] text-[#95A2B0]">Field of Study</label>
+                  <label className="text-[11px] text-[#94A3B8]">Field of Study</label>
                   <input
                     type="text"
                     value={ed.fieldOfStudy}
@@ -113,7 +113,7 @@ export default function StepEducation({ entries, onChange }: StepEducationProps)
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] text-[#95A2B0]">Location (optional)</label>
+                  <label className="text-[11px] text-[#94A3B8]">Location (optional)</label>
                   <input
                     type="text"
                     value={ed.location}
@@ -123,7 +123,7 @@ export default function StepEducation({ entries, onChange }: StepEducationProps)
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] text-[#95A2B0]">Grade / GPA (optional)</label>
+                  <label className="text-[11px] text-[#94A3B8]">Grade / GPA (optional)</label>
                   <input
                     type="text"
                     value={ed.grade}
@@ -133,7 +133,7 @@ export default function StepEducation({ entries, onChange }: StepEducationProps)
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] text-[#95A2B0]">Start Date</label>
+                  <label className="text-[11px] text-[#94A3B8]">Start Date</label>
                   <input
                     type="month"
                     value={/^\d{4}-\d{2}$/.test(ed.startDate) ? ed.startDate : ''}
@@ -142,7 +142,7 @@ export default function StepEducation({ entries, onChange }: StepEducationProps)
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] text-[#95A2B0]">End Date</label>
+                  <label className="text-[11px] text-[#94A3B8]">End Date</label>
                   <input
                     type="month"
                     disabled={ed.currentlyStudying}
@@ -153,7 +153,7 @@ export default function StepEducation({ entries, onChange }: StepEducationProps)
                 </div>
               </div>
 
-              <label className="inline-flex items-center gap-2 text-xs text-[#CBD3DC] cursor-pointer select-none">
+              <label className="inline-flex items-center gap-2 text-xs text-[#CBD5E1] cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={ed.currentlyStudying}
@@ -163,13 +163,13 @@ export default function StepEducation({ entries, onChange }: StepEducationProps)
                       endDate: e.target.checked ? '' : ed.endDate,
                     })
                   }
-                  className="accent-[#6FB2AE]"
+                  className="accent-[#60A5FA]"
                 />
                 <span>Currently studying here (displays &ldquo;Present&rdquo;)</span>
               </label>
 
               <div className="space-y-1">
-                <label className="text-[11px] text-[#95A2B0]">
+                <label className="text-[11px] text-[#94A3B8]">
                   Relevant Details / Coursework (optional)
                 </label>
                 <textarea
@@ -177,7 +177,7 @@ export default function StepEducation({ entries, onChange }: StepEducationProps)
                   value={ed.details}
                   onChange={(e) => updateEntry(ed.id, { details: e.target.value })}
                   placeholder="Operating Systems, DBMS, Algorithms, Computer Networks"
-                  className="w-full rounded-lg border border-[#1C2633] bg-[#060A0E] p-2.5 text-xs text-[#EEF2F6] placeholder-[#4E5A68] focus:border-[#6FB2AE] focus:outline-none"
+                  className="w-full rounded-lg border border-[#273449] bg-[#0B1120] p-2.5 text-xs text-[#F8FAFC] placeholder-[#64748B] focus:border-[#60A5FA] focus:outline-none"
                 />
               </div>
             </div>

@@ -10,9 +10,9 @@ export interface FinalCTAProps {
 }
 
 const CONSTELLATION_NODES = [
-  { x: 250, y: 112, label: 'OS', color: '#20C9B7' },
+  { x: 250, y: 112, label: 'OS', color: '#3B82F6' },
   { x: 670, y: 128, label: 'DSA', color: '#38BDF8' },
-  { x: 752, y: 270, label: 'DBMS', color: '#20C9B7' },
+  { x: 752, y: 270, label: 'DBMS', color: '#3B82F6' },
   { x: 640, y: 386, label: 'SYS', color: '#34D399' },
   { x: 230, y: 378, label: 'SQL', color: '#38BDF8' },
   { x: 148, y: 245, label: 'AI', color: '#A78BFA' },
@@ -24,14 +24,14 @@ export default function FinalCTA({ onOpenAuth }: FinalCTAProps) {
   return (
     <section
       id="get-started"
-      className="py-24 sm:py-32 relative bg-[#080D0E] border-t border-[rgba(150,190,185,0.13)] overflow-hidden isolate scroll-mt-24"
+      className="py-24 sm:py-32 relative bg-[#080B14] border-t border-[rgba(148,163,184,0.13)] overflow-hidden isolate scroll-mt-24"
     >
       {/* Subtle Centered Radial Teal Illumination */}
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[460px] rounded-full pointer-events-none -z-10"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(32, 201, 183, 0.14) 0%, rgba(13, 148, 136, 0.05) 45%, transparent 72%)',
+            'radial-gradient(ellipse at center, rgba(59, 130, 246, 0.14) 0%, rgba(37, 99, 235, 0.05) 45%, transparent 72%)',
         }}
         aria-hidden="true"
       />
@@ -50,7 +50,7 @@ export default function FinalCTA({ onOpenAuth }: FinalCTAProps) {
               cx="450"
               cy="250"
               r="225"
-              stroke="rgba(150, 190, 185, 0.1)"
+              stroke="rgba(148, 163, 184, 0.1)"
               strokeWidth="1"
               strokeDasharray="4 8"
             />
@@ -64,7 +64,7 @@ export default function FinalCTA({ onOpenAuth }: FinalCTAProps) {
               cx="450"
               cy="250"
               r="165"
-              stroke="rgba(32, 201, 183, 0.15)"
+              stroke="rgba(59, 130, 246, 0.15)"
               strokeWidth="1"
               strokeDasharray="2 6"
             />
@@ -78,7 +78,7 @@ export default function FinalCTA({ onOpenAuth }: FinalCTAProps) {
               cx="450"
               cy="250"
               r="105"
-              stroke="rgba(150, 190, 185, 0.08)"
+              stroke="rgba(148, 163, 184, 0.08)"
               strokeWidth="1"
             />
           </g>
@@ -86,13 +86,13 @@ export default function FinalCTA({ onOpenAuth }: FinalCTAProps) {
           <g className="hidden sm:inline">
             <polyline
               points="148,245 250,112 670,128 752,270 640,386 230,378 148,245"
-              stroke="rgba(32, 201, 183, 0.13)"
+              stroke="rgba(59, 130, 246, 0.13)"
               strokeWidth="1"
               fill="none"
             />
 
             {!reducedMotion && (
-              <circle r="2.6" fill="#36E0CC" fillOpacity="0.9">
+              <circle r="2.6" fill="#60A5FA" fillOpacity="0.9">
                 <animateMotion
                   dur="16s"
                   repeatCount="indefinite"
@@ -107,8 +107,8 @@ export default function FinalCTA({ onOpenAuth }: FinalCTAProps) {
                   cx={node.x}
                   cy={node.y}
                   r="14"
-                  fill="#0D1415"
-                  stroke="rgba(32, 201, 183, 0.28)"
+                  fill="#0F172A"
+                  stroke="rgba(59, 130, 246, 0.28)"
                   strokeWidth="1"
                 />
                 <circle cx={node.x} cy={node.y} r="2.6" fill={node.color} />
@@ -147,7 +147,7 @@ export default function FinalCTA({ onOpenAuth }: FinalCTAProps) {
               className="absolute -inset-4 rounded-full pointer-events-none -z-10"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(32,201,183,0.22) 0%, transparent 70%)',
+                  'radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, transparent 70%)',
               }}
               aria-hidden="true"
             />
@@ -158,17 +158,17 @@ export default function FinalCTA({ onOpenAuth }: FinalCTAProps) {
         {/* Editorial Headline */}
         <h2
           style={{ fontSize: 'clamp(2.35rem, 4.4vw, 3.85rem)' }}
-          className="font-display font-bold text-[#F5F7F7] tracking-[-0.035em] leading-[1.06] max-w-4xl mx-auto"
+          className="font-display font-bold text-[#F8FAFC] tracking-[-0.035em] leading-[1.06] max-w-4xl mx-auto"
         >
           Your future starts{' '}
-          <span className="bg-gradient-to-r from-[#20C9B7] to-[#36E0CC] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#3B82F6] to-[#60A5FA] bg-clip-text text-transparent">
             with what you learn today.
           </span>
         </h2>
 
         <p
           style={{ fontSize: 'clamp(1rem, 1.3vw, 1.15rem)' }}
-          className="mt-5 text-[#A3B1B0] max-w-xl mx-auto leading-relaxed"
+          className="mt-5 text-[#94A3B8] max-w-xl mx-auto leading-relaxed"
         >
           Discover a smarter way to learn, grow, and prepare for your career.
         </p>
@@ -178,7 +178,7 @@ export default function FinalCTA({ onOpenAuth }: FinalCTAProps) {
           <button
             type="button"
             onClick={() => onOpenAuth?.('signup')}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] text-[#080D0E] shadow-[0_8px_32px_rgba(32,201,183,0.28)] hover:brightness-105 transition-all hover:scale-[1.02] active:scale-[0.98] inline-flex items-center justify-center gap-2 group cursor-pointer"
+            className="w-full sm:w-auto px-8 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#60A5FA] text-[#080B14] shadow-[0_8px_32px_rgba(59,130,246,0.28)] hover:brightness-105 transition-all hover:scale-[1.02] active:scale-[0.98] inline-flex items-center justify-center gap-2 group cursor-pointer"
           >
             <span>Start Your Journey</span>
             <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
@@ -186,22 +186,22 @@ export default function FinalCTA({ onOpenAuth }: FinalCTAProps) {
 
           <Link
             to="/learn"
-            className="w-full sm:w-auto px-7 py-3.5 rounded-full text-sm sm:text-base font-medium bg-[#0D1415] hover:bg-[#142021] text-[#F5F7F7] border border-[rgba(150,190,185,0.2)] hover:border-[rgba(32,201,183,0.45)] transition-colors inline-flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-7 py-3.5 rounded-full text-sm sm:text-base font-medium bg-[#0F172A] hover:bg-[#111827] text-[#F8FAFC] border border-[rgba(148,163,184,0.2)] hover:border-[rgba(59,130,246,0.45)] transition-colors inline-flex items-center justify-center gap-2"
           >
-            <Compass size={16} className="text-[#20C9B7]" />
+            <Compass size={16} className="text-[#3B82F6]" />
             <span>Explore VIDYA</span>
           </Link>
         </div>
 
-        <div className="mt-12 pt-7 border-t border-[rgba(150,190,185,0.12)] flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-[#A3B1B0] font-mono">
+        <div className="mt-12 pt-7 border-t border-[rgba(148,163,184,0.12)] flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-[#94A3B8] font-mono">
           <div className="flex items-center gap-1.5">
-            <CheckCircle2 size={14} className="text-[#20C9B7] shrink-0" />
+            <CheckCircle2 size={14} className="text-[#3B82F6] shrink-0" />
             <span>Discover</span>
-            <ArrowRight size={11} className="text-[#20C9B7]" aria-hidden="true" />
+            <ArrowRight size={11} className="text-[#3B82F6]" aria-hidden="true" />
             <span>Learn</span>
-            <ArrowRight size={11} className="text-[#20C9B7]" aria-hidden="true" />
+            <ArrowRight size={11} className="text-[#3B82F6]" aria-hidden="true" />
             <span>Practice</span>
-            <ArrowRight size={11} className="text-[#20C9B7]" aria-hidden="true" />
+            <ArrowRight size={11} className="text-[#3B82F6]" aria-hidden="true" />
             <span>Grow</span>
           </div>
           <div className="flex items-center gap-2">
