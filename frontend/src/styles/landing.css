@@ -219,6 +219,57 @@
   animation: lpWaveBar 1.5s ease-in-out infinite;
 }
 
+/* Raycast-inspired multi-accent feature card surface & hover elevation */
+.landing-page .lp-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .landing-page .lp-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .landing-page .lp-feature-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.landing-page .lp-feature-card {
+  background: var(--fc-bg);
+  border: 1px solid var(--fc-border);
+}
+
+.landing-page .lp-feature-card:hover,
+.landing-page .lp-feature-card:focus-within {
+  background: var(--fc-hover-bg);
+  border-color: var(--fc-hover-border);
+}
+
+@keyframes lpWorkflowTravel {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.landing-page .lp-workflow-travel {
+  stroke-dasharray: 120 880;
+  animation: lpWorkflowTravel 3.2s linear infinite;
+}
+
+.landing-page .lp-workflow-return-travel {
+  stroke-dasharray: 140 860;
+  animation: lpWorkflowTravel 4.4s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   .landing-page .lp-stage-bar,
@@ -226,7 +277,9 @@
   .landing-page .lp-glyph-edge-glow,
   .landing-page .lp-track-signal,
   .landing-page .lp-node-pulse,
-  .landing-page .lp-wave-bar {
+  .landing-page .lp-wave-bar,
+  .landing-page .lp-workflow-travel,
+  .landing-page .lp-workflow-return-travel {
     animation: none !important;
   }
 }
