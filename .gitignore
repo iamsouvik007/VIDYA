@@ -20,6 +20,8 @@ frontend/.next/
 .env.production.local
 *.env
 *.local
+!.env.example
+!.env.*.example
 
 # Logs
 logs
@@ -58,3 +60,9 @@ next-env.d.ts
 # Legacy Next.js Scaffold
 .legacy_next_app/
 frontend/.legacy_next_app/
+
+# Coverage & Test Artifacts
+coverage/
+frontend/coverage/
+playwright-report/
+test-results/
