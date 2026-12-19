@@ -86,7 +86,7 @@ export const QuestionFilters: React.FC<QuestionFiltersProps> = ({
               type="button"
               onClick={() => onScopeChange(id)}
               className={`rounded-lg px-3 py-1 font-medium transition cursor-pointer ${scope === id
-                ? 'bg-[#2563EB] text-[#080F13]'
+                ? 'bg-[#2563EB] text-[#080B14]'
                 : 'text-[#CBD5E1] hover:text-[#F8FAFC]'
                 }`}
             >
@@ -100,7 +100,7 @@ export const QuestionFilters: React.FC<QuestionFiltersProps> = ({
           onClick={onToggleRepeated}
           className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${onlyRepeated
             ? 'border-[#D1965C]/45 bg-[#D1965C]/12 text-[#D1965C]'
-            : 'border-[#273449] bg-[#15262D] text-[#CBD5E1] hover:text-[#F8FAFC]'
+            : 'border-[#273449] bg-[#172033] text-[#CBD5E1] hover:text-[#F8FAFC]'
             }`}
         >
           <Repeat className="h-3.5 w-3.5" /> Repeated
@@ -111,7 +111,7 @@ export const QuestionFilters: React.FC<QuestionFiltersProps> = ({
           onClick={onToggleBookmarked}
           className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${onlyBookmarked
             ? 'border-[#2563EB]/50 bg-[#2563EB]/16 text-[#60A5FA]'
-            : 'border-[#273449] bg-[#15262D] text-[#CBD5E1] hover:text-[#F8FAFC]'
+            : 'border-[#273449] bg-[#172033] text-[#CBD5E1] hover:text-[#F8FAFC]'
             }`}
         >
           <Bookmark className="h-3.5 w-3.5" /> Bookmarked
@@ -123,7 +123,7 @@ export const QuestionFilters: React.FC<QuestionFiltersProps> = ({
             onClick={onToggleNeedsVerification}
             className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${onlyNeedsVerification
               ? 'border-[#C97B8A]/50 bg-[#C97B8A]/14 text-[#DF9AA7]'
-              : 'border-[#273449] bg-[#15262D] text-[#CBD5E1] hover:text-[#F8FAFC]'
+              : 'border-[#273449] bg-[#172033] text-[#CBD5E1] hover:text-[#F8FAFC]'
               }`}
           >
             <AlertTriangle className="h-3.5 w-3.5" /> Verify ({verificationCountInPool})

@@ -10,6 +10,7 @@ import LandingHorizonArc from './LandingHorizonArc';
 import LandingFloatingPillars from './LandingFloatingPillars';
 import LandingInteractiveBook from './LandingInteractiveBook';
 import ElectricWordmarkEffect from './ElectricWordmarkEffect';
+import HeroNeuralNetwork from './HeroNeuralNetwork';
 
 interface LandingHeroSectionProps {
   onOpenAuth?: (mode?: 'signup' | 'login') => void;
@@ -115,6 +116,9 @@ export default function LandingHeroSection({ onOpenAuth }: LandingHeroSectionPro
       {/* 1. Midnight Navy Atmospheric Background, Side Vignette & Left-Shifted Watermark */}
       <LandingHeroBackground />
 
+      {/* 1b. Minimal Animated Neural Network Constellation (Left Hero Column Negative Space) */}
+      <HeroNeuralNetwork />
+
       {/* 2. Floating Technical Status Badges */}
       <LandingFloatingPillars />
 
@@ -143,10 +147,10 @@ export default function LandingHeroSection({ onOpenAuth }: LandingHeroSectionPro
 
             {/* The Knowledge Galaxy Tagline */}
             <h1 className="flex items-center gap-2.5 sm:gap-3.5 text-xs sm:text-sm md:text-base font-display font-bold uppercase tracking-[0.18em] sm:tracking-[0.24em] select-none mt-2 mb-5">
-              <span className="w-2 h-2 rounded-full bg-[#20C9B7] shadow-[0_0_10px_#20C9B7,0_0_20px_rgba(32,201,183,0.55)] ring-2 ring-[#20C9B7]/30 shrink-0" />
+              <span className="w-2 h-2 rounded-full bg-[#3B82F6] shadow-[0_0_10px_#3B82F6,0_0_20px_rgba(59,130,246,0.55)] ring-2 ring-[#3B82F6]/30 shrink-0" />
               <span className="text-[#F8FAFC] whitespace-nowrap">THE KNOWLEDGE</span>
-              <span className="text-[#36E0CC] whitespace-nowrap font-bold">GALAXY</span>
-              <span className="h-[1.5px] w-12 sm:w-20 md:w-28 bg-gradient-to-r from-[#20C9B7]/80 via-[#36E0CC]/30 to-transparent shrink-0 ml-1" />
+              <span className="text-[#22D3EE] whitespace-nowrap font-bold">GALAXY</span>
+              <span className="h-[1.5px] w-12 sm:w-20 md:w-28 bg-gradient-to-r from-[#3B82F6]/80 via-[#22D3EE]/30 to-transparent shrink-0 ml-1" />
             </h1>
 
             {/* Supporting Description */}
@@ -159,13 +163,13 @@ export default function LandingHeroSection({ onOpenAuth }: LandingHeroSectionPro
               <form
                 onSubmit={handleSearchSubmit}
                 className={`relative flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#0F172A]/90 border transition-colors duration-200 ${searchFocused
-                  ? 'border-[#20C9B7] shadow-[0_0_0_3px_rgba(32,201,183,0.18),0_12px_30px_rgba(2,6,23,0.65)]'
+                  ? 'border-[#3B82F6] shadow-[0_0_0_3px_rgba(59,130,246,0.18),0_12px_30px_rgba(2,6,23,0.65)]'
                   : 'border-[#1E293B] hover:border-[#334155] shadow-[0_6px_20px_rgba(2,6,23,0.4)]'
                   }`}
               >
                 <Search
                   size={15}
-                  className={searchFocused ? 'text-[#36E0CC] shrink-0' : 'text-[#64748B] shrink-0'}
+                  className={searchFocused ? 'text-[#22D3EE] shrink-0' : 'text-[#64748B] shrink-0'}
                 />
 
                 <div className="relative flex-1 min-w-0 flex items-center h-6">
@@ -177,7 +181,7 @@ export default function LandingHeroSection({ onOpenAuth }: LandingHeroSectionPro
                       <span>{reducedMotion ? SUGGESTED_QUERIES[0] : displayText}</span>
                       {!reducedMotion && (
                         <span
-                          className={`ml-0.5 inline-block w-[1.5px] h-3.5 bg-[#36E0CC] shrink-0 ${phase === 'holding' || phase === 'pausing' ? 'animate-pulse' : ''
+                          className={`ml-0.5 inline-block w-[1.5px] h-3.5 bg-[#22D3EE] shrink-0 ${phase === 'holding' || phase === 'pausing' ? 'animate-pulse' : ''
                             }`}
                         />
                       )}
@@ -198,7 +202,7 @@ export default function LandingHeroSection({ onOpenAuth }: LandingHeroSectionPro
 
                 <button
                   type="submit"
-                  className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-[#111C32] hover:bg-[#1E293B] border border-[#334155] px-2.5 py-1 text-[11px] font-mono text-[#80E8DA] transition-colors cursor-pointer"
+                  className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-[#111C32] hover:bg-[#1E293B] border border-[#334155] px-2.5 py-1 text-[11px] font-mono text-[#93C5FD] transition-colors cursor-pointer"
                 >
                   <span>Explore</span>
                   <ArrowRight size={11} />
@@ -227,7 +231,7 @@ export default function LandingHeroSection({ onOpenAuth }: LandingHeroSectionPro
                           Operating Systems (CS-301) · ~{lesson.estimatedMinutes} min
                         </div>
                       </div>
-                      <ArrowRight size={12} className="text-[#36E0CC] shrink-0" />
+                      <ArrowRight size={12} className="text-[#22D3EE] shrink-0" />
                     </button>
                   ))}
                 </div>
@@ -239,7 +243,7 @@ export default function LandingHeroSection({ onOpenAuth }: LandingHeroSectionPro
               <button
                 type="button"
                 onClick={() => onOpenAuth?.('signup')}
-                className="w-full sm:w-auto px-7 py-3.5 rounded-full text-sm font-semibold bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] hover:brightness-105 text-[#080D0E] shadow-[0_0_28px_rgba(32,201,183,0.32)] hover:shadow-[0_0_36px_rgba(32,201,183,0.48)] transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 group cursor-pointer"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-full text-sm font-semibold bg-gradient-to-r from-[#2563EB] to-[#3B82F6] hover:from-[#3B82F6] hover:to-[#60A5FA] text-[#F8FAFC] shadow-[0_0_28px_rgba(59,130,246,0.32)] hover:shadow-[0_0_36px_rgba(59,130,246,0.48)] transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 group cursor-pointer"
               >
                 <span>Get Started</span>
                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
@@ -248,7 +252,7 @@ export default function LandingHeroSection({ onOpenAuth }: LandingHeroSectionPro
               <a
                 href="#how-it-works"
                 onClick={scrollToHowItWorks}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-full text-sm font-medium bg-[#0F172A] hover:bg-[#111C32] text-[#F8FAFC] border border-[#1E293B] hover:border-[#20C9B7]/50 transition-colors flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-full text-sm font-medium bg-[#0F172A] hover:bg-[#111C32] text-[#F8FAFC] border border-[#1E293B] hover:border-[#3B82F6]/50 transition-colors flex items-center justify-center gap-2"
               >
                 <span>Explore How It Works</span>
                 <ChevronRight size={16} className="text-[#94A3B8]" />
@@ -258,17 +262,17 @@ export default function LandingHeroSection({ onOpenAuth }: LandingHeroSectionPro
             {/* Learning Philosophy Highlights */}
             <div className="mt-9 pt-5 border-t border-[#1E293B] flex flex-wrap items-center gap-y-2.5 gap-x-6 text-xs text-[#94A3B8]">
               <div className="inline-flex items-center gap-1.5">
-                <Repeat size={13} className="text-[#36E0CC] shrink-0" />
+                <Repeat size={13} className="text-[#22D3EE] shrink-0" />
                 <span>Discover</span>
-                <ArrowRight size={11} className="text-[#20C9B7]" aria-hidden="true" />
+                <ArrowRight size={11} className="text-[#3B82F6]" aria-hidden="true" />
                 <span>Learn</span>
-                <ArrowRight size={11} className="text-[#20C9B7]" aria-hidden="true" />
+                <ArrowRight size={11} className="text-[#3B82F6]" aria-hidden="true" />
                 <span>Practice</span>
-                <ArrowRight size={11} className="text-[#20C9B7]" aria-hidden="true" />
+                <ArrowRight size={11} className="text-[#3B82F6]" aria-hidden="true" />
                 <span>Evaluate</span>
               </div>
               <div className="inline-flex items-center gap-1.5">
-                <Cpu size={13} className="text-[#80E8DA] shrink-0" />
+                <Cpu size={13} className="text-[#93C5FD] shrink-0" />
                 <span>First-Principles Computer Science</span>
               </div>
               <div className="inline-flex items-center gap-1.5">

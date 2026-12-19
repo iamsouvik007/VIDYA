@@ -103,7 +103,7 @@ export function LessonCallout({ variant, title, children }: LessonCalloutProps) 
           <span>{title ?? theme.label}</span>
         </span>
       </div>
-      <div className="space-y-2 text-[15px] sm:text-[15.5px] text-[#CBD5E1] leading-[1.72]">
+      <div className="min-w-0 space-y-2 text-[15px] sm:text-[15.5px] text-[#CBD5E1] leading-[1.75]">
         {children}
       </div>
     </aside>

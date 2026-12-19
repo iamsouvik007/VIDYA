@@ -24,26 +24,26 @@ const FORWARD_SEGMENTS = [
   {
     id: 'seg-0',
     d: 'M 120 108 C 204 108, 276 60, 360 60',
-    fromColor: '#14B8A6',
-    toColor: '#2DD4BF',
+    fromColor: '#3B82F6',
+    toColor: '#22D3EE',
   },
   {
     id: 'seg-1',
     d: 'M 360 60 C 444 60, 516 108, 600 108',
-    fromColor: '#2DD4BF',
-    toColor: '#22D3EE',
-  },
-  {
-    id: 'seg-2',
-    d: 'M 600 108 C 684 108, 756 60, 840 60',
     fromColor: '#22D3EE',
     toColor: '#6366F1',
   },
   {
-    id: 'seg-3',
-    d: 'M 840 60 C 924 60, 996 108, 1080 108',
+    id: 'seg-2',
+    d: 'M 600 108 C 684 108, 756 60, 840 60',
     fromColor: '#6366F1',
     toColor: '#8B5CF6',
+  },
+  {
+    id: 'seg-3',
+    d: 'M 840 60 C 924 60, 996 108, 1080 108',
+    fromColor: '#8B5CF6',
+    toColor: '#2563EB',
   },
 ] as const;
 
@@ -106,29 +106,29 @@ export default function WorkflowPath({
             ))}
 
             <linearGradient id="lp-return-grad" x1="100%" y1="0%" x2="0%" y2="0%">
-              <stop offset="0%" stopColor="#8B5CF6" />
-              <stop offset="50%" stopColor="#6366F1" />
-              <stop offset="100%" stopColor="#14B8A6" />
+              <stop offset="0%" stopColor="#2563EB" />
+              <stop offset="50%" stopColor="#8B5CF6" />
+              <stop offset="100%" stopColor="#3B82F6" />
             </linearGradient>
 
             <linearGradient id="lp-forward-stream-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#2DD4BF" stopOpacity="0" />
-              <stop offset="45%" stopColor="#5EEAD4" stopOpacity="0.92" />
+              <stop offset="0%" stopColor="#3B82F6" stopOpacity="0" />
+              <stop offset="45%" stopColor="#60A5FA" stopOpacity="0.92" />
               <stop offset="55%" stopColor="#F8FAFC" stopOpacity="1" />
               <stop offset="75%" stopColor="#818CF8" stopOpacity="0.85" />
               <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0" />
             </linearGradient>
 
             <linearGradient id="lp-travel-light" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#2DD4BF" stopOpacity="0" />
+              <stop offset="0%" stopColor="#3B82F6" stopOpacity="0" />
               <stop offset="55%" stopColor="#F8FAFC" stopOpacity="0.98" />
               <stop offset="100%" stopColor="#818CF8" stopOpacity="0" />
             </linearGradient>
 
             <linearGradient id="lp-return-light" x1="100%" y1="0%" x2="0%" y2="0%">
-              <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0" />
+              <stop offset="0%" stopColor="#60A5FA" stopOpacity="0" />
               <stop offset="50%" stopColor="#C4B5FD" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#2DD4BF" stopOpacity="0" />
+              <stop offset="100%" stopColor="#3B82F6" stopOpacity="0" />
             </linearGradient>
           </defs>
 
@@ -181,9 +181,9 @@ export default function WorkflowPath({
               <g key={seg.id}>
                 <path
                   d={seg.d}
-                  stroke="#244641"
+                  stroke="#1E293B"
                   strokeWidth="2.4"
-                  strokeOpacity="0.9"
+                  strokeOpacity="0.95"
                   vectorEffect="non-scaling-stroke"
                 />
 
@@ -268,21 +268,19 @@ export default function WorkflowPath({
 
         {/* Return Direction Chevrons on the Feedback Arc */}
         <div
-          className={`pointer-events-none hidden lg:flex items-center justify-center w-5 h-5 rounded-full border absolute left-[20%] bottom-[38px] -translate-x-1/2 z-10 transition-colors duration-500 ${
-            isFeedbackLit
-              ? 'bg-[#121024] border-[#2DD4BF]/65 text-[#5EEAD4]'
-              : 'bg-[#0C1022] border-[#6366F1]/45 text-[#A5B4FC]'
-          }`}
+          className={`pointer-events-none hidden lg:flex items-center justify-center w-5 h-5 rounded-full border absolute left-[20%] bottom-[38px] -translate-x-1/2 z-10 transition-colors duration-500 ${isFeedbackLit
+            ? 'bg-[#111827] border-[#3B82F6]/65 text-[#93C5FD]'
+            : 'bg-[#0F172A] border-[#6366F1]/45 text-[#A5B4FC]'
+            }`}
           aria-hidden="true"
         >
           <ChevronLeft size={12} />
         </div>
         <div
-          className={`pointer-events-none hidden lg:flex items-center justify-center w-5 h-5 rounded-full border absolute right-[20%] bottom-[38px] translate-x-1/2 z-10 transition-colors duration-500 ${
-            isFeedbackLit
-              ? 'bg-[#17122B] border-[#8B5CF6]/65 text-[#C4B5FD]'
-              : 'bg-[#0F1024] border-[#8B5CF6]/45 text-[#C4B5FD]'
-          }`}
+          className={`pointer-events-none hidden lg:flex items-center justify-center w-5 h-5 rounded-full border absolute right-[20%] bottom-[38px] translate-x-1/2 z-10 transition-colors duration-500 ${isFeedbackLit
+            ? 'bg-[#17122B] border-[#8B5CF6]/65 text-[#C4B5FD]'
+            : 'bg-[#0F1024] border-[#8B5CF6]/45 text-[#C4B5FD]'
+            }`}
           aria-hidden="true"
         >
           <ChevronLeft size={12} />
@@ -291,11 +289,10 @@ export default function WorkflowPath({
         {/* Centered Return Feedback Loop Badge Sitting on the Bottom Return Arc */}
         <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[34px] z-10">
           <div
-            className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-[11px] font-mono transition-colors duration-500 whitespace-nowrap ${
-              isFeedbackLit
-                ? 'bg-[#17122B] border-[#8B5CF6]/65 text-[#E9D5FF] shadow-[0_0_26px_rgba(139,92,246,0.32)]'
-                : 'bg-[#0C1022] border-[#6366F1]/40 text-[#CBD5E1]'
-            }`}
+            className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-[11px] font-mono transition-colors duration-500 whitespace-nowrap ${isFeedbackLit
+              ? 'bg-[#17122B] border-[#8B5CF6]/65 text-[#E9D5FF] shadow-[0_0_26px_rgba(139,92,246,0.32)]'
+              : 'bg-[#0C1022] border-[#6366F1]/40 text-[#CBD5E1]'
+              }`}
           >
             <RotateCcw
               size={11}
@@ -318,11 +315,11 @@ export default function WorkflowPath({
         aria-label="VIDYA 5-stage continuous learning pathway"
       >
         <div
-          className="absolute top-6 bottom-12 left-[23px] w-[2px] bg-[#1D3834] rounded-full overflow-hidden"
+          className="absolute top-6 bottom-12 left-[23px] w-[2px] bg-[#273449] rounded-full overflow-hidden"
           aria-hidden="true"
         >
           <motion.div
-            className="w-full rounded-full bg-gradient-to-b from-[#14B8A6] via-[#22D3EE] to-[#8B5CF6]"
+            className="w-full rounded-full bg-gradient-to-b from-[#3B82F6] via-[#22D3EE] to-[#8B5CF6]"
             initial={false}
             animate={{ height: `${(activeIdx / (stages.length - 1)) * 100}%` }}
             transition={{ duration: reducedMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -344,8 +341,8 @@ export default function WorkflowPath({
               aria-controls={`workflow-panel-${stage.id}`}
               onClick={() => onSelectStage(idx)}
               className={`relative w-full text-left rounded-2xl border p-4 transition-all cursor-pointer ${isActive
-                ? 'bg-[#0D1B19]'
-                : 'bg-[#081213]/85 border-[#1D3834]/80 hover:border-[#2DD4BF]/35'
+                ? 'bg-[#111827]'
+                : 'bg-[#0B1120]/90 border-[#273449] hover:border-[#3B82F6]/40'
                 }`}
               style={
                 isActive
@@ -357,16 +354,15 @@ export default function WorkflowPath({
               }
             >
               <span
-                className={`absolute -left-11 top-4 w-12 h-12 rounded-full border-2 flex items-center justify-center transition-all ${
-                  isActive ? 'scale-105' : ''
-                }`}
+                className={`absolute -left-11 top-4 w-12 h-12 rounded-full border-2 flex items-center justify-center transition-all ${isActive ? 'scale-105' : ''
+                  }`}
                 style={{
-                  backgroundColor: isActive ? '#0B1718' : '#070E13',
+                  backgroundColor: isActive ? '#172033' : '#080B14',
                   borderColor: isActive
                     ? theme.accentHex
                     : isCompleted
                       ? `${theme.accentHex}85`
-                      : '#1D3834',
+                      : '#273449',
                   color: isActive || isCompleted ? theme.textColor : '#64748B',
                   boxShadow: isActive ? theme.glowShadow : undefined,
                 }}

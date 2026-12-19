@@ -35,18 +35,17 @@ export const InlineQuickCheck: React.FC<InlineQuickCheckProps> = ({
         onClick={() => setExpanded((v) => !v)}
         className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#172033] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] cursor-pointer"
       >
-        <div className="flex items-center gap-2.5">
+        <div className="flex min-w-0 items-center gap-2.5">
           {resolved || isCorrect ? (
             <CheckCircle2 className="h-4 w-4 shrink-0 text-[#34D399]" />
           ) : (
             <HelpCircle className="h-4 w-4 shrink-0 text-[#60A5FA]" />
           )}
-          <span className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#93C5FD]">
+          <span className="shrink-0 text-[11px] font-mono font-medium uppercase tracking-wider text-[#93C5FD]">
             Quick Check
           </span>
-          <span className="hidden text-xs text-[#94A3B8] sm:inline">
-            — {item.question.slice(0, 72)}
-            {item.question.length > 72 ? '...' : ''}
+          <span className="hidden min-w-0 truncate text-xs text-[#94A3B8] sm:inline">
+            — {item.question}
           </span>
         </div>
         <ChevronDown

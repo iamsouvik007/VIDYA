@@ -32,7 +32,7 @@ When power turns on, RAM is **100% empty**—so how does the OS kernel start run
 2. Firmware initializes chipset hardware and reads **Sector 0 (`Master Boot Record / MBR` or EFI System Partition)**—called the **Boot Block**—from the primary boot drive.
 3. The tiny Boot Block code (smart enough to locate the active OS partition's **Boot Partition / `GRUB`**) loads the **full OS kernel** into RAM and hands over execution!
 
-[[DIAGRAM:disk-geometry]]
+[[DIAGRAM:raid-formatting-boot]]
 
 [[CHECK:chk-u06-l13-1]]
 

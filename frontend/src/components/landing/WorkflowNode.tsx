@@ -61,10 +61,10 @@ export default function WorkflowNode({
           }`}
           style={{
             backgroundColor: isActive
-              ? '#0B1819'
+              ? '#111827'
               : isCompleted
-                ? '#091517'
-                : '#070E13',
+                ? '#0F172A'
+                : '#080B14',
             borderColor: isActive
               ? theme.accentHex
               : isCompleted
@@ -79,8 +79,8 @@ export default function WorkflowNode({
               backgroundColor: isActive
                 ? theme.softBg
                 : isCompleted
-                  ? 'rgba(16, 37, 35, 0.78)'
-                  : 'rgba(13, 27, 25, 0.7)',
+                  ? 'rgba(23, 32, 51, 0.82)'
+                  : 'rgba(15, 23, 42, 0.72)',
               borderColor: isActive
                 ? `${theme.secondaryHex}95`
                 : isCompleted
@@ -102,7 +102,7 @@ export default function WorkflowNode({
       <div
         className={`mt-3 px-2.5 py-2 rounded-xl transition-all duration-300 border ${
           isActive
-            ? 'bg-[#0D1E1C]/95 backdrop-blur-sm shadow-[0_10px_24px_rgba(2,6,23,0.45)]'
+            ? 'bg-[#111827]/95 backdrop-blur-sm shadow-[0_10px_24px_rgba(2,6,23,0.45)]'
             : 'bg-transparent border-transparent group-hover:bg-[#111827]/60'
         }`}
         style={

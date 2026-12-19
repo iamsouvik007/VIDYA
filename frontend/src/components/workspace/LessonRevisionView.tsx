@@ -6,6 +6,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Eye,
+  NotebookPen,
   RotateCw,
   Search,
   Shuffle,
@@ -15,9 +16,11 @@ import {
   ALL_OS_GLOSSARY_TERMS,
   getRevisionForLesson,
 } from '../../content/operating-systems/revisions';
+import { getVisualNotesForLesson } from '../../assets/operating-systems/visual-notes';
 import type { OSLessonMeta, OSUnitMeta } from '../../content/operating-systems/types';
 import type { FlashcardReviewState } from '../../services/learningProgress';
 import { OSUnitDiagram } from './OSUnitDiagrams';
+import { VisualNotesPanel } from './VisualNotesPanel';
 
 interface LessonRevisionViewProps {
   lesson: OSLessonMeta;
@@ -37,6 +40,10 @@ export default function LessonRevisionView({
   onRecordFlashcardReview,
 }: LessonRevisionViewProps) {
   const bundle = useMemo(() => getRevisionForLesson(lesson.id), [lesson.id]);
+  const visualNotes = useMemo(() => getVisualNotesForLesson(lesson.id), [lesson.id]);
+  const [revisionMode, setRevisionMode] = useState<'visual-notes' | 'activities'>(
+    'visual-notes'
+  );
 
   const [deckOrder, setDeckOrder] = useState<number[]>(() =>
     bundle.flashcards.map((_, i) => i)
@@ -114,8 +121,58 @@ export default function LessonRevisionView({
             <span>{isRevised ? 'Lesson Revised' : 'Mark Lesson as Revised'}</span>
           </button>
         </div>
+
+        {/* Sub-Navigation inside Revision: Visual Notes vs. Flashcards & Activities */}
+        <div
+          className="mt-4 inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#273449] bg-[#0B1120] p-1"
+          role="tablist"
+          aria-label="Revision mode"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={revisionMode === 'visual-notes'}
+            onClick={() => setRevisionMode('visual-notes')}
+            className={`inline-flex h-9 items-center gap-2 rounded-lg px-3.5 text-xs font-semibold transition cursor-pointer ${
+              revisionMode === 'visual-notes'
+                ? 'border border-[#3B82F6]/45 bg-[#2563EB]/20 text-[#93C5FD]'
+                : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+            }`}
+          >
+            <NotebookPen className="h-3.5 w-3.5" />
+            <span>Visual Notes</span>
+            <span className="rounded-full bg-[#172033] px-1.5 py-0.5 font-mono text-[10px] text-[#CBD5E1]">
+              {visualNotes.length}
+            </span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={revisionMode === 'activities'}
+            onClick={() => setRevisionMode('activities')}
+            className={`inline-flex h-9 items-center gap-2 rounded-lg px-3.5 text-xs font-semibold transition cursor-pointer ${
+              revisionMode === 'activities'
+                ? 'border border-[#5368AA]/55 bg-[#5368AA]/22 text-[#C7D2FE]'
+                : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>Flashcards &amp; Practice</span>
+            <span className="rounded-full bg-[#172033] px-1.5 py-0.5 font-mono text-[10px] text-[#CBD5E1]">
+              {bundle.flashcards.length}
+            </span>
+          </button>
+        </div>
       </div>
 
+      {/* Illustrated Handwritten Visual Notes Area */}
+      {revisionMode === 'visual-notes' && (
+        <VisualNotesPanel lessonTitle={lesson.title} sheets={visualNotes} />
+      )}
+
+      {/* Existing Flashcards & Revision Activities (Preserved 100%) */}
+      {revisionMode === 'activities' && (
+      <>
       {/* Interactive Flashcards */}
       {activeFlashcard && (
         <section className="rounded-2xl border border-[#5368AA]/38 bg-[#111827] p-5">
@@ -139,7 +196,7 @@ export default function LessonRevisionView({
               <button
                 type="button"
                 onClick={handleShuffle}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#273449] bg-[#15262D] px-2.5 py-1.5 text-xs text-[#CBD5E1] hover:text-[#F8FAFC] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#273449] bg-[#172033] px-2.5 py-1.5 text-xs text-[#CBD5E1] hover:text-[#F8FAFC] cursor-pointer"
               >
                 <Shuffle className="h-3.5 w-3.5" /> Shuffle
               </button>
@@ -149,7 +206,7 @@ export default function LessonRevisionView({
           <button
             type="button"
             onClick={() => setFlipped((f) => !f)}
-            className="flex min-h-[168px] w-full flex-col items-center justify-center rounded-2xl border border-[#30464D] bg-gradient-to-br from-[#15262D] to-[#0F172A] p-6 text-center transition hover:border-[#2563EB]/55 cursor-pointer"
+            className="flex min-h-[168px] w-full flex-col items-center justify-center rounded-2xl border border-[#334155] bg-gradient-to-br from-[#172033] to-[#0F172A] p-6 text-center transition hover:border-[#2563EB]/55 cursor-pointer"
           >
             <span className="mb-2 rounded-md border border-[#273449] bg-[#0B1519] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#94A3B8]">
               {flipped ? 'Answer Back — Click to Flip' : 'Prompt Front — Click to Reveal'}
@@ -169,7 +226,7 @@ export default function LessonRevisionView({
                   setFlipped(false);
                 }}
                 disabled={cardIndex === 0}
-                className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#273449] bg-[#15262D] px-3 text-xs text-[#CBD5E1] hover:text-[#F8FAFC] disabled:opacity-40 cursor-pointer"
+                className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#273449] bg-[#172033] px-3 text-xs text-[#CBD5E1] hover:text-[#F8FAFC] disabled:opacity-40 cursor-pointer"
               >
                 <ChevronLeft className="h-3.5 w-3.5" /> Prev
               </button>
@@ -180,7 +237,7 @@ export default function LessonRevisionView({
                   setFlipped(false);
                 }}
                 disabled={cardIndex >= bundle.flashcards.length - 1}
-                className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#273449] bg-[#15262D] px-3 text-xs text-[#CBD5E1] hover:text-[#F8FAFC] disabled:opacity-40 cursor-pointer"
+                className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#273449] bg-[#172033] px-3 text-xs text-[#CBD5E1] hover:text-[#F8FAFC] disabled:opacity-40 cursor-pointer"
               >
                 Next <ChevronRight className="h-3.5 w-3.5" />
               </button>
@@ -238,7 +295,7 @@ export default function LessonRevisionView({
           </h3>
           <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#D2DCDF]">
             {bundle.formulasAndMistakes.map((item, i) => (
-              <li key={i} className="rounded-lg border border-[#273449] bg-[#15262D] px-3 py-2 text-xs">
+              <li key={i} className="rounded-lg border border-[#273449] bg-[#172033] px-3 py-2 text-xs">
                 {item}
               </li>
             ))}
@@ -295,7 +352,7 @@ export default function LessonRevisionView({
               return (
                 <div
                   key={item.id}
-                  className="rounded-xl border border-[#273449] bg-[#15262D] p-3.5"
+                  className="rounded-xl border border-[#273449] bg-[#172033] p-3.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-sm font-medium text-[#F8FAFC]">{item.question}</p>
@@ -344,8 +401,8 @@ export default function LessonRevisionView({
                 type="button"
                 onClick={() => setGlossaryScope(id)}
                 className={`rounded-lg px-2.5 py-1 text-xs font-medium transition cursor-pointer ${glossaryScope === id
-                  ? 'bg-[#2563EB] text-[#080F13]'
-                  : 'border border-[#273449] bg-[#15262D] text-[#CBD5E1] hover:text-[#F8FAFC]'
+                  ? 'bg-[#2563EB] text-[#080B14]'
+                  : 'border border-[#273449] bg-[#172033] text-[#CBD5E1] hover:text-[#F8FAFC]'
                   }`}
               >
                 {label}
@@ -368,7 +425,7 @@ export default function LessonRevisionView({
           {glossaryPool.map((g, idx) => (
             <div
               key={`${g.term}-${idx}`}
-              className="rounded-xl border border-[#273449] bg-[#15262D] p-3"
+              className="rounded-xl border border-[#273449] bg-[#172033] p-3"
             >
               <div className="text-xs font-semibold text-[#60A5FA]">{g.term}</div>
               <p className="mt-1 text-xs leading-relaxed text-[#CBD5E1]">{g.definition}</p>
@@ -376,6 +433,8 @@ export default function LessonRevisionView({
           ))}
         </div>
       </section>
+      </>
+      )}
     </div>
   );
 }

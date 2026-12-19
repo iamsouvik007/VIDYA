@@ -2,30 +2,33 @@
    Global :root, dashboard, workspace, and other routes remain completely untouched. */
 
 .landing-page {
-  --lp-bg-main: #070B14;
-  --lp-bg-alt: #020617;
-  --lp-bg-section: #080D1A;
-  --lp-card: #0F172A;
-  --lp-elevated: #111C32;
-  --lp-border: #1E293B;
+  --lp-bg-main: #080B14;
+  --lp-bg-alt: #0B1120;
+  --lp-bg-section: #0B1120;
+  --lp-card: #111827;
+  --lp-elevated: #172033;
+  --lp-border: #273449;
   --lp-border-strong: #334155;
 
-  --lp-teal-600: #0D9488;
-  --lp-teal-500: #20C9B7;
-  --lp-teal-400: #36E0CC;
-  --lp-teal-300: #80E8DA;
+  --lp-blue-600: #2563EB;
+  --lp-blue-500: #3B82F6;
+  --lp-blue-400: #60A5FA;
+  --lp-blue-300: #93C5FD;
   --lp-cyan-400: #22D3EE;
+  --lp-indigo-500: #6366F1;
   --lp-indigo-400: #818CF8;
+  --lp-violet-500: #8B5CF6;
+  --lp-violet-400: #A78BFA;
 
-  --lp-heading: #F8FAFC;
+  --lp-heading: #F1F5F9;
   --lp-body: #94A3B8;
   --lp-muted: #64748B;
 
+  --lp-pink-500: #EC4899;
   --lp-pink-400: #F472B6;
-  --lp-pink-300: #F9A8D4;
 
   --font-sans: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Sora', 'Space Grotesk', 'Inter', sans-serif;
+  --font-display: 'Sora', 'Geist', 'Space Grotesk', 'Inter', sans-serif;
   --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
 
   background-color: var(--lp-bg-main);
@@ -43,7 +46,7 @@
 
 /* Scoped focus ring for interactive elements inside the landing page */
 .landing-page :focus-visible {
-  outline: 2px solid #20C9B7;
+  outline: 2px solid #60A5FA;
   outline-offset: 2px;
 }
 
@@ -102,10 +105,10 @@
 }
 
 .landing-page .lp-glass-elevated {
-  background: rgba(17, 28, 50, 0.78);
+  background: rgba(23, 35, 56, 0.78);
   border: 1px solid #334155;
   box-shadow:
-    inset 0 1px 0 rgba(128, 232, 218, 0.12),
+    inset 0 1px 0 rgba(147, 197, 253, 0.14),
     0 24px 60px rgba(2, 6, 23, 0.65);
 }
 
@@ -262,70 +265,56 @@
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: 25%;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(7, 13, 17, 0.45) 45%,
-    #070D11 100%
-  );
+  height: 24%;
+  background: linear-gradient(to bottom,
+      transparent 0%,
+      rgba(8, 11, 20, 0.45) 45%,
+      #080B14 100%);
   pointer-events: none;
   z-index: 5;
 }
 
 .landing-page .lp-fade-bottom-preview {
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 90%,
-    rgba(0, 0, 0, 0.88) 96%,
-    rgba(0, 0, 0, 0.72) 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 90%,
-    rgba(0, 0, 0, 0.88) 96%,
-    rgba(0, 0, 0, 0.72) 100%
-  );
+  -webkit-mask-image: linear-gradient(to bottom,
+      #000 0%,
+      #000 90%,
+      rgba(0, 0, 0, 0.88) 96%,
+      rgba(0, 0, 0, 0.72) 100%);
+  mask-image: linear-gradient(to bottom,
+      #000 0%,
+      #000 90%,
+      rgba(0, 0, 0, 0.88) 96%,
+      rgba(0, 0, 0, 0.72) 100%);
 }
 
 .landing-page .lp-feature-card-shell {
-  background: linear-gradient(
-    180deg,
-    rgba(7, 18, 18, 0.48) 0%,
-    rgba(7, 16, 17, 0.30) 68%,
-    rgba(7, 13, 17, 0.02) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(17, 24, 39, 0.62) 0%,
+      rgba(15, 23, 42, 0.36) 68%,
+      rgba(8, 11, 20, 0.02) 100%);
   border: 1px solid var(--fc-border);
-  box-shadow: inset 0 1px 0 rgba(248, 250, 252, 0.045);
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 72%,
-    rgba(0, 0, 0, 0.48) 87%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 72%,
-    rgba(0, 0, 0, 0.48) 87%,
-    transparent 100%
-  );
+  box-shadow: inset 0 1px 0 rgba(241, 245, 249, 0.055);
+  -webkit-mask-image: linear-gradient(to bottom,
+      #000 0%,
+      #000 72%,
+      rgba(0, 0, 0, 0.48) 87%,
+      transparent 100%);
+  mask-image: linear-gradient(to bottom,
+      #000 0%,
+      #000 72%,
+      rgba(0, 0, 0, 0.48) 87%,
+      transparent 100%);
   transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .landing-page .lp-feature-card:hover .lp-feature-card-shell,
 .landing-page .lp-feature-card:focus-within .lp-feature-card-shell {
-  background: linear-gradient(
-    180deg,
-    rgba(10, 24, 24, 0.62) 0%,
-    rgba(8, 20, 20, 0.42) 70%,
-    rgba(7, 13, 17, 0.08) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(23, 32, 51, 0.76) 0%,
+      rgba(15, 23, 42, 0.48) 70%,
+      rgba(8, 11, 20, 0.08) 100%);
   border-color: var(--fc-hover-border);
-  box-shadow: inset 0 1px 0 rgba(248, 250, 252, 0.075);
+  box-shadow: inset 0 1px 0 rgba(241, 245, 249, 0.09);
 }
 
 @keyframes lpWorkflowTravel {
@@ -365,6 +354,7 @@
 
 /* Smooth organic multi-phase voice spectrum animation for Interview Studio preview */
 @keyframes lpVoiceWaveA {
+
   0%,
   100% {
     transform: scaleY(0.42);
@@ -383,6 +373,7 @@
 }
 
 @keyframes lpVoiceWaveB {
+
   0%,
   100% {
     transform: scaleY(0.75);
@@ -401,6 +392,7 @@
 }
 
 @keyframes lpVoiceWaveC {
+
   0%,
   100% {
     transform: scaleY(0.55);

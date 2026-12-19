@@ -32,6 +32,9 @@ By the end of this lesson, you will understand:
 - `2(Hit)` | `0(F)` evicts LRU `3` -> `[1, 0, 2]` | `1(Hit)`
 - `7(F)` evicts LRU `2` -> `[1, 0, 7]` | `0(Hit), 1(Hit)`
 - **LRU Result:** **`12` Page Faults, `8` Hits** (dramatically better than FIFO's `15`, close to Optimal's `9`).
+
+[[DIAGRAM:page-repl-u05-l10-lru]]
+
 - **Hardware Expense:** Maintaining exact global timestamp counters or rearranging a doubly linked LRU stack on *every single CPU memory instruction* is too costly without specialized MMU circuits.
 
 [[CHECK:chk-u05-l10-1]]

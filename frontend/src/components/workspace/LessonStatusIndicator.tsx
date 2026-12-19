@@ -9,8 +9,8 @@ interface LessonStatusIndicatorProps {
 }
 
 /**
- * Accessible lesson progression badge pairing clear iconography with Obsidian Carbon semantics.
- * Completed uses Sage Green (#34D399); Active uses crisp white/metallic-teal emphasis.
+ * Minimal IDE-grade lesson progression node:
+ * Completed = Emerald (#34D399), Active = crisp Electric Blue (#3B82F6 / #93C5FD), Neutral = Slate.
  */
 export default function LessonStatusIndicator({
   status,
@@ -21,9 +21,9 @@ export default function LessonStatusIndicator({
       <span
         aria-label="Completed"
         title="Completed"
-        className={`w-4 h-4 rounded-full bg-[#34D399] text-[#080B14] flex items-center justify-center shrink-0 transition-transform duration-150 motion-reduce:transition-none ${className}`}
+        className={`w-4 h-4 rounded-full bg-[#34D399]/18 border border-[#34D399]/60 text-[#34D399] flex items-center justify-center shrink-0 transition-transform duration-150 motion-reduce:transition-none ${className}`}
       >
-        <Check size={10} strokeWidth={2.75} />
+        <Check size={9.5} strokeWidth={2.75} />
       </span>
     );
   }
@@ -33,9 +33,9 @@ export default function LessonStatusIndicator({
       <span
         aria-label="Active lesson"
         title="Active lesson"
-        className={`w-4 h-4 rounded-full bg-[#2563EB]/24 border border-[#60A5FA]/92 text-[#93C5FD] shadow-[0_0_8px_rgba(96,165,250,0.38),0_0_12px_rgba(37,99,235,0.22)] flex items-center justify-center shrink-0 transition-colors duration-150 motion-reduce:transition-none ${className}`}
+        className={`w-4 h-4 rounded-full bg-[#2563EB]/22 border border-[#60A5FA] text-[#93C5FD] flex items-center justify-center shrink-0 transition-colors duration-150 motion-reduce:transition-none ${className}`}
       >
-        <Play size={7.5} className="translate-x-[0.5px]" fill="currentColor" />
+        <Play size={7} className="translate-x-[0.5px]" fill="currentColor" />
       </span>
     );
   }
@@ -45,7 +45,7 @@ export default function LessonStatusIndicator({
       <span
         aria-label="Locked"
         title="Locked"
-        className={`w-4 h-4 rounded-full bg-[#111827] border border-[#273449] text-[#64748B] flex items-center justify-center shrink-0 ${className}`}
+        className={`w-4 h-4 rounded-full bg-[#0F172A] border border-[#273449] text-[#475569] flex items-center justify-center shrink-0 ${className}`}
       >
         <Lock size={8.5} />
       </span>
@@ -56,8 +56,7 @@ export default function LessonStatusIndicator({
     <span
       aria-label="Not started"
       title="Not started"
-      className={`w-4 h-4 rounded-full border border-[#334155] bg-transparent group-hover:border-[#60A5FA]/70 transition-colors duration-150 motion-reduce:transition-none shrink-0 ${className}`}
+      className={`w-4 h-4 rounded-full border border-[#334155] bg-transparent group-hover:border-[#60A5FA]/65 transition-colors duration-150 motion-reduce:transition-none shrink-0 ${className}`}
     />
   );
 }
-

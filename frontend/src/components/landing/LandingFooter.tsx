@@ -42,8 +42,8 @@ export default function LandingFooter() {
               VIDYA is an AI-powered learning and career preparation ecosystem built around a continuous cycle of discovery, structured learning, hands-on practice, adaptive assessment, and mastery.
             </p>
 
-            <div className="pt-2 flex items-center gap-2 text-[11.5px] font-mono text-[#2DD4BF]">
-              <Activity size={13} className="text-[#2DD4BF] shrink-0" />
+            <div className="pt-2 flex items-center gap-2 text-[11.5px] font-mono text-[#60A5FA]">
+              <Activity size={13} className="text-[#60A5FA] shrink-0" />
               <span>OS CS-301 Workspace Operational</span>
             </div>
           </div>
@@ -56,22 +56,22 @@ export default function LandingFooter() {
             </span>
             <ul className="space-y-2.5 text-[12px]">
               <li>
-                <a href="#features" className="hover:text-[#2DD4BF] transition-colors">
+                <a href="#features" className="hover:text-[#60A5FA] transition-colors">
                   Features Bento
                 </a>
               </li>
               <li>
-                <a href="#how-it-works" className="hover:text-[#2DD4BF] transition-colors">
+                <a href="#how-it-works" className="hover:text-[#60A5FA] transition-colors">
                   Learning Engine
                 </a>
               </li>
               <li>
-                <a href="#analytics" className="hover:text-[#2DD4BF] transition-colors">
+                <a href="#analytics" className="hover:text-[#60A5FA] transition-colors">
                   Progress Telemetry
                 </a>
               </li>
               <li>
-                <Link to="/dashboard" className="hover:text-[#2DD4BF] transition-colors">
+                <Link to="/dashboard" className="hover:text-[#60A5FA] transition-colors">
                   Student Dashboard
                 </Link>
               </li>
@@ -88,28 +88,28 @@ export default function LandingFooter() {
               <li>
                 <Link
                   to="/learn/operating-systems"
-                  className="hover:text-[#2DD4BF] transition-colors"
+                  className="hover:text-[#60A5FA] transition-colors"
                 >
                   Operating Systems
                 </Link>
               </li>
               <li>
-                <Link to="/learn" className="hover:text-[#2DD4BF] transition-colors">
+                <Link to="/learn" className="hover:text-[#60A5FA] transition-colors">
                   Database Architecture
                 </Link>
               </li>
               <li>
-                <Link to="/learn" className="hover:text-[#2DD4BF] transition-colors">
+                <Link to="/learn" className="hover:text-[#60A5FA] transition-colors">
                   Data Structures &amp; Algo
                 </Link>
               </li>
               <li>
-                <Link to="/learn" className="hover:text-[#2DD4BF] transition-colors">
+                <Link to="/learn" className="hover:text-[#60A5FA] transition-colors">
                   Distributed Systems
                 </Link>
               </li>
               <li>
-                <Link to="/learn" className="hover:text-[#2DD4BF] transition-colors">
+                <Link to="/learn" className="hover:text-[#60A5FA] transition-colors">
                   System Design
                 </Link>
               </li>
@@ -124,12 +124,12 @@ export default function LandingFooter() {
             </span>
             <ul className="space-y-2.5 text-[12px]">
               <li>
-                <Link to="/about" className="hover:text-[#2DD4BF] transition-colors">
+                <Link to="/about" className="hover:text-[#60A5FA] transition-colors">
                   About VIDYA
                 </Link>
               </li>
               <li>
-                <Link to="/learn" className="hover:text-[#2DD4BF] transition-colors">
+                <Link to="/learn" className="hover:text-[#60A5FA] transition-colors">
                   Subject Library
                 </Link>
               </li>
@@ -152,7 +152,7 @@ export default function LandingFooter() {
           {/* Column 5: Legal & Trust */}
           <div className="col-span-1 md:col-span-2 space-y-3">
             <span className="inline-flex items-center gap-1.5 text-[10.5px] font-mono uppercase tracking-[0.12em] text-[#CBD5E1] font-semibold">
-              <ShieldCheck size={12} className="text-[#2DD4BF]" />
+              <ShieldCheck size={12} className="text-[#60A5FA]" />
               <span>Legal &amp; Trust</span>
             </span>
             <ul className="space-y-2.5 text-[12px] text-[#7D8F91]">

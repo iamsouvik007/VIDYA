@@ -1,0 +1,108 @@
+/* ─── VIDYA Handwritten Classroom Visual Revision Notes ─── */
+/* Warm-white notebook paper sheets isolated cleanly inside the dark VIDYA workspace */
+
+.vidya-vnote-sheet {
+  position: relative;
+  background-color: #FFFEFA;
+  color: #1F2937;
+  background-image:
+    radial-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(254, 252, 232, 0.28) 0%, rgba(255, 254, 250, 0) 100%);
+  background-size: 22px 22px, 100% 100%;
+  border-radius: 18px;
+  border: 1.5px solid #CBD5E1;
+  box-shadow:
+    0 24px 60px rgba(2, 6, 23, 0.56),
+    0 4px 14px rgba(15, 23, 42, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+  font-family: 'Patrick Hand', 'Kalam', 'Segoe Print', cursive, sans-serif;
+}
+
+/* Soft notebook binding margin rule on desktop */
+.vidya-vnote-sheet::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 34px;
+  width: 1.5px;
+  background: rgba(248, 113, 113, 0.22);
+  pointer-events: none;
+}
+
+@media (max-width: 639px) {
+  .vidya-vnote-sheet::before {
+    left: 14px;
+  }
+}
+
+.vidya-vnote-heading {
+  font-family: 'Kalam', 'Caveat', cursive, sans-serif;
+  color: #1E293B;
+  letter-spacing: -0.01em;
+}
+
+.vidya-vnote-body {
+  font-family: 'Patrick Hand', 'Kalam', 'Segoe Print', cursive, sans-serif;
+  color: #1F2937;
+}
+
+.vidya-vnote-callout {
+  font-family: 'Caveat', 'Kalam', cursive, sans-serif;
+}
+
+.vidya-vnote-mono {
+  font-family: 'JetBrains Mono', 'Geist Mono', ui-monospace, monospace;
+}
+
+/* Organic hand-drawn panel aesthetic */
+.vidya-sketch-panel {
+  border-radius: 14px 19px 15px 17px / 17px 14px 18px 15px;
+  box-shadow: 2.5px 3px 0 rgba(30, 41, 59, 0.09);
+}
+
+.vidya-sketch-chip {
+  border-radius: 10px 14px 11px 13px / 13px 10px 14px 11px;
+}
+
+/* Marker highlight underline behind handwritten title */
+.vidya-marker-yellow {
+  background: linear-gradient(180deg, transparent 58%, rgba(254, 240, 138, 0.85) 58%, rgba(254, 240, 138, 0.85) 95%, transparent 95%);
+  padding: 0 6px;
+}
+
+.vidya-marker-blue {
+  background: linear-gradient(180deg, transparent 60%, rgba(191, 219, 254, 0.85) 60%, rgba(191, 219, 254, 0.85) 95%, transparent 95%);
+  padding: 0 5px;
+}
+
+.vidya-marker-green {
+  background: linear-gradient(180deg, transparent 60%, rgba(187, 247, 208, 0.88) 60%, rgba(187, 247, 208, 0.88) 95%, transparent 95%);
+  padding: 0 5px;
+}
+
+.vidya-marker-orange {
+  background: linear-gradient(180deg, transparent 60%, rgba(254, 215, 170, 0.88) 60%, rgba(254, 215, 170, 0.88) 95%, transparent 95%);
+  padding: 0 5px;
+}
+
+.vidya-marker-purple {
+  background: linear-gradient(180deg, transparent 60%, rgba(221, 214, 254, 0.88) 60%, rgba(221, 214, 254, 0.88) 95%, transparent 95%);
+  padding: 0 5px;
+}
+
+/* Subtle notebook spiral holes on the left edge */
+.vidya-spiral-hole {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #0F172A;
+  box-shadow: inset 0 1px 2px rgba(2, 6, 23, 0.7), 0 0 0 1.5px #CBD5E1;
+}
+
+@media print {
+  .vidya-vnote-sheet {
+    box-shadow: none;
+    border-color: #94A3B8;
+  }
+}

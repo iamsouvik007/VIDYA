@@ -34,7 +34,7 @@ export default function AskVIDYASidebar() {
         id="ask-vidya-sidebar"
         role="complementary"
         aria-label="Ask VIDYA Study Assistant"
-        className="app-ai-panel fixed inset-y-0 right-0 z-50 flex w-full max-w-[400px] flex-col border-l lg:static lg:z-20 lg:h-full lg:w-[360px] xl:w-[388px] lg:max-w-none lg:shrink-0 lg:shadow-none"
+        className="app-ai-panel vidya-chat-enter fixed inset-y-0 right-0 z-50 flex w-full max-w-[400px] flex-col border-l border-[#8B5CF6]/28 lg:static lg:z-20 lg:h-full lg:w-[360px] xl:w-[388px] lg:max-w-none lg:shrink-0 lg:shadow-none"
       >
         <ChatHeader />
         <ChatMessages />

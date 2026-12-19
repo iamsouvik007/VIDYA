@@ -33,7 +33,7 @@ Interrupts arrive with interrupts masked—running slow tasks (checksum validati
 - **Top-Half (Immediate Hard IRQ):** Runs instantaneously with interrupts masked; captures hardware timestamp/status, acknowledges PIC, and schedules deferred work—exiting in **microseconds**.
 - **Bottom-Half (`softirq` / `tasklet` / `threaded IRQ`):** Executes later with interrupts **re-enabled**, safely running slower protocol processing and waking user threads!
 
-[[DIAGRAM:io-software-stack]]
+[[DIAGRAM:isr-top-bottom-half]]
 
 [[CHECK:chk-u06-l04-1]]
 

@@ -32,7 +32,7 @@ Before entering its critical section, a kernel routine executes `cli` (Clear Int
 
 Hardware architects solve this with **atomic (indivisible)** instructions executed on the memory bus cleanly across cores: if two cores execute `TestAndSet` simultaneously, hardware serializes them strictly one after another.
 
-[[DIAGRAM:critical-section-race]]
+[[DIAGRAM:hw-atomic-primitives]]
 
 ### 1. `TestAndSet` (`TSL`)
 

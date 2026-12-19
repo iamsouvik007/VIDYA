@@ -94,32 +94,29 @@ export default function Navbar({ onOpenAuth, variant = 'default' }: NavbarProps)
 
   const navLinkClass = (isActive: boolean) => {
     if (isLanding) {
-      return `px-3 lg:px-3.5 py-1.5 rounded-full text-[13px] font-medium border transition-all duration-200 ${
-        isActive
-          ? 'text-[#5EEAD4] bg-[#20C9B7]/[0.14] border-[#20C9B7]/40 shadow-[0_2px_10px_rgba(32,201,183,0.16)]'
-          : 'text-[#CBD5E1] border-transparent hover:text-[#F8FAFC] hover:bg-white/[0.06]'
-      }`;
+      return `px-2.5 lg:px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap border transition-all duration-200 ${isActive
+        ? 'text-[#93C5FD] bg-[#3B82F6]/[0.14] border-[#3B82F6]/40 shadow-[0_2px_10px_rgba(59,130,246,0.16)]'
+        : 'text-[#CBD5E1] border-transparent hover:text-[#F8FAFC] hover:bg-white/[0.06]'
+        }`;
     }
-    return `px-3 lg:px-3.5 py-1.5 rounded-full text-[13px] font-medium border transition-all duration-200 ${
-      isActive
-        ? 'text-[#5EEAD4] bg-[#20C9B7]/[0.14] border-[#20C9B7]/35 shadow-[0_2px_10px_rgba(32,201,183,0.14)]'
-        : 'text-[#D4DFDE] border-transparent hover:text-white hover:bg-white/[0.06]'
-    }`;
+    return `px-2.5 lg:px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap border transition-all duration-200 ${isActive
+      ? 'text-[#93C5FD] bg-[#3B82F6]/[0.14] border-[#3B82F6]/35 shadow-[0_2px_10px_rgba(59,130,246,0.14)]'
+      : 'text-[#D4DFDE] border-transparent hover:text-white hover:bg-white/[0.06]'
+      }`;
   };
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 pt-3 sm:pt-4 px-3 sm:px-6 pointer-events-none">
       {/* Dynamic Crystal-Clear Transparent Glass Floating Pill Navbar */}
       <div
-        className={`relative mx-auto pointer-events-auto rounded-full overflow-hidden border transition-[max-width,padding,border-color,box-shadow,background] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          scrolled
-            ? isLanding
-              ? 'max-w-[94%] sm:max-w-[960px] px-4 sm:px-5 py-2 border-[rgba(148,163,184,0.24)] shadow-[inset_0_1px_0_rgba(255,255,255,0.20),inset_0_-1px_0_rgba(54,224,204,0.16),0_18px_46px_rgba(2,6,23,0.72)]'
-              : 'max-w-[94%] sm:max-w-[960px] px-4 sm:px-5 py-2 border-[rgba(150,190,185,0.22)] shadow-[inset_0_1px_0_rgba(255,255,255,0.20),inset_0_-1px_0_rgba(54,224,204,0.14),0_16px_42px_rgba(0,0,0,0.42)]'
-            : isLanding
-              ? 'max-w-[1260px] px-4 sm:px-6 py-2.5 border-[rgba(148,163,184,0.16)] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),inset_0_-1px_0_rgba(32,201,183,0.10),0_8px_28px_rgba(2,6,23,0.34)]'
-              : 'max-w-[1260px] px-4 sm:px-6 py-2.5 border-[rgba(150,190,185,0.14)] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),inset_0_-1px_0_rgba(32,201,183,0.08),0_8px_28px_rgba(0,0,0,0.24)]'
-        }`}
+        className={`relative mx-auto pointer-events-auto rounded-full overflow-hidden border transition-[max-width,padding,border-color,box-shadow,background] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${scrolled
+          ? isLanding
+            ? 'max-w-[94%] sm:max-w-[960px] px-4 sm:px-5 py-2 border-[rgba(148,163,184,0.24)] shadow-[inset_0_1px_0_rgba(255,255,255,0.20),inset_0_-1px_0_rgba(34,211,238,0.16),0_18px_46px_rgba(2,6,23,0.72)]'
+            : 'max-w-[94%] sm:max-w-[960px] px-4 sm:px-5 py-2 border-[rgba(148,163,184,0.22)] shadow-[inset_0_1px_0_rgba(255,255,255,0.20),inset_0_-1px_0_rgba(34,211,238,0.14),0_16px_42px_rgba(0,0,0,0.42)]'
+          : isLanding
+            ? 'max-w-[1260px] px-4 sm:px-6 py-2.5 border-[rgba(148,163,184,0.16)] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),inset_0_-1px_0_rgba(59,130,246,0.10),0_8px_28px_rgba(2,6,23,0.34)]'
+            : 'max-w-[1260px] px-4 sm:px-6 py-2.5 border-[rgba(148,163,184,0.14)] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),inset_0_-1px_0_rgba(59,130,246,0.08),0_8px_28px_rgba(0,0,0,0.24)]'
+          }`}
         style={{
           background: scrolled
             ? isLanding
@@ -142,17 +139,15 @@ export default function Navbar({ onOpenAuth, variant = 'default' }: NavbarProps)
       >
         {/* Crisp Razor-Thin Specular Optical Rim */}
         <div
-          className={`absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent ${
-            isLanding ? 'via-[#80E8DA]/35' : 'via-[#80E8DA]/35'
-          } to-transparent pointer-events-none`}
+          className={`absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent ${isLanding ? 'via-[#93C5FD]/35' : 'via-[#93C5FD]/35'
+            } to-transparent pointer-events-none`}
           aria-hidden="true"
         />
 
         {/* Subtle Bottom Optical Edge Reflection */}
         <div
-          className={`absolute inset-x-14 bottom-0 h-px bg-gradient-to-r from-transparent ${
-            isLanding ? 'via-[#20C9B7]/25' : 'via-[#20C9B7]/22'
-          } to-transparent pointer-events-none`}
+          className={`absolute inset-x-14 bottom-0 h-px bg-gradient-to-r from-transparent ${isLanding ? 'via-[#3B82F6]/25' : 'via-[#3B82F6]/22'
+            } to-transparent pointer-events-none`}
           aria-hidden="true"
         />
 
@@ -163,7 +158,7 @@ export default function Navbar({ onOpenAuth, variant = 'default' }: NavbarProps)
             <Link
               to="/"
               onClick={handleHomeClick}
-              className="flex items-center group focus-visible:ring-2 focus-visible:ring-[#20C9B7] rounded-full p-1 -m-1"
+              className="flex items-center group focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded-full p-1 -m-1"
               aria-label="VIDYA Home"
             >
               <VidyaLogo
@@ -177,9 +172,8 @@ export default function Navbar({ onOpenAuth, variant = 'default' }: NavbarProps)
 
           {/* Center: Crystal-Clear Pill Navigation */}
           <nav
-            className={`justify-self-center flex items-center gap-0.5 lg:gap-1 px-1.5 py-0.5 rounded-full bg-transparent border ${
-              isLanding ? 'border-[rgba(148,163,184,0.16)]' : 'border-[rgba(150,190,185,0.14)]'
-            }`}
+            className={`justify-self-center flex items-center gap-0.5 lg:gap-1 px-1.5 py-0.5 rounded-full bg-transparent border ${isLanding ? 'border-[rgba(148,163,184,0.16)]' : 'border-[rgba(148,163,184,0.14)]'
+              }`}
             aria-label="Main Navigation"
           >
             <a
@@ -215,11 +209,11 @@ export default function Navbar({ onOpenAuth, variant = 'default' }: NavbarProps)
           </nav>
 
           {/* Right: Account Actions */}
-          <div className="justify-self-end flex items-center gap-1.5">
+          <div className="justify-self-end flex items-center gap-1 lg:gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => onOpenAuth?.('login')}
-              className="px-3.5 py-1.5 rounded-full text-[13px] font-medium text-[#CBD5E1] hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
+              className="px-2.5 lg:px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap shrink-0 text-[#CBD5E1] hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
             >
               Login
             </button>
@@ -227,14 +221,10 @@ export default function Navbar({ onOpenAuth, variant = 'default' }: NavbarProps)
             <button
               type="button"
               onClick={() => onOpenAuth?.('signup')}
-              className={
-                isLanding
-                  ? 'px-4 py-1.5 rounded-full text-[13px] font-semibold bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] text-[#080D0E] shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_2px_16px_rgba(32,201,183,0.3)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_4px_24px_rgba(32,201,183,0.46)] hover:brightness-105 transition-all active:scale-[0.98] inline-flex items-center gap-1.5 group cursor-pointer'
-                  : 'px-4 py-1.5 rounded-full text-[13px] font-semibold bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] text-[#080D0E] shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_2px_16px_rgba(32,201,183,0.3)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_4px_24px_rgba(32,201,183,0.46)] hover:brightness-105 transition-all active:scale-[0.98] inline-flex items-center gap-1.5 group cursor-pointer'
-              }
+              className="px-3 lg:px-4 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap shrink-0 bg-gradient-to-r from-[#2563EB] to-[#3B82F6] hover:from-[#3B82F6] hover:to-[#60A5FA] text-[#F8FAFC] shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_2px_16px_rgba(59,130,246,0.3)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_4px_24px_rgba(59,130,246,0.46)] hover:brightness-105 transition-all active:scale-[0.98] inline-flex items-center gap-1.5 group cursor-pointer"
             >
               <span>Get Started</span>
-              <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5 shrink-0" />
             </button>
           </div>
         </div>
@@ -256,8 +246,8 @@ export default function Navbar({ onOpenAuth, variant = 'default' }: NavbarProps)
               onClick={() => onOpenAuth?.('signup')}
               className={
                 isLanding
-                  ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-[#0D9488] to-[#20C9B7] text-[#080D0E] shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] cursor-pointer'
-                  : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-[#0D9488] to-[#20C9B7] text-[#080D0E] shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] cursor-pointer'
+                  ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-[#2563EB] to-[#3B82F6] text-[#F8FAFC] shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] cursor-pointer'
+                  : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-[#2563EB] to-[#3B82F6] text-[#F8FAFC] shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] cursor-pointer'
               }
             >
               Get Started
@@ -281,9 +271,8 @@ export default function Navbar({ onOpenAuth, variant = 'default' }: NavbarProps)
       {mobileMenuOpen && (
         <div
           id="mobile-nav-drawer"
-          className={`md:hidden mt-2.5 mx-auto pointer-events-auto rounded-3xl border p-4 space-y-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_20px_50px_rgba(0,0,0,0.65)] animate-fadeIn transition-[max-width] duration-300 ${
-            scrolled ? 'max-w-[94%]' : 'max-w-full'
-          } ${isLanding ? 'border-[rgba(148,163,184,0.22)]' : 'border-[rgba(150,190,185,0.2)]'}`}
+          className={`md:hidden mt-2.5 mx-auto pointer-events-auto rounded-3xl border p-4 space-y-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_20px_50px_rgba(0,0,0,0.65)] animate-fadeIn transition-[max-width] duration-300 ${scrolled ? 'max-w-[94%]' : 'max-w-full'
+            } ${isLanding ? 'border-[rgba(148,163,184,0.22)]' : 'border-[rgba(148,163,184,0.2)]'}`}
           style={{
             background: isLanding ? 'rgba(7, 11, 20, 0.86)' : 'rgba(8, 13, 14, 0.78)',
             backdropFilter: 'blur(8px) saturate(125%)',
@@ -294,44 +283,40 @@ export default function Navbar({ onOpenAuth, variant = 'default' }: NavbarProps)
             <a
               href="#home"
               onClick={handleHomeClick}
-              className={`px-4 py-2.5 rounded-full text-sm font-medium transition-colors ${
-                location.pathname === '/' && activeSection === 'home'
-                  ? 'text-[#36E0CC] bg-[#20C9B7]/14'
-                  : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.05]'
-              }`}
+              className={`px-4 py-2.5 rounded-full text-sm font-medium transition-colors ${location.pathname === '/' && activeSection === 'home'
+                ? 'text-[#22D3EE] bg-[#3B82F6]/14'
+                : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.05]'
+                }`}
             >
               Home
             </a>
             <Link
               to="/dashboard"
               onClick={() => setMobileMenuOpen(false)}
-              className={`px-4 py-2.5 rounded-full text-sm font-medium transition-colors ${
-                location.pathname === '/dashboard'
-                  ? 'text-[#36E0CC] bg-[#20C9B7]/14'
-                  : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.05]'
-              }`}
+              className={`px-4 py-2.5 rounded-full text-sm font-medium transition-colors ${location.pathname === '/dashboard'
+                ? 'text-[#22D3EE] bg-[#3B82F6]/14'
+                : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.05]'
+                }`}
             >
               Dashboard
             </Link>
             <a
               href="#features"
               onClick={(e) => handleSectionClick('features', e)}
-              className={`px-4 py-2.5 rounded-full text-sm font-medium transition-colors ${
-                location.pathname === '/' && activeSection === 'features'
-                  ? 'text-[#36E0CC] bg-[#20C9B7]/14'
-                  : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.05]'
-              }`}
+              className={`px-4 py-2.5 rounded-full text-sm font-medium transition-colors ${location.pathname === '/' && activeSection === 'features'
+                ? 'text-[#22D3EE] bg-[#3B82F6]/14'
+                : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.05]'
+                }`}
             >
               Features
             </a>
             <a
               href="#how-it-works"
               onClick={(e) => handleSectionClick('how-it-works', e)}
-              className={`px-4 py-2.5 rounded-full text-sm font-medium transition-colors ${
-                location.pathname === '/' && activeSection === 'how-it-works'
-                  ? 'text-[#36E0CC] bg-[#20C9B7]/14'
-                  : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.05]'
-              }`}
+              className={`px-4 py-2.5 rounded-full text-sm font-medium transition-colors ${location.pathname === '/' && activeSection === 'how-it-works'
+                ? 'text-[#22D3EE] bg-[#3B82F6]/14'
+                : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.05]'
+                }`}
             >
               How It Works
             </a>
@@ -354,7 +339,7 @@ export default function Navbar({ onOpenAuth, variant = 'default' }: NavbarProps)
                 setMobileMenuOpen(false);
                 onOpenAuth?.('signup');
               }}
-              className="py-2.5 px-4 rounded-full text-center text-sm font-semibold bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC] text-[#080D0E] flex items-center justify-center gap-1.5 cursor-pointer"
+              className="py-2.5 px-4 rounded-full text-center text-sm font-semibold bg-gradient-to-r from-[#2563EB] to-[#3B82F6] hover:from-[#3B82F6] hover:to-[#60A5FA] text-[#F8FAFC] flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <span>Get Started</span>
               <ArrowRight size={14} />

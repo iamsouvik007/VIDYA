@@ -20,13 +20,15 @@ Think of an emergency hospital: the **Long-Term Scheduler** is admissions contro
 
 ## The Three Types of Schedulers
 
+[[DIAGRAM:scheduler-timescales]]
+
 [[DIAGRAM:scheduler-queues]]
 
 | Dimension | Long-Term Scheduler (Job Scheduler) | Short-Term Scheduler (CPU Scheduler) | Medium-Term Scheduler (Swapper) |
 |---|---|---|---|
 | **Core Function** | Selects processes from Job Pool (`New`) and loads them into RAM (`Ready`) | Selects *one* `Ready` process from RAM and allocates CPU core | Temporarily **swaps out** processes from RAM to disk (and swaps back in later) |
 | **Execution Frequency** | Infrequent (seconds to minutes) | **Very frequent** (~every 10–100 ms) | Medium (when RAM pressure fluctuates) |
-| **Speed Constraint** | Can execute complex mix logic | Must be **extremely fast** ($O(1)$ / minimal overhead) | Moderate |
+| **Speed Constraint** | Can execute complex mix logic | Must be **extremely fast** (\(O(1)\) / minimal overhead) | Moderate |
 | **Primary Control** | Controls the **Degree of Multiprogramming** (number of resident processes) | Keeps CPU busy and responsive | Rebalances RAM & recovers from over-allocation / **Thrashing** |
 | **Presence in Modern Desktop OS** | Minimal / Absent in pure time-sharing OS (Linux/Windows load immediately) | Always present (essential) | Present (paging/swap daemons) |
 

@@ -25,7 +25,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="landing-page relative min-h-screen bg-[#070B14] text-[#F8FAFC] overflow-x-clip selection:bg-[#20C9B7]/25 selection:text-[#36E0CC]">
+    <div className="landing-page relative min-h-screen bg-[#070B14] text-[#F8FAFC] overflow-x-clip selection:bg-[#3B82F6]/25 selection:text-[#22D3EE]">
       {/* Preserved Glass Pill Navbar (landing teal variant) */}
       <Navbar variant="landing" onOpenAuth={handleOpenAuth} />
 

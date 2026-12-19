@@ -22,6 +22,9 @@ A **Thread** is the basic unit of **CPU utilization** inside a process. It compr
 
 Every thread within the *same* process shares the **Code (Text) section**, **Data section (globals)**, **Heap**, and **OS resources (open files, sockets, signals)**.
 
+![Three glowing thread figures working concurrently around one shared workbench platform while keeping private stacks and clipboards](/assets/os-visuals/u02-l05-multithreading.jpg)
+*Multiple threads share one process workbench (Code, Data, Heap, and Open Files) while each keeps its own private execution stack, PC, and registers.*
+
 [[DIAGRAM:process-vs-thread]]
 
 ### Shared vs. Private Resources Within One Process

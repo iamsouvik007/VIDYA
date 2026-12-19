@@ -31,7 +31,7 @@ export default function LandingHeroBackground() {
         className="absolute z-0 top-[22%] right-[3%] w-[640px] h-[500px] rounded-full blur-[140px] opacity-20"
         style={{
           background:
-            'radial-gradient(circle, rgba(32, 201, 183, 0.36) 0%, rgba(54, 224, 204, 0.12) 38%, transparent 72%)',
+            'radial-gradient(circle, rgba(59, 130, 246, 0.36) 0%, rgba(34, 211, 238, 0.12) 38%, transparent 72%)',
         }}
       />
 
@@ -40,14 +40,14 @@ export default function LandingHeroBackground() {
         className="absolute z-0 -top-32 left-1/2 -translate-x-1/2 w-[820px] h-[240px] rounded-full blur-[120px] opacity-16"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(32, 201, 183, 0.42) 0%, rgba(244, 114, 182, 0.12) 55%, transparent 80%)',
+            'radial-gradient(ellipse at center, rgba(59, 130, 246, 0.42) 0%, rgba(244, 114, 182, 0.12) 55%, transparent 80%)',
         }}
       />
 
       {/* 5. Minimal Distant Starlight Nodes */}
-      <div className="absolute z-0 top-[18%] left-[12%] w-1.5 h-1.5 rounded-full bg-[#20C9B7] opacity-45 animate-pulse-glow" />
-      <div className="absolute z-0 top-[42%] left-[6%] w-1 h-1 rounded-full bg-[#80E8DA] opacity-35" />
-      <div className="absolute z-0 top-[15%] right-[22%] w-1.5 h-1.5 rounded-full bg-[#36E0CC] opacity-45 animate-pulse-glow" />
+      <div className="absolute z-0 top-[18%] left-[12%] w-1.5 h-1.5 rounded-full bg-[#3B82F6] opacity-45 animate-pulse-glow" />
+      <div className="absolute z-0 top-[42%] left-[6%] w-1 h-1 rounded-full bg-[#93C5FD] opacity-35" />
+      <div className="absolute z-0 top-[15%] right-[22%] w-1.5 h-1.5 rounded-full bg-[#22D3EE] opacity-45 animate-pulse-glow" />
       <div className="absolute z-0 top-[64%] right-[10%] w-1.5 h-1.5 rounded-full bg-[#F472B6] opacity-35" />
 
       {/* 6. Faint Orbital Geometry */}
@@ -81,7 +81,7 @@ export default function LandingHeroBackground() {
             lineHeight: 0.86,
             color: 'transparent',
             backgroundImage:
-              'linear-gradient(180deg, rgba(54, 224, 204, 0.085) 0%, rgba(32, 201, 183, 0.032) 60%, rgba(7, 11, 20, 0.01) 100%)',
+              'linear-gradient(180deg, rgba(34, 211, 238, 0.085) 0%, rgba(59, 130, 246, 0.032) 60%, rgba(7, 11, 20, 0.01) 100%)',
             WebkitBackgroundClip: 'text',
             backgroundClip: 'text',
             filter: 'drop-shadow(0 12px 32px rgba(2, 6, 23, 0.65))',

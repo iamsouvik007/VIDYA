@@ -26,6 +26,9 @@ Two processes (or groups of threads) share a fixed-size buffer of capacity **`N`
 2. **No Buffer Underflow:** Consumer must block when `count == 0`.
 3. **Buffer Integrity (Mutual Exclusion):** Producer and Consumer must never update `count` or shared pointers simultaneously.
 
+![Circular six-slot glass conveyor belt connecting a producer robotic arm on the left and a consumer robotic arm on the right](/assets/os-visuals/u03-l04-producer-consumer.jpg)
+*Conceptual bounded buffer: Producer places data cubes into empty circular track slots while Consumer removes filled items — synchronized so neither overflows nor underflows.*
+
 [[DIAGRAM:producer-consumer-sem]]
 
 [[SIM:sim-producer-consumer]]

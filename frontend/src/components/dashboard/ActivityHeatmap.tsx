@@ -83,7 +83,7 @@ export default function ActivityHeatmap({
 
           <Link
             to="/learn/operating-systems"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#131E29] hover:bg-[#1D2E3D] text-[#63BFB2] border border-[#379E91]/40 font-display font-semibold text-xs transition-colors shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#131E29] hover:bg-[#1D2E3D] text-[#60A5FA] border border-[#3B82F6]/40 font-display font-semibold text-xs transition-colors shrink-0"
           >
             <span>Start Learning</span>
             <ArrowRight size={13} />

@@ -30,18 +30,18 @@ interface LearningWorkspaceHeaderProps {
 
 function ProgressRing({ pct }: { pct: number }) {
   const clamped = Math.max(0, Math.min(100, pct));
-  const r = 7;
+  const r = 6.5;
   const circ = 2 * Math.PI * r;
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" className="-rotate-90 shrink-0" aria-hidden="true">
-      <circle cx="9" cy="9" r={r} fill="none" stroke="rgba(108, 122, 137, 0.24)" strokeWidth="2.2" />
+    <svg width="16" height="16" viewBox="0 0 16 16" className="-rotate-90 shrink-0" aria-hidden="true">
+      <circle cx="8" cy="8" r={r} fill="none" stroke="rgba(148, 163, 184, 0.22)" strokeWidth="2" />
       <circle
-        cx="9"
-        cy="9"
+        cx="8"
+        cy="8"
         r={r}
         fill="none"
-        stroke="#6FB2AE"
-        strokeWidth="2.2"
+        stroke="#3B82F6"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeDasharray={circ}
         strokeDashoffset={circ * (1 - clamped / 100)}
@@ -67,7 +67,7 @@ export default function LearningWorkspaceHeader({
   const [hoveredTip, setHoveredTip] = useState<string | null>(null);
 
   return (
-    <header className="min-h-[64px] py-2 bg-[#05080C] border-b border-[#1C2633] px-3 sm:px-5 lg:px-6 flex items-center justify-between gap-3 shrink-0 select-none z-30">
+    <header className="min-h-[60px] py-2 bg-[#080D17] border-b border-[#1E293B]/75 px-3 sm:px-5 lg:px-6 flex items-center justify-between gap-3 shrink-0 select-none z-30">
       <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
         {!focusMode && (
           <button
@@ -75,15 +75,15 @@ export default function LearningWorkspaceHeader({
             onClick={onToggleSidebar}
             title={sidebarOpen ? 'Hide curriculum sidebar' : 'Show curriculum sidebar'}
             aria-label={sidebarOpen ? 'Hide curriculum sidebar' : 'Show curriculum sidebar'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-[11px] bg-[#111827] hover:bg-[#172033] text-[#94A3B8] hover:text-[#F8FAFC] border border-[#273449] hover:border-[#334155] transition-colors cursor-pointer shrink-0"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-transparent hover:bg-[#172033]/80 text-[#94A3B8] hover:text-[#F1F5F9] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] cursor-pointer shrink-0"
           >
-            {sidebarOpen ? <PanelLeftClose size={19} /> : <PanelLeftOpen size={19} />}
+            {sidebarOpen ? <PanelLeftClose size={18} /> : <PanelLeftOpen size={18} />}
           </button>
         )}
 
         <Link to="/" className="flex items-center gap-2 shrink-0">
           <VidyaLogo size={22} showWordmark={true} wordmarkHeight={14} />
-          <span className="hidden sm:inline-block px-2 py-0.5 rounded-md bg-[#111827] border border-[#273449] text-[10px] font-mono font-medium tracking-wider uppercase text-[#94A3B8]">
+          <span className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-[#111827]/90 border border-[#1E293B] text-[9.5px] font-mono font-medium tracking-wider uppercase text-[#94A3B8]">
             Workspace
           </span>
         </Link>
@@ -91,115 +91,124 @@ export default function LearningWorkspaceHeader({
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="hidden md:flex items-center gap-1.5 text-[11.5px] font-mono font-normal pl-3 border-l border-[#273449] min-w-0"
+          className="hidden lg:flex items-center gap-1.5 text-[11.5px] font-mono font-normal pl-3 border-l border-[#1E293B] min-w-0"
         >
-          <Link to="/dashboard" className="text-[#94A3B8] hover:text-[#F8FAFC] transition-colors shrink-0">
+          <Link to="/dashboard" className="text-[#94A3B8] hover:text-[#F1F5F9] transition-colors shrink-0">
             Dashboard
           </Link>
-          <ChevronRight size={12} className="text-[#64748B] shrink-0" />
-          <Link to="/learn" className="text-[#94A3B8] hover:text-[#F8FAFC] transition-colors shrink-0">
+          <ChevronRight size={12} className="text-[#475569] shrink-0" />
+          <Link to="/learn" className="text-[#94A3B8] hover:text-[#F1F5F9] transition-colors shrink-0">
             Learn
           </Link>
-          <ChevronRight size={12} className="text-[#64748B] shrink-0" />
+          <ChevronRight size={12} className="text-[#475569] shrink-0" />
           <button
             type="button"
             onClick={onSelectSubjectOverview}
-            className="text-[#6C7A89] hover:text-[#6FB2AE] transition-colors shrink-0 cursor-pointer"
+            className="text-[#94A3B8] hover:text-[#60A5FA] transition-colors shrink-0 cursor-pointer"
           >
             {subjectTitle}
           </button>
-          <ChevronRight size={12} className="text-[#64748B] shrink-0 hidden xl:block" />
-          <span className="text-[#94A3B8] truncate hidden xl:block max-w-[155px]">{moduleTitle}</span>
-          <ChevronRight size={12} className="text-[#64748B] shrink-0" />
-          <span className="text-[#F8FAFC] font-medium truncate max-w-[180px] lg:max-w-[230px]">
+          <ChevronRight size={12} className="text-[#475569] shrink-0 hidden xl:block" />
+          <span className="text-[#64748B] truncate hidden xl:block max-w-[155px]">{moduleTitle}</span>
+          <ChevronRight size={12} className="text-[#475569] shrink-0" />
+          <span className="text-[#F1F5F9] font-medium truncate max-w-[180px] lg:max-w-[230px]">
             {lessonTitle}
           </span>
         </nav>
       </div>
 
-      {/* Multi-Accent Workspace Utilities (44px hit targets) */}
+      {/* Linear/Raycast-Inspired Minimal Floating Control Group */}
       <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        {/* Reading Progress — Metallic Teal (Sage Green when completed) */}
+        {/* 1. Reading Progress Pill — Electric Blue Ring (Emerald when completed) */}
         <div
           aria-label={isCompleted ? 'Lesson completed' : `Reading progress: ${lessonProgressPct}% read`}
-          className={`hidden sm:inline-flex h-11 items-center gap-2 px-3.5 rounded-[11px] border text-xs font-mono font-medium tabular-nums ${isCompleted
-            ? 'bg-[#72A386]/12 border-[#72A386]/38 text-[#94C0A6]'
-            : 'bg-[#0B1017] border-[#1C2633] text-[#95A2B0]'
-            }`}
+          className={`hidden sm:inline-flex h-10 items-center gap-2 px-3.5 rounded-full text-xs font-mono font-medium tabular-nums transition-colors ${
+            isCompleted
+              ? 'bg-[#34D399]/12 border border-[#34D399]/30 text-[#6EE7B7]'
+              : 'bg-[#0F172A]/85 border border-[#1E293B] text-[#94A3B8]'
+          }`}
         >
           {isCompleted ? (
             <>
-              <CheckCircle2 size={18} className="text-[#72A386] shrink-0" />
+              <CheckCircle2 size={15} className="text-[#34D399] shrink-0" />
               <span>Completed</span>
             </>
           ) : (
             <>
               <ProgressRing pct={lessonProgressPct} />
               <span>
-                <strong className="text-[#EEF2F6] font-semibold">{lessonProgressPct}%</strong>{' '}
-                <span className="text-[#6C7A89]">read</span>
+                <strong className="text-[#F1F5F9] font-semibold">{lessonProgressPct}%</strong>{' '}
+                <span className="text-[#64748B]">read</span>
               </span>
             </>
           )}
         </div>
 
-        {/* Bookmark — Brushed Brass Amber */}
-        <div className="relative">
-          <button
-            type="button"
-            onClick={onToggleBookmark}
-            onMouseEnter={() => setHoveredTip('bookmark')}
-            onMouseLeave={() => setHoveredTip((c) => (c === 'bookmark' ? null : c))}
-            onFocus={() => setHoveredTip('bookmark')}
-            onBlur={() => setHoveredTip((c) => (c === 'bookmark' ? null : c))}
-            aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark lesson'}
-            aria-pressed={isBookmarked}
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-[11px] border transition-colors cursor-pointer ${isBookmarked
-              ? 'bg-[#CCA068]/14 text-[#CCA068] border-[#CCA068]/46'
-              : 'bg-[#0B1017] text-[#CCA068]/82 border-[#1C2633] hover:bg-[#101722] hover:text-[#CCA068] hover:border-[#CCA068]/42'
+        {/* 2 & 3. Shared Translucent Capsule: Bookmark (Amber) + Fullscreen (Soft Blue) */}
+        <div className="inline-flex items-center rounded-full bg-[#0F172A]/75 border border-[#1E293B]/90 p-0.5 gap-0.5">
+          {/* Bookmark — muted Amber circular button */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={onToggleBookmark}
+              onMouseEnter={() => setHoveredTip('bookmark')}
+              onMouseLeave={() => setHoveredTip((c) => (c === 'bookmark' ? null : c))}
+              onFocus={() => setHoveredTip('bookmark')}
+              onBlur={() => setHoveredTip((c) => (c === 'bookmark' ? null : c))}
+              aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark lesson'}
+              aria-pressed={isBookmarked}
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] cursor-pointer ${
+                isBookmarked
+                  ? 'bg-[#F59E0B]/16 text-[#F59E0B]'
+                  : 'bg-transparent text-[#F59E0B]/78 hover:bg-[#1E293B]/75 hover:text-[#FBBF24]'
               }`}
-          >
-            <Bookmark size={18} fill={isBookmarked ? 'currentColor' : 'none'} />
-          </button>
-          {hoveredTip === 'bookmark' && (
-            <div
-              role="tooltip"
-              className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-[#273545] bg-[#05080C] px-2.5 py-1 text-[11px] font-medium text-[#EEF2F6] shadow-lg"
             >
-              {isBookmarked ? 'Remove bookmark' : 'Bookmark lesson'}
-            </div>
-          )}
+              <Bookmark size={16} fill={isBookmarked ? 'currentColor' : 'none'} className="transition-transform duration-150 hover:scale-105" />
+            </button>
+            {hoveredTip === 'bookmark' && (
+              <div
+                role="tooltip"
+                className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-[#273449] bg-[#080D17]/95 px-2.5 py-1 text-[11px] font-medium text-[#F1F5F9] shadow-lg"
+              >
+                {isBookmarked ? 'Remove bookmark' : 'Bookmark lesson'}
+              </div>
+            )}
+          </div>
+
+          {/* Subtle vertical hairline separator */}
+          <span aria-hidden="true" className="h-4 w-px bg-[#1E293B]" />
+
+          {/* Fullscreen / Focus — soft Blue circular button */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={onToggleFocusMode}
+              onMouseEnter={() => setHoveredTip('focus')}
+              onMouseLeave={() => setHoveredTip((c) => (c === 'focus' ? null : c))}
+              onFocus={() => setHoveredTip('focus')}
+              onBlur={() => setHoveredTip((c) => (c === 'focus' ? null : c))}
+              aria-label={focusMode ? 'Exit fullscreen focus mode' : 'Enter fullscreen focus mode'}
+              aria-pressed={focusMode}
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] cursor-pointer ${
+                focusMode
+                  ? 'bg-[#3B82F6]/18 text-[#93C5FD]'
+                  : 'bg-transparent text-[#60A5FA]/80 hover:bg-[#1E293B]/75 hover:text-[#93C5FD]'
+              }`}
+            >
+              {focusMode ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+            </button>
+            {hoveredTip === 'focus' && (
+              <div
+                role="tooltip"
+                className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-[#273449] bg-[#080D17]/95 px-2.5 py-1 text-[11px] font-medium text-[#F1F5F9] shadow-lg"
+              >
+                {focusMode ? 'Exit focus mode' : 'Focus mode'}
+              </div>
+            )}
+          </div>
         </div>
 
-        {/* Fullscreen / Focus — Steel Blue */}
-        <div className="relative">
-          <button
-            type="button"
-            onClick={onToggleFocusMode}
-            onMouseEnter={() => setHoveredTip('focus')}
-            onMouseLeave={() => setHoveredTip((c) => (c === 'focus' ? null : c))}
-            onFocus={() => setHoveredTip('focus')}
-            onBlur={() => setHoveredTip((c) => (c === 'focus' ? null : c))}
-            aria-label={focusMode ? 'Exit fullscreen focus mode' : 'Enter fullscreen focus mode'}
-            aria-pressed={focusMode}
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-[11px] border transition-colors cursor-pointer ${focusMode
-              ? 'bg-[#6D98BC]/16 text-[#96B9D6] border-[#6D98BC]/46'
-              : 'bg-[#0B1017] text-[#6D98BC]/82 border-[#1C2633] hover:bg-[#101722] hover:text-[#96B9D6] hover:border-[#6D98BC]/42'
-              }`}
-          >
-            {focusMode ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
-          </button>
-          {hoveredTip === 'focus' && (
-            <div
-              role="tooltip"
-              className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-[#334155] bg-[#080B14] px-2.5 py-1 text-[11px] font-medium text-[#F8FAFC] shadow-lg"
-            >
-              {focusMode ? 'Exit focus mode' : 'Focus mode'}
-            </div>
-          )}
-        </div>
-
-        {/* Back to Site — Neutral Obsidian */}
+        {/* 4. Back to Site — lightweight rounded pill */}
         <div className="relative">
           <Link
             to="/"
@@ -208,22 +217,22 @@ export default function LearningWorkspaceHeader({
             onFocus={() => setHoveredTip('site')}
             onBlur={() => setHoveredTip((c) => (c === 'site' ? null : c))}
             aria-label="Back to Public Website"
-            className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 px-2.5 sm:px-3.5 rounded-[11px] bg-[#111827] hover:bg-[#172033] border border-[#273449] hover:border-[#334155] text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors"
+            className="inline-flex h-10 min-w-[40px] items-center justify-center gap-1.5 px-3 sm:px-3.5 rounded-full bg-[#0F172A]/82 hover:bg-[#172033] border border-[#1E293B]/90 hover:border-[#334155] text-xs font-medium text-[#CBD5E1] hover:text-[#F1F5F9] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]"
           >
-            <ArrowLeft size={18} />
+            <ArrowLeft size={15} className="text-[#94A3B8]" />
             <span className="hidden md:inline">Site</span>
           </Link>
           {hoveredTip === 'site' && (
             <div
               role="tooltip"
-              className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-[#334155] bg-[#080B14] px-2.5 py-1 text-[11px] font-medium text-[#F8FAFC] shadow-lg"
+              className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-[#273449] bg-[#080D17]/95 px-2.5 py-1 text-[11px] font-medium text-[#F1F5F9] shadow-lg"
             >
               Back to Public Website
             </div>
           )}
         </div>
 
-        {/* User Profile — Muted Violet */}
+        {/* 5. User Profile — circular dark indigo control with subtle Violet icon */}
         <div className="relative">
           <Link
             to="/dashboard"
@@ -232,14 +241,14 @@ export default function LearningWorkspaceHeader({
             onFocus={() => setHoveredTip('profile')}
             onBlur={() => setHoveredTip((c) => (c === 'profile' ? null : c))}
             aria-label="Student Dashboard Profile"
-            className="inline-flex h-11 w-11 rounded-[11px] bg-[#111827] hover:bg-[#172033] border border-[#273449] hover:border-[#8B5CF6]/45 items-center justify-center text-[#8B5CF6] transition-colors"
+            className="inline-flex h-10 w-10 rounded-full bg-[#16152F]/90 hover:bg-[#201D42] border border-[#6366F1]/32 hover:border-[#8B5CF6]/55 items-center justify-center text-[#A78BFA] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
           >
-            <User size={18} />
+            <User size={16} />
           </Link>
           {hoveredTip === 'profile' && (
             <div
               role="tooltip"
-              className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-[#334155] bg-[#080B14] px-2.5 py-1 text-[11px] font-medium text-[#F8FAFC] shadow-lg"
+              className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-[#273449] bg-[#080D17]/95 px-2.5 py-1 text-[11px] font-medium text-[#F1F5F9] shadow-lg"
             >
               Student Dashboard
             </div>

@@ -37,6 +37,9 @@ Suppose all 5 philosophers get hungry simultaneously and each executes `wait(&ch
 - Every philosopher now executes `wait(&chopstick[(i+1)%5])` -> **each is waiting for their neighbor's held chopstick!**
 - No one can finish eating, no one ever executes `signal()`, and **all five starve forever (Deadlock)**.
 
+![Five minimalist scholar figures seated symmetrically around a circular table with five bowls and five chopsticks between adjacent pairs](/assets/os-visuals/u03-l08-dining-philosophers.jpg)
+*Five concurrent philosophers competing for five shared chopsticks arranged around a circular table — illustrating how uniform lock pickup creates a circular deadlock.*
+
 [[DIAGRAM:dining-philosophers]]
 
 [[SIM:sim-dining-philosophers]]

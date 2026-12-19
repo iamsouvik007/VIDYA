@@ -25,9 +25,9 @@ const BUDGET_BY_BUCKET: Record<
   ViewportBucket,
   { maxWeight: number; maxTableRows: number; maxCodeLines: number; maxListItems: number }
 > = {
-  mobile: { maxWeight: 540, maxTableRows: 6, maxCodeLines: 18, maxListItems: 7 },
-  tablet: { maxWeight: 680, maxTableRows: 8, maxCodeLines: 22, maxListItems: 9 },
-  desktop: { maxWeight: 820, maxTableRows: 10, maxCodeLines: 28, maxListItems: 12 },
+  mobile: { maxWeight: 460, maxTableRows: 6, maxCodeLines: 16, maxListItems: 6 },
+  tablet: { maxWeight: 520, maxTableRows: 7, maxCodeLines: 18, maxListItems: 8 },
+  desktop: { maxWeight: 590, maxTableRows: 8, maxCodeLines: 22, maxListItems: 9 },
 };
 
 function estimateBlockWeight(block: MdBlock, bucket: ViewportBucket): number {
@@ -66,11 +66,15 @@ function estimateBlockWeight(block: MdBlock, bucket: ViewportBucket): number {
     case 'table':
       return 84 + block.rows.length * 42;
     case 'list': {
-      const itemLines = block.items.reduce(
-        (sum, item) => sum + Math.max(1, Math.ceil(item.length / (lineWidth - 6))),
-        0
-      );
-      return 34 + itemLines * 26;
+      const countLines = (items: Array<{ text: string; children?: { ordered: boolean; items: typeof items } }>): number =>
+        items.reduce(
+          (sum, item) =>
+            sum +
+            Math.max(1, Math.ceil(item.text.length / (lineWidth - 6))) +
+            (item.children ? countLines(item.children.items) : 0),
+          0
+        );
+      return 34 + countLines(block.items) * 26;
     }
     default:
       return 60;

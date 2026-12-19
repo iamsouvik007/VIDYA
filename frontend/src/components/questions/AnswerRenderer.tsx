@@ -92,7 +92,7 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
       )}
 
       {/* 1. Core Definition / Introduction */}
-      <div className="rounded-xl border border-[#30464D] bg-[#15262D] p-3.5">
+      <div className="rounded-xl border border-[#334155] bg-[#172033] p-3.5">
         <div className="flex items-center gap-1.5 text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#22D3EE]">
           <BookOpen className="h-3.5 w-3.5 shrink-0" />
           <span>1. Definition &amp; Introduction</span>
@@ -137,7 +137,7 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
 
       {/* Step-by-Step Working Mechanism (when provided separately) */}
       {answer.steps && answer.steps.length > 0 && (
-        <div className="rounded-xl border border-[#315F83]/45 bg-[#101E24] p-4">
+        <div className="rounded-xl border border-[#315F83]/45 bg-[#0F172A] p-4">
           <div className="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#8EC5E8]">
             Step-by-Step Working Mechanism
           </div>
@@ -169,7 +169,7 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
               </div>
 
               {sub.definition && (
-                <p className="rounded-lg border border-[#30464D] bg-[#15262D] px-3 py-2 text-xs text-[#F8FAFC]">
+                <p className="rounded-lg border border-[#334155] bg-[#172033] px-3 py-2 text-xs text-[#F8FAFC]">
                   <strong className="text-[#8EC5E8]">Definition: </strong>
                   {sub.definition}
                 </p>
@@ -273,7 +273,7 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
 
       {/* Complete 7-Point Numerical Working */}
       {answer.numericalWorking && (
-        <div className="space-y-3 rounded-xl border border-[#2563EB]/35 bg-[#101E24] p-4">
+        <div className="space-y-3 rounded-xl border border-[#2563EB]/35 bg-[#0F172A] p-4">
           <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#60A5FA]">
             <Calculator className="h-3.5 w-3.5" />
             <span>Step-by-Step Numerical Solution</span>
@@ -330,7 +330,7 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
           <button
             type="button"
             onClick={() => setShowSimulator((v) => !v)}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#2563EB]/45 bg-[#15262D] px-3.5 py-2 text-xs font-semibold text-[#60A5FA] transition hover:bg-[#1E293B]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#2563EB]/45 bg-[#172033] px-3.5 py-2 text-xs font-semibold text-[#60A5FA] transition hover:bg-[#1E293B]"
           >
             <Play className="h-3.5 w-3.5" />
             <span>
@@ -346,7 +346,7 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
         (answer.disadvantages && answer.disadvantages.length > 0)) && (
           <div className="grid gap-3 sm:grid-cols-2">
             {answer.advantages && answer.advantages.length > 0 && (
-              <div className="rounded-xl border border-[#3B82F6]/28 bg-[#101E24] p-3.5">
+              <div className="rounded-xl border border-[#3B82F6]/28 bg-[#0F172A] p-3.5">
                 <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#60A5FA]">
                   <ThumbsUp className="h-3.5 w-3.5 shrink-0" />
                   <span>Advantages</span>
@@ -377,7 +377,7 @@ export const AnswerRenderer: React.FC<AnswerRendererProps> = ({ pyq }) => {
 
       {/* Applications */}
       {answer.applications && answer.applications.length > 0 && (
-        <div className="rounded-xl border border-[#315F83]/35 bg-[#101E24] p-3.5 text-xs">
+        <div className="rounded-xl border border-[#315F83]/35 bg-[#0F172A] p-3.5 text-xs">
           <div className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#22D3EE]">
             Practical OS Applications
           </div>

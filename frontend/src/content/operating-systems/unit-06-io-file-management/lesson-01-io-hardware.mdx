@@ -40,7 +40,7 @@ Inside every controller sit local buffers and **four standard I/O registers**:
 | **Status Register** | Exposes live bits: `Command-Ready`, `Busy`, `Data-Available`, or `Error` |
 | **Control Register** | CPU writes command bits (e.g., *"start sector read"*, *"enable interrupt"*) |
 
-[[DIAGRAM:io-hardware-dma]]
+[[DIAGRAM:io-controller-polling-irq]]
 
 ### Port-Mapped I/O vs. Memory-Mapped I/O
 - **Port-Mapped I/O (Isolated I/O):** Controller registers occupy a separate I/O address space accessed only via special CPU instructions (`in` / `out` on x86).

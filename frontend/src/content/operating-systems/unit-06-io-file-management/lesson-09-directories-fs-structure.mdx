@@ -29,7 +29,7 @@ Think of a university library: the **Directory Structure** is the card catalog m
 | **4. Acyclic-Graph** | Allows **shared subdirectories/files** via **Links** while forbidding cycles. | Enables team sharing! **Hard Links** point directly to the same `inode` (uses reference counter); **Symbolic Links** store target path strings (can become *dangling pointers* if original is deleted!). |
 | **5. General Graph** | Allows arbitrary cyclic directory links. | Risk of **infinite recursion during traversal** and **unreclaimed self-referencing islands** (`reference count > 0` forever unless running costly **Garbage Collection**!). |
 
-[[DIAGRAM:free-space-directory]]
+[[DIAGRAM:directory-structures-5]]
 
 [[CHECK:chk-u06-l09-1]]
 

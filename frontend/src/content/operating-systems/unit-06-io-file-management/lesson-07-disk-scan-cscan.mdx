@@ -48,6 +48,8 @@ In SCAN, after the arm reverses from `0`, outer tracks (`180`) just had to wait 
   $$(199 - 53) + (199 - 0) + (37 - 0) = 146 + 199 + 37 = \mathbf{382\text{ cylinders}}$$
   *(Without counting flyback seek if exam excludes return jump: `146 + 37 = 183 cylinders`.)*
 
+[[DIAGRAM:disk-track-u06-l07]]
+
 ### Practical Optimization: LOOK & C-LOOK
 Going all the way to empty boundary `0` or `199` wastes travel when no request sits past `14` or `183`! **LOOK** and **C-LOOK** act identically to SCAN/C-SCAN except the arm reverses/jumps **immediately at the last request (`14` / `183`)** instead of hitting unused edges (`0` / `199`).
 

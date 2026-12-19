@@ -121,7 +121,7 @@ export default function PremiumCodeBlock({ lang, code }: PremiumCodeBlockProps) 
   };
 
   return (
-    <div className="my-5 rounded-xl bg-[#0B1120] border border-[#273449] overflow-hidden shadow-[0_12px_30px_rgba(2,6,23,0.48)]">
+    <div className="my-5 min-w-0 max-w-full rounded-xl bg-[#0B1120] border border-[#273449] overflow-hidden shadow-[0_12px_30px_rgba(2,6,23,0.48)]">
       <div className="flex items-center justify-between px-4 py-2.5 bg-[#111827] border-b border-[#273449]">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5" aria-hidden="true">

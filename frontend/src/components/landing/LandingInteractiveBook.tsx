@@ -38,16 +38,15 @@ export default function LandingInteractiveBook({ className = '' }: LandingIntera
         className="absolute -inset-8 sm:-inset-12 rounded-full pointer-events-none -z-10 blur-3xl opacity-80"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(32, 201, 183, 0.20) 0%, rgba(54, 224, 204, 0.07) 46%, rgba(244, 114, 182, 0.05) 62%, transparent 78%)',
+            'radial-gradient(ellipse at center, rgba(59, 130, 246, 0.20) 0%, rgba(34, 211, 238, 0.07) 46%, rgba(244, 114, 182, 0.05) 62%, transparent 78%)',
         }}
         aria-hidden="true"
       />
 
       {/* 3D Perspective Stage */}
       <div
-        className={`relative w-full aspect-[16/10.5] sm:aspect-[16/10] cursor-pointer group ${
-          !isPaused ? 'animate-book-float' : ''
-        }`}
+        className={`relative w-full aspect-[16/10.5] sm:aspect-[16/10] cursor-pointer group ${!isPaused ? 'animate-book-float' : ''
+          }`}
         style={{
           perspective: '1800px',
           perspectiveOrigin: '50% 50%',
@@ -61,7 +60,7 @@ export default function LandingInteractiveBook({ className = '' }: LandingIntera
             transformStyle: 'preserve-3d',
             transform: 'rotateX(13deg)',
             boxShadow:
-              '0 32px 75px -15px rgba(2, 6, 23, 0.95), 0 0 36px rgba(32, 201, 183, 0.18)',
+              '0 32px 75px -15px rgba(2, 6, 23, 0.95), 0 0 36px rgba(59, 130, 246, 0.18)',
           }}
         >
           {/* Outer Midnight Hardcover Backing */}
@@ -94,17 +93,17 @@ export default function LandingInteractiveBook({ className = '' }: LandingIntera
           >
             <div className="pt-3 sm:pt-4 px-4 sm:px-6 flex items-center justify-between text-[8px] sm:text-[9px] font-mono tracking-widest text-[#475569] uppercase font-semibold">
               <span className="flex items-center gap-1.5">
-                <Cpu size={10} className="text-[#0D9488]" />
+                <Cpu size={10} className="text-[#2563EB]" />
                 Vidya // OS Core
               </span>
               <span>Vol. 01</span>
             </div>
 
-            <div className="absolute left-6 sm:left-9 top-8 bottom-5 w-px bg-[rgba(13,148,136,0.28)]" />
+            <div className="absolute left-6 sm:left-9 top-8 bottom-5 w-px bg-[rgba(37,99,235,0.28)]" />
 
             <div className="pt-2 sm:pt-3.5 px-8 sm:px-11 space-y-3 sm:space-y-4">
               {[...Array(6)].map((_, i) => (
-                <div key={i} className="h-px bg-[rgba(13,148,136,0.12)] w-full" />
+                <div key={i} className="h-px bg-[rgba(37,99,235,0.12)] w-full" />
               ))}
             </div>
 
@@ -117,15 +116,15 @@ export default function LandingInteractiveBook({ className = '' }: LandingIntera
               </p>
 
               <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[8.5px] sm:text-[9px] font-mono text-[#1E293B]">
-                <span className="px-1.5 py-0.5 rounded bg-[#0D9488]/12 text-[#0F766E] font-bold border border-[#0D9488]/25">
+                <span className="px-1.5 py-0.5 rounded bg-[#2563EB]/12 text-[#1D4ED8] font-bold border border-[#2563EB]/25">
                   PCB States
                 </span>
-                <ArrowRight size={9} className="text-[#0D9488] shrink-0" />
-                <span className="px-1.5 py-0.5 rounded bg-[#0D9488]/12 text-[#0F766E] font-bold border border-[#0D9488]/25">
+                <ArrowRight size={9} className="text-[#2563EB] shrink-0" />
+                <span className="px-1.5 py-0.5 rounded bg-[#2563EB]/12 text-[#1D4ED8] font-bold border border-[#2563EB]/25">
                   Context Switch
                 </span>
-                <ArrowRight size={9} className="text-[#0D9488] shrink-0" />
-                <span className="px-1.5 py-0.5 rounded bg-[#0D9488]/12 text-[#0F766E] font-bold border border-[#0D9488]/25">
+                <ArrowRight size={9} className="text-[#2563EB] shrink-0" />
+                <span className="px-1.5 py-0.5 rounded bg-[#2563EB]/12 text-[#1D4ED8] font-bold border border-[#2563EB]/25">
                   O(1) Dispatcher
                 </span>
               </div>
@@ -146,35 +145,35 @@ export default function LandingInteractiveBook({ className = '' }: LandingIntera
               transform: 'translateZ(0px)',
             }}
           >
-              <div className="pt-3 sm:pt-4 px-4 sm:px-6 flex items-center justify-between text-[8px] sm:text-[9px] font-mono tracking-widest text-[#475569] uppercase font-semibold">
-                <span className="text-[#0D9488] font-bold">Career Readiness</span>
-                <span>Pg. 06</span>
-              </div>
+            <div className="pt-3 sm:pt-4 px-4 sm:px-6 flex items-center justify-between text-[8px] sm:text-[9px] font-mono tracking-widest text-[#475569] uppercase font-semibold">
+              <span className="text-[#2563EB] font-bold">Career Readiness</span>
+              <span>Pg. 06</span>
+            </div>
 
-              <div className="pt-2 sm:pt-3.5 px-6 sm:px-8 space-y-3 sm:space-y-4">
-                {[...Array(6)].map((_, i) => (
-                  <div key={i} className="h-px bg-[rgba(13,148,136,0.12)] w-full" />
-                ))}
-              </div>
+            <div className="pt-2 sm:pt-3.5 px-6 sm:px-8 space-y-3 sm:space-y-4">
+              {[...Array(6)].map((_, i) => (
+                <div key={i} className="h-px bg-[rgba(37,99,235,0.12)] w-full" />
+              ))}
+            </div>
 
-              <div className="absolute inset-x-6 sm:inset-x-8 top-10 sm:top-12">
-                <p className="font-handwriting text-base sm:text-lg md:text-[20px] font-bold text-[#0F172A] leading-snug">
-                  &ldquo;The expert in anything was once a beginner.&rdquo;
-                </p>
-                <p className="font-handwriting text-xs sm:text-sm font-semibold text-[#334155] mt-1.5 leading-relaxed">
-                  The VIDYA Loop: Discover, Learn, Practice, Evaluate, Improve &amp; Grow.
-                </p>
+            <div className="absolute inset-x-6 sm:inset-x-8 top-10 sm:top-12">
+              <p className="font-handwriting text-base sm:text-lg md:text-[20px] font-bold text-[#0F172A] leading-snug">
+                &ldquo;The expert in anything was once a beginner.&rdquo;
+              </p>
+              <p className="font-handwriting text-xs sm:text-sm font-semibold text-[#334155] mt-1.5 leading-relaxed">
+                The VIDYA Loop: Discover, Learn, Practice, Evaluate, Improve &amp; Grow.
+              </p>
 
-                <div className="mt-2.5 space-y-1.5">
-                  <div className="flex items-center justify-between text-[9px] font-mono text-[#334155]">
-                    <span>Algorithmic &amp; System Mastery</span>
-                    <span className="font-bold text-[#0D9488]">Ready</span>
-                  </div>
-                  <div className="h-1.5 w-full rounded-full bg-[#0F172A]/12 overflow-hidden">
-                    <div className="h-full w-full rounded-full bg-gradient-to-r from-[#0D9488] via-[#20C9B7] to-[#36E0CC]" />
-                  </div>
+              <div className="mt-2.5 space-y-1.5">
+                <div className="flex items-center justify-between text-[9px] font-mono text-[#334155]">
+                  <span>Algorithmic &amp; System Mastery</span>
+                  <span className="font-bold text-[#2563EB]">Ready</span>
+                </div>
+                <div className="h-1.5 w-full rounded-full bg-[#0F172A]/12 overflow-hidden">
+                  <div className="h-full w-full rounded-full bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#22D3EE]" />
                 </div>
               </div>
+            </div>
 
             <div className="absolute bottom-2.5 right-5 sm:right-7 text-[9px] font-mono font-bold text-[#475569]">
               06
@@ -205,13 +204,13 @@ export default function LandingInteractiveBook({ className = '' }: LandingIntera
               }}
             >
               <div className="pt-3 sm:pt-4 px-4 sm:px-6 flex items-center justify-between text-[8px] sm:text-[9px] font-mono tracking-widest text-[#475569] uppercase font-semibold">
-                <span className="text-[#0D9488] font-bold">Systems &amp; Runtime</span>
+                <span className="text-[#2563EB] font-bold">Systems &amp; Runtime</span>
                 <span>Pg. 04</span>
               </div>
 
               <div className="pt-2 sm:pt-3.5 px-6 sm:px-8 space-y-3 sm:space-y-4">
                 {[...Array(6)].map((_, i) => (
-                  <div key={i} className="h-px bg-[rgba(13,148,136,0.12)] w-full" />
+                  <div key={i} className="h-px bg-[rgba(37,99,235,0.12)] w-full" />
                 ))}
               </div>
 
@@ -224,7 +223,7 @@ export default function LandingInteractiveBook({ className = '' }: LandingIntera
                 </p>
 
                 <div className="mt-2 flex items-center gap-1.5 text-[8.5px] font-mono text-[#1E293B]">
-                  <span className="px-1.5 py-0.5 rounded bg-[#0D9488]/12 text-[#0F766E] font-bold border border-[#0D9488]/25">
+                  <span className="px-1.5 py-0.5 rounded bg-[#2563EB]/12 text-[#1D4ED8] font-bold border border-[#2563EB]/25">
                     Event Loop
                   </span>
                   <span className="inline-flex items-center gap-1 text-[#475569]">
@@ -254,11 +253,11 @@ export default function LandingInteractiveBook({ className = '' }: LandingIntera
                 <span>Pg. 05</span>
               </div>
 
-              <div className="absolute left-6 sm:left-9 top-8 bottom-5 w-px bg-[rgba(13,148,136,0.28)]" />
+              <div className="absolute left-6 sm:left-9 top-8 bottom-5 w-px bg-[rgba(37,99,235,0.28)]" />
 
               <div className="pt-2 sm:pt-3.5 px-8 sm:px-11 space-y-3 sm:space-y-4">
                 {[...Array(6)].map((_, i) => (
-                  <div key={i} className="h-px bg-[rgba(13,148,136,0.12)] w-full" />
+                  <div key={i} className="h-px bg-[rgba(37,99,235,0.12)] w-full" />
                 ))}
               </div>
 
@@ -272,7 +271,7 @@ export default function LandingInteractiveBook({ className = '' }: LandingIntera
 
                 <div className="mt-2 space-y-1 text-[9.5px] font-mono text-[#1E293B]">
                   <div className="flex items-center gap-1.5">
-                    <CheckCircle2 size={10} className="text-[#0D9488] shrink-0" />
+                    <CheckCircle2 size={10} className="text-[#2563EB] shrink-0" />
                     <span>First-Principles Decomposition</span>
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -312,8 +311,8 @@ export default function LandingInteractiveBook({ className = '' }: LandingIntera
               }}
             >
               <div className="pt-3 sm:pt-4 px-4 sm:px-6 flex items-center justify-between text-[8px] sm:text-[9px] font-mono tracking-widest text-[#475569] uppercase font-semibold">
-                <span className="text-[#0D9488] font-bold">DSA &amp; Complexity</span>
-                <span className="inline-flex items-center gap-0.5 text-[#0D9488] font-bold">
+                <span className="text-[#2563EB] font-bold">DSA &amp; Complexity</span>
+                <span className="inline-flex items-center gap-0.5 text-[#2563EB] font-bold">
                   <span>Pg. 02</span>
                   <ChevronRight size={9} />
                 </span>
@@ -321,7 +320,7 @@ export default function LandingInteractiveBook({ className = '' }: LandingIntera
 
               <div className="pt-2 sm:pt-3.5 px-6 sm:px-8 space-y-3 sm:space-y-4">
                 {[...Array(6)].map((_, i) => (
-                  <div key={i} className="h-px bg-[rgba(13,148,136,0.12)] w-full" />
+                  <div key={i} className="h-px bg-[rgba(37,99,235,0.12)] w-full" />
                 ))}
               </div>
 
@@ -336,18 +335,18 @@ export default function LandingInteractiveBook({ className = '' }: LandingIntera
                 <svg className="w-28 sm:w-34 h-2 mt-1" viewBox="0 0 120 8" fill="none" aria-hidden="true">
                   <path
                     d="M2 4C35 2 85 6 118 3"
-                    stroke="#20C9B7"
+                    stroke="#3B82F6"
                     strokeWidth="2.4"
                     strokeLinecap="round"
                   />
                 </svg>
 
                 <div className="mt-2 flex items-center gap-1.5 text-[8.5px] font-mono text-[#1E293B]">
-                  <span className="px-1.5 py-0.5 rounded bg-[#0D9488]/12 text-[#0F766E] font-bold border border-[#0D9488]/25">
+                  <span className="px-1.5 py-0.5 rounded bg-[#2563EB]/12 text-[#1D4ED8] font-bold border border-[#2563EB]/25">
                     O(1) Access
                   </span>
-                  <ArrowRight size={9} className="text-[#0D9488] shrink-0" />
-                  <span className="px-1.5 py-0.5 rounded bg-[#0D9488]/12 text-[#0F766E] font-bold border border-[#0D9488]/25">
+                  <ArrowRight size={9} className="text-[#2563EB] shrink-0" />
+                  <span className="px-1.5 py-0.5 rounded bg-[#2563EB]/12 text-[#1D4ED8] font-bold border border-[#2563EB]/25">
                     Tree Traversal
                   </span>
                 </div>
@@ -370,15 +369,15 @@ export default function LandingInteractiveBook({ className = '' }: LandingIntera
               }}
             >
               <div className="pt-3 sm:pt-4 px-4 sm:px-6 flex items-center justify-between text-[8px] sm:text-[9px] font-mono tracking-widest text-[#475569] uppercase font-semibold">
-                <span className="text-[#0D9488] font-bold">DBMS &amp; Architecture</span>
+                <span className="text-[#2563EB] font-bold">DBMS &amp; Architecture</span>
                 <span>Pg. 03</span>
               </div>
 
-              <div className="absolute left-6 sm:left-9 top-8 bottom-5 w-px bg-[rgba(13,148,136,0.28)]" />
+              <div className="absolute left-6 sm:left-9 top-8 bottom-5 w-px bg-[rgba(37,99,235,0.28)]" />
 
               <div className="pt-2 sm:pt-3.5 px-8 sm:px-11 space-y-3 sm:space-y-4">
                 {[...Array(6)].map((_, i) => (
-                  <div key={i} className="h-px bg-[rgba(13,148,136,0.12)] w-full" />
+                  <div key={i} className="h-px bg-[rgba(37,99,235,0.12)] w-full" />
                 ))}
               </div>
 
@@ -392,11 +391,11 @@ export default function LandingInteractiveBook({ className = '' }: LandingIntera
 
                 <div className="mt-2 space-y-1 text-[9.5px] font-mono text-[#1E293B]">
                   <div className="flex items-center gap-1.5">
-                    <CheckCircle2 size={10} className="text-[#0D9488] shrink-0" />
+                    <CheckCircle2 size={10} className="text-[#2563EB] shrink-0" />
                     <span>ACID Isolation Levels</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <CheckCircle2 size={10} className="text-[#0D9488] shrink-0" />
+                    <CheckCircle2 size={10} className="text-[#2563EB] shrink-0" />
                     <span>Indexed Clustered Scans</span>
                   </div>
                 </div>
@@ -431,8 +430,8 @@ export default function LandingInteractiveBook({ className = '' }: LandingIntera
           <div
             className="absolute left-1/2 -translate-x-1/2 -top-2 w-3 sm:w-3.5 h-[106%] z-[8] pointer-events-none"
             style={{
-              background: 'linear-gradient(180deg, #36E0CC 0%, #20C9B7 45%, #0D9488 100%)',
-              boxShadow: '0 3px 10px rgba(2, 6, 23, 0.5), 0 0 14px rgba(32, 201, 183, 0.45)',
+              background: 'linear-gradient(180deg, #22D3EE 0%, #3B82F6 45%, #2563EB 100%)',
+              boxShadow: '0 3px 10px rgba(2, 6, 23, 0.5), 0 0 14px rgba(59, 130, 246, 0.45)',
               clipPath: 'polygon(0 0, 100% 0, 100% 92%, 50% 100%, 0 92%)',
             }}
           >
@@ -478,7 +477,7 @@ export default function LandingInteractiveBook({ className = '' }: LandingIntera
               <line x1="8" y1="88" x2="8" y2="14" stroke="rgba(255,255,255,0.3)" strokeWidth="0.8" strokeLinecap="round" />
               <rect x="4.5" y="9" width="9" height="3" fill="url(#lp-pen-trim-grad)" />
               <path d="M5.5 9 C5.5 3, 12.5 3, 12.5 9 Z" fill="url(#lp-pen-trim-grad)" stroke="#475569" strokeWidth="0.5" />
-              <circle cx="9" cy="5" r="1.5" fill="#36E0CC" />
+              <circle cx="9" cy="5" r="1.5" fill="#22D3EE" />
             </svg>
           </div>
         </div>
@@ -490,13 +489,13 @@ export default function LandingInteractiveBook({ className = '' }: LandingIntera
           <button
             type="button"
             onClick={togglePause}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0F172A] border border-[#1E293B] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#20C9B7]/50 transition-colors text-[11px] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0F172A] border border-[#1E293B] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#3B82F6]/50 transition-colors text-[11px] cursor-pointer"
             aria-label={isPaused ? 'Play book turn animation' : 'Pause book turn animation'}
           >
             {isPaused ? (
-              <Play size={10} className="text-[#36E0CC]" />
+              <Play size={10} className="text-[#22D3EE]" />
             ) : (
-              <Pause size={10} className="text-[#36E0CC]" />
+              <Pause size={10} className="text-[#22D3EE]" />
             )}
             <span>{isPaused ? 'Resume Flip' : 'Pause'}</span>
           </button>
@@ -504,7 +503,7 @@ export default function LandingInteractiveBook({ className = '' }: LandingIntera
           <button
             type="button"
             onClick={handleManualTurn}
-            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#0F172A] border border-[#1E293B] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#20C9B7]/50 transition-colors text-[11px] cursor-pointer"
+            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#0F172A] border border-[#1E293B] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#3B82F6]/50 transition-colors text-[11px] cursor-pointer"
             aria-label="Re-trigger book flip animation"
           >
             <RotateCcw size={10} />

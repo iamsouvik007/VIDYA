@@ -27,8 +27,8 @@ export interface WorkflowStageItem {
 }
 
 /**
- * Five-stage connected learning journey:
- * Discover (Deep Teal) -> Learn (Electric Turquoise) -> Practice (Cyan) -> Evaluate (Indigo) -> Improve (Violet)
+ * Five-stage connected learning journey (Midnight Spectrum):
+ * Discover (Blue) -> Learn (Cyan) -> Practice (Indigo) -> Evaluate (Violet) -> Improve (Blue)
  */
 export const WORKFLOW_STAGES: WorkflowStageItem[] = [
   {
@@ -44,12 +44,12 @@ export const WORKFLOW_STAGES: WorkflowStageItem[] = [
     ctaHref: '/learn/operating-systems',
     previewBadge: 'CS-301 Curriculum Live',
     theme: {
-      accentHex: '#14B8A6',
-      secondaryHex: '#0D9488',
-      softBg: 'rgba(13, 148, 136, 0.14)',
-      borderColor: 'rgba(20, 184, 166, 0.48)',
-      glowShadow: '0 0 28px rgba(20, 184, 166, 0.36)',
-      textColor: '#5EEAD4',
+      accentHex: '#3B82F6',
+      secondaryHex: '#60A5FA',
+      softBg: 'rgba(59, 130, 246, 0.14)',
+      borderColor: 'rgba(59, 130, 246, 0.48)',
+      glowShadow: '0 0 26px rgba(59, 130, 246, 0.34)',
+      textColor: '#93C5FD',
     },
   },
   {
@@ -65,12 +65,12 @@ export const WORKFLOW_STAGES: WorkflowStageItem[] = [
     ctaHref: '/learn/operating-systems?lesson=os-u02-l11',
     previewBadge: '56 Lessons Active',
     theme: {
-      accentHex: '#2DD4BF',
-      secondaryHex: '#5EEAD4',
-      softBg: 'rgba(45, 212, 191, 0.14)',
-      borderColor: 'rgba(45, 212, 191, 0.54)',
-      glowShadow: '0 0 30px rgba(45, 212, 191, 0.42)',
-      textColor: '#5EEAD4',
+      accentHex: '#22D3EE',
+      secondaryHex: '#67E8F9',
+      softBg: 'rgba(34, 211, 238, 0.14)',
+      borderColor: 'rgba(34, 211, 238, 0.5)',
+      glowShadow: '0 0 26px rgba(34, 211, 238, 0.34)',
+      textColor: '#67E8F9',
     },
   },
   {
@@ -87,12 +87,12 @@ export const WORKFLOW_STAGES: WorkflowStageItem[] = [
     ctaHref: '/learn/operating-systems?lesson=os-u02-l09',
     previewBadge: 'Simulators Live · IDE Preview',
     theme: {
-      accentHex: '#22D3EE',
-      secondaryHex: '#67E8F9',
-      softBg: 'rgba(34, 211, 238, 0.14)',
-      borderColor: 'rgba(34, 211, 238, 0.52)',
-      glowShadow: '0 0 28px rgba(34, 211, 238, 0.36)',
-      textColor: '#67E8F9',
+      accentHex: '#6366F1',
+      secondaryHex: '#818CF8',
+      softBg: 'rgba(99, 102, 241, 0.16)',
+      borderColor: 'rgba(99, 102, 241, 0.52)',
+      glowShadow: '0 0 26px rgba(99, 102, 241, 0.34)',
+      textColor: '#A5B4FC',
     },
   },
   {
@@ -108,12 +108,12 @@ export const WORKFLOW_STAGES: WorkflowStageItem[] = [
     ctaHref: '/learn/operating-systems?tab=quiz',
     previewBadge: '186 Quiz Items Live',
     theme: {
-      accentHex: '#6366F1',
-      secondaryHex: '#818CF8',
-      softBg: 'rgba(99, 102, 241, 0.16)',
-      borderColor: 'rgba(129, 140, 248, 0.54)',
-      glowShadow: '0 0 28px rgba(99, 102, 241, 0.38)',
-      textColor: '#A5B4FC',
+      accentHex: '#8B5CF6',
+      secondaryHex: '#A78BFA',
+      softBg: 'rgba(139, 92, 246, 0.16)',
+      borderColor: 'rgba(167, 139, 250, 0.52)',
+      glowShadow: '0 0 26px rgba(139, 92, 246, 0.36)',
+      textColor: '#C4B5FD',
     },
   },
   {
@@ -129,12 +129,12 @@ export const WORKFLOW_STAGES: WorkflowStageItem[] = [
     ctaHref: '/dashboard',
     previewBadge: 'Revision & Next Steps Live',
     theme: {
-      accentHex: '#8B5CF6',
-      secondaryHex: '#A78BFA',
-      softBg: 'rgba(139, 92, 246, 0.16)',
-      borderColor: 'rgba(167, 139, 250, 0.54)',
-      glowShadow: '0 0 28px rgba(139, 92, 246, 0.40)',
-      textColor: '#C4B5FD',
+      accentHex: '#2563EB',
+      secondaryHex: '#60A5FA',
+      softBg: 'rgba(37, 99, 235, 0.16)',
+      borderColor: 'rgba(96, 165, 250, 0.52)',
+      glowShadow: '0 0 26px rgba(59, 130, 246, 0.36)',
+      textColor: '#93C5FD',
     },
   },
 ];

@@ -47,7 +47,7 @@ function StructuredLearningPreview({ wide }: { wide?: boolean }) {
                 className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[11.5px] border transition-colors ${
                   item.active
                     ? 'bg-[#172033] border-[#60A5FA]/55 text-[#F8FAFC] shadow-[0_0_18px_rgba(59,130,246,0.14)]'
-                    : 'bg-[#081514] border-transparent text-[#94A3B8]'
+                    : 'bg-[#0F172A]/85 border-transparent text-[#94A3B8]'
                 }`}
               >
                 <span className="flex items-center gap-2 min-w-0">
@@ -512,7 +512,7 @@ function ResumeBuilderPreview() {
 
         <div className="grid grid-cols-1 gap-1.5">
           <div>
-            <div className="font-mono text-[8.5px] font-bold uppercase tracking-wider text-[#6D28D9]">
+            <div className="font-mono text-[8.5px] font-bold uppercase tracking-wider text-[#2563EB]">
               Education
             </div>
             <div className="text-[10px] font-medium text-[#1E293B] truncate">
@@ -522,7 +522,7 @@ function ResumeBuilderPreview() {
 
           <div className="grid grid-cols-2 gap-2">
             <div className="min-w-0">
-              <div className="font-mono text-[8.5px] font-bold uppercase tracking-wider text-[#6D28D9]">
+              <div className="font-mono text-[8.5px] font-bold uppercase tracking-wider text-[#2563EB]">
                 Experience
               </div>
               <div className="text-[9.5px] text-[#334155] truncate">
@@ -530,7 +530,7 @@ function ResumeBuilderPreview() {
               </div>
             </div>
             <div className="min-w-0">
-              <div className="font-mono text-[8.5px] font-bold uppercase tracking-wider text-[#6D28D9]">
+              <div className="font-mono text-[8.5px] font-bold uppercase tracking-wider text-[#2563EB]">
                 Projects
               </div>
               <div className="text-[9.5px] text-[#334155] truncate">
@@ -541,7 +541,7 @@ function ResumeBuilderPreview() {
         </div>
 
         <div className="space-y-1">
-          <div className="font-mono text-[8.5px] font-bold uppercase tracking-wider text-[#6D28D9]">
+          <div className="font-mono text-[8.5px] font-bold uppercase tracking-wider text-[#2563EB]">
             Technical Skills
           </div>
           <div className="flex flex-wrap gap-1">
@@ -572,9 +572,9 @@ function AssessmentsPreview() {
   const picked = options[selectedIdx];
 
   return (
-    <div className="rounded-xl border border-[#E879F9]/28 bg-[#0C0B18]/95 p-3.5 space-y-2.5 shadow-[0_16px_32px_rgba(2,6,23,0.68)]">
+    <div className="rounded-xl border border-[#EC4899]/28 bg-[#0C0B18]/95 p-3.5 space-y-2.5 shadow-[0_16px_32px_rgba(2,6,23,0.68)]">
       <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
-        <span className="inline-flex items-center gap-1.5 text-[#E879F9] font-semibold">
+        <span className="inline-flex items-center gap-1.5 text-[#F472B6] font-semibold">
           <GraduationCap size={12} />
           <span>Unit 05 Quiz · Q 3/5</span>
         </span>
@@ -583,7 +583,7 @@ function AssessmentsPreview() {
             <span
               key={step}
               className={`h-1 w-3 rounded-full ${
-                step < 3 ? 'bg-[#E879F9]' : 'bg-[#1E293B]'
+                step < 3 ? 'bg-[#EC4899]' : 'bg-[#1E293B]'
               }`}
             />
           ))}
@@ -605,9 +605,9 @@ function AssessmentsPreview() {
               className={`w-full flex items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-[11.5px] text-left border transition-colors cursor-pointer ${
                 isSelected
                   ? opt.correct
-                    ? 'bg-[#1D1533] border-[#E879F9]/55 text-[#F8FAFC]'
-                    : 'bg-[#29132E] border-[#E879F9]/55 text-[#F8FAFC]'
-                  : 'bg-[#080A14] border-[#1E293B] text-[#94A3B8] hover:border-[#334155]'
+                    ? 'bg-[#241226] border-[#EC4899]/55 text-[#F8FAFC]'
+                    : 'bg-[#2C1324] border-[#EC4899]/55 text-[#F8FAFC]'
+                  : 'bg-[#080B14] border-[#1E293B] text-[#94A3B8] hover:border-[#334155]'
               }`}
             >
               <span className="truncate">
@@ -616,9 +616,9 @@ function AssessmentsPreview() {
               </span>
               {isSelected &&
                 (opt.correct ? (
-                  <Check size={12} className="text-[#93C5FD] shrink-0" />
+                  <Check size={12} className="text-[#34D399] shrink-0" />
                 ) : (
-                  <XCircle size={12} className="text-[#E879F9] shrink-0" />
+                  <XCircle size={12} className="text-[#F472B6] shrink-0" />
                 ))}
             </button>
           );
@@ -626,7 +626,7 @@ function AssessmentsPreview() {
       </div>
 
       <div className="flex items-center justify-between font-mono text-[9.5px] pt-0.5">
-        <span className={picked.correct ? 'text-[#93C5FD]' : 'text-[#F0ABFC]'}>
+        <span className={picked.correct ? 'text-[#34D399]' : 'text-[#F472B6]'}>
           {picked.correct ? 'Correct · Explanation ready' : 'Hint: Try FIFO order'}
         </span>
         <span className="text-[#64748B]">Interactive</span>

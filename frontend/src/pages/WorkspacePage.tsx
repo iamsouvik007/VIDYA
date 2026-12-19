@@ -89,6 +89,16 @@ export default function WorkspacePage() {
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [isCompleting, setIsCompleting] = useState(false);
   const completeTimerRef = useRef<number | null>(null);
+  const assistantFabRef = useRef<HTMLButtonElement | null>(null);
+  const wasAssistantOpenRef = useRef(false);
+
+  // Restore keyboard focus cleanly to the floating robot button when chat closes
+  useEffect(() => {
+    if (wasAssistantOpenRef.current && !assistantOpen) {
+      window.setTimeout(() => assistantFabRef.current?.focus(), 0);
+    }
+    wasAssistantOpenRef.current = assistantOpen;
+  }, [assistantOpen]);
 
   const [mdxCache, setMdxCache] = useState<Record<string, CachedNoteEntry>>({});
   const [liveScrollByLesson, setLiveScrollByLesson] = useState<Record<string, number>>({});
@@ -353,11 +363,11 @@ export default function WorkspacePage() {
 
                 {/* Sticky Row 2 Multi-Accent Workspace Toolbar — 44px Controls */}
                 {!isQuestMode && (
-                  <div className="sticky top-0 z-30 border-b border-[#273449] bg-[#080B14]/96 backdrop-blur-md">
+                  <div className="sticky top-0 z-30 border-b border-[#1E293B]/80 bg-[#080D17]/94 backdrop-blur-md">
                     {activeTab === 'theory' && (
-                      <div className="h-[2px] w-full bg-[#111827]">
+                      <div className="h-[1.5px] w-full bg-[#111827]">
                         <div
-                          className="h-full bar-metallic-teal transition-all duration-150 motion-reduce:transition-none"
+                          className="h-full bg-[#3B82F6]/65 transition-all duration-150 motion-reduce:transition-none"
                           style={{ width: `${highestReadPct}%` }}
                         />
                       </div>
@@ -382,10 +392,10 @@ export default function WorkspacePage() {
                         )}
                       </div>
 
-                      {/* Right: Book Mode (Steel Blue) + 5 Modes + Ask VIDYA (Muted Violet) */}
-                      <div className="flex flex-1 sm:flex-initial min-w-0 items-center justify-end gap-1.5 sm:gap-2 ml-auto">
+                      {/* Right: Refined Book Mode Pill (46px) + Unified Glass Segmented Control (46px) */}
+                      <div className="flex flex-1 sm:flex-initial min-w-0 items-center justify-end gap-2 sm:gap-3 ml-auto">
                         {activeTab === 'theory' && (
-                          <div className="relative flex items-center pr-1.5 sm:pr-2 border-r border-[#273449] shrink-0">
+                          <div className="relative flex items-center gap-2 sm:gap-3 shrink-0">
                             <button
                               type="button"
                               disabled={mdxLoading || Boolean(mdxError)}
@@ -395,23 +405,30 @@ export default function WorkspacePage() {
                               onFocus={() => setBookTooltipOpen(true)}
                               onBlur={() => setBookTooltipOpen(false)}
                               aria-label="Read in Book Mode"
-                              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#60A5FA]/26 bg-[#111827] px-2.5 sm:px-3 text-[13px] font-medium text-[#CBD5E1] transition-colors hover:border-[#60A5FA]/52 hover:bg-[#172033] hover:text-[#F8FAFC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] disabled:opacity-40 cursor-pointer"
+                              className="group inline-flex h-[46px] items-center justify-center gap-2 rounded-[13px] border border-[#273449] bg-[#0B1120]/84 sm:backdrop-blur-md px-3 sm:px-3.5 lg:px-4 text-[13px] font-medium text-[#F1F5F9] shadow-[inset_0_1px_0_rgba(241,245,249,0.06),0_8px_22px_rgba(2,6,23,0.3)] transition-[background-color,border-color,box-shadow] duration-200 hover:border-[#60A5FA]/48 hover:bg-[#111C32]/90 hover:shadow-[inset_0_1px_0_rgba(147,197,253,0.12),0_10px_24px_rgba(2,6,23,0.4)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] disabled:opacity-40 cursor-pointer"
                             >
-                              <BookOpen size={18} className="text-[#60A5FA]" />
+                              <BookOpen
+                                size={18}
+                                className="text-[#60A5FA] transition-transform duration-200 group-hover:scale-[1.04]"
+                              />
                               <span
                                 className={
                                   assistantOpen
-                                    ? 'hidden 2xl:inline whitespace-nowrap'
-                                    : 'hidden xl:inline whitespace-nowrap'
+                                    ? 'hidden 2xl:inline whitespace-nowrap leading-none'
+                                    : 'hidden lg:inline whitespace-nowrap leading-none'
                                 }
                               >
                                 Book Mode
                               </span>
                             </button>
+                            <span
+                              aria-hidden="true"
+                              className="hidden sm:block h-5 w-px bg-[#1E293B]"
+                            />
                             {bookTooltipOpen && (
                               <div
                                 role="tooltip"
-                                className="pointer-events-none absolute right-0 top-full z-40 mt-1.5 whitespace-nowrap rounded-lg border border-[#334155] bg-[#080B14] px-2.5 py-1 text-[11px] font-medium text-[#F8FAFC] shadow-lg xl:hidden"
+                                className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-[#273449] bg-[#080D17]/95 px-2.5 py-1 text-[11px] font-medium text-[#F1F5F9] shadow-lg lg:hidden"
                               >
                                 Book Mode
                               </div>
@@ -426,14 +443,6 @@ export default function WorkspacePage() {
                           qaCount={lessonExamQaCount}
                           compact={assistantOpen}
                         />
-
-                        <div className="pl-1.5 sm:pl-2 border-l border-[#273449] shrink-0">
-                          <AskVIDYAButton
-                            variant="toolbar"
-                            isOpen={assistantOpen}
-                            onClick={() => setAssistantOpen((prev) => !prev)}
-                          />
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -682,10 +691,11 @@ export default function WorkspacePage() {
               <AskVIDYASidebar />
             </div>
 
-            {isQuestMode && !assistantOpen && (
-              <div className="fixed bottom-5 right-5 z-30">
+            {!assistantOpen && (
+              <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] sm:bottom-7 sm:right-7 z-40">
                 <AskVIDYAButton
                   variant="fab"
+                  buttonRef={assistantFabRef}
                   isOpen={assistantOpen}
                   onClick={() => setAssistantOpen(true)}
                 />

@@ -14,7 +14,7 @@ interface VidyaWordmarkProps {
  * - Slightly wider horizontal rhythm, compact vertical height, refined optical kerning
  * - Pure flat two-tone colour identity:
  *   "VID" -> Crisp white (#F5F7F7)
- *   "YA"  -> Signature Midnight Teal (#20C9B7)
+ *   "YA"  -> Signature Midnight Teal (#3B82F6)
  * - No bevels, 3D shadows, embossing, or excessive glow
  */
 export default function VidyaWordmark({
@@ -22,7 +22,7 @@ export default function VidyaWordmark({
   fluidHeight,
   className = '',
   fill = '#F5F7F7',
-  accentColor = '#20C9B7',
+  accentColor = '#3B82F6',
 }: VidyaWordmarkProps) {
   const aspectRatio = 186 / 40;
   const computedWidth = Math.round(height * aspectRatio);

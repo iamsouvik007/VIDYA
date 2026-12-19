@@ -16,9 +16,9 @@ export function VidyaWordmark() {
     >
       <defs>
         <linearGradient id="vidya-ya-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#80E8DA" />
-          <stop offset="45%" stopColor="#36E0CC" />
-          <stop offset="100%" stopColor="#20C9B7" />
+          <stop offset="0%" stopColor="#93C5FD" />
+          <stop offset="45%" stopColor="#22D3EE" />
+          <stop offset="100%" stopColor="#3B82F6" />
         </linearGradient>
       </defs>
 
@@ -71,7 +71,7 @@ export default function ElectricWordmarkEffect() {
         className="pointer-events-none absolute -inset-x-6 -inset-y-2 -z-10 rounded-full blur-2xl opacity-45"
         style={{
           background:
-            'radial-gradient(ellipse 65% 58% at 52% 50%, rgba(32, 201, 183, 0.20) 0%, transparent 75%)',
+            'radial-gradient(ellipse 65% 58% at 52% 50%, rgba(59, 130, 246, 0.20) 0%, transparent 75%)',
         }}
         aria-hidden="true"
       />

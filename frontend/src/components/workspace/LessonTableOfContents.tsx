@@ -87,7 +87,7 @@ export default function LessonTableOfContents({
           className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs cursor-pointer"
         >
           <span className="flex items-center gap-2 min-w-0">
-            <ListChecks size={14} className="text-[#8B5CF6] shrink-0" />
+            <ListChecks size={14} className="text-[#60A5FA] shrink-0" />
             <span className="font-mono uppercase tracking-wider text-[10.5px] text-[#94A3B8] shrink-0">
               Contents ({sections.length}):
             </span>
@@ -118,13 +118,13 @@ export default function LessonTableOfContents({
                   aria-current={isCurrent ? 'location' : undefined}
                   className={`flex items-start gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors ${isSub ? 'pl-6 text-[11.5px]' : 'font-normal'
                     } ${isCurrent
-                      ? 'bg-[#172033] text-[#F8FAFC] border border-[#8B5CF6]/32'
-                      : 'text-[#94A3B8] hover:bg-[#0F172A] hover:text-[#F8FAFC]'
+                      ? 'bg-[#172033] text-[#F1F5F9] border border-[#3B82F6]/36'
+                      : 'text-[#94A3B8] hover:bg-[#0F172A] hover:text-[#F1F5F9]'
                     }`}
                 >
                   <Hash
                     size={11}
-                    className={`mt-0.5 shrink-0 ${isCurrent ? 'text-[#8B5CF6]' : 'text-[#64748B]'}`}
+                    className={`mt-0.5 shrink-0 ${isCurrent ? 'text-[#60A5FA]' : 'text-[#64748B]'}`}
                   />
                   <span className="leading-snug">{sec.text}</span>
                 </a>
@@ -143,7 +143,7 @@ export default function LessonTableOfContents({
     >
       <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#273449]">
         <div className="flex items-center gap-1.5 text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#94A3B8]">
-          <ListChecks size={13} className="text-[#8B5CF6]" />
+          <ListChecks size={13} className="text-[#60A5FA]" />
           <span>On This Page</span>
         </div>
         <span className="font-mono text-[10px] text-[#94A3B8] tabular-nums">
@@ -163,7 +163,7 @@ export default function LessonTableOfContents({
               aria-current={isCurrent ? 'location' : undefined}
               className={`block rounded-r-md border-l-2 -ml-[13px] py-1.5 pr-2 text-[12.5px] leading-[1.4] transition-colors duration-150 motion-reduce:transition-none ${isSub ? 'pl-5 text-[11.5px] font-normal' : 'pl-3 font-medium'
                 } ${isCurrent
-                  ? 'border-[#8B5CF6] bg-[#172033] text-[#F8FAFC]'
+                  ? 'border-[#3B82F6] bg-[#111827] text-[#F1F5F9]'
                   : 'border-transparent text-[#94A3B8] hover:border-[#334155] hover:text-[#CBD5E1]'
                 }`}
             >

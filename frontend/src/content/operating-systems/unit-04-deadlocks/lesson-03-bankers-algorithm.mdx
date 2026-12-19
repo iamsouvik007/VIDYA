@@ -59,6 +59,8 @@ Suppose at `T0`, current allocations and maximum demands are:
 
 All 5 finished! **Safe Sequence Found: `<P1, P3, P4, P0, P2>` -> System is SAFE!**
 
+[[DIAGRAM:bankers-u04-l03-trace]]
+
 ### Step 2: Resource-Request Verification (`P1 requests (1, 0, 2)`)
 1. **Exceeds Need?** `(1,0,2) <= Need[P1]=(1,2,2)` -> **OK.**
 2. **Exceeds Available?** `(1,0,2) <= Available=(3,3,2)` -> **OK.**

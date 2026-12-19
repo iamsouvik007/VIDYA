@@ -14,8 +14,6 @@ By the end of this lesson, you will understand:
 - **Prerequisite:** Unit 05 Lesson 07 (Demand Paging) and Lesson 08 (Page Fault Servicing).
 - **Why Replacement Policy Matters:** Servicing one disk swap page fault costs ~`5–10 ms`, roughly **100,000x slower** than a `100 ns` RAM hit! Even lowering the page fault ratio from `25%` to `15%` slashes Effective Access Time exponentially.
 
-[[DIAGRAM:virtual-memory-flow]]
-
 ---
 
 ## 1. First-In, First-Out (FIFO) Page Replacement
@@ -45,6 +43,8 @@ Try **`1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5`** in the simulator below:
 - **With `3 Frames` -> `9` Page Faults.**
 - **With `4 Frames` -> `10` Page Faults!** (**More frames = WORSE faults!**)
 
+[[DIAGRAM:page-repl-u05-l09-belady]]
+
 [[CHECK:chk-u05-l09-1]]
 
 ---
@@ -62,6 +62,9 @@ Try **`1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5`** in the simulator below:
   - `2(Hit), 0(Hit), 1(Hit)` | `7(F)`: `2` never appears again -> evict `2`! `[7, 0, 1]`
   - `0(Hit), 1(Hit)`
 - **Optimal Result (`3 Frames`):** **`9` Page Faults**, **`11` Hits**!
+
+[[DIAGRAM:page-repl-u05-l09-fifo-opt]]
+
 - **Why Isn't Optimal Used in Real OS Kernels?** It requires **clairvoyant knowledge of future memory references**! Instead, researchers use Optimal purely as a **theoretical baseline benchmark** to judge how close practical algorithms (`LRU`, `Clock`) get to perfection.
 
 [[SIM:sim-page-replacement]]

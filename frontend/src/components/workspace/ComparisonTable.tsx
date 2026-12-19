@@ -26,8 +26,8 @@ export default function ComparisonTable({
   renderCell,
 }: ComparisonTableProps) {
   return (
-    <div className="my-5 rounded-xl border border-[#273449] overflow-hidden bg-[#0B1120]">
-      <div className="overflow-x-auto">
+    <div className="my-5 min-w-0 max-w-full rounded-xl border border-[#273449] overflow-hidden bg-[#0B1120]">
+      <div className="max-w-full overflow-x-auto">
         <table className="w-full text-left border-collapse text-[14px] sm:text-[15px]">
           <thead>
             <tr className="bg-[#111827] border-b border-[#273449]">
@@ -37,7 +37,7 @@ export default function ComparisonTable({
                 return (
                   <th
                     key={hIdx}
-                    className={`px-4 py-3 font-mono text-[11.5px] sm:text-[12px] font-medium uppercase tracking-wide whitespace-nowrap ${headerColor} ${alignments[hIdx] === 'right'
+                    className={`px-4 py-3 font-mono text-[11.5px] sm:text-[12px] font-medium uppercase tracking-wide ${headerColor} ${alignments[hIdx] === 'right'
                       ? 'text-right'
                       : alignments[hIdx] === 'center'
                         ? 'text-center'

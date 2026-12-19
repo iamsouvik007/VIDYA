@@ -13,6 +13,9 @@ By the end of this lesson, you will be able to:
 
 ## Major Types of Operating Systems
 
+![Isometric illustration of five operating system environments: batch server, multi-user terminals, distributed mesh, real-time robotics, and mobile smartphone](/assets/os-visuals/u01-l02-os-environments.jpg)
+*Distinct workloads drove specialized OS categories: offline batch racks, interactive terminals, distributed node meshes, deterministic RTOS controllers, and mobile devices.*
+
 ### 1. Batch Operating System
 Users submit offline jobs (historically punched cards, now scheduled batch scripts) to an operator or batch queue without live keyboard interaction.
 - **Mechanism:** Jobs requiring similar compilers/resources are grouped into batches and executed sequentially.
@@ -52,7 +55,9 @@ Correctness in an RTOS depends not only on computing the right logical value, bu
 
 > **Key Distinction:** Desktop time-sharing maximizes fairness and average throughput; **Hard Real-Time OS prioritizes deterministic bounded worst-case latency** above throughput.
 
-[[DIAGRAM:os-generations-timeline]]
+[[DIAGRAM:os-types-matrix]]
+
+[[DIAGRAM:distributed-os-arch]]
 
 ### 6. Clustered, Embedded & Mobile Operating Systems
 - **Clustered Systems:** Multiple loosely coupled nodes connected via high-speed SAN/LAN sharing storage for High Availability (Active-Passive failover) or HPC parallel computation.

@@ -28,6 +28,9 @@ The OS is decomposed into `N` hierarchical layers (`Layer 0` = Hardware up to `L
 - **Strength:** Exceptional modularity and clean debugging/verification (debug layer 0 first, then layer 1, etc.).
 - **Weakness:** Rigid dependencies make placement tricky (e.g., Does disk driver sit below or above virtual memory backing store?), and crossing many layers adds function-call overhead.
 
+![Architectural metaphor contrasting a monolithic fortress kernel on the left with a modular microkernel ring and isolated satellite servers on the right](/assets/os-visuals/u01-l04-kernel-metaphor.jpg)
+*Conceptual contrast: a tightly integrated Monolithic kernel (left) versus a minimal Microkernel core linked to isolated user-space servers (right).*
+
 [[DIAGRAM:os-structures-compare]]
 
 ### 4. Microkernel Operating Systems

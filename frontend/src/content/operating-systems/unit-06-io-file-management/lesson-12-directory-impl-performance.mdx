@@ -27,7 +27,7 @@ How are `(filename -> inode / FCB pointer)` records stored physically inside a d
 | **1. Linear List** | **\(O(n)\) Sequential Scan** — must scan entries one-by-one verifying no duplicate name exists before creating too! | Slow insertion without duplicate scan; deletion leaves gaps (`mark unused` or `swap last entry`). | Simple to program, **unacceptably slow once a folder exceeds thousands of files!** (Can mitigate slightly with a software LRU directory cache or sorted B-trees like `ext4 HTree` / `NTFS B+ Tree`). |
 | **2. Hash Table** | **\(O(1)\) Average Lookup!** Linear list paired with a hash function mapping `hash(filename)` -> list index. | Fast exact lookup/insert, **cannot list sorted names naturally**. | **Hash Collisions** (resolved via chaining) + **Fixed Table Size** (unless using dynamically resizing **Extendible Hashing**!). |
 
-[[DIAGRAM:free-space-directory]]
+[[DIAGRAM:dir-hash-cache-perf]]
 
 [[CHECK:chk-u06-l12-1]]
 

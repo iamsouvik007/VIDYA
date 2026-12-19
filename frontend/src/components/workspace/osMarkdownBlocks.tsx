@@ -19,6 +19,11 @@ import {
 import PremiumCodeBlock from './PremiumCodeBlock';
 import ComparisonTable from './ComparisonTable';
 
+export interface MdListNode {
+  text: string;
+  children?: { ordered: boolean; items: MdListNode[] };
+}
+
 export type MdBlock =
   | { type: 'heading'; level: 1 | 2 | 3 | 4; text: string; id: string }
   | { type: 'paragraph'; text: string }
@@ -35,7 +40,7 @@ export type MdBlock =
     rows: string[][];
     continuationLabel?: string;
   }
-  | { type: 'list'; ordered: boolean; items: string[]; startIndex?: number }
+  | { type: 'list'; ordered: boolean; items: MdListNode[]; startIndex?: number }
   | { type: 'image'; alt: string; src: string; caption?: string }
   | { type: 'hr' }
   | { type: 'pagebreak' };
@@ -155,6 +160,8 @@ function getSubheadingTone(text: string, fallbackIndex: number): { text: string;
 export function formatLatexMath(expr: string): string {
   return expr
     .replace(/\\text\{([^}]+)\}/g, '$1')
+    .replace(/\\mathbf\{([^{}]+(?:\{[^{}]*\}[^{}]*)*)\}/g, '$1')
+    .replace(/\\text\{([^}]+)\}/g, '$1')
     .replace(/\\lfloor/g, '⌊')
     .replace(/\\rfloor/g, '⌋')
     .replace(/\\langle/g, '⟨')
@@ -174,6 +181,7 @@ export function formatLatexMath(expr: string): string {
     .replace(/\\dots/g, '…')
     .replace(/\\infty/g, '∞')
     .replace(/\\,/g, ' ')
+    .replace(/\\([{}])/g, '$1')
     .trim();
 }
 
@@ -182,7 +190,7 @@ export function formatLatexMath(expr: string): string {
  * so strings like **Process States (`os-u02-l02`)** never leak raw backticks.
  */
 function renderNestedInline(text: string, keyPrefix: string, inheritColor = false): React.ReactNode[] {
-  const nestedRegex = /(`[^`\n]+`|\\\([^)]+\\\)|\[[^\]]+\]\([^)]+\))/g;
+  const nestedRegex = /(`[^`\n]+`|\\\((?:(?!\\\)).)+\\\)|\[[^\]]+\]\([^)]+\))/g;
   const parts: React.ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -198,7 +206,7 @@ function renderNestedInline(text: string, keyPrefix: string, inheritColor = fals
       parts.push(
         <span
           key={`${keyPrefix}-m-${key++}`}
-          className={`font-mono text-[0.92em] font-semibold ${inheritColor ? '' : 'text-[#60A5FA]'}`}
+          className={`inline-code font-mono text-[0.92em] font-semibold whitespace-nowrap ${inheritColor ? '' : 'text-[#60A5FA]'}`}
         >
           {formatLatexMath(token.slice(2, -2))}
         </span>
@@ -208,7 +216,7 @@ function renderNestedInline(text: string, keyPrefix: string, inheritColor = fals
       parts.push(
         <code
           key={`${keyPrefix}-c-${key++}`}
-          className={`px-1.5 py-0.5 mx-0.5 rounded-md border text-[0.86em] font-mono font-medium ${getHighlighterChipClass(
+          className={`inline-code px-1.5 py-[1px] mx-[1px] rounded-md border text-[0.86em] font-mono font-medium ${getHighlighterChipClass(
             codeInner
           )}`}
         >
@@ -252,7 +260,7 @@ function renderNestedInline(text: string, keyPrefix: string, inheritColor = fals
  * including nested backticks/math inside bold, italic, and link labels.
  */
 export function renderInline(text: string): React.ReactNode[] {
-  const tokenRegex = /(\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`\n]+`|\\\([^)]+\\\)|\[[^\]]+\]\([^)]+\))/g;
+  const tokenRegex = /(\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`\n]+`|\\\((?:(?!\\\)).)+\\\)|\[[^\]]+\]\([^)]+\))/g;
   const parts: React.ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -266,7 +274,7 @@ export function renderInline(text: string): React.ReactNode[] {
 
     if (token.startsWith('\\(') && token.endsWith('\\)')) {
       parts.push(
-        <span key={key++} className="font-mono text-[0.92em] font-semibold text-[#60A5FA]">
+        <span key={key++} className="inline-code font-mono text-[0.92em] font-semibold text-[#60A5FA] whitespace-nowrap">
           {formatLatexMath(token.slice(2, -2))}
         </span>
       );
@@ -291,7 +299,7 @@ export function renderInline(text: string): React.ReactNode[] {
       parts.push(
         <code
           key={key++}
-          className={`px-1.5 py-0.5 mx-0.5 rounded-md border text-[0.87em] font-mono font-medium ${getHighlighterChipClass(
+          className={`inline-code px-1.5 py-[1px] mx-[1px] rounded-md border text-[0.87em] font-mono font-medium ${getHighlighterChipClass(
             codeInner
           )}`}
         >
@@ -470,30 +478,67 @@ export function parseMarkdownBlocks(raw: string): MdBlock[] {
       continue;
     }
 
-    const isUl = /^[-*]\s+/.test(trimmed);
-    const isOl = /^\d+\.\s+/.test(trimmed);
-    if (isUl || isOl) {
-      const items: string[] = [];
-      const ordered = isOl;
+    const matchListLine = (rawLine: string): { indent: number; ordered: boolean; text: string } | null => {
+      const m = rawLine.match(/^(\s*)([-*]|\d+\.)\s+(.+)$/);
+      if (!m) return null;
+      return {
+        indent: m[1].replace(/\t/g, '  ').length,
+        ordered: /^\d+\.$/.test(m[2]),
+        text: m[3].trim(),
+      };
+    };
+
+    const parseListAt = (baseIndent: number, expectedOrdered: boolean): { ordered: boolean; items: MdListNode[] } => {
+      const items: MdListNode[] = [];
       while (i < lines.length) {
-        const cur = lines[i].trim();
-        if (ordered && /^\d+\.\s+/.test(cur)) {
-          items.push(cur.replace(/^\d+\.\s+/, ''));
+        const rawCur = lines[i];
+        if (rawCur.trim() === '') {
+          // Look ahead past blank lines to keep logically continuous lists intact
+          let peek = i + 1;
+          while (peek < lines.length && lines[peek].trim() === '') peek++;
+          const nextInfo = peek < lines.length ? matchListLine(lines[peek]) : null;
+          if (nextInfo && nextInfo.indent >= baseIndent && (nextInfo.indent > baseIndent || nextInfo.ordered === expectedOrdered)) {
+            i = peek;
+            continue;
+          }
+          break;
+        }
+        const info = matchListLine(rawCur);
+        if (!info) break;
+        if (info.indent < baseIndent) break;
+        if (info.indent === baseIndent) {
+          if (info.ordered !== expectedOrdered) break;
+          items.push({ text: info.text });
           i++;
-        } else if (!ordered && /^[-*]\s+/.test(cur)) {
-          items.push(cur.replace(/^[-*]\s+/, ''));
-          i++;
-        } else if (
-          cur === '' &&
-          i + 1 < lines.length &&
-          (ordered ? /^\d+\.\s+/ : /^[-*]\s+/).test(lines[i + 1].trim())
-        ) {
-          i++;
+          // Attach any indented child list immediately beneath this item
+          while (i < lines.length) {
+            let peek = i;
+            while (peek < lines.length && lines[peek].trim() === '') peek++;
+            const childInfo = peek < lines.length ? matchListLine(lines[peek]) : null;
+            if (childInfo && childInfo.indent > baseIndent) {
+              i = peek;
+              const childList = parseListAt(childInfo.indent, childInfo.ordered);
+              const lastItem = items[items.length - 1];
+              if (!lastItem.children) {
+                lastItem.children = childList;
+              } else {
+                lastItem.children.items.push(...childList.items);
+              }
+            } else {
+              break;
+            }
+          }
         } else {
           break;
         }
       }
-      blocks.push({ type: 'list', ordered, items });
+      return { ordered: expectedOrdered, items };
+    };
+
+    const firstList = matchListLine(line);
+    if (firstList) {
+      const parsedList = parseListAt(firstList.indent, firstList.ordered);
+      blocks.push({ type: 'list', ordered: parsedList.ordered, items: parsedList.items });
       continue;
     }
 
@@ -643,35 +688,48 @@ export interface SectionTheme {
 
 const SECTION_THEME_CYCLE: SectionTheme[] = [
   {
-    barClass: 'bg-[#2563EB]',
-    cardBorderClass: 'border-[#2563EB]/34 hover:border-[#60A5FA]/46',
+    // 0: Introduction — Electric Blue
+    barClass: 'bg-[#3B82F6]',
+    cardBorderClass: 'border-[#3B82F6]/30 hover:border-[#60A5FA]/48',
     glassVariantClass: 'app-glass-intro',
-    titleTextClass: 'text-[#F8FAFC]',
-    iconBoxClass: 'border-[#2563EB]/40 bg-[#2563EB]/14 text-[#60A5FA]',
+    titleTextClass: 'text-[#F1F5F9]',
+    iconBoxClass: 'border-[#3B82F6]/38 bg-[#3B82F6]/14 text-[#60A5FA]',
     iconKind: 'book',
   },
   {
-    barClass: 'bg-[#60A5FA]',
-    cardBorderClass: 'border-[#60A5FA]/26 hover:border-[#60A5FA]/44',
+    // 1: Core Concepts — Cyan
+    barClass: 'bg-[#22D3EE]',
+    cardBorderClass: 'border-[#22D3EE]/26 hover:border-[#22D3EE]/46',
     glassVariantClass: 'app-glass-concept',
-    titleTextClass: 'text-[#F8FAFC]',
-    iconBoxClass: 'border-[#60A5FA]/32 bg-[#60A5FA]/12 text-[#93C5FD]',
+    titleTextClass: 'text-[#F1F5F9]',
+    iconBoxClass: 'border-[#22D3EE]/34 bg-[#22D3EE]/12 text-[#67E8F9]',
     iconKind: 'layers',
   },
   {
-    barClass: 'bg-[#8B5CF6]',
-    cardBorderClass: 'border-[#8B5CF6]/26 hover:border-[#8B5CF6]/44',
+    // 2: Detailed Explanations — Indigo
+    barClass: 'bg-[#6366F1]',
+    cardBorderClass: 'border-[#6366F1]/28 hover:border-[#818CF8]/46',
     glassVariantClass: 'app-glass-detail',
-    titleTextClass: 'text-[#F8FAFC]',
-    iconBoxClass: 'border-[#8B5CF6]/32 bg-[#8B5CF6]/12 text-[#C4B5FD]',
+    titleTextClass: 'text-[#F1F5F9]',
+    iconBoxClass: 'border-[#6366F1]/36 bg-[#6366F1]/14 text-[#A5B4FC]',
     iconKind: 'cpu',
   },
   {
-    barClass: 'bg-[#4C5E9B]',
-    cardBorderClass: 'border-[#4C5E9B]/38 hover:border-[#8A9AD8]/46',
+    // 3: Examples — Soft Blue
+    barClass: 'bg-[#60A5FA]',
+    cardBorderClass: 'border-[#60A5FA]/26 hover:border-[#93C5FD]/46',
     glassVariantClass: 'app-glass-example',
-    titleTextClass: 'text-[#F8FAFC]',
-    iconBoxClass: 'border-[#4C5E9B]/42 bg-[#4C5E9B]/16 text-[#9BAAE0]',
+    titleTextClass: 'text-[#F1F5F9]',
+    iconBoxClass: 'border-[#60A5FA]/34 bg-[#60A5FA]/12 text-[#93C5FD]',
+    iconKind: 'sparkles',
+  },
+  {
+    // 4: AI Explanations — Violet
+    barClass: 'bg-[#8B5CF6]',
+    cardBorderClass: 'border-[#8B5CF6]/30 hover:border-[#A78BFA]/48',
+    glassVariantClass: 'app-glass-ai',
+    titleTextClass: 'text-[#F1F5F9]',
+    iconBoxClass: 'border-[#8B5CF6]/36 bg-[#8B5CF6]/14 text-[#C4B5FD]',
     iconKind: 'sparkles',
   },
 ];
@@ -680,6 +738,9 @@ export function getSectionHeadingAccent(text: string, sectionIndex = 0): Section
   const lower = text.toLowerCase();
   if (/introduction|objective|overview|prerequisite/.test(lower)) {
     return SECTION_THEME_CYCLE[0];
+  }
+  if (/\bai\b|vidya|assistant|intuition|mental model/.test(lower)) {
+    return SECTION_THEME_CYCLE[4];
   }
   if (/mistake|misunderstanding|starvation|pitfall|convoy|trap|warning|deadlock|error|risk/.test(lower)) {
     return {
@@ -818,7 +879,7 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
 
   if (block.type === 'diagram') {
     return (
-      <div className="relative w-full">
+      <div className={bookMode ? 'relative w-full vidya-book-figure-plate' : 'relative w-full'}>
         {bookMode && onExpandVisual && (
           <div className="flex justify-end -mb-3 relative z-10">
             <button
@@ -837,7 +898,7 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
 
   if (block.type === 'simulator') {
     return (
-      <div className="relative w-full">
+      <div className={bookMode ? 'relative w-full vidya-book-figure-plate' : 'relative w-full'}>
         {bookMode && onExpandVisual && (
           <div className="flex justify-end -mb-3 relative z-10">
             <button
@@ -941,7 +1002,11 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
   }
 
   if (block.type === 'image') {
-    return <FigureImage alt={block.alt} src={block.src} caption={block.caption} />;
+    return (
+      <div className={bookMode ? 'relative w-full vidya-book-figure-plate' : 'relative w-full'}>
+        <FigureImage alt={block.alt} src={block.src} caption={block.caption} />
+      </div>
+    );
   }
 
   if (block.type === 'table') {
@@ -963,20 +1028,41 @@ export const MarkdownBlockView: React.FC<MarkdownBlockViewProps> = ({
   }
 
   if (block.type === 'list') {
-    const ListTag = block.ordered ? 'ol' : 'ul';
-    return (
-      <ListTag
-        start={block.ordered ? block.startIndex : undefined}
-        className={`my-3.5 ${bookMode ? '' : 'max-w-[900px]'} pl-6 space-y-2 text-[15.5px] sm:text-[16.5px] text-[#CBD5E1] leading-[1.74] ${block.ordered ? 'list-decimal' : 'list-disc'
-          } ${LIST_MARKERS[index % LIST_MARKERS.length]} marker:font-semibold`}
-      >
-        {block.items.map((item, iIdx) => (
-          <li key={iIdx} className="pl-1.5">
-            {renderInline(item)}
-          </li>
-        ))}
-      </ListTag>
-    );
+    const renderListTree = (
+      listNode: { ordered: boolean; items: MdListNode[]; startIndex?: number },
+      depth: number
+    ): React.ReactNode => {
+      const ListTag = listNode.ordered ? 'ol' : 'ul';
+      const markerClass = listNode.ordered
+        ? depth === 0
+          ? 'list-decimal'
+          : 'list-[lower-alpha]'
+        : depth === 0
+          ? 'list-disc'
+          : depth === 1
+            ? 'list-[circle]'
+            : 'list-[square]';
+      return (
+        <ListTag
+          start={listNode.ordered ? listNode.startIndex : undefined}
+          className={`${
+            depth === 0
+              ? `my-3.5 ${bookMode ? '' : 'max-w-[85ch]'} pl-6 space-y-2`
+              : 'mt-2 mb-1 pl-6 space-y-1.5'
+          } text-[15.5px] leading-[1.75] text-[#CBD5E1] ${markerClass} ${
+            LIST_MARKERS[(index + depth) % LIST_MARKERS.length]
+          } marker:font-semibold`}
+        >
+          {listNode.items.map((item, iIdx) => (
+            <li key={iIdx} className="pl-1">
+              {renderInline(item.text)}
+              {item.children && renderListTree(item.children, depth + 1)}
+            </li>
+          ))}
+        </ListTag>
+      );
+    };
+    return renderListTree(block, 0);
   }
 
   if (/^\*\*Remember:\*\*/i.test(block.text)) {

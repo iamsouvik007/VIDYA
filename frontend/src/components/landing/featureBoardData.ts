@@ -23,27 +23,19 @@ export type FeatureId =
 export type FeatureAvailability = 'active' | 'coming-soon';
 
 export interface FeatureAccentTheme {
-  /** Coordinated card heading & primary feature accent hex */
   headingHex: string;
-  /** Icon glyph color */
   iconHex: string;
-  /** Icon box background & border */
   iconBg: string;
   iconBorder: string;
-  /** Card border resting & hover colors */
   borderColor: string;
   hoverBorderColor: string;
-  /** Card dark teal-tinted base & hover surfaces */
   cardGradient: string;
   hoverCardGradient: string;
-  /** Gentle ambient light behind the product preview */
   previewGlow: string;
-  /** Status badge colors */
   statusPillBg: string;
   statusPillBorder: string;
   statusPillText: string;
   statusDotHex: string;
-  /** Directional arrow control colors */
   arrowBg: string;
   arrowBorder: string;
   arrowColor: string;
@@ -57,16 +49,15 @@ export interface FeatureBoardItem {
   availability: FeatureAvailability;
   statusLabel: string;
   href?: string;
-  /** Row 1 spans 6 cols (2 wide cards); Rows 2 & 3 span 4 cols (3 cards each) */
   bentoSize: 'wide' | 'standard';
   accent: FeatureAccentTheme;
 }
 
 /**
- * 8-card VIDYA Bento Board in 2 + 3 + 3 composition:
- * Row 1 (2 wide cards): Structured Learning, AI Tutor
- * Row 2 (3 cards): Coding Practice, Interview Studio, Roadmap Builder
- * Row 3 (3 cards): Resume Builder, Tests & Assessments, Projects
+ * 8-card VIDYA Bento Board in 2 + 3 + 3 composition (Midnight Spectrum):
+ * Row 1 (2 wide cards): Structured Learning (Electric Blue), AI Tutor (Violet)
+ * Row 2 (3 cards): Coding Practice (Cyan), Interview Studio (Indigo), Roadmap Builder (Blue)
+ * Row 3 (3 cards): Resume Builder (Soft Blue), Tests & Assessments (Pink), Projects (Emerald)
  */
 export const FEATURE_BOARD_ITEMS: FeatureBoardItem[] = [
   {
@@ -80,23 +71,23 @@ export const FEATURE_BOARD_ITEMS: FeatureBoardItem[] = [
     href: '/learn/operating-systems',
     bentoSize: 'wide',
     accent: {
-      headingHex: '#2DD4BF',
-      iconHex: '#2DD4BF',
-      iconBg: 'rgba(13, 34, 32, 0.72)',
-      iconBorder: 'rgba(45, 212, 191, 0.34)',
-      borderColor: 'rgba(45, 212, 191, 0.25)',
-      hoverBorderColor: 'rgba(45, 212, 191, 0.48)',
+      headingHex: '#60A5FA',
+      iconHex: '#60A5FA',
+      iconBg: 'rgba(23, 35, 56, 0.8)',
+      iconBorder: 'rgba(59, 130, 246, 0.36)',
+      borderColor: 'rgba(59, 130, 246, 0.25)',
+      hoverBorderColor: 'rgba(96, 165, 250, 0.5)',
       cardGradient: 'transparent',
       hoverCardGradient: 'transparent',
       previewGlow:
-        'radial-gradient(ellipse 80% 72% at 50% 60%, rgba(45, 212, 191, 0.16) 0%, rgba(20, 184, 166, 0.05) 50%, transparent 78%)',
-      statusPillBg: 'rgba(45, 212, 191, 0.10)',
-      statusPillBorder: 'rgba(45, 212, 191, 0.30)',
-      statusPillText: '#5EEAD4',
-      statusDotHex: '#2DD4BF',
-      arrowBg: 'rgba(13, 34, 32, 0.72)',
-      arrowBorder: 'rgba(45, 212, 191, 0.32)',
-      arrowColor: '#2DD4BF',
+        'radial-gradient(ellipse 80% 72% at 50% 60%, rgba(59, 130, 246, 0.16) 0%, rgba(37, 99, 235, 0.06) 50%, transparent 78%)',
+      statusPillBg: 'rgba(59, 130, 246, 0.12)',
+      statusPillBorder: 'rgba(96, 165, 250, 0.32)',
+      statusPillText: '#93C5FD',
+      statusDotHex: '#3B82F6',
+      arrowBg: 'rgba(23, 35, 56, 0.8)',
+      arrowBorder: 'rgba(59, 130, 246, 0.34)',
+      arrowColor: '#60A5FA',
     },
   },
   {
@@ -111,20 +102,20 @@ export const FEATURE_BOARD_ITEMS: FeatureBoardItem[] = [
     accent: {
       headingHex: '#A78BFA',
       iconHex: '#A78BFA',
-      iconBg: 'rgba(24, 23, 46, 0.68)',
-      iconBorder: 'rgba(167, 139, 250, 0.32)',
-      borderColor: 'rgba(167, 139, 250, 0.24)',
-      hoverBorderColor: 'rgba(167, 139, 250, 0.46)',
+      iconBg: 'rgba(30, 27, 56, 0.78)',
+      iconBorder: 'rgba(139, 92, 246, 0.34)',
+      borderColor: 'rgba(139, 92, 246, 0.25)',
+      hoverBorderColor: 'rgba(167, 139, 250, 0.48)',
       cardGradient: 'transparent',
       hoverCardGradient: 'transparent',
       previewGlow:
-        'radial-gradient(ellipse 82% 72% at 50% 60%, rgba(167, 139, 250, 0.18) 0%, rgba(99, 102, 241, 0.09) 48%, transparent 78%)',
-      statusPillBg: 'rgba(15, 23, 42, 0.56)',
-      statusPillBorder: 'rgba(167, 139, 250, 0.26)',
+        'radial-gradient(ellipse 82% 72% at 50% 60%, rgba(139, 92, 246, 0.18) 0%, rgba(99, 102, 241, 0.09) 48%, transparent 78%)',
+      statusPillBg: 'rgba(15, 23, 42, 0.65)',
+      statusPillBorder: 'rgba(139, 92, 246, 0.28)',
       statusPillText: '#CBD5E1',
       statusDotHex: '#A78BFA',
-      arrowBg: 'rgba(22, 22, 42, 0.68)',
-      arrowBorder: 'rgba(167, 139, 250, 0.28)',
+      arrowBg: 'rgba(27, 24, 50, 0.76)',
+      arrowBorder: 'rgba(139, 92, 246, 0.30)',
       arrowColor: '#A78BFA',
     },
   },
@@ -138,23 +129,23 @@ export const FEATURE_BOARD_ITEMS: FeatureBoardItem[] = [
     statusLabel: 'Coming Soon',
     bentoSize: 'standard',
     accent: {
-      headingHex: '#38BDF8',
-      iconHex: '#38BDF8',
-      iconBg: 'rgba(12, 30, 42, 0.68)',
-      iconBorder: 'rgba(56, 189, 248, 0.32)',
-      borderColor: 'rgba(56, 189, 248, 0.23)',
-      hoverBorderColor: 'rgba(56, 189, 248, 0.46)',
+      headingHex: '#22D3EE',
+      iconHex: '#22D3EE',
+      iconBg: 'rgba(15, 31, 46, 0.78)',
+      iconBorder: 'rgba(34, 211, 238, 0.32)',
+      borderColor: 'rgba(34, 211, 238, 0.23)',
+      hoverBorderColor: 'rgba(34, 211, 238, 0.46)',
       cardGradient: 'transparent',
       hoverCardGradient: 'transparent',
       previewGlow:
-        'radial-gradient(ellipse 80% 72% at 50% 60%, rgba(56, 189, 248, 0.16) 0%, rgba(13, 148, 136, 0.05) 50%, transparent 78%)',
-      statusPillBg: 'rgba(15, 23, 42, 0.56)',
-      statusPillBorder: 'rgba(56, 189, 248, 0.26)',
+        'radial-gradient(ellipse 80% 72% at 50% 60%, rgba(34, 211, 238, 0.15) 0%, rgba(59, 130, 246, 0.06) 50%, transparent 78%)',
+      statusPillBg: 'rgba(15, 23, 42, 0.65)',
+      statusPillBorder: 'rgba(34, 211, 238, 0.26)',
       statusPillText: '#CBD5E1',
-      statusDotHex: '#38BDF8',
-      arrowBg: 'rgba(12, 28, 38, 0.68)',
-      arrowBorder: 'rgba(56, 189, 248, 0.28)',
-      arrowColor: '#38BDF8',
+      statusDotHex: '#22D3EE',
+      arrowBg: 'rgba(15, 31, 46, 0.76)',
+      arrowBorder: 'rgba(34, 211, 238, 0.28)',
+      arrowColor: '#22D3EE',
     },
   },
   {
@@ -169,20 +160,20 @@ export const FEATURE_BOARD_ITEMS: FeatureBoardItem[] = [
     accent: {
       headingHex: '#818CF8',
       iconHex: '#818CF8',
-      iconBg: 'rgba(20, 24, 50, 0.68)',
-      iconBorder: 'rgba(129, 140, 248, 0.32)',
-      borderColor: 'rgba(129, 140, 248, 0.24)',
+      iconBg: 'rgba(22, 26, 54, 0.78)',
+      iconBorder: 'rgba(99, 102, 241, 0.34)',
+      borderColor: 'rgba(99, 102, 241, 0.24)',
       hoverBorderColor: 'rgba(129, 140, 248, 0.48)',
       cardGradient: 'transparent',
       hoverCardGradient: 'transparent',
       previewGlow:
-        'radial-gradient(ellipse 80% 72% at 50% 60%, rgba(129, 140, 248, 0.17) 0%, rgba(56, 189, 248, 0.08) 48%, transparent 78%)',
-      statusPillBg: 'rgba(15, 23, 42, 0.56)',
-      statusPillBorder: 'rgba(129, 140, 248, 0.26)',
+        'radial-gradient(ellipse 80% 72% at 50% 60%, rgba(99, 102, 241, 0.17) 0%, rgba(59, 130, 246, 0.08) 48%, transparent 78%)',
+      statusPillBg: 'rgba(15, 23, 42, 0.65)',
+      statusPillBorder: 'rgba(99, 102, 241, 0.28)',
       statusPillText: '#CBD5E1',
       statusDotHex: '#818CF8',
-      arrowBg: 'rgba(18, 22, 46, 0.68)',
-      arrowBorder: 'rgba(129, 140, 248, 0.28)',
+      arrowBg: 'rgba(22, 26, 54, 0.76)',
+      arrowBorder: 'rgba(99, 102, 241, 0.30)',
       arrowColor: '#818CF8',
     },
   },
@@ -196,23 +187,23 @@ export const FEATURE_BOARD_ITEMS: FeatureBoardItem[] = [
     statusLabel: 'Coming Soon',
     bentoSize: 'standard',
     accent: {
-      headingHex: '#22D3EE',
-      iconHex: '#22D3EE',
-      iconBg: 'rgba(11, 32, 38, 0.68)',
-      iconBorder: 'rgba(34, 211, 238, 0.32)',
-      borderColor: 'rgba(34, 211, 238, 0.23)',
-      hoverBorderColor: 'rgba(34, 211, 238, 0.46)',
+      headingHex: '#60A5FA',
+      iconHex: '#3B82F6',
+      iconBg: 'rgba(18, 29, 50, 0.78)',
+      iconBorder: 'rgba(59, 130, 246, 0.32)',
+      borderColor: 'rgba(59, 130, 246, 0.23)',
+      hoverBorderColor: 'rgba(96, 165, 250, 0.46)',
       cardGradient: 'transparent',
       hoverCardGradient: 'transparent',
       previewGlow:
-        'radial-gradient(ellipse 80% 72% at 50% 60%, rgba(34, 211, 238, 0.16) 0%, rgba(20, 184, 166, 0.05) 50%, transparent 78%)',
-      statusPillBg: 'rgba(15, 23, 42, 0.56)',
-      statusPillBorder: 'rgba(34, 211, 238, 0.26)',
+        'radial-gradient(ellipse 80% 72% at 50% 60%, rgba(59, 130, 246, 0.15) 0%, rgba(34, 211, 238, 0.06) 50%, transparent 78%)',
+      statusPillBg: 'rgba(15, 23, 42, 0.65)',
+      statusPillBorder: 'rgba(59, 130, 246, 0.26)',
       statusPillText: '#CBD5E1',
-      statusDotHex: '#22D3EE',
-      arrowBg: 'rgba(11, 30, 36, 0.68)',
-      arrowBorder: 'rgba(34, 211, 238, 0.28)',
-      arrowColor: '#22D3EE',
+      statusDotHex: '#3B82F6',
+      arrowBg: 'rgba(18, 29, 50, 0.76)',
+      arrowBorder: 'rgba(59, 130, 246, 0.28)',
+      arrowColor: '#60A5FA',
     },
   },
   {
@@ -225,23 +216,23 @@ export const FEATURE_BOARD_ITEMS: FeatureBoardItem[] = [
     statusLabel: 'Coming Soon',
     bentoSize: 'standard',
     accent: {
-      headingHex: '#C4B5FD',
-      iconHex: '#C4B5FD',
-      iconBg: 'rgba(24, 22, 42, 0.68)',
-      iconBorder: 'rgba(196, 181, 253, 0.32)',
-      borderColor: 'rgba(196, 181, 253, 0.22)',
-      hoverBorderColor: 'rgba(196, 181, 253, 0.45)',
+      headingHex: '#93C5FD',
+      iconHex: '#93C5FD',
+      iconBg: 'rgba(22, 30, 48, 0.78)',
+      iconBorder: 'rgba(147, 197, 253, 0.3)',
+      borderColor: 'rgba(147, 197, 253, 0.22)',
+      hoverBorderColor: 'rgba(147, 197, 253, 0.44)',
       cardGradient: 'transparent',
       hoverCardGradient: 'transparent',
       previewGlow:
-        'radial-gradient(ellipse 80% 72% at 50% 60%, rgba(196, 181, 253, 0.15) 0%, rgba(148, 163, 184, 0.05) 50%, transparent 78%)',
-      statusPillBg: 'rgba(15, 23, 42, 0.56)',
-      statusPillBorder: 'rgba(196, 181, 253, 0.26)',
+        'radial-gradient(ellipse 80% 72% at 50% 60%, rgba(147, 197, 253, 0.13) 0%, rgba(59, 130, 246, 0.05) 50%, transparent 78%)',
+      statusPillBg: 'rgba(15, 23, 42, 0.65)',
+      statusPillBorder: 'rgba(147, 197, 253, 0.24)',
       statusPillText: '#CBD5E1',
-      statusDotHex: '#C4B5FD',
-      arrowBg: 'rgba(22, 22, 38, 0.68)',
-      arrowBorder: 'rgba(196, 181, 253, 0.26)',
-      arrowColor: '#C4B5FD',
+      statusDotHex: '#93C5FD',
+      arrowBg: 'rgba(22, 30, 48, 0.76)',
+      arrowBorder: 'rgba(147, 197, 253, 0.26)',
+      arrowColor: '#93C5FD',
     },
   },
   {
@@ -255,23 +246,23 @@ export const FEATURE_BOARD_ITEMS: FeatureBoardItem[] = [
     href: '/learn/operating-systems?tab=quiz',
     bentoSize: 'standard',
     accent: {
-      headingHex: '#E879F9',
-      iconHex: '#E879F9',
-      iconBg: 'rgba(34, 18, 42, 0.72)',
-      iconBorder: 'rgba(232, 121, 249, 0.34)',
-      borderColor: 'rgba(232, 121, 249, 0.24)',
-      hoverBorderColor: 'rgba(232, 121, 249, 0.48)',
+      headingHex: '#F472B6',
+      iconHex: '#F472B6',
+      iconBg: 'rgba(42, 20, 38, 0.78)',
+      iconBorder: 'rgba(236, 72, 153, 0.34)',
+      borderColor: 'rgba(236, 72, 153, 0.24)',
+      hoverBorderColor: 'rgba(244, 114, 182, 0.48)',
       cardGradient: 'transparent',
       hoverCardGradient: 'transparent',
       previewGlow:
-        'radial-gradient(ellipse 80% 72% at 50% 60%, rgba(232, 121, 249, 0.16) 0%, rgba(139, 92, 246, 0.08) 48%, transparent 78%)',
-      statusPillBg: 'rgba(232, 121, 249, 0.10)',
-      statusPillBorder: 'rgba(232, 121, 249, 0.30)',
-      statusPillText: '#F5D0FE',
-      statusDotHex: '#E879F9',
-      arrowBg: 'rgba(34, 18, 42, 0.72)',
-      arrowBorder: 'rgba(232, 121, 249, 0.32)',
-      arrowColor: '#E879F9',
+        'radial-gradient(ellipse 80% 72% at 50% 60%, rgba(236, 72, 153, 0.15) 0%, rgba(139, 92, 246, 0.08) 48%, transparent 78%)',
+      statusPillBg: 'rgba(236, 72, 153, 0.12)',
+      statusPillBorder: 'rgba(244, 114, 182, 0.32)',
+      statusPillText: '#FBCFE8',
+      statusDotHex: '#EC4899',
+      arrowBg: 'rgba(42, 20, 38, 0.76)',
+      arrowBorder: 'rgba(236, 72, 153, 0.32)',
+      arrowColor: '#F472B6',
     },
   },
   {
@@ -284,23 +275,23 @@ export const FEATURE_BOARD_ITEMS: FeatureBoardItem[] = [
     statusLabel: 'Coming Soon',
     bentoSize: 'standard',
     accent: {
-      headingHex: '#5EEAD4',
-      iconHex: '#5EEAD4',
-      iconBg: 'rgba(13, 33, 31, 0.68)',
-      iconBorder: 'rgba(94, 234, 212, 0.32)',
-      borderColor: 'rgba(94, 234, 212, 0.23)',
-      hoverBorderColor: 'rgba(94, 234, 212, 0.46)',
+      headingHex: '#34D399',
+      iconHex: '#34D399',
+      iconBg: 'rgba(15, 32, 30, 0.78)',
+      iconBorder: 'rgba(52, 211, 153, 0.32)',
+      borderColor: 'rgba(52, 211, 153, 0.22)',
+      hoverBorderColor: 'rgba(52, 211, 153, 0.44)',
       cardGradient: 'transparent',
       hoverCardGradient: 'transparent',
       previewGlow:
-        'radial-gradient(ellipse 80% 72% at 50% 60%, rgba(94, 234, 212, 0.16) 0%, rgba(20, 184, 166, 0.06) 48%, transparent 78%)',
-      statusPillBg: 'rgba(15, 23, 42, 0.56)',
-      statusPillBorder: 'rgba(94, 234, 212, 0.26)',
+        'radial-gradient(ellipse 80% 72% at 50% 60%, rgba(52, 211, 153, 0.14) 0%, rgba(34, 197, 94, 0.05) 48%, transparent 78%)',
+      statusPillBg: 'rgba(15, 23, 42, 0.65)',
+      statusPillBorder: 'rgba(52, 211, 153, 0.26)',
       statusPillText: '#CBD5E1',
-      statusDotHex: '#5EEAD4',
-      arrowBg: 'rgba(12, 32, 30, 0.68)',
-      arrowBorder: 'rgba(94, 234, 212, 0.28)',
-      arrowColor: '#5EEAD4',
+      statusDotHex: '#34D399',
+      arrowBg: 'rgba(15, 32, 30, 0.76)',
+      arrowBorder: 'rgba(52, 211, 153, 0.28)',
+      arrowColor: '#34D399',
     },
   },
 ];

@@ -16,6 +16,9 @@ By the end of this lesson, you will understand:
 
 Recall that an OS virtualizes CPU and memory into isolated **processes**. A **Virtual Machine Monitor (Hypervisor)** pushes that abstraction one layer lower: it virtualizes the entire physical CPU, motherboard chipset, RAM, NICs, and disk controllers so **each Guest OS believes it owns a dedicated hardware machine**.
 
+![Isometric illustration of a bare-metal server blade beneath a glowing hypervisor plane projecting three isolated glass virtual machine cubes](/assets/os-visuals/u01-l05-virtualization.jpg)
+*A thin Hypervisor layer multiplexes one physical server blade into multiple strictly isolated Virtual Machines, each hosting its own Guest OS and workload.*
+
 [[DIAGRAM:virtual-machine-arch]]
 
 ### Type 1 vs. Type 2 Hypervisors

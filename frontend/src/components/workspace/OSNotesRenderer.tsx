@@ -74,11 +74,11 @@ export default function OSNotesRenderer({
 
   return (
     <div className="space-y-6">
-      {/* Obsidian Carbon Smoked Glass Syllabus & Concepts Metadata Panel */}
+      {/* Dark Slate Syllabus & Concepts Panel — Blue Syllabus + Indigo Concepts, Neutral Chips */}
       {(lesson.syllabusTopics.length > 0 || lesson.coreConcepts.length > 0) && (
         <section
           aria-label="Syllabus Coverage and Core Concepts"
-          className="app-glass app-glass-concept rounded-[18px] p-4 sm:p-5 space-y-3"
+          className="rounded-[18px] bg-[#111827]/72 border border-[#273449] sm:backdrop-blur-xl shadow-[inset_0_1px_0_rgba(241,245,249,0.06),0_10px_28px_rgba(2,6,23,0.34)] p-4 sm:p-5 space-y-3"
         >
           {lesson.syllabusTopics.length > 0 && (
             <div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3 relative z-10">
@@ -90,7 +90,7 @@ export default function OSNotesRenderer({
                 {lesson.syllabusTopics.map((topic) => (
                   <span
                     key={topic}
-                    className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#111827]/92 border border-[#273449] text-[11.5px] font-normal text-[#94A3B8]"
+                    className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#0F172A]/90 border border-[#273449] text-[11.5px] font-normal text-[#CBD5E1]"
                   >
                     {topic}
                   </span>
@@ -100,8 +100,8 @@ export default function OSNotesRenderer({
           )}
 
           {lesson.coreConcepts.length > 0 && (
-            <div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3 pt-2.5 border-t border-[#273449] relative z-10">
-              <div className="flex items-center gap-1.5 text-[11px] font-mono font-medium uppercase tracking-wider text-[#60A5FA] shrink-0 pt-0.5">
+            <div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3 pt-2.5 border-t border-[#1E293B] relative z-10">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono font-medium uppercase tracking-wider text-[#818CF8] shrink-0 pt-0.5">
                 <Layers size={13} />
                 <span>Concepts</span>
               </div>
@@ -109,7 +109,7 @@ export default function OSNotesRenderer({
                 {lesson.coreConcepts.map((concept) => (
                   <span
                     key={concept}
-                    className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#172033]/95 border border-[#334155] text-[11.5px] font-mono font-normal text-[#F8FAFC]"
+                    className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#0F172A]/90 border border-[#273449] text-[11.5px] font-mono font-normal text-[#CBD5E1]"
                   >
                     {concept}
                   </span>
@@ -139,7 +139,7 @@ export default function OSNotesRenderer({
             : 'xl:grid xl:grid-cols-[minmax(0,1fr)_232px] 2xl:grid-cols-[minmax(0,1fr)_248px] xl:gap-8 xl:items-start'
         }
       >
-        <article className="min-w-0 space-y-6">
+        <article className="lesson-content min-w-0 max-w-full space-y-6">
           {sectionGroups.map((group, secIdx) => {
             const theme = group.heading
               ? getSectionHeadingAccent(group.heading.text, secIdx)
@@ -149,7 +149,7 @@ export default function OSNotesRenderer({
               <section
                 key={group.key}
                 id={group.heading?.id}
-                className={`app-glass ${theme.glassVariantClass} rounded-[18px] sm:rounded-[20px] px-5 py-5 sm:px-7 sm:py-6 lg:px-8 lg:py-7 space-y-2.5 transition-colors duration-200 scroll-mt-24`}
+                className={`app-glass ${theme.glassVariantClass} min-w-0 max-w-full rounded-[18px] sm:rounded-[20px] px-5 py-5 sm:px-7 sm:py-6 lg:px-8 lg:py-7 space-y-2.5 transition-colors duration-200 scroll-mt-24`}
               >
                 {group.heading && (
                   <div className="relative z-10 flex items-center gap-3 pb-3 mb-2 border-b border-[#273449]">

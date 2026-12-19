@@ -20,6 +20,9 @@ A **process** is an active entity—a **program in execution**. It combines exec
 
 > **Important Distinction:** Two users launching the same text editor (`vim` or `chrome`) load the *same* program file, yet the OS creates *two separate processes* with independent stacks, heaps, and PIDs. Even though their read-only **Text** pages may be shared in RAM, their mutable runtime state stays strictly isolated.
 
+![Illustration showing a passive program blueprint on disk transitioning across a light bridge into active executing process workspaces on a CPU](/assets/os-visuals/u02-l01-program-vs-process.jpg)
+*A passive executable stored on disk transforms into an active process with live memory rings, execution stacks, and CPU scheduling state.*
+
 ### Anatomy of a Process Address Space
 
 | Memory Section | Contents | Growth Direction | Mutability |
@@ -69,6 +72,8 @@ int main(void) {
 4. **Orphan Processes:** If a parent terminates before its child without calling `wait()`, the child becomes an **orphan** and is automatically adopted (`reparented`) by `init`/`systemd` (`PID 1`).
 5. **Zombie Processes:** When a child finishes execution (`exit()`), its memory is freed, yet its small **PCB entry** remains in the process table until its parent reads its exit status via `wait()`. While waiting to be reaped, the child is a **zombie (`Z` state)**.
 6. **Cooperating vs. Independent Processes:** Independent processes share no state and have deterministic execution; cooperating processes share memory or exchange messages and require synchronization.
+
+[[DIAGRAM:fork-process-states]]
 
 [[CHECK:chk-u02-l01-2]]
 

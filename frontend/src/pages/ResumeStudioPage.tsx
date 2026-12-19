@@ -217,13 +217,13 @@ export default function ResumeStudioPage() {
           <button
             type="button"
             onClick={() => setUploadOpen(true)}
-            className="group relative rounded-2xl border border-[#273449] bg-[#111827] hover:border-[#60A5FA]/55 hover:bg-[#0E151F] p-6 sm:p-7 text-left transition-all cursor-pointer shadow-[inset_0_1px_0_rgba(248,250,252,0.04)]"
+            className="group relative rounded-2xl border border-[#8B5CF6]/38 bg-[#121126] hover:border-[#A78BFA]/62 hover:bg-[#191632] p-6 sm:p-7 text-left transition-all cursor-pointer shadow-[inset_0_1px_0_rgba(167,139,250,0.08)]"
           >
             <div className="flex items-start justify-between gap-4">
-              <div className="w-12 h-12 rounded-xl bg-[#60A5FA]/14 border border-[#60A5FA]/35 flex items-center justify-center text-[#93C5FD] group-hover:scale-[1.03] transition-transform">
+              <div className="w-12 h-12 rounded-xl bg-[#8B5CF6]/16 border border-[#A78BFA]/38 flex items-center justify-center text-[#C4B5FD] group-hover:scale-[1.03] transition-transform">
                 <Upload size={22} />
               </div>
-              <span className="rounded-md border border-[#273449] bg-[#0B1120] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#93C5FD]">
+              <span className="rounded-md border border-[#8B5CF6]/36 bg-[#0B1120] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#C4B5FD]">
                 PDF · DOCX
               </span>
             </div>
@@ -233,7 +233,7 @@ export default function ResumeStudioPage() {
             <p className="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#94A3B8]">
               Extract text locally in your browser (files stay private on your device), review parsed fields, run local heuristic analysis, and edit directly in Creator.
             </p>
-            <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#93C5FD] group-hover:translate-x-0.5 transition-transform">
+            <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#C4B5FD] group-hover:translate-x-0.5 transition-transform">
               <span>Import &amp; analyze document</span>
               <span aria-hidden="true">→</span>
             </div>
@@ -372,11 +372,10 @@ export default function ResumeStudioPage() {
                         </div>
 
                         <span
-                          className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-0.5 font-mono text-[9.5px] uppercase ${
-                            doc.visibility === 'public'
-                              ? 'border-[#60A5FA]/40 bg-[#0E1722] text-[#93C5FD]'
-                              : 'border-[#273449] bg-[#0B1120] text-[#94A3B8]'
-                          }`}
+                          className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-0.5 font-mono text-[9.5px] uppercase ${doc.visibility === 'public'
+                            ? 'border-[#60A5FA]/40 bg-[#0E1722] text-[#93C5FD]'
+                            : 'border-[#273449] bg-[#0B1120] text-[#94A3B8]'
+                            }`}
                         >
                           {doc.visibility === 'public' ? <Globe size={9.5} /> : <Lock size={9.5} />}
                           <span>{doc.visibility}</span>

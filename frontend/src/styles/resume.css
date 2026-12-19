@@ -2,13 +2,15 @@
 /* Scoped strictly under .resume-paper so dark app chrome stays isolated */
 
 .resume-paper-frame {
-  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(45, 125, 123, 0.08) 0%, transparent 70%);
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
 }
 
 .resume-paper {
   width: 100%;
-  max-width: 794px; /* ~210mm at 96 DPI */
-  min-height: 1060px; /* ~A4 visual aspect ratio on desktop */
+  max-width: 794px;
+  /* ~210mm at 96 DPI */
+  min-height: 1060px;
+  /* ~A4 visual aspect ratio on desktop */
   margin: 0 auto;
   background-color: #FFFFFF;
   color: #1F2937;
@@ -56,6 +58,7 @@
     size: A4 portrait;
     margin: 12mm 14mm;
   }
+
   .resume-paper {
     width: 100% !important;
     max-width: none !important;
